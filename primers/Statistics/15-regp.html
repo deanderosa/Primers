@@ -109,6 +109,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 \[ \begin{aligned} X^{\mathsf T}X(\hat\beta+cv)&=X^{\mathsf T}X\hat\beta+c\,X^{\mathsf T}Xv\\ &=X^{\mathsf T}y+0 \end{aligned} \]
 <p class="src"></p>
 <p>The vectors \(\hat\beta+cv\) are different for different \(c\), because \(v\ne0\). This proves part 3. ∎</p>
+<p><b>Shorter proof of part 3.</b> Let \(X^{\mathsf T}Xw=0\). Then \(0=w^{\mathsf T}X^{\mathsf T}Xw=\|Xw\|^2\), so \(Xw=0\). So \(X^{\mathsf T}X\) and \(X\) have the same null space. By rank-nullity, \(X^{\mathsf T}X\) and \(X\) have the same rank. The range of \(X^{\mathsf T}X\) lies in the range of \(X^{\mathsf T}\), and both ranges have the same dimension. So the two ranges are equal. So \(X^{\mathsf T}y\) is in the range of \(X^{\mathsf T}X\), and the normal equations have a solution \(\hat\beta\). The solution set is \(\hat\beta+\operatorname{null}(X^{\mathsf T}X)\), which contains the line \(\hat\beta+cv\).</p>
 </details>
 
 <p>For the machines, the matrix \([\mathbf 1, d_A, d_B, d_C]\) has 4 columns but rank 3. Software either reports an error or silently drops one column. With \(K-1\) dummies, the rank is full, and each coefficient has one meaning.</p>
@@ -137,6 +138,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ul class="vars"><li>The product \(M_2v\) is the part of a vector \(v\) that the columns of \(X_2\) do not explain.</li></ul>
 <details><summary>Proof: Theorem 15.4 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
 <p>We must show the formula for \(\hat\beta_1\), and that the two regressions have the same residuals.</p>
+<p>The hat matrix \(H_2=X_2(X_2^{\mathsf T}X_2)^{-1}X_2^{\mathsf T}\) of the block \(X_2\) is as in Definition <a class="xr" href="14-reg.html#L14-3">14.3</a>. It is symmetric and idempotent (Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>), so \(M_2=I-H_2\) is too, as in <a class="xr" href="14-reg.html#s14-1">14.1</a>. Also \(M_2X_2=X_2-X_2=0\).</p>
 <p>Write the full fit as \(y=X_1\hat\beta_1+X_2\hat\beta_2+e\). The normal equations of Section <a class="xr" href="14-reg.html#s14-1">14.1</a> say that \(e\) is orthogonal to every column of \(X\), so \(X_1^{\mathsf T}e=0\) and \(X_2^{\mathsf T}e=0\). The second equation gives \(H_2e=X_2(X_2^{\mathsf T}X_2)^{-1}X_2^{\mathsf T}e=0\), so \(M_2e=e\). Also \(M_2X_2=0\). Multiply the fit by \(M_2\):</p>
 \[ \begin{aligned} M_2y&=M_2X_1\hat\beta_1+M_2X_2\hat\beta_2+M_2e\\ &=M_2X_1\hat\beta_1+e \end{aligned} \]
 <p>Multiply by \((M_2X_1)^{\mathsf T}=X_1^{\mathsf T}M_2\), which holds because \(M_2\) is symmetric. Then use \(X_1^{\mathsf T}M_2e=X_1^{\mathsf T}e=0\):</p>
@@ -318,10 +320,11 @@ r =
 <p>The new columns are \(\mathbf 1\), \(x-c\mathbf 1\), \(d_k\), and \(x\,d_k-c\,d_k\). Each new column is a combination of the old columns. Each old column is a combination of the new ones:</p>
 \[ x=(x-c\mathbf 1)+c\,\mathbf 1,\qquad x\,d_k=(x\,d_k-c\,d_k)+c\,d_k \]
 <p>So the column space and the projection of \(y\) stay the same. So the fitted values and the residuals stay the same. This proves part 1.</p>
-<p>The design has full rank. If all values of \(x\) in a group are equal to \(x_0\), then \(x\,d_k=x_0d_k\), and the rank drops. The theorem assumes two distinct values of \(x\) in each group, so its fitted values fix its fitted line. So each fitted line is unchanged.</p>
-<p>Write a prime for the coefficients of the new fit. Theorem <a class="xr" href="#L15-8">15.8</a> with \(x-c\) in place of \(x\) gives the slopes of the new lines. The slope in \(x-c\) equals the slope in \(x\). So:</p>
-\[ \begin{aligned} \hat\beta_1'&=\hat\beta_1 &&\text{slope of the reference line}\\ \hat\beta_1'+\hat\theta_k'&=\hat\beta_1+\hat\theta_k &&\text{slope of the line of group }k\\ \hat\theta_k'&=\hat\theta_k &&\text{subtract the first line} \end{aligned} \]
-<p>This proves part 2. By Theorem <a class="xr" href="#L15-8">15.8</a>, \(\hat\gamma_k'\) is the gap between the two lines at \(x-c=0\), that is, at \(x=c\). The lines are unchanged. So Theorem <a class="xr" href="#L15-8">15.8</a> for the old fit gives this gap as \(\hat\gamma_k+\hat\theta_kc\).</p>
+<p>Let \(X\) be the old design and \(X'\) the new one. Take any old coefficients \(b=(\beta_0,\beta_1,\gamma_k,\theta_k)\). Insert the two combinations above:</p>
+\[ \begin{aligned} Xb&=\beta_0\mathbf 1+\beta_1x+\sum_k\big(\gamma_kd_k+\theta_kx\,d_k\big)\\ &=\beta_0\mathbf 1+\beta_1\big[(x-c\mathbf 1)+c\mathbf 1\big]+\sum_k\Big(\gamma_kd_k+\theta_k\big[(x\,d_k-c\,d_k)+c\,d_k\big]\Big)\\ &=(\beta_0+\beta_1c)\,\mathbf 1+\beta_1(x-c\mathbf 1)+\sum_k\big((\gamma_k+\theta_kc)\,d_k+\theta_k(x\,d_k-c\,d_k)\big)\\ &=X'\,Tb \end{aligned} \]
+<p>Here \(Tb=(\beta_0+\beta_1c,\ \beta_1,\ \gamma_k+\theta_kc,\ \theta_k)\). The map \(T\) is linear and invertible, and \(T^{-1}\) is the same map with \(-c\) in place of \(c\). So \(X'\) has the same rank as \(X\), which is full by Theorem <a class="xr" href="#L15-9">15.9</a>, and \(\{Xb\}=\{X'b'\}\). The OLS fit is unique, so \(X'\hat\beta'=X\hat\beta=X'T\hat\beta\), and \(\hat\beta'=T\hat\beta\). Read the four entries of \(T\hat\beta\):</p>
+\[ \begin{aligned} \hat\beta_0'&=\hat\beta_0+\hat\beta_1c\\ \hat\beta_1'&=\hat\beta_1\\ \hat\gamma_k'&=\hat\gamma_k+\hat\theta_kc\\ \hat\theta_k'&=\hat\theta_k \end{aligned} \]
+<p>The second and fourth lines prove part 2. The third line proves part 3. By Theorem <a class="xr" href="#L15-8">15.8</a>, \(\hat\gamma_k'\) is the gap between the lines of level \(k\) and level 1 at \(x-c=0\), that is, at \(x=c\).</p>
 <p>This proves part 3. ∎</p>
 </details>
 
@@ -342,7 +345,7 @@ r =
 <p>We must show that \(F\) is a ratio of two independent chi-square variables, each divided by its df. Let \(H_1\) and \(H_0\) be the hat matrices of the full and the reduced model. They are orthogonal projections with the traces \(p\) and \(p-q\) (Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>). The column space of the reduced model lies in that of the full model, so \(H_1H_0=H_0H_1=H_0\).</p>
 <p>The omitted coefficients are 0, so \(X\beta\) lies in both column spaces. So the residuals are \((I-H_1)\varepsilon\) and \((I-H_0)\varepsilon\). By Pythagoras, because \((I-H_1)(H_1-H_0)=0\),</p>
 \[ \mathrm{RSS}_1=\|(I-H_1)\varepsilon\|^2,\qquad\mathrm{RSS}_0-\mathrm{RSS}_1=\|(H_1-H_0)\varepsilon\|^2 \]
-<p>The matrices \(I-H_1\) and \(H_1-H_0\) are symmetric and idempotent, with the traces \(n-p\) and \(q\). By Lemma <a class="xr" href="02-est.html#L2-41">2.41</a> (a projection with the trace \(r\) gives \(\chi^2_r\)), \(\mathrm{RSS}_1/\sigma^2\sim\chi^2_{n-p}\) and \((\mathrm{RSS}_0-\mathrm{RSS}_1)/\sigma^2\sim\chi^2_q\).</p>
+<p>Put \(Z=\varepsilon/\sigma\). Then \(Z\) has independent \(N(0,1)\) entries, and \(\mathrm{RSS}_1/\sigma^2=Z^{\mathsf T}(I-H_1)Z\) and \((\mathrm{RSS}_0-\mathrm{RSS}_1)/\sigma^2=Z^{\mathsf T}(H_1-H_0)Z\). The matrices \(I-H_1\) and \(H_1-H_0\) are symmetric and idempotent, with the traces \(n-p\) and \(q\). Both traces are at least 1, because \(p\lt n\) and \(q\ge1\). By Lemma <a class="xr" href="02-est.html#L2-41">2.41</a> (a projection with the trace \(r\) gives \(\chi^2_r\)) applied to \(Z\), \(\mathrm{RSS}_1/\sigma^2\sim\chi^2_{n-p}\) and \((\mathrm{RSS}_0-\mathrm{RSS}_1)/\sigma^2\sim\chi^2_q\).</p>
 <p>The two vectors are jointly normal with the covariance matrix \(\sigma^2(I-H_1)(H_1-H_0)=0\). So they are independent (Theorem <a class="xr" href="01-prob.html#L1-22b">1.22b</a>). Definition <a class="xr" href="06-anova.html#L6-1">6.1</a> gives \(F\sim F_{q,n-p}\). ∎</p>
 </details>
 
@@ -546,7 +549,7 @@ ans =
 <p>This proves parts 2 and 3. ∎</p>
 </details>
 
-<p>For the data above, the eigenvalues are 84.1 and 0.0999, so \(\kappa=842\). The large eigenvalue has the eigenvector \((0.706,\ 0.708)\), close to the sum direction. The small one has \((-0.708,\ 0.706)\), close to the difference direction. The standard deviation of the combination is \(\sigma/\sqrt{84.1}=0.109\,\sigma\) for the sum and \(\sigma/\sqrt{0.0999}=3.16\,\sigma\) for the difference. This is the picture of the two fits. The sum of the slopes is pinned down, and the difference floats.</p>
+<p>For the data above, the eigenvalues are 84.1 and 0.0999, so \(\kappa=842\). The large eigenvalue has the eigenvector \((0.706,\ 0.708)\), close to the sum direction. The small one has \((-0.708,\ 0.706)\), close to the difference direction. The standard deviation of \((\hat\beta_1+\hat\beta_2)/\sqrt2\) is \(\sigma/\sqrt{84.1}=0.109\,\sigma\), and that of \((\hat\beta_2-\hat\beta_1)/\sqrt2\) is \(\sigma/\sqrt{0.0999}=3.16\,\sigma\). So \(\hat\beta_1+\hat\beta_2\) has the standard deviation \(0.154\,\sigma\), and \(\hat\beta_1-\hat\beta_2\) has \(4.47\,\sigma\). This is the picture of the two fits. The sum of the slopes is pinned down, and the difference floats.</p>
 <h4>What collinearity does not harm <span class="r g">● easy</span></h4>
 <div class="key"><p><span class="lab" id="L15-19">Theorem 15.19</span> (collinearity leaves the fit alone). Let \(y=X\beta+\varepsilon\), where \(X\) is an \(n\times p\) matrix with the rank \(p\) and the hat matrix \(H\), \(E[\varepsilon]=0\) and \(\operatorname{Var}(\varepsilon)=\sigma^2I\). Then:</p>
 <ol><li>\(\operatorname{Var}(\hat y)=\sigma^2H\).</li><li>\(\frac1n\sum_{i=1}^n\operatorname{Var}(\hat y_i)=\sigma^2p/n\), whatever the correlations of the predictors are.</li><li>For a constant vector \(x_0\in\mathbb R^p\), \(\operatorname{Var}(x_0^{\mathsf T}\hat\beta)=\sigma^2x_0^{\mathsf T}(X^{\mathsf T}X)^{-1}x_0\).</li></ol>
@@ -554,10 +557,11 @@ ans =
 </div>
 <details><summary>Proof: Theorem 15.19 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
 <p>We must find three variances.</p>
-<p>The fit is \(\hat y=Hy\), with \(H\) symmetric and idempotent by Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>. The rule of Section <a class="xr" href="14-reg.html#s14-2">14.2</a> gives</p>
+<p><b>1.</b> The fit is \(\hat y=Hy\), with \(H\) symmetric and idempotent by Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>. The rule of Section <a class="xr" href="14-reg.html#s14-2">14.2</a> gives</p>
 \[ \begin{aligned} \operatorname{Var}(\hat y)&=H\,\sigma^2I\,H^{\mathsf T}\\ &=\sigma^2H^2=\sigma^2H \end{aligned} \]
-<p>The diagonal entries sum to \(\sigma^2\operatorname{tr}H=\sigma^2p\) by Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>. Divide by \(n\). For the new row, the same rule with the \(1\times p\) matrix \(A=x_0^{\mathsf T}\) gives \(x_0^{\mathsf T}\operatorname{Var}(\hat\beta)x_0=\sigma^2x_0^{\mathsf T}(X^{\mathsf T}X)^{-1}x_0\).</p>
-<p>This proves part 3. ∎</p>
+<p>This proves part 1.</p>
+<p><b>2.</b> The diagonal entries of \(\sigma^2H\) sum to \(\sigma^2\operatorname{tr}H=\sigma^2p\) by Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>. Divide by \(n\). This proves part 2.</p>
+<p><b>3.</b> For the new row, the same rule with the \(1\times p\) matrix \(A=x_0^{\mathsf T}\) gives \(x_0^{\mathsf T}\operatorname{Var}(\hat\beta)x_0=\sigma^2x_0^{\mathsf T}(X^{\mathsf T}X)^{-1}x_0\). This proves part 3. ∎</p>
 </details>
 
 <p>For the data above, the average variance of the fitted values is \(3/8=0.375\,\sigma^2\). This average is the same for any design with three columns and eight rows. A new unit with \(x_1=x_2=4.5\) follows the pattern of the data, and its prediction has the variance \(0.125\,\sigma^2\). A new unit with \(x_1=4.5\) and \(x_2=6.5\) breaks the pattern, and the variance is \(20.1\,\sigma^2\). Collinearity makes prediction unreliable only in a direction where the data never varied.</p>
@@ -695,11 +699,11 @@ rqc =
 <p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s9.html">Lecture Notes on Generalized Linear Models</a>, 2.9.2 and 2.9.3, equations 2.25 and 2.26.)</p>
 </div>
 <ul class="vars"><li>Read the subscript \((i)\) as "without observation \(i\)".</li></ul>
-<p>Under the normal model, \(t_i\) has the \(t_{n-p-1}\) distribution (Source: <a href="https://en.wikipedia.org/wiki/Studentized_residual">Wikipedia, Studentized residual</a>). The names differ between programs. MATLAB's <code>fitlm</code> lists \(r_i\) as "Standardized" and \(t_i\) as "Studentized".</p>
+<p>Under the normal model, \(t_i\) has the \(t_{n-p-1}\) distribution (Source: <a href="https://en.wikipedia.org/wiki/Studentized_residual">Wikipedia, Studentized residual</a>). The proof follows Theorem <a class="xr" href="#L15-23">15.23</a>. The names differ between programs. MATLAB's <code>fitlm</code> lists \(r_i\) as "Standardized" and \(t_i\) as "Studentized".</p>
 <p>A refit for each \(i\) costs \(n\) regressions. The next lemma and theorem give all \(n\) refits from the one full fit.</p>
-<div class="key"><p><span class="lab" id="L15-22">Lemma 15.22.</span> <span id="fm-sherman-morrison-formula"></span>(Sherman–Morrison formula for a removed row.) Let \(A\) be an invertible symmetric \(p\times p\) matrix, and let \(u\in\mathbb R^p\) with \(q=u^{\mathsf T}A^{-1}u\ne1\). Then \(A-uu^{\mathsf T}\) is invertible, and</p>
+<div class="key"><p><span class="lab" id="L15-22">Lemma 15.22.</span> <span id="fm-sherman-morrison-formula"></span>(Sherman–Morrison formula for a removed row.) Let \(A\) be an invertible \(p\times p\) matrix, and let \(u\in\mathbb R^p\) with \(q=u^{\mathsf T}A^{-1}u\ne1\). Then \(A-uu^{\mathsf T}\) is invertible, and</p>
 \[ (A-uu^{\mathsf T})^{-1}=A^{-1}+\frac{A^{-1}uu^{\mathsf T}A^{-1}}{1-q} \]
-<p class="src">(No source found in the opened textbooks.)</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Sherman%E2%80%93Morrison_formula">Wikipedia, Sherman–Morrison formula</a>.)</p>
 </div>
 <details><summary>Proof: Lemma 15.22 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
 <p>We must show that the product of \(A-uu^{\mathsf T}\) and the right side is \(I\). For square matrices, this is enough (Theorem <a class="xr" href="00-linalg.html#L0-8">A.8</a>).</p>
@@ -725,6 +729,16 @@ rqc =
 \[ \begin{aligned} (n-p-1)s_{(i)}^2&=\sum_{j\ne i}\Big(e_j+\frac{h_{ji}e_i}{1-h}\Big)^2\\ &=\sum_{j\ne i}e_j^2+\frac{2e_i}{1-h}\sum_{j\ne i}h_{ij}e_j+\frac{e_i^2}{(1-h)^2}\sum_{j\ne i}h_{ij}^2\\ &=\big(e^{\mathsf T}e-e_i^2\big)-\frac{2h\,e_i^2}{1-h}+\frac{h\,e_i^2}{1-h}\\ &=e^{\mathsf T}e-e_i^2\Big(1+\frac{h}{1-h}\Big)\\ &=(n-p)s^2-\frac{e_i^2}{1-h} \end{aligned} \]
 
 <p>This proves part 3. ∎</p>
+</details>
+
+<details><summary>Proof that \(t_i\sim t_{n-p-1}\) under the normal model <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>Let \(y=X\beta+\varepsilon\) with \(\varepsilon\sim N(0,\sigma^2I)\) and \(h=h_{ii}\lt1\), as in Definition <a class="xr" href="#L15-21">15.21</a>. We must show that \(t_i\) is a standard normal variable divided by the root of an independent chi-square variable over its df. Let \(X_{(i)}\) be \(X\) without row \(i\), and \(A=X^{\mathsf T}X\). \(X_{(i)}\) has the rank \(p\), because \(h\lt1\) (proof of Theorem <a class="xr" href="14-reg.html#L14-18">14.18</a>). Let \(d=y_i-x_i^{\mathsf T}\hat\beta_{(i)}\).</p>
+<p>The estimates \(\hat\beta_{(i)}\) and \(s_{(i)}^2\) use only the \(n-1\) other rows. The noise of row \(i\) is independent of them. So \(y_i\) is independent of \((\hat\beta_{(i)},s_{(i)}^2)\). By Theorem <a class="xr" href="14-reg.html#L14-5a">14.5a</a> for the \(n-1\) other rows, \((n-p-1)s_{(i)}^2/\sigma^2\sim\chi^2_{n-p-1}\), and \(s_{(i)}^2\) is independent of \(\hat\beta_{(i)}\). So \(s_{(i)}^2\) is independent of \(d\).</p>
+<p>The variable \(d\) is normal with the mean \(x_i^{\mathsf T}\beta-x_i^{\mathsf T}\beta=0\). Its variance follows from Lemma <a class="xr" href="#L15-22">15.22</a> with \(u=x_i\):</p>
+\[ \begin{aligned} \operatorname{Var}(d)&=\sigma^2+\sigma^2x_i^{\mathsf T}(A-x_ix_i^{\mathsf T})^{-1}x_i &&y_i\text{ and }\hat\beta_{(i)}\text{ independent}\\ &=\sigma^2+\sigma^2\Big(h+\frac{h^2}{1-h}\Big) &&\text{Lemma 15.22, }q=h\\ &=\sigma^2\Big(1+\frac h{1-h}\Big)=\frac{\sigma^2}{1-h} \end{aligned} \]
+<p>So \(Z=d\sqrt{1-h}/\sigma\sim N(0,1)\). By part 2 of Theorem <a class="xr" href="#L15-23">15.23</a>, \(d=e_i/(1-h)\). So:</p>
+\[ \begin{aligned} t_i&=\frac{e_i}{s_{(i)}\sqrt{1-h}}=\frac{d\sqrt{1-h}}{s_{(i)}}\\ &=\frac{Z}{\sqrt{\dfrac{(n-p-1)s_{(i)}^2/\sigma^2}{n-p-1}}} \end{aligned} \]
+<p>The numerator and the chi-square variable in the denominator are independent. So \(t_i\sim t_{n-p-1}\) by Definition <a class="xr" href="03-normal.html#L3-3">3.3</a>. ∎</p>
 </details>
 
 <div class="key"><p><span class="lab" id="L15-24">Corollary 15.24</span> (bound on the internally studentized residual). Let \(r_i\) be as in Definition <a class="xr" href="#L15-21">15.21</a>, with \(h_{ii}\lt1\). Then \(r_i^2\le n-p\).</p>
@@ -755,7 +769,7 @@ rqc =
 <p>This proves Theorem 15.26. ∎</p>
 </details>
 
-<p>The formula is a product of two factors. The factor \(r_i^2\) measures how badly the point fits. The factor \(h_{ii}/(1-h_{ii})\) measures how strongly the point can pull. A point needs both to be influential. A common reference is the median of the \(F_{p,n-p}\) distribution, which is close to 1 for large \(n\) (Source: <a href="https://en.wikipedia.org/wiki/Cook%27s_distance">Wikipedia, Cook's distance</a>). For \(p=2\) and \(n=6\), the median is 0.83.</p>
+<p>The formula is a product of two factors. The factor \(r_i^2\) measures how badly the point fits. The factor \(h_{ii}/(1-h_{ii})\) measures how strongly the point can pull. A point needs both to be influential. A common reference is the median of the \(F_{p,n-p}\) distribution (Source: <a href="https://en.wikipedia.org/wiki/Cook%27s_distance">Wikipedia, Cook's distance</a>). For \(p=2\) and \(n=6\), the median is 0.83. For large \(n\), it tends to the median of \(\chi^2_p/p\), which is 0.69 for \(p=2\). Many texts also use \(D_i\gt1\) or \(D_i\gt4/n\).</p>
 <p>The table adds three different sixth points to the five points of Section <a class="xr" href="14-reg.html#s14-1">14.1</a>. Without the sixth point, the line is \(1.3+0.9x\).</p>
 <table>
 <thead><tr><th>Sixth point</th><th>\(h_{66}\)</th><th>\(e_6\)</th><th>\(r_6\)</th><th>\(t_6\)</th><th>\(D_6\)</th><th>Fitted line</th></tr></thead>
@@ -824,7 +838,7 @@ seSlope =
 <details class="steps" id="m-regcheck"><summary>Steps: checking a fitted regression</summary>
 <p><b>Use it when</b> you finish the fit of a linear model, and before you report it.</p>
 <ol><li>Plot the residuals against the fitted values. A curve means a missing term. A funnel means unequal noise.</li><li>For a funnel, keep the coefficients, and use HC2 standard errors (<a class="xr" href="14-reg.html#s14-3">14.3</a>).</li><li>Were the values collected in clusters or in time order? Then use clustered errors (<a class="xr" href="14-reg.html#s14-4">14.4</a>), or see <a class="xr" href="24-ts.html#s24-1">24.1</a>.</li><li>Look at leverage and Cook’s distance. Refit without the most influential point, and report if the conclusion changes.</li><li>Look at the variance inflation factors (<a class="xr" href="15-regp.html#s15-3">15.3</a>) before you interpret single coefficients.</li><li>Compare the coefficient with its interval, in the unit of the problem.</li></ol>
-<p><b>Example.</b> The capacitor and resistor examples of this section.</p>
+<p><b>Example.</b> The machine data of <a class="xr" href="#s15-1">15.1</a> and the six points of <a class="xr" href="#s15-4">15.4</a>.</p>
 <p><b>The usual slip:</b> plotting the residuals against \(y\). That plot always shows a trend.</p>
 <p><b>In MATLAB:</b> <code>plotResiduals(mdl,'fitted')</code></p>
 </details>
@@ -860,7 +874,7 @@ seSlope =
 </div>
 <ul class="vars"><li>A dot in a subscript means "average over this index with equal weights".</li></ul>
 <p><b>Remark.</b> So \(\mu_{ij}=\bar\mu+\alpha_i+\beta_j+\gamma_{ij}\).</p>
-<p>The definitions make the effects add to zero: \(\sum_i\alpha_i=0\), \(\sum_j\beta_j=0\), and each row and each column of \(\gamma\) adds to zero. A model without interaction sets every \(\gamma_{ij}=0\). Then the difference between two rows, \(\mu_{ij}-\mu_{i'j}=\alpha_i-\alpha_{i'}\), is the same at every level \(j\) of B.</p>
+<p>The definitions make the effects add to zero: \(\sum_i\alpha_i=0\), \(\sum_j\beta_j=0\), and each row and each column of \(\gamma\) adds to zero. Here is the reason. \(\bar\mu\) is the mean of the \(a\) row means, so \(\sum_i\alpha_i=\sum_i\bar\mu_{i\cdot}-a\bar\mu=0\), and \(\beta\) is the same. For \(\gamma\), \(\sum_j\gamma_{ij}=b\bar\mu_{i\cdot}-b\bar\mu_{i\cdot}-b\bar\mu+b\bar\mu=0\), and the sum over \(i\) is the same. Lemma <a class="xr" href="#L15-28">15.28</a> shows the same for the estimates. A model without interaction sets every \(\gamma_{ij}=0\). Then the difference between two rows, \(\mu_{ij}-\mu_{i'j}=\alpha_i-\alpha_{i'}\), is the same at every level \(j\) of B.</p>
 <p>Example. Joints made with two alloys at three temperatures, two joints per cell, give the strengths in the table, in MPa.</p>
 <table>
 <tr><th></th><th>200 °C</th><th>230 °C</th><th>260 °C</th><th>Row mean</th></tr>
@@ -942,7 +956,7 @@ seSlope =
 <p>The five subspaces are mutually orthogonal. The cross-term steps of the proof of Theorem <a class="xr" href="#L15-29">15.29</a> use only the zero sums that define \(S_A\), \(S_B\), \(S_{AB}\), and \(S_E\). So they hold for any members of these four subspaces. A constant vector is orthogonal to each member of the other four, because the entries of such a member add to zero. For example, a member \(w\) of \(S_A\) with the values \(w_i\) gives \(\mathbf 1^{\mathsf T}w=bn\sum_iw_i=0\).</p>
 <p>So each piece is the orthogonal projection of \(y\) onto its subspace. For example, let \(P_A\) project onto \(S_A\). It keeps \(u\) and sends the other four pieces to zero, because they are orthogonal to \(S_A\):</p>
 \[ \begin{aligned} P_Ay&=P_A(\bar y\mathbf 1)+P_Au+P_Av+P_Ad+P_Ae\\ &=0+u+0+0+0 \end{aligned} \]
-<p>So \(SS_A=\|u\|^2=\|P_Ay\|^2\), and the same holds for the other parts. The rank of each projection is the dimension of its subspace. The free entries of the proof of Theorem <a class="xr" href="#L15-29">15.29</a> are coordinates of these subspaces. So the ranks are the df \(a-1\), \(b-1\), \((a-1)(b-1)\), and \(ab(n-1)\).</p>
+<p>So \(SS_A=\|u\|^2=\|P_Ay\|^2\), and the same holds for the other parts. The rank of each projection is the dimension of its subspace. Count the dimensions by the free entries. A vector of \(S_A\) is fixed by its \(a\) values \(w_i\), and one condition \(\sum_iw_i=0\) links them, so \(\dim S_A=a-1\). In the same way, \(\dim S_B=b-1\). A vector of \(S_{AB}\) is fixed by an \(a\times b\) table with zero row sums and zero column sums. The first \(a-1\) rows and \(b-1\) columns are free. The last row and the last column then follow from the zero sums, so \(\dim S_{AB}=(a-1)(b-1)\). A vector of \(S_E\) has \(n\) entries in each of the \(ab\) cells, and the \(n\) entries of a cell add to zero. So each cell has \(n-1\) free entries, and \(\dim S_E=ab(n-1)=N-ab\). In each count, the free entries are coordinates, because the other entries are fixed linear functions of them. So the ranks are the df \(a-1\), \(b-1\), \((a-1)(b-1)\), and \(ab(n-1)\).</p>
 <p>The mean vector \(\mu\) splits in the same way. Its entries are \(\mu_{ij}=\bar\mu+\alpha_i+\beta_j+\gamma_{ij}\) by Definition <a class="xr" href="#L15-27">15.27</a>. The effects have the zero sums of the subspaces. So the piece with the entries \(\alpha_i\) lies in \(S_A\), and the piece with the entries \(\gamma_{ij}\) lies in \(S_{AB}\). The mean has no piece in \(S_E\), because it is constant in each cell. By the same argument as for \(y\):</p>
 \[ \begin{aligned} \|P_E\mu\|^2&=0\\ \|P_{AB}\mu\|^2&=n\sum_{i,j}\gamma_{ij}^2 &&\text{each }\gamma_{ij}\text{ is repeated }n\text{ times}\\ \|P_A\mu\|^2&=bn\sum_i\alpha_i^2 &&\text{each }\alpha_i\text{ is repeated }bn\text{ times} \end{aligned} \]
 <p><b>1, 2 and 3.</b> Lemma <a class="xr" href="#L15-30">15.30</a> adds \(\sigma^2\) times the rank to each line. Divide by the df:</p>
@@ -1135,7 +1149,7 @@ balancedA =
 <p>This proves part 2. ∎</p>
 </details>
 
-<p>The proof assumes independent unit effects. A random assignment of a fixed set of units draws without replacement, and then the CRD result holds approximately. The board example has \(MS_{\mathrm{blk}}=76/3=25.3\) against \(MS_E=0.33\), so the boards carry almost all of the noise.</p>
+<p>The proof assumes independent unit effects. A random assignment of a fixed set of units draws without replacement, and then the unit effects are not independent. They are weakly negatively correlated, with a correlation of order \(-1/(N-1)\) for \(N\) units. So the CRD result holds approximately, and the error shrinks as \(N\) grows. This page does not give the exact finite-population factor. The board example has \(MS_{\mathrm{blk}}=76/3=25.3\) against \(MS_E=0.33\), so the boards carry almost all of the noise.</p>
 <h4>The paired t-test is a block design <span class="r b">■ medium</span></h4>
 <p>Section <a class="xr" href="08-mw.html#s8-6">8.6</a> measures six resistors before and after a heat soak. Each resistor is a block of size 2, and before and after are the two treatments.</p>
 <div class="key"><p><span class="lab" id="L15-37">Theorem 15.37</span> (with two treatments, the block F is the square of the paired t). Let an RCBD have \(t=2\) treatments and \(b\ge2\) blocks. Let \(D_j=y_{2j}-y_{1j}\), with the mean \(\bar D\) and the sample standard deviation \(s_D\gt0\), and \(T=\bar D/(s_D/\sqrt b)\). Then the statistic \(F\) of Theorem <a class="xr" href="#L15-35">15.35</a> equals \(T^2\), and its df are 1 and \(b-1\).</p>

@@ -22,7 +22,7 @@
 <p>So the SNR of the average is <span class=nw>$nA^2/\sigma^2$.</span> It is proportional to the number of readings.</p>
 <p>You can also see this fact in the frequency domain (<a class=xr href="a-mathematical-background.html#A8">C.2</a>). An average over the time $nT$ is a filter with the magnitude response <span class=nw>$|\operatorname{sinc}(\nu nT)|$.</span> Here $T$ is the time for one reading in seconds, and $\nu$ is the frequency in hertz. The noise bandwidth of this filter is</p>
 <div class=eq>$$B_n=\int_0^\infty\operatorname{sinc}^2(\nu nT)\,d\nu=\frac1{2nT}$$</div>
-<p>White noise has a flat spectrum. So a filter that is $n$ times narrower admits $n$ times less noise power. The constant signal is at the frequency zero, and the filter does not change it.</p>
+<p>A single reading is the case $n=1$. Its filter has the noise bandwidth $B_1=1/(2T)$, so $B_n/B_1=1/n$. The average filter is $n$ times narrower than the filter of a single reading. White noise has a flat spectrum. So the average admits $n$ times less noise power than a single reading. The constant signal is at the frequency zero, and the filter does not change it.</p>
 <figure class="lab fit" style="--h:270px"><svg id=f2 height=270 role=img aria-label="Power responses of the filters that integrate over one and over five symbols"></svg><figcaption>A longer integration time makes a narrower filter. The noise power after the filter is the noise density times the area under the curve.</figcaption></figure>
 <p>This picture also shows the cost. A narrower filter responds more slowly, so it gives fewer independent results per second. <b>An average gives more reliability and less speed.</b> The rest of the course asks if this exchange is necessary.</p>
 <h4 class=st>Self-test 1.1</h4>

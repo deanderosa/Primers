@@ -140,9 +140,9 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 \[ r=\frac{u^{\mathsf T}v}{\|u\|\,\|v\|}=\frac{c_2}{\sqrt{\sum_{j=2}^nc_j^2}},\qquad1-r^2=\frac{\sum_{j=3}^nc_j^2}{\sum_{j=2}^nc_j^2} \]
 <p>Divide the two, and divide the numerator and the denominator by \(\sigma\):</p>
 \[ t=\sqrt{n-2}\,\frac{r}{\sqrt{1-r^2}}=\frac{c_2/\sigma}{\sqrt{\sum_{j=3}^n(c_j/\sigma)^2\big/(n-2)}} \]
-<p>The numerator is \(N(0,1)\). The sum in the denominator is \(\chi^2_{n-2}\) and independent of the numerator. By Definition <a class="xr" href="03-normal.html#L3-3">3.3</a>, \(t\sim t_{n-2}\). ∎</p>
+<p>The numerator is \(N(0,1)\). The sum in the denominator is \(\chi^2_{n-2}\). The coordinates \(c_2,\dots,c_n\) are independent, and \(c_2\) is not in the sum over \(j\ge3\). So the sum is independent of the numerator. The division by \(\sigma\) is allowed, because \(\sigma\gt0\). By Definition <a class="xr" href="03-normal.html#L3-3">3.3</a>, \(t\sim t_{n-2}\). ∎</p>
 </details>
-<p><b>Remark.</b> The result does not depend on the numbers \(x_i\). So it also holds for random \(x_i\) that are independent of the \(y_i\), for example for pairs from a bivariate normal distribution with \(\rho=0\).</p>
+<p><b>Remark.</b> The result does not depend on the numbers \(x_i\). So it also holds for random \(x_i\) that are independent of the \(y_i\), for example for pairs from a bivariate normal distribution with \(\rho=0\). The reason is the conditioning. Given the \(x_i\), the statistic \(t\) has the \(t_{n-2}\) distribution for every value of the \(x_i\), so the unconditional distribution is the same. The \(x_i\) must not be all equal with the probability 1.</p>
 
 <p>The five pairs give \(t=0.40\sqrt3/\sqrt{0.84}=0.756\) with 3 df, and the two-sided \(p=0.505\). So five points are too few to detect \(r=0.40\). With \(n=30\) pairs and \(r=0.5\), the same formula gives \(t=3.06\) and \(p=0.0049\).</p>
 <h4>The Fisher z transform <span class="r b">■ medium</span></h4>
@@ -214,7 +214,7 @@ ci =
 <p>The snippet confirms \(r=0.4000\) with <code>xcorr</code> and <code>corr</code>, and \(p=0.5046\). Does \(1/(n-3)\) hold even for \(n=10\)? For \(\rho=0.6\), the simulation gives \(\operatorname{Var}(r)=0.0558\) and \(\operatorname{Var}(z)=0.1390\). The variance of \(z\) is close to \(1/(n-3)=0.1429\), and far from \(1/n=0.1000\).</p>
 <h4>What r does not measure <span class="r g">● easy</span></h4>
 <p>The correlation measures straight-line association only (Source: Freedman, Pisani, and Purves, Statistics, 9.3). Take \(x=-3,\dots,3\) and \(y=x^2\). Then \(y\) is a function of \(x\), but \(r=0\), as the snippet shows. This is the sample version of the non-example in <a class="xr" href="01-prob.html#s1-2">1.2</a>.</p>
-<p>So \(r=0\) does not mean independence, although independence gives \(\rho=0\) by <a class="xr" href="01-prob.html#s1-2">1.2</a>. Only for bivariate normal pairs does \(\rho=0\) imply independence (Source: Wasserman, All of Statistics, 15.3).</p>
+<p>So \(r=0\) does not mean independence, although independence gives \(\rho=0\) by <a class="xr" href="01-prob.html#s1-2">1.2</a>. For jointly normal pairs, and for two 0/1 variables, \(\rho=0\) does imply independence. In general it does not (Source: Wasserman, All of Statistics, 15.3).</p>
 <p>A correlation also does not show causation (Source: <a href="https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation">Wikipedia</a>). For school children, shoe size correlates with reading skill. Age drives both (Source: Freedman, Pisani, and Purves, Statistics, 9.5).</p>
 <div class="key"><p><span class="lab" id="L13-6">Definition 13.6</span> (confounder). A <b>confounder</b> of two variables \(X\) and \(Y\) is a third variable that influences both \(X\) and \(Y\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
@@ -275,7 +275,7 @@ ci =
 <p>This proves Theorem 13.9. ∎</p>
 </details>
 
-<p>For Spearman, take \(a\) and \(b\) as the centered ranks. So under the null hypothesis, \(\operatorname{Var}(r_s)=1/(n-1)\), and \(r_s\sqrt{n-1}\) is approximately \(N(0,1)\) for large \(n\). The theorem holds for any data vectors, so it also gives the permutation variance of the Pearson \(r\). The null variance of Kendall's tau is \(2(2n+5)/\big(9n(n-1)\big)\) (Kendall 1938). For the five points, the exact permutation test of \(\tau=0.20\) gives \(p=0.817\). So, as for \(r\) in <a class="xr" href="#s13-1">13.1</a>, five points show no association.</p>
+<p>For Spearman, take \(a\) and \(b\) as the centered ranks. So under the null hypothesis, \(\operatorname{Var}(r_s)=1/(n-1)\), and \(r_s\sqrt{n-1}\) is approximately \(N(0,1)\) for large \(n\). This follows from the combinatorial central limit theorem, which is stated here and not proved (Source: Hoeffding 1948, Annals of Mathematical Statistics 19:293-325). Most software uses instead the \(t\) form \(r_s\sqrt{n-2}/\sqrt{1-r_s^2}\) with \(n-2\) df, which is more accurate for small \(n\). The theorem holds for any data vectors, so it also gives the permutation variance of the Pearson \(r\). The null variance of Kendall's tau is \(2(2n+5)/\big(9n(n-1)\big)\) (Kendall 1938). For the five points, the exact permutation test of \(\tau=0.20\) gives \(p=0.817\). So, as for \(r\) in <a class="xr" href="#s13-1">13.1</a>, five points show no association.</p>
 <details><summary>MATLAB: Compute Spearman and Kendall correlations, and check the null variance</summary>
 <pre>x = [1 3 4 5 7]&#x27;; y = [5 9 7 1 13]&#x27;;           % the data of 13.1
 rs = corr(x, y, &#x27;Type&#x27;, &#x27;Spearman&#x27;)            % Pearson r of the ranks
@@ -450,7 +450,7 @@ ans =
 \[ \begin{aligned} G&=2\sum_i\delta_i+\sum_i\frac{\delta_i^2}{E_i}+2\sum_iE_iR(x_i)\\ &=0+X^2+2\sum_iE_iR(x_i) \end{aligned} \]
 <p>Now bound one remainder term. The definition \(Z_i=\delta_i/\sqrt{E_i}\) gives \(E_i|x_i|^3=Z_i^2\,|x_i|\):</p>
 \[ \begin{aligned} E_i\,|R(x_i)|&\le C\,E_i\,|x_i|^3\\ &=C\,\frac{\delta_i^2}{E_i}\cdot\frac{|\delta_i|}{E_i}\\ &=C\,Z_i^2\,|x_i| \end{aligned} \]
-<p>By Theorem <a class="xr" href="#L13-11">13.11</a>, \(x_i=\delta_i/E_i\) has the mean 0 and the standard deviation \(\sqrt{(1-p_i)/(np_i)}\), which goes to 0. So \(x_i\to0\) in probability, by Chebyshev's inequality. With a probability that goes to 1, every \(|x_i|\le\frac12\), and the bound above holds. By Theorem <a class="xr" href="#L13-15">13.15</a>, \(Z_i^2\) converges in distribution. So Slutsky's Theorem <a class="xr" href="02-est.html#L2-22">2.22</a> sends the product \(Z_i^2|x_i|\) to \(0\), and so \(G-X^2\to0\) in probability.</p>
+<p>By Theorem <a class="xr" href="#L13-11">13.11</a>, \(x_i=\delta_i/E_i\) has the mean 0 and the standard deviation \(\sqrt{(1-p_i)/(np_i)}\), which goes to 0. So \(x_i\to0\) in probability, by Chebyshev's inequality. With a probability that goes to 1, every \(|x_i|\le\frac12\), and the bound above holds. By Step 1 of the proof of Theorem <a class="xr" href="#L13-15">13.15</a>, the vector \(Z\) converges in distribution. So \(Z_i^2\) does too, by Lemma <a class="xr" href="#L13-13">13.13</a> with \(g(z)=z_i^2\). So Slutsky's Theorem <a class="xr" href="02-est.html#L2-22">2.22</a> sends the product \(Z_i^2|x_i|\) to \(0\), and so \(G-X^2\to0\) in probability.</p>
 <p>This proves Theorem 13.17. ∎</p>
 </details>
 
@@ -458,28 +458,28 @@ ans =
 <h4>Estimated parameters <span class="r k">◆ hard</span></h4>
 <p>Mendel's theory fixes every \(p_i\). Often a model fixes the \(p_i\) only up to an unknown parameter \(\theta\). Under the Hardy–Weinberg law, for example, the three genotypes AA, Aa, and aa have the probabilities \(\theta^2\), \(2\theta(1-\theta)\), and \((1-\theta)^2\) (Source: <a href="https://en.wikipedia.org/wiki/Hardy%E2%80%93Weinberg_principle">Wikipedia</a>). Here \(\theta\) is the unknown share of the allele A.</p>
 <p>The MLE from the counts is \(\hat\theta=(2O_{AA}+O_{Aa})/(2n)\), the share of A among the \(2n\) alleles. The expected counts become \(\hat E_i=np_i(\hat\theta)\). How many df does \(X^2\) then have?</p>
-<div class="key"><p><span class="lab" id="L13-18">Theorem 13.18</span> (Pearson–Fisher theorem). Let \(n\) independent draws fall into \(k\) categories with the probabilities \(p_i(\theta_0)\gt0\), where \(\theta_0\) is a point inside a set \(\Theta\subset\mathbb R^m\) and \(m\lt k-1\). Suppose:</p>
+<div class="key"><p><span class="lab" id="L13-18">Theorem 13.18</span> (Pearson–Fisher theorem). Let \(n\) independent draws fall into \(k\) categories with the probabilities \(p_i(\theta_0)\gt0\), where \(\theta_0\) is an interior point of a set \(\Theta\subset\mathbb R^m\) and \(m\lt k-1\). Suppose:</p>
 <ul><li>The functions \(p_i(\theta)\) have continuous second derivatives, and \(\sum_ip_i(\theta)=1\) for every \(\theta\).</li><li>The \(k\times m\) matrix with the entries \(\partial p_i/\partial\theta_j\) at \(\theta_0\) has the rank \(m\).</li><li>The MLE \(\hat\theta\) from the counts converges in probability to \(\theta_0\).</li></ul>
 <p>Let \(\hat E_i=np_i(\hat\theta)\). Then \(\sum_i(O_i-\hat E_i)^2/\hat E_i\) converges in distribution to \(\chi^2_{k-1-m}\) as \(n\to\infty\).</p>
-<p>This theorem is stated with a sketch, not with a full proof.</p>
+<p>This theorem is stated with a sketch, not with a full proof. The sketch after the theorem shows why \(m\) more directions are lost.</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 13.18 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Sketch: Theorem 13.18 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
 <p>Let \(\theta_0\) be the true value, and let \(Z\) be the vector of gaps at \(\theta_0\), as above. Define the \(k\times m\) matrix \(A\) by \(A_{ij}=(\partial p_i/\partial\theta_j)/\sqrt{p_i}\). Its columns are perpendicular to \(u\), because the \(p_i\) add to 1 for every \(\theta\):</p>
 \[ \begin{aligned} (u^\top A)_j&=\sum_i\sqrt{p_i}\,\frac{\partial p_i/\partial\theta_j}{\sqrt{p_i}}\\ &=\frac{\partial}{\partial\theta_j}\sum_ip_i=0 \end{aligned} \]
 <p>The log-likelihood is \(\sum_iO_i\ln p_i(\theta)\) plus a constant. Its gradient at \(\theta_0\) is the score of <a class="xr" href="02-est.html#s2-7">2.7</a>. Subtract \(n\sum_i\partial p_i/\partial\theta_j=0\), then write it with \(Z\) and \(A\):</p>
 \[ \begin{aligned} U_j&=\sum_iO_i\,\frac{\partial p_i/\partial\theta_j}{p_i}\\ &=\sum_i(O_i-np_i)\,\frac{\partial p_i/\partial\theta_j}{p_i}\\ &=\sqrt n\sum_iZ_iA_{ij}=\sqrt n\,(A^\top Z)_j \end{aligned} \]
 <p>By <a class="xr" href="02-est.html#s2-7">2.7</a>, the Fisher information of the \(n\) draws is the covariance of the score. Use \(\operatorname{Cov}(Z)=I-uu^\top\) and \(u^\top A=0\):</p>
 \[ \begin{aligned} \operatorname{Cov}(U)&=n\,A^\top(I-uu^\top)A\\ &=n\,A^\top A \end{aligned} \]
-<p>The MLE sets the score to zero. One Newton step from \(\theta_0\) approximates it: \(\hat\theta-\theta_0\approx(nA^\top A)^{-1}U\). Expand \(p_i(\hat\theta)\) to first order around \(\theta_0\). Then the new gaps lose a fitted part:</p>
+<p>Each \(\approx\) below hides an error that goes to 0 in probability, an \(o_p(1)\) term. The sketch does not bound these errors. The MLE sets the score to zero. One Newton step from \(\theta_0\) approximates it: \(\hat\theta-\theta_0\approx(nA^\top A)^{-1}U\). Expand \(p_i(\hat\theta)\) to first order around \(\theta_0\). Then the new gaps lose a fitted part:</p>
 \[ \begin{aligned} \sqrt n\,(\hat\theta-\theta_0)&\approx(A^\top A)^{-1}A^\top Z\\ \hat Z&\approx Z-\sqrt n\,A(\hat\theta-\theta_0)\\ &\approx\big(I-H\big)Z,\qquad H=A(A^\top A)^{-1}A^\top \end{aligned} \]
-<p>\(H\) is the orthogonal projection onto the \(m\)-dimensional column space of \(A\). It is the hat matrix of a least-squares fit. The columns of \(A\) are perpendicular to \(u\), so \(Hu=0\) and \(Huu^\top=0\). With \(Z\approx PW\):</p>
+<p>\(H\) is the orthogonal projection onto the \(m\)-dimensional column space of \(A\). It is the hat matrix of a least-squares fit. The columns of \(A\) are perpendicular to \(u\), so \(Hu=0\) and \(Huu^\top=0\). The vector \(Z\) converges in distribution to \(PW\) with \(W\sim N(0,I)\), by Step 1 of the proof of Theorem <a class="xr" href="#L13-15">13.15</a>. So, in the limit:</p>
 \[ \begin{aligned} \hat Z&\approx(I-H)(I-uu^\top)W\\ &=\big(I-uu^\top-H\big)W \end{aligned} \]
-<p>The matrix \(I-uu^\top-H\) projects away \(u\) and the \(m\) columns of \(A\), so its rank is \(k-1-m\). The rotation of the proof of Theorem <a class="xr" href="#L13-15">13.15</a> now keeps \(k-1-m\) coordinates. The fit adapts \(\hat E\) to the data in \(m\) directions, and so the gaps lose those directions.</p>
+<p>The matrix \(I-uu^\top-H\) projects away \(u\) and the \(m\) columns of \(A\), so its rank is \(k-1-m\). The matrix \(Q=I-uu^\top-H\) is symmetric and idempotent, because \(Hu=0\). So \(\hat Z^\top\hat Z\) has the distribution of \(W^\top QW\). By Lemma <a class="xr" href="02-est.html#L2-41">2.41</a>, a projection with the trace \(k-1-m\) gives \(\chi^2_{k-1-m}\). The fit adapts \(\hat E\) to the data in \(m\) directions, and so the gaps lose those directions.</p>
 <p class="src"></p>
-<p>This proves Theorem 13.18. ∎</p>
+<p>This ends the sketch of Theorem 13.18.</p>
 </details>
-<p>So each estimated parameter costs one df. Its proof is much harder, because it expands the MLE around the true value and controls all error terms. Cramér gives a classic proof (Mathematical Methods of Statistics, 1946). Birch gives a shorter proof with weaker conditions (Source: Birch 1964, <a href="https://doi.org/10.1214/aoms/1177703581">doi:10.1214/aoms/1177703581</a>). Wilks' theorem gives the same df (Source: Rice, Mathematical Statistics, 9.5). The sketch below shows why \(m\) more directions are lost.</p>
+<p>So each estimated parameter costs one df. Its proof is much harder, because it expands the MLE around the true value and controls all error terms. Cramér gives a classic proof (Mathematical Methods of Statistics, 1946). Birch gives a shorter proof with weaker conditions (Source: Birch 1964, <a href="https://doi.org/10.1214/aoms/1177703581">doi:10.1214/aoms/1177703581</a>). Wilks' theorem gives the same df (Source: Rice, Mathematical Statistics, 9.5).</p>
 
 <p>For Hardy–Weinberg, \(k=3\) and \(m=1\), so the df are \(3-1-1=1\). Does the wrong df matter? A simulation with \(n=100\) and \(\theta=0.3\) gives the mean \(X^2=1.01\), the mean of \(\chi^2_1\). The test with 1 df rejects in 4.9% of the runs. With the wrong 2 df, it rejects in only 1.4%.</p>
 <p>Pearson himself used \(k-1\) df in the estimated case. He argued that the error was too small to matter. The question stayed open for about 20 years, until Fisher's papers of 1922 and 1924 (Sources: <a href="https://en.wikipedia.org/wiki/Chi-squared_test">Wikipedia</a>, and Fisher 1922, <a href="https://doi.org/10.2307/2340521">doi:10.2307/2340521</a>).</p>
@@ -563,8 +563,10 @@ y = x.^1.2;
 <tr><td>MC</td><td>154</td><td>54</td><td>58</td><td>266</td></tr>
 <tr><td>LD</td><td>18</td><td>10</td><td>44</td><td>72</td></tr>
 <tr><td>\(C_j\)</td><td>314</td><td>98</td><td>126</td><td>538</td></tr></table>
-<p>Such a table is a contingency table. It counts the units in each combination of two categorical variables (Source: <a href="https://en.wikipedia.org/wiki/Contingency_table">Wikipedia</a>). Section <a class="xr" href="11-tab2.html#s11-3">11.3</a> tests independence in a two-by-two table. It defines Pearson's \(X^2\) and the expected counts \(E_{ij}=R_iC_j/N\) for a table with \(r\) rows and \(c\) columns. In this subsection, \(r\) is again the number of rows, not a correlation.</p>
-<p>The same steps work for the larger table. The first expected count is \(E_{11}=104\cdot314/538=60.70\). The other eleven follow in the same way. The sum of <a class="xr" href="11-tab2.html#s11-3">11.3</a> gives \(X^2=75.89\). To turn this into a p-value, the test needs the df.</p>
+<p>Such a table is a contingency table. It counts the units in each combination of two categorical variables (Source: <a href="https://en.wikipedia.org/wiki/Contingency_table">Wikipedia</a>). Section <a class="xr" href="11-tab2.html#s11-3">11.3</a> tests independence in a two-by-two table. It defines the expected counts \(E_{ij}=R_iC_j/N\) and Pearson's \(X^2\) with two rows and two columns. For \(r\) rows and \(c\) columns, the sum runs over all cells:</p>
+\[ X^2=\sum_{i=1}^r\sum_{j=1}^c\frac{(O_{ij}-E_{ij})^2}{E_{ij}},\qquad E_{ij}=\frac{R_iC_j}N \]
+<ul class="vars"><li>\(O_{ij}\): the observed count in row \(i\) and column \(j\). \(R_i\), \(C_j\): the row and column totals. \(N\): the total count. In this subsection, \(r\) is again the number of rows, not a correlation.</li></ul>
+<p>The same steps work for the larger table. The first expected count is \(E_{11}=104\cdot314/538=60.70\). The other eleven follow in the same way. The sum over all 12 cells gives \(X^2=75.89\). To turn this into a p-value, the test needs the df.</p>
 <h4>The df by counting constraints <span class="r b">■ medium</span></h4>
 <p>Section <a class="xr" href="11-tab2.html#s11-3">11.3</a> counts the df as the free parameters that independence removes. A second count looks at the table of gaps \(D_{ij}=O_{ij}-E_{ij}\). The table of gaps plays the role of the vector \(Z\) of <a class="xr" href="#s13-3">13.3</a>. Each row of gaps adds to zero. Use \(\sum_jO_{ij}=R_i\) and \(\sum_jC_j=N\):</p>
 \[ \begin{aligned} \sum_jD_{ij}&=\sum_jO_{ij}-\sum_j\frac{R_iC_j}N\\ &=R_i-\frac{R_i}{N}\sum_jC_j\\ &=R_i-R_i=0 \end{aligned} \]
@@ -576,6 +578,9 @@ y = x.^1.2;
 </div>
 <details><summary>Proof: Corollary 13.19 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
 <p>We must find the number of cells and of free parameters in Theorem <a class="xr" href="#L13-18">13.18</a>. There are \(k=rc\) cells with the probabilities \(a_ib_j\). The \(a_i\) sum to 1 and the \(b_j\) sum to 1, so there are \(m=(r-1)+(c-1)\) free parameters.</p>
+<p>Write \(a_r=1-\sum_{l\lt r}a_l\) and \(b_c=1-\sum_{l\lt c}b_l\). Then \(p_{ij}=a_ib_j\) is a polynomial in the \(m\) free parameters, so it has continuous second derivatives. The Jacobian has the rank \(m\). To see this, take numbers \(\alpha_l\) for \(l\lt r\) and \(\beta_l\) for \(l\lt c\) such that the combination of the \(m\) columns is zero. Set \(\alpha_r=-\sum_{l\lt r}\alpha_l\) and \(\beta_c=-\sum_{l\lt c}\beta_l\). The entry of the combination at the cell \((i,j)\) is</p>
+\[ \alpha_ib_j+a_i\beta_j=0 \]
+<p>Add over \(j\). The \(b_j\) sum to 1, and the \(\beta_j\) sum to 0. So \(\alpha_i=0\) for every \(i\). In the same way, \(\beta_j=0\) for every \(j\). So only the zero combination works, and the \(m\) columns are independent.</p>
 <p>The likelihood is a constant times \(\prod_ia_i^{R_i}\prod_jb_j^{C_j}\). Its maximum is at \(\hat a_i=R_i/N\) and \(\hat b_j=C_j/N\), which converge in probability to \(a_i\) and \(b_j\). So the fitted counts are \(N\hat a_i\hat b_j=\hat E_{ij}\). Theorem <a class="xr" href="#L13-18">13.18</a> gives the limit \(\chi^2\) with</p>
 \[ k-1-m=rc-1-(r-1)-(c-1)=(r-1)(c-1) \]
 <p>df. ∎</p>
@@ -690,18 +695,31 @@ ans =
 <p>A study estimates \(d\) with the sample means and the pooled standard deviation \(s_p\) of <a class="xr" href="05-ttests.html#s5-2">5.2</a>:</p>
 \[ \hat d=\frac{\bar x_A-\bar x_B}{s_p},\qquad \nu=n_A+n_B-2 \]
 <ul class="vars"><li>\(\hat d\): the estimate of \(d\). The hat marks the estimate from the data. \(\nu\) (nu): the df of \(s_p^2\). By <a class="xr" href="03-normal.html#s3-2">3.2</a>, \(\nu s_p^2/\sigma^2\sim\chi^2_\nu\), and it is independent of the means.</li></ul>
-<p>Is \(\hat d\) correct on average? No, it is biased upward, and the reason is the average of \(1/s_p\). Write \(W=s_p^2/\sigma^2\). By <a class="xr" href="03-normal.html#s3-1">3.1</a>, \(W\) is \(\chi^2_\nu/\nu\), with \(E[W]=1\) and \(\operatorname{Var}(W)=2\nu/\nu^2=2/\nu\). The function \(f(w)=w^{-1/2}\) is convex, so the noise in \(W\) raises the mean of \(f(W)\). A second-order Taylor expansion around 1 shows how much:</p>
+<p>Is \(\hat d\) correct on average? No, it is biased upward, and the reason is the average of \(1/s_p\). The derivation below finds the size of the bias by an approximation, and Lemma <a class="xr" href="#L13-22a">13.22a</a> gives it exactly.</p>
+<details><summary>Derivation: the approximate bias of \(\hat d\) <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>Write \(W=s_p^2/\sigma^2\), so that \(1/s_p=1/(\sigma\sqrt W)\). By <a class="xr" href="03-normal.html#s3-1">3.1</a>, \(W\) is \(\chi^2_\nu/\nu\), with \(E[W]=1\) and \(\operatorname{Var}(W)=2\nu/\nu^2=2/\nu\). The function \(f(w)=w^{-1/2}\) is convex, so the noise in \(W\) raises the mean of \(f(W)\). A second-order Taylor expansion around 1 shows how much. The remainder is dropped, so the result is an approximation:</p>
 \[ \begin{aligned} f(w)&\approx f(1)+f'(1)(w-1)+\tfrac12f''(1)(w-1)^2\\ &=1-\tfrac12(w-1)+\tfrac38(w-1)^2\\ E[f(W)]&\approx1-0+\tfrac38\operatorname{Var}(W)\\ &=1+\tfrac38\cdot\tfrac2\nu=1+\frac3{4\nu} \end{aligned} \]
 <p>The derivatives are \(f'(w)=-\frac12w^{-3/2}\) and \(f''(w)=\frac34w^{-5/2}\). By <a class="xr" href="03-normal.html#s3-2">3.2</a>, the numerator of \(\hat d\) is independent of \(s_p\), so the means multiply:</p>
 \[ \begin{aligned} E[\hat d]&=E[\bar x_A-\bar x_B]\cdot E\Big[\frac1{s_p}\Big]\\ &=(\mu_A-\mu_B)\cdot\frac1\sigma E[f(W)]\\ &\approx d\Big(1+\frac3{4\nu}\Big) \end{aligned} \]
+</details>
 <div class="key"><p><span class="lab" id="L13-22">Definition 13.22.</span> <span id="fm-hedges-g"></span>(Hedges' g.) Let two groups have the pooled standard deviation \(s_p\gt0\) with \(\nu=n_1+n_2-2\ge2\) df, and let \(\hat d=(\bar X_1-\bar X_2)/s_p\). <b>Hedges' g</b> is the number</p>
 \[ g=J\,\hat d,\qquad J=\frac{\Gamma(\nu/2)}{\sqrt{\nu/2}\;\Gamma\big((\nu-1)/2\big)}\approx1-\frac3{4\nu-1} \]
 <p class="src">(Source: Harrer and others, <a href="https://doing-meta.guide/effects">Doing Meta-Analysis in R</a>, 3.4.1.)</p>
 </div>
 <ul class="vars"><li>\(\Gamma\) is the gamma function, with \(\Gamma(m)=(m-1)!\) for whole numbers \(m\).</li></ul>
-<p><b>Remark.</b> For independent normal samples with equal variances, \(\hat d\) is too large on average, and \(g\) is an unbiased estimator of Cohen's \(d\).</p>
-<p>Take two groups of 10, so \(\nu=18\). The exact \(J=0.9576\), Hedges' form gives \(1-3/71=0.9577\), and the cruder form gives \(1-3/75=0.960\). So the bias is 4%.</p>
-<p>For two groups of 5, \(J=0.903\), and the bias is 10%. Does the correction work? In a simulation with \(d=0.5\) and two groups of 10, the mean of \(\hat d\) is 0.519, near the predicted 0.521. The mean of \(g\) is 0.497.</p>
+<div class="key"><p><span class="lab" id="L13-22a">Lemma 13.22a</span> (exact mean of \(1/s_p\)). Let \(\nu\ge2\), and let \(V\sim\chi^2_\nu\). Then \(E[V^{-1/2}]=\Gamma((\nu-1)/2)\big/\big(\sqrt2\,\Gamma(\nu/2)\big)\). Let \(W=V/\nu\). Then \(E[W^{-1/2}]=1/J\), with \(J\) of Definition <a class="xr" href="#L13-22">13.22</a>.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 13.22a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must integrate \(v^{-1/2}\) against the density of \(\chi^2_\nu\). The density is \(v^{\nu/2-1}e^{-v/2}\big/\big(2^{\nu/2}\Gamma(\nu/2)\big)\) for \(v\gt0\). Use \(\int_0^\infty v^{a-1}e^{-v/2}\,dv=2^a\Gamma(a)\) with \(a=(\nu-1)/2\gt0\):</p>
+\[ \begin{aligned} E[V^{-1/2}]&=\frac1{2^{\nu/2}\Gamma(\nu/2)}\int_0^\infty v^{(\nu-1)/2-1}e^{-v/2}\,dv\\ &=\frac{2^{(\nu-1)/2}\,\Gamma((\nu-1)/2)}{2^{\nu/2}\,\Gamma(\nu/2)}\\ &=\frac{\Gamma((\nu-1)/2)}{\sqrt2\,\Gamma(\nu/2)} \end{aligned} \]
+<p>Now \(W^{-1/2}=\sqrt\nu\,V^{-1/2}\). So</p>
+\[ E[W^{-1/2}]=\sqrt\nu\,\frac{\Gamma((\nu-1)/2)}{\sqrt2\,\Gamma(\nu/2)}=\frac{\sqrt{\nu/2}\;\Gamma((\nu-1)/2)}{\Gamma(\nu/2)}=\frac1J \]
+<p>This proves the lemma. ∎</p>
+</details>
+<p><b>Remark.</b> For independent normal samples with equal variances, \(\hat d\) is too large on average. By Lemma <a class="xr" href="#L13-22a">13.22a</a>, \(E[\hat d]=(\mu_1-\mu_2)\,E[1/s_p]=d\,E[W^{-1/2}]=d/J\), so \(E[g]=J\,E[\hat d]=d\). So \(g\) is an unbiased estimator of Cohen's \(d\).</p>
+<p>Take two groups of 10, so \(\nu=18\). The exact \(J=0.9576\), and Hedges' form gives \(1-3/71=0.9577\). The Taylor step gives \(E[\hat d]\approx d(1+3/(4\nu))\), that is \(J\approx4\nu/(4\nu+3)=1-3/75=0.960\), the cruder form. The exact bias of \(\hat d\) is \(1/J-1=4.4\%\), and the Taylor value is \(3/(4\nu)=4.2\%\).</p>
+<p>For two groups of 5, \(J=0.903\), and the exact bias is \(1/J-1=10.8\%\), against the Taylor value of 9.4%. Does the correction work? In a simulation with \(d=0.5\) and two groups of 10, the mean of \(\hat d\) is 0.519. The exact value is \(0.5/0.9576=0.522\), and the Taylor value is 0.521. The mean of \(g\) is 0.497.</p>
 <h4>Eta squared and omega squared <span class="r g">● easy</span></h4>
 <p>For \(k\) groups, one difference of two means no longer describes the effect. Instead, the split of <a class="xr" href="06-anova.html#s6-2">6.2</a> gives a share of variation.</p>
 <div class="key"><p><span class="lab" id="L13-23">Definition 13.23.</span> <span id="fm-eta-squared"></span>(Eta squared.) Let \(SS_B\) and \(SS_{\mathrm{total}}\gt0\) be the sums of squares between the groups and in total (Lemma <a class="xr" href="06-anova.html#L6-1a">6.1a</a>). <b>Eta squared</b> is the number \(\eta^2=SS_B/SS_{\mathrm{total}}\in[0,1]\).</p>
@@ -710,7 +728,17 @@ ans =
 <p><b>Remark.</b> It is the \(R^2\) of the fit of the group means. For two groups, it is the \(r^2\) of the values with a 0/1 group code.</p>
 <p>The three groups of <a class="xr" href="06-anova.html#s6-3">6.3</a> have \(SS_B=26\) and \(SS_{\mathrm{total}}=32\). So \(\eta^2=26/32=0.8125\).</p>
 <p>Like \(\hat d\), \(\eta^2\) is biased upward. Pure noise gives \(\eta^2\gt0\), because the sample group means always differ a little. How large is this bias? Under \(H_0\), \(SS_B/\sigma^2\sim\chi^2_{k-1}\) and \(SS_W/\sigma^2\sim\chi^2_{N-k}\) are independent, by <a class="xr" href="06-anova.html#s6-3">6.3</a>.</p>
-<p>A ratio \(A/(A+B)\) of independent \(\chi^2_a\) and \(\chi^2_b\) has the Beta distribution \(\mathrm{Beta}(a/2,b/2)\) of <a class="xr" href="01-prob.html#s1-8">1.8</a>, with the mean \(a/(a+b)\) (Source: <a href="https://en.wikipedia.org/wiki/Beta_distribution">Wikipedia</a>). So \(E[\eta^2]=(k-1)/(N-1)\) under \(H_0\). For \(k=3\) and \(N=9\), this is \(2/8=0.25\), and a simulation gives 0.2506. <span id="fm-omega-squared"></span>Omega squared removes most of this bias.</p>
+<div class="key"><p><span class="lab" id="L13-23a">Lemma 13.23a</span> (a ratio of chi-squares is Beta). Let \(A\sim\chi^2_a\) and \(B\sim\chi^2_b\) be independent. Then \(A/(A+B)\) has the Beta distribution \(\mathrm{Beta}(a/2,b/2)\) of <a class="xr" href="01-prob.html#s1-8">1.8</a>, and its mean is \(a/(a+b)\).</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Beta_distribution">Wikipedia</a>, section "Derived from other distributions".)</p>
+</div>
+<details><summary>Proof: Lemma 13.23a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find the density of \(A/(A+B)\). A \(\chi^2_a\) variable is twice a Gamma variable with the shape \(\alpha=a/2\) and the rate 1. So \(A/(A+B)=G_1/(G_1+G_2)\), with independent \(G_1\sim\mathrm{Gamma}(\alpha)\) and \(G_2\sim\mathrm{Gamma}(\beta)\), \(\beta=b/2\). Change the variables to \(u=g_1/(g_1+g_2)\) and \(t=g_1+g_2\). Then \(g_1=ut\) and \(g_2=(1-u)t\), and the Jacobian of this map is \(t\):</p>
+\[ \begin{aligned} f_{U,T}(u,t)&=\frac{(ut)^{\alpha-1}e^{-ut}\,((1-u)t)^{\beta-1}e^{-(1-u)t}}{\Gamma(\alpha)\Gamma(\beta)}\cdot t\\ &=\frac{u^{\alpha-1}(1-u)^{\beta-1}}{\Gamma(\alpha)\Gamma(\beta)}\;t^{\alpha+\beta-1}e^{-t} \end{aligned} \]
+<p>The density splits into a factor of \(u\) and a factor of \(t\). So \(U\) has a density proportional to \(u^{\alpha-1}(1-u)^{\beta-1}\) on \((0,1)\), which is \(\mathrm{Beta}(\alpha,\beta)\). For the mean, use \(\mathrm{B}(\alpha,\beta)=\Gamma(\alpha)\Gamma(\beta)/\Gamma(\alpha+\beta)\) and \(\Gamma(\alpha+1)=\alpha\Gamma(\alpha)\):</p>
+\[ E[U]=\frac{\mathrm B(\alpha+1,\beta)}{\mathrm B(\alpha,\beta)}=\frac{\Gamma(\alpha+1)\,\Gamma(\alpha+\beta)}{\Gamma(\alpha)\,\Gamma(\alpha+\beta+1)}=\frac\alpha{\alpha+\beta}=\frac a{a+b} \]
+<p>This proves the lemma. ∎</p>
+</details>
+<p>By Lemma <a class="xr" href="#L13-23a">13.23a</a> with \(a=k-1\) and \(b=N-k\), \(\eta^2=SS_B/(SS_B+SS_W)\) has the mean \(a/(a+b)\). So \(E[\eta^2]=(k-1)/(N-1)\) under \(H_0\). For \(k=3\) and \(N=9\), this is \(2/8=0.25\), and a simulation gives 0.2506. <span id="fm-omega-squared"></span>Omega squared removes most of this bias.</p>
 <div class="key"><p><span class="lab" id="L13-24">Definition 13.24</span> (omega squared). Let \(k\) groups have the sums of squares \(SS_B\) and \(SS_{\mathrm{total}}\) and the mean square \(MS_W\) within the groups. <b>Omega squared</b> is the number</p>
 \[ \omega^2=\frac{SS_B-(k-1)MS_W}{SS_{\mathrm{total}}+MS_W} \]
 <p class="src">(No source found in the opened textbooks.)</p>
@@ -801,11 +829,17 @@ nCorr =
 <p><b>1.</b> \(E[Y\mid X=x]=0+\rho\cdot1^{-1}\cdot(x-0)=\rho x\).</p>
 <p><b>2.</b> \(\operatorname{Var}(Y\mid X=x)=1-\rho\cdot1^{-1}\cdot\rho=1-\rho^2\). ∎</p>
 </details>
-<p>This is the case of one number in each part of Theorem <a class="xr" href="01-prob.html#L1-23">1.23</a>, with the roles of \(X\) and \(Y\) swapped. The proof below repeats the split for a pair, because the rest of this subsection uses the part \(W\).</p>
+<p>This is the case of one number in each part of Theorem <a class="xr" href="01-prob.html#L1-23">1.23</a>, with the roles of \(X\) and \(Y\) swapped. </p>
+<p>Now split \(Y\) into a part that \(X\) predicts and a part that it does not. Let \(W=(Y-\rho X)/\sqrt{1-\rho^2}\), so that \(Y=\rho X+\sqrt{1-\rho^2}\,W\). The vector \((X,W)\) is a linear function of \((X,Y)\), so it is a normal vector with the means 0. Compute the variance of \(W\) and its covariance with \(X\):</p>
+\[ \begin{aligned} \operatorname{Var}(W)&=\frac{\operatorname{Var}(Y)-2\rho\operatorname{Cov}(X,Y)+\rho^2\operatorname{Var}(X)}{1-\rho^2}=\frac{1-2\rho^2+\rho^2}{1-\rho^2}=1\\ \operatorname{Cov}(X,W)&=\frac{\operatorname{Cov}(X,Y)-\rho\operatorname{Var}(X)}{\sqrt{1-\rho^2}}=\frac{\rho-\rho}{\sqrt{1-\rho^2}}=0 \end{aligned} \]
+<p>So \(W\sim N(0,1)\), and \(W\) is independent of \(X\) by Theorem <a class="xr" href="01-prob.html#L1-22b">1.22b</a>.</p>
 
-<p>For \(|\rho|\lt1\), the prediction \(\rho x\) is closer to 0 than \(x\). For a selected group, average over its \(X\) values. The part \(W\) is independent of \(X\), so the selection does not change its mean of 0:</p>
-\[ \begin{aligned} E[Y\mid X\gt c]&=\rho\,E[X\mid X\gt c]+\sqrt{1-\rho^2}\,E[W\mid X\gt c]\\ &=\rho\,E[X\mid X\gt c]+0 \end{aligned} \]
-<ul class="vars"><li>\(c\): the selection threshold, in standard deviations. In the example, \(c=1.5\), and the ratio of the two group means is 0.501, close to \(\rho=0.5\).</li></ul>
+<p>For \(|\rho|\lt1\), the prediction \(\rho x\) is closer to 0 than \(x\). For a selected group, average over its \(X\) values. By Adam's law of <a class="xr" href="01-prob.html#s1-3">1.3</a>, conditioned on the event \(X\gt c\), and by Corollary <a class="xr" href="#L13-26">13.26</a>:</p>
+\[ \begin{aligned} E[Y\mid X\gt c]&=E\big[\,E[Y\mid X]\ \big|\ X\gt c\big]\\ &=E[\rho X\mid X\gt c]\\ &=\rho\,E[X\mid X\gt c] \end{aligned} \]
+<p>For a standard normal \(X\), \(\int_c^\infty x\,\varphi(x)\,dx=\varphi(c)\), because \(\varphi'(x)=-x\varphi(x)\). Divide by \(P(X\gt c)\):</p>
+\[ E[X\mid X\gt c]=\frac{\varphi(c)}{1-\Phi(c)} \]
+<p>For \(c=1.5\), this is \(0.1295/0.0668=1.939\), the mean first score of the simulation above. So the mean second score is \(0.5\cdot1.939=0.969\).</p>
+<ul class="vars"><li>\(\varphi\), \(\Phi\): the density and the CDF of \(N(0,1)\). \(c\): the selection threshold, in standard deviations. In the example, \(c=1.5\), and the ratio of the two group means is 0.501, close to \(\rho=0.5\).</li></ul>
 <p>In the original units, standardize both variables, apply the theorem, and solve for \(Y\):</p>
 \[ \begin{aligned} \frac{E[Y\mid X=x]-\mu_Y}{\sigma_Y}&=\rho\,\frac{x-\mu_X}{\sigma_X}\\ E[Y\mid X=x]&=\mu_Y+\rho\,\frac{\sigma_Y}{\sigma_X}\,(x-\mu_X) \end{aligned} \]
 <ul class="vars"><li>\(\mu_X,\mu_Y\): the two means. \(\sigma_X,\sigma_Y\): the two standard deviations. \(\rho\sigma_Y/\sigma_X\): the slope of the line of conditional means.</li></ul>
@@ -884,13 +918,13 @@ meanShigh =
 <ul class="vars"><li>\(s\): the true offset of one unit, mean 0, in mV. \(x_1\): its first reading. \(\sigma_s^2=4\): the variance of the offsets, in mV². \(\sigma_n^2=1\): the noise variance of one reading, in mV².</li></ul>
 <p>So \(0.8\cdot4.04=3.23\), the mean that the retest finds. The weight is the <span id="fm-shrinkage-weight"></span>shrinkage weight of <a class="xr" href="22-multi.html#s22-1">22.1</a> with one value per unit. A design rule follows: a flagged unit needs a retest, or a threshold set with the weight in mind.</p>
 <h4>Examples and non-examples <span class="r g">● easy</span></h4>
-<p>Regression to the mean needs two conditions, a selection and \(|\rho|\lt1\). Take units at random, with no selection on the first value. Then their mean second value equals their mean first value, apart from chance. Now take \(\rho=1\). The theorem gives \(E[Y\mid X=x]=x\). A perfect measurement repeated on the same object shows no regression, because there is no luck to lose.</p>
-<p>Does the spread of the population then shrink with each generation? No, the variance does not change. Insert the split of the proof into 1.2:</p>
+<p>Regression to the mean needs two conditions, a selection and \(|\rho|\lt1\). Take units at random, with no selection on the first value. Then their mean second value equals their mean first value, apart from chance. Now take \(\rho=1\). Then \(Y=X\) with the probability 1, so \(E[Y\mid X=x]=x\) directly. Corollary <a class="xr" href="#L13-26">13.26</a> does not cover this case. A perfect measurement repeated on the same object shows no regression, because there is no luck to lose.</p>
+<p>Does the spread of the population then shrink with each generation? No, the variance does not change. Insert the split \(Y=\rho X+\sqrt{1-\rho^2}\,W\) into the variance rule of <a class="xr" href="01-prob.html#s1-2">1.2</a>, with \(X\) and \(W\) independent:</p>
 \[ \begin{aligned} \operatorname{Var}(Y)&=\rho^2\operatorname{Var}(X)+(1-\rho^2)\operatorname{Var}(W)\\ &=\rho^2+(1-\rho^2)\\ &=1 \end{aligned} \]
 <p>The snippet gives the standard deviations 0.9999 and 1.0001. The extreme units move toward the mean. But the noise term \(W\) moves other units outward, and the two effects balance.</p>
 
 <p class="tie">Section <a class="xr" href="14-reg.html">14</a> fits the line behind this effect to any data.</p>
-<div class="mis"><p class="box-t">Common misconception</p><p>"Regression to the mean is a causal force that pulls units back." Nothing pulls. The effect works in reverse time as well. Select the pairs with a high second score instead. Their mean first score is also closer to 0, and the snippet gives the ratio 0.501. Tall children have parents closer to the average height.</p></div>
+<div class="mis"><p class="box-t">Common misconception</p><p>"Regression to the mean is a causal force that pulls units back." Nothing pulls. The effect works in reverse time as well. Select the pairs with a high second score instead. Their mean first score is also closer to 0, and the snippet gives the ratio 0.501. Tall children have parents closer to the average height.</p><p>"The spread of the population shrinks each generation." Nothing shrinks. With standardized scores, \(\operatorname{Var}(Y)=\rho^2+(1-\rho^2)=1\), the same as \(\operatorname{Var}(X)\).</p></div>
 <div class="selftest"><h4>Self-test 13.6</h4>
 <div class="quiz" id="ex-13-6-1"><p><a class="qn" href="#ex-13-6-1">Exercise 13.6.1</a> <span class="r g">● easy</span> <p>Fathers and adult sons both have the mean height 170 cm and the standard deviation 7 cm. The correlation is \(\rho=0.6\). Treat the pair as bivariate normal. (a) Predict the mean height of the sons of 184 cm fathers. (b) Give the standard deviation of those sons around the prediction.</p></p>
 <details class="hint"><summary>Hint</summary><div><p>Standardize the father's height, apply \(E[Y\mid X=x]=\rho x\) and \(\operatorname{Var}(Y\mid X=x)=1-\rho^2\), then convert back to cm.</p></div></details>

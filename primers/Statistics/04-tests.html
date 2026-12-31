@@ -131,7 +131,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/hyptest.html">Statistical Inference</a>, Definition 6.5. That book defines it as the lowest level at which the test rejects.)</p>
 </div>
 <ul class="vars"><li>\(P_{H_0}\): "the probability computed as if \(H_0\) is true".</li></ul>
-<p>You reject \(H_0\) when \(p\le\alpha\). This rule gives a Type I error rate of exactly \(\alpha\), because of this fact:</p>
+<p>You reject \(H_0\) when \(p\le\alpha\). This rule gives a Type I error rate of at most \(\alpha\), and of exactly \(\alpha\) when the CDF of \(T\) is continuous, because of this fact:</p>
 <div class="key"><p><span class="lab" id="L4-5">Theorem 4.5</span> (distribution of the p-value under the null hypothesis). Let a test reject \(H_0\) for large values of a statistic \(T\), and let \(H_0\) be true and fix the distribution of \(T\). Let \(S(t)=P_{H_0}(T\ge t)\) for real \(t\), so the p-value is the random variable \(p=S(T)\).</p>
 <ol><li>\(P(p\le u)\le u\) for every \(u\in(0,1)\).</li><li>If the CDF of \(T\) is continuous, then \(P(p\le u)=u\) for every \(u\in(0,1)\), so \(p\) is uniform on \([0,1]\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
@@ -208,11 +208,11 @@ shift 0.5: P(p &lt;= 0.05) = 0.2922</code></pre><p>Under the null hypothesis eac
 </div>
 <p><b>Remark.</b> The interval is random, and \(\theta\) is fixed. The interval is exact if the probability is \(1-\alpha\) for every \(\theta\).</p>
 <p>The parameter is fixed. The interval is random.</p>
-<p>You can build a CI from a test. The \(1-\alpha\) CI is the set of all values \(\theta_0\) that a level-\(\alpha\) test of \(H_0:\theta=\theta_0\) does not reject. For the mean of normal data, the t pivot of <a class="xr" href="03-normal.html#s3-3">3.3</a> gives this interval:</p>
+<p>You can build a CI from a test. The \(1-\alpha\) CI is the set of all values \(\theta_0\) that a level-\(\alpha\) test of \(H_0:\theta=\theta_0\) does not reject. For the mean of normal data, the t test with the pivot of <a class="xr" href="03-normal.html#s3-3">3.3</a> does not reject \(\mu_0\) exactly when \(|\bar x-\mu_0|\le t_{n-1,1-\alpha/2}\,s/\sqrt n\). Solve this for \(\mu_0\), and you get this interval:</p>
 \[ \bar x\pm t_{n-1,\,1-\alpha/2}\,\frac{s}{\sqrt n} \]
 <ul class="vars"><li>\(t_{n-1,1-\alpha/2}\): the \(1-\alpha/2\) quantile of \(t_{n-1}\), for example 2.26 for \(n=10\) and \(\alpha=0.05\). The \(q\) quantile of a distribution is the value with probability \(q\) below it. The first subscript is the df, and the second is \(q\).</li></ul>
-<details><summary>Why the coverage is \(1-\alpha\) <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
-<p>The true \(\theta\) is in the interval exactly when the test of \(H_0:\theta=\theta_{\mathrm{true}}\) does not reject. That null hypothesis is true, so the test rejects it with probability \(\alpha\). So the interval misses the true \(\theta\) with probability \(\alpha\).</p>
+<details><summary>Why the coverage is at least \(1-\alpha\) <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>The true \(\theta\) is in the interval exactly when the test of \(H_0:\theta=\theta_{\mathrm{true}}\) does not reject. That null hypothesis is true, so a level-\(\alpha\) test rejects it with probability at most \(\alpha\). So the set misses the true \(\theta\) with probability at most \(\alpha\), and the coverage is at least \(1-\alpha\). It is exactly \(1-\alpha\) when the test rejects a true \(H_0\) with probability exactly \(\alpha\), as the t test does. For a general test, the set of accepted \(\theta_0\) need not be an interval. Then take its hull, the smallest interval that contains it. The hull has coverage at least \(1-\alpha\) too (Source: Casella and Berger, Statistical Inference, Theorem 9.2.2).</p>
 </details>
 <p>Section <a class="xr" href="10-cp.html">10</a> builds the Clopper–Pearson interval with the same inversion.</p>
 <details><summary>MATLAB: Simulate the coverage of the t interval</summary>
@@ -257,7 +257,7 @@ mean(ci(1, :) &lt;= 3 &amp; 3 &lt;= ci(2, :))     % coverage</pre>
 <p>Under \(H_0\), \(z\sim N(0,1)\), so \(-2\ln\Lambda\sim\chi^2_1\) exactly (<a class="xr" href="03-normal.html#s3-1">3.1</a>). The likelihood ratio test is the z-test.</p>
 <p>Example 2: the same test with an unknown \(\sigma\). The maximum over \(\sigma^2\) adds one step, and the result is a function of the t statistic of <a class="xr" href="03-normal.html#s3-3">3.3</a>:</p>
 \[ -2\ln\Lambda=n\ln\Big(1+\frac{t^2}{n-1}\Big) \]
-<p>This function grows with \(|t|\), so the likelihood ratio test is the one-sample t-test. The same steps show that the F test of <a class="xr" href="06-anova.html#s6-3">6.3</a> is the likelihood ratio test of "all group means are equal".</p>
+<p>Theorem <a class="xr" href="#L4-7a">4.7a</a> below proves this formula. The function grows with \(|t|\), so the likelihood ratio test is the one-sample t-test. The same steps apply to \(k\) groups with \(N\) values in all. Replace \(SS(\bar x)\) by the within-group sum of squares and \(SS(\mu_0)\) by the total sum of squares. The total is the within-group sum plus the between-group sum, and the ratio of the two is \(1+\frac{k-1}{N-k}F\). So the F test of <a class="xr" href="06-anova.html#s6-3">6.3</a> is the likelihood ratio test of "all group means are equal", with \(-2\ln\Lambda=N\ln\big(1+\frac{k-1}{N-k}F\big)\).</p>
 <div class="key"><p><span class="lab" id="L4-7a">Theorem 4.7a</span> (the one-sample t-test is a likelihood ratio test). Let \(n\ge2\), and let \(x_1,\dots,x_n\) be observed values from \(N(\mu,\sigma^2)\), not all equal, with \(\mu\) and \(\sigma^2\gt0\) unknown. Let \(H_0:\mu=\mu_0\). Let \(\bar x\) be the mean, \(s^2\) the sample variance, and \(t=(\bar x-\mu_0)/(s/\sqrt n)\). Then the likelihood ratio obeys</p>
 \[ -2\ln\Lambda=n\ln\Big(1+\frac{t^2}{n-1}\Big) \]
 <p class="src">(No source found in the opened textbooks.)</p>
@@ -269,7 +269,7 @@ mean(ci(1, :) &lt;= 3 &amp; 3 &lt;= ci(2, :))     % coverage</pre>
 \[ \begin{aligned} -\frac{n}{2\sigma^2}+\frac{SS(\mu)}{2\sigma^4}&=0\\ -n\sigma^2+SS(\mu)&=0\\ \sigma^2&=SS(\mu)/n \end{aligned} \]
 <p>Put it back. The second term becomes \(SS(\mu)/\big(2SS(\mu)/n\big)=n/2\):</p>
 \[ \ln L=-\frac n2\ln\big(2\pi SS(\mu)/n\big)-\frac n2 \]
-<p>The full maximum uses \(\mu=\bar x\), and the \(H_0\) maximum uses \(\mu=\mu_0\). Subtract the two maxima. The \(-n/2\) terms and the factors \(2\pi/n\) inside the logs cancel:</p>
+<p>For the full maximum, the \(\mu\) that maximizes \(\ln L\) is the one that minimizes \(SS(\mu)\), because \(\ln L=-\frac n2\ln\big(2\pi SS(\mu)/n\big)-\frac n2\) decreases when \(SS(\mu)\) grows. By the split of Example 1, \(SS(\mu)=SS(\bar x)+n(\bar x-\mu)^2\), which is smallest at \(\mu=\bar x\). So the full maximum uses \(\mu=\bar x\), and the \(H_0\) maximum uses \(\mu=\mu_0\). Subtract the two maxima. The \(-n/2\) terms and the factors \(2\pi/n\) inside the logs cancel:</p>
 \[ \begin{aligned} \ln\Lambda&=-\frac n2\ln\frac{2\pi SS(\mu_0)}{n}+\frac n2\ln\frac{2\pi SS(\bar x)}{n}\\ &=\frac n2\ln\frac{SS(\bar x)}{SS(\mu_0)} \end{aligned} \]
 <p>So \(\Lambda=\big(SS(\bar x)/SS(\mu_0)\big)^{n/2}\).</p>
 <p>Apply the split of Example 1 to \(SS(\mu_0)\). Then use \(SS(\bar x)=(n-1)s^2\) and \(t^2=n(\bar x-\mu_0)^2/s^2\):</p>
@@ -280,15 +280,16 @@ mean(ci(1, :) &lt;= 3 &amp; 3 &lt;= ci(2, :))     % coverage</pre>
 <p>This proves Theorem 4.7a. ∎</p>
 </details>
 
-<div class="key"><p><span class="lab" id="L4-8">Theorem 4.8</span> (wilks' theorem for the likelihood ratio). Let the conditions of Theorem <a class="xr" href="02-est.html#L2-44">2.44</a> hold: the data are iid from a regular model, \(H_0\) fixes \(r\) of the \(k\) parameters, both maximum likelihood estimates converge in probability to the truth, and \(H_0\) is true. Then \(-2\ln\Lambda\) converges in distribution to \(\chi^2_r\) as the sample size \(n\to\infty\).</p>
+<div class="key"><p><span class="lab" id="L4-8">Theorem 4.8</span> (Wilks' theorem for the likelihood ratio). Let the conditions of Theorem <a class="xr" href="02-est.html#L2-44">2.44</a> hold: the data are iid from a model that is regular at the true parameter \(\theta_0\) (Definition <a class="xr" href="02-est.html#L2-37">2.37</a>, which needs \(\theta_0\) to be an interior point of \(\Theta\)). Write \(\theta=(\psi,\lambda)\), where \(\psi\) holds \(r\) of the \(k\) coordinates, \(1\le r\lt k\). The null hypothesis is \(H_0:\psi=\psi_0\), so \(\Theta_0\) is the set of all \(\theta\) with \(\psi=\psi_0\), and \(H_0\) is true. Both maximum likelihood estimates converge in probability to \(\theta_0\). Then \(-2\ln\Lambda\) converges in distribution to \(\chi^2_r\) as the sample size \(n\to\infty\).</p>
 <p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/hyptest.html">Statistical Inference</a>, Theorem 6.2.)</p>
 </div>
 <details><summary>Proof: Theorem 4.8 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
 <p>We must show the limit of \(-2\ln\Lambda\). Let \(\ell_n\) be the log-likelihood, \(\hat\theta_n\) the MLE over \(\Theta\), and \(\tilde\theta_n\) the MLE over \(\Theta_0\). By Definition <a class="xr" href="#L4-7">4.7</a>,</p>
 \[ -2\ln\Lambda=-2\ln\frac{L(\tilde\theta_n)}{L(\hat\theta_n)}=2\big[\ell_n(\hat\theta_n)-\ell_n(\tilde\theta_n)\big] \]
-<p>This is the statistic LR of Theorem <a class="xr" href="02-est.html#L2-44">2.44</a> (Wilks' theorem). Part 2 of that theorem says that it converges in distribution to \(\chi^2_r\). ∎</p>
+<p>This is the statistic LR of Theorem <a class="xr" href="02-est.html#L2-44">2.44</a> (Wilks' theorem). Part 2 of that theorem says that it converges in distribution to \(\chi^2_r\).</p>
+<p>The idea behind the pointer is a quadratic expansion. At the MLE \(\hat\theta_n\), the slope of \(\ell_n\) is 0. So \(\ell_n\) near \(\hat\theta_n\) is a downward parabola, and \(-2\ln\Lambda\approx n(\hat\theta_n-\tilde\theta_n)^{\mathsf T}I\,(\hat\theta_n-\tilde\theta_n)\), where \(I\) is the Fisher information. After scaling by \(I^{1/2}\), the estimate \(\hat\theta_n\) is about a standard normal vector in \(k\) directions. The constraint \(\psi=\psi_0\) removes \(r\) of these directions. So the statistic is the squared length of \(r\) independent standard normals, which is \(\chi^2_r\). Example 1 is this case with \(r=1\), where the result is exact. Theorem <a class="xr" href="02-est.html#L2-44">2.44</a> carries out the full proof. ∎</p>
 </details>
-<p><b>Remark.</b> The number \(r=\dim\Theta-\dim\Theta_0\) counts the parameters that \(H_0\) fixes.</p>
+<p><b>Remark.</b> In Theorem <a class="xr" href="#L4-8">4.8</a>, the number \(r=\dim\Theta-\dim\Theta_0\) counts the parameters that \(H_0\) fixes.</p>
 <p>Read \(\dim\Theta\) as "the number of free parameters in \(\Theta\)".</p>
 <p>This theorem shows the counting face of df in <a class="xr" href="03-normal.html#s3-4">3.4</a> once more. The df of the limit counts the directions in parameter space that \(H_0\) removes. In Example 2, \(H_0\) fixes \(\mu\) and leaves \(\sigma\) free, so \(r=1\).</p>
 
@@ -463,6 +464,8 @@ d = 0.8: z formula 24.5, sampsizepwr 26
 n = 63: power 0.7952
 n = 64: power 0.8015</pre>
 </details>
+<h4>Observed power <span class="r b">■ medium</span></h4>
+<p>The misconception table of <a class="xr" href="#s4-2">4.2</a> says that a low observed power adds no information after a non-significant result. Here is the reason. Observed power puts the observed \(|z|\) in place of \(\lambda\) in \(\pi_2\) of Theorem <a class="xr" href="#L4-10">4.10</a>. A two-sided p-value \(p\) gives \(|z|=z_{1-p/2}\), so the observed power is a function of \(p\) and \(\alpha\):</p>
 \[ \pi_2\big(z_{1-p/2}\big)=\Phi\big(z_{1-p/2}-z_{1-\alpha/2}\big)+\Phi\big(-z_{1-p/2}-z_{1-\alpha/2}\big) \]
 <p>The right side depends on \(p\) and \(\alpha\) only. At \(p=\alpha\), the first term is \(\Phi(0)=0.5\), and the second is \(\Phi(-3.92)=0.00004\). The values for \(\alpha=0.05\) are:</p>
 <table>
@@ -470,7 +473,7 @@ n = 64: power 0.8015</pre>
 <tr><th>observed power</th><td>0.731</td><td>0.500</td><td>0.249</td><td>0.104</td></tr>
 </table>
 <p>So every non-significant result has an observed power below 0.5. The low observed power restates the large \(p\) (Source: Hoenig and Heisey 2001, <a href="https://doi.org/10.1198/000313001300339897">doi:10.1198/000313001300339897</a>). Compute the power before the study, at an effect that matters.</p>
-<p>The confidence interval of <a class="xr" href="#s4-3">4.3</a> shows the same thing. Let the observed difference be 0, with \(\sigma=1\) known. Then the 95% interval for \(d\) is \(0\pm1.960\sqrt{2/20}=\pm0.62\). The interval contains \(d=0.5\), so the data do not exclude a medium effect. Section <a class="xr" href="19-trials.html">19</a> gives tests that show an effect to be smaller than a bound.</p>
+<p>A confidence interval is a better report after a non-significant result. The interval of <a class="xr" href="#s4-3">4.3</a> shows the same thing as the observed power, and it also shows which effects remain possible. Let the observed difference be 0, with \(\sigma=1\) known. Then the 95% interval for \(d\) is \(0\pm1.960\sqrt{2/20}=\pm0.62\). The interval contains \(d=0.5\), so the data do not exclude a medium effect. Section <a class="xr" href="19-trials.html">19</a> gives tests that show an effect to be smaller than a bound.</p>
 
 <figure class="lab2"><canvas id="pow" role="img" aria-label="Two bell curves, one for no effect and one for the true effect, with the rejection threshold at 1.96 and the power shaded"></canvas>
 <div class="ctl2"><label for="pow-d">Effect d = <output id="pow-do">0.50</output><input id="pow-d" type="range" min="0" max="1.2" step="0.05" value="0.5"></label><label for="pow-n">Values n = <output id="pow-no">30</output><input id="pow-n" type="range" min="2" max="150" value="30"></label></div>

@@ -122,9 +122,9 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p>We must compare the slopes of the two regressions.</p>
 <p><b>1.</b> The OLS fit of the long model has residuals \(\hat u_i\) with \(\sum_i\hat u_i=0\) and \(\sum_i x_i\hat u_i=0\). These are the normal equations of <a class="xr" href="14-reg.html#s14-1">14.1</a>. Write each \(y_i\) as its long fit plus its residual. Then put this into the short slope:</p>
 \[ \begin{aligned} y_i&=\hat\beta_0+\hat\beta_1x_i+\hat\beta_2w_i+\hat u_i\\ \tilde\beta_1&=\frac{\sum_i(x_i-\bar x)\,y_i}{\sum_i(x_i-\bar x)^2}\\ &=\hat\beta_1\frac{\sum_i(x_i-\bar x)x_i}{\sum_i(x_i-\bar x)^2}+\hat\beta_2\frac{\sum_i(x_i-\bar x)w_i}{\sum_i(x_i-\bar x)^2}+\frac{\sum_i(x_i-\bar x)\hat u_i}{\sum_i(x_i-\bar x)^2}\\ &=\hat\beta_1\cdot1+\hat\beta_2\,\tilde\delta_1+0 \end{aligned} \]
-<p>The constant \(\hat\beta_0\) cancels because \(\sum_i(x_i-\bar x)=0\). The first ratio is 1 because \(\sum_i(x_i-\bar x)x_i=\sum_i(x_i-\bar x)^2\). The last ratio is 0 by the two normal equations. This proves part 1.</p>
+<p>The constant \(\hat\beta_0\) cancels because \(\sum_i(x_i-\bar x)=0\). The first ratio is 1 because \(\sum_i(x_i-\bar x)x_i=\sum_i(x_i-\bar x)^2\). The last ratio is 0 by the two normal equations. The middle ratio is \(\tilde\delta_1\), because \(\sum_i(x_i-\bar x)\bar w=0\), so \(\sum_i(x_i-\bar x)w_i=\sum_i(x_i-\bar x)(w_i-\bar w)\). All ratios exist, because \(\sum_i(x_i-\bar x)^2\gt0\): the vectors \(\mathbf 1\) and \(x\) are linearly independent, so \(x\) is not constant. This proves part 1.</p>
 <p><b>2.</b> The long model is true, so \(E[\hat\beta_1]=\beta_1\) and \(E[\hat\beta_2]=\beta_2\), by Theorem <a class="xr" href="14-reg.html#L14-7">14.7</a>. The slope \(\tilde\delta_1\) is fixed given \(x\) and \(w\). Take expectations of the identity in part 1. This proves part 2.</p>
-<p><b>3.</b> A product is 0 if and only if one factor is 0. The slope \(\tilde\delta_1\) is 0 if and only if its numerator, \(n-1\) times the sample covariance of \(x\) and \(w\), is 0.</p>
+<p><b>3.</b> A product is 0 if and only if one factor is 0. The denominator of \(\tilde\delta_1\) is positive, as shown in part 1. So the slope \(\tilde\delta_1\) is 0 if and only if its numerator, \(n-1\) times the sample covariance of \(x\) and \(w\), is 0.</p>
 <p>This proves part 3. ∎</p>
 </details>
 
@@ -311,9 +311,9 @@ ans =
 <p>The within estimator is OLS of \(\ddot y\) on \(\ddot x\), with no constant. A regression with one dummy per unit gives the same slope, because the within transformation is a projection. Stack the \(NT\) rows unit by unit. Let \(D\) be the \(NT\times N\) matrix of unit dummies, with \(D_{(it),j}=1\) if \(i=j\). Then \(D^{\mathsf T} D=T\,I_N\), because each unit has \(T\) rows. So the projection onto the dummies averages within each unit:</p>
 \[ \begin{aligned} P_D&=D(D^{\mathsf T} D)^{-1}D^{\mathsf T}=\tfrac1T\,DD^{\mathsf T}\\ (P_Dy)_{it}&=\tfrac1T\sum_{s=1}^{T}y_{is}=\bar y_i\\ M_D&=I-P_D,\qquad (M_Dy)_{it}=y_{it}-\bar y_i=\ddot y_{it} \end{aligned} \]
 <ul class="vars"><li>\(D\): the matrix of unit dummies. \(P_D\): the projection onto its columns. \(M_D\): the projection onto the orthogonal complement. \(M_D\) is also symmetric and idempotent, and \(M_DD=0\).</li></ul>
-<div class="key"><p><span class="lab" id="L23-10">Theorem 23.10</span> (the within estimator, a case of the Frisch–Waugh–Lovell theorem). Let \(X\) be an \(n\times k\) and \(D\) an \(n\times q\) matrix, such that all \(k+q\) columns together are linearly independent. Let \(y\in\mathbb R^n\), and let \(M_D=I-D(D^{\mathsf T}D)^{-1}D^{\mathsf T}\) be the projection onto the residuals of regressions on \(D\). Let \(\hat\beta\) be the coefficients of \(X\) in the OLS regression of \(y\) on \(X\) and \(D\). Then \(\hat\beta\) is also the OLS estimate of \(M_Dy\) on \(M_DX\):</p>
+<div class="key"><p><span class="lab" id="L23-10">Theorem 23.10</span> (the within estimator, a case of the Frisch–Waugh–Lovell theorem). Let \(X\) be an \(n\times k\) and \(D\) an \(n\times q\) matrix, such that all \(k+q\) columns together are linearly independent. Let \(y\in\mathbb R^n\), and let \(M_D=I-D(D^{\mathsf T}D)^{-1}D^{\mathsf T}\) be the projection onto the orthogonal complement of the columns of \(D\). Let \(\hat\beta\) be the coefficients of \(X\) in the OLS regression of \(y\) on \(X\) and \(D\). Then \(\hat\beta\) is also the OLS estimate of \(M_Dy\) on \(M_DX\):</p>
 \[ \hat\beta=(X^{\mathsf T}M_DX)^{-1}X^{\mathsf T}M_Dy \]
-<p class="src">(No source found in the opened textbooks.)</p>
+<p class="src">(Sources: <a href="https://en.wikipedia.org/wiki/Frisch%E2%80%93Waugh%E2%80%93Lovell_theorem">Wikipedia, Frisch–Waugh–Lovell theorem</a>, Wooldridge, Introductory Econometrics, 3.2, partialling out.)</p>
 </div>
 <details><summary>Proof: Theorem 23.10 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
 <p>We must show that both regressions give the same \(\hat\beta\).</p>
@@ -421,6 +421,14 @@ ans =
 \[ D_i=\mathbf 1\{r_i\ge c\},\qquad \tau_c=\lim_{r\downarrow c}E[Y\mid r]-\lim_{r\uparrow c}E[Y\mid r] \]
 <ul class="vars"><li>\(r_i\): the <span id="fm-running-variable"></span>running variable, the score that the rule uses. \(c\): the cutoff. \(D_i\): the treatment, set by the rule. \(\mathbf 1\{\cdot\}\): 1 if the condition in the braces holds, and 0 if not. \(\lim_{r\downarrow c}\): the limit as \(r\) comes down to \(c\) from above. \(r\uparrow c\): \(r\) comes up to \(c\) from below. \(\tau_c\): the effect at the cutoff, the size of the jump.</li></ul>
 <p>The key assumption is that \(E[Y(0)\mid r]\) and \(E[Y(1)\mid r]\) are continuous at \(c\). Then any jump of \(E[Y\mid r]\) at \(c\) comes from the treatment. Under this assumption, \(\tau_c=E[Y(1)-Y(0)\mid r=c]\). This is the effect for units at the cutoff only.</p>
+<div class="key"><p><span class="lab" id="L23-12a">Proposition 23.12a</span> (identification at the cutoff). Let \(D=\mathbf 1\{r\ge c\}\), \(Y=Y(1)\) if \(D=1\) and \(Y=Y(0)\) if \(D=0\), and let \(E[Y(0)\mid r]\) and \(E[Y(1)\mid r]\) be continuous at \(c\). Then \(\tau_c=E[Y(1)-Y(0)\mid r=c]\).</p>
+<p class="src">(Source: Imbens and Lemieux 2008, <a href="https://doi.org/10.1016/j.jeconom.2007.05.001">doi:10.1016/j.jeconom.2007.05.001</a>, section 3.)</p>
+</div>
+<details><summary>Proof: Proposition 23.12a <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>For \(r\ge c\), \(D=1\), so \(E[Y\mid r]=E[Y(1)\mid r]\). For \(r\lt c\), \(D=0\), so \(E[Y\mid r]=E[Y(0)\mid r]\). Take the two limits at \(c\) and use continuity:</p>
+\[ \begin{aligned} \lim_{r\downarrow c}E[Y\mid r]&=\lim_{r\downarrow c}E[Y(1)\mid r]\\ &=E[Y(1)\mid r=c]\\ \lim_{r\uparrow c}E[Y\mid r]&=\lim_{r\uparrow c}E[Y(0)\mid r]\\ &=E[Y(0)\mid r=c] \end{aligned} \]
+<p>Subtract the second line from the first. The difference is \(\tau_c\) by its definition, and it equals \(E[Y(1)-Y(0)\mid r=c]\) by linearity. This proves Proposition 23.12a. ∎</p>
+</details>
 <p>The estimate fits one line on each side, within a window of half-width \(h\), the <span id="fm-bandwidth"></span>bandwidth. The jump is the gap between the two lines at \(c\). This is a local linear fit (Source: <a href="https://en.wikipedia.org/wiki/Local_regression">Wikipedia</a>). One regression does both fits:</p>
 \[ y_i=\alpha+\tau D_i+\beta(r_i-c)+\gamma D_i(r_i-c)+e_i,\qquad |r_i-c|\lt h \]
 <ul class="vars"><li>\(h\): the bandwidth. \(\alpha,\beta\): the intercept and slope of the line below \(c\). \(\alpha+\tau,\ \beta+\gamma\): the intercept and slope above \(c\). \(\hat\tau\): the RD estimate.</li></ul>
@@ -489,7 +497,7 @@ ans =
 ans =
    10.7293</pre>
 </details>
-<p>The method fails for a treated unit outside the convex hull. Let the treated series be 3 times the series of unit 2. No mix of the controls reaches it. The best weights leave a root mean square gap of <a class="xr" href="08-mw.html#s8-7">8.7</a> before the policy. A large gap before the policy says that the synthetic control is not a valid comparison.</p>
+<p>The method fails for a treated unit outside the convex hull. Let the treated series be 3 times the series of unit 2. No mix of the controls reaches it. The best weights leave a root mean square gap of 10.7 before the policy. A large gap before the policy says that the synthetic control is not a valid comparison.</p>
 <p>For inference with one treated unit, the method repeats the fit with each control unit as a fake treated unit. These are placebo runs. If the treated gap is large next to the placebo gaps, the effect is not likely to be chance.</p>
 <p>So RD and synthetic control each build a close comparison. RD assumes no sorting at the cutoff, and synthetic control assumes no other shock at the policy date.</p>
 <p class="tie">Repeated observations of one unit form a time series. Section <a class="xr" href="24-ts.html">24</a> studies them.</p>

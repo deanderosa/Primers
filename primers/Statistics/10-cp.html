@@ -123,6 +123,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 \[ P_\theta(X\le x)=1-P\big(\mathrm{Beta}(x+1,n-x)\le\theta\big) \]
 <p>This is \(\alpha/2\) if and only if the CDF of \(\mathrm{Beta}(x+1,n-x)\) at \(\theta\) is \(1-\alpha/2\). The only solution is the \(1-\alpha/2\) quantile. This proves part 2. ∎</p>
 </details>
+<div class="key"><p><span class="lab" id="L10-1b">Lemma 10.1b</span> (the upper tail grows with \(\theta\)). Let \(X\sim\mathrm{Bin}(n,\theta)\), let \(k\in\{1,\dots,n\}\), and let \(g_k(\theta)=P_\theta(X\ge k)\). Then \(g_k\) is strictly increasing and continuous on \([0,1]\), with \(g_k(0)=0\) and \(g_k(1)=1\). So \(P_\theta(X\le k-1)=1-g_k(\theta)\) is strictly decreasing.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 10.1b <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must show that \(g_k\) is a CDF with a positive density. By the link of <a class="xr" href="01-prob.html#s1-8">1.8</a>, \(g_k(\theta)=P\big(\mathrm{Beta}(k,n-k+1)\le\theta\big)\) for \(\theta\in[0,1]\). This is the CDF of a Beta variable. Its density is positive on \((0,1)\), so the CDF is continuous and strictly increasing, from 0 at \(\theta=0\) to 1 at \(\theta=1\). This proves Lemma 10.1b. ∎</p>
+</details>
 
 
 <details class="steps" id="m-cp"><summary>Steps: an exact interval for a proportion</summary>
@@ -158,17 +164,28 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 </div>
 <details><summary>Proof: Theorem 10.3 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
 <p>We must show that the interval misses \(\theta\) with a probability of at most \(\alpha\). For \(\theta=0\), \(X=0\) and \(\theta_L(0)=0\), so there is no miss. The case \(\theta=1\) is the same with \(X=n\). So let \(0\lt\theta\lt1\).</p>
-<p>For \(x\ge1\), \(P_\theta(X\ge x)\) increases strictly with \(\theta\). By the link of <a class="xr" href="01-prob.html#s1-8">1.8</a>, it equals \(P\big(\mathrm{Beta}(x,n-x+1)\le\theta\big)\), which is a CDF in \(\theta\). Its Beta density is positive on \((0,1)\), so the CDF is strictly increasing there.</p>
+<p>For \(x\ge1\), \(P_\theta(X\ge x)\) increases strictly with \(\theta\), by Lemma <a class="xr" href="#L10-1b">10.1b</a>.</p>
 <p>Next, \(\theta_L(x)\) increases with \(x\). Take \(1\le x\lt x'\), and let \(\theta=\theta_L(x)\). The event \(X\ge x'\) lies inside \(X\ge x\), so \(P_\theta(X\ge x')\le P_\theta(X\ge x)=\alpha/2\). The probability \(P_\theta(X\ge x')\) increases with \(\theta\), and it reaches \(\alpha/2\) at \(\theta_L(x')\). So \(\theta_L(x')\ge\theta_L(x)\). The convention \(\theta_L(0)=0\) keeps the order for \(x=0\).</p>
 <p>Fix the true \(\theta\). Let \(x^*\) (read "x-star") be the smallest \(x\) with \(\theta_L(x)&gt;\theta\). If no such \(x\) exists, a low miss is impossible. The interval misses \(\theta\) on the low side, with \(\theta&lt;\theta_L(X)\), exactly when \(X\ge x^*\). This follows because \(\theta_L(x)\) increases with \(x\).</p>
 <p>The low miss is the event \(X\ge x^*\). The true \(\theta\) is below \(\theta_L(x^*)\), and \(P_\theta(X\ge x^*)\) increases with \(\theta\). At \(\theta_L(x^*)\), the defining equation of <a class="xr" href="#s10-2">10.2</a> gives the value \(\alpha/2\):</p>
 \[ \begin{aligned} P_\theta\big(\theta&lt;\theta_L(X)\big) &= P_\theta(X\ge x^*) \\ &&lt; P_{\theta_L(x^*)}(X\ge x^*) \\ &= \frac\alpha2 \end{aligned} \]
-<p>The high side mirrors this argument. For \(x\le n-1\), \(P_\theta(X\le x)=1-P_\theta(X\ge x+1)\) decreases strictly with \(\theta\), by the first part. In the same way, \(\theta_U(x)\) increases with \(x\). Let \(x_*\) be the largest \(x\) with \(\theta_U(x)&lt;\theta\). The high miss \(\theta&gt;\theta_U(X)\) is the event \(X\le x_*\). The true \(\theta\) is above \(\theta_U(x_*)\), where the defining equation of <a class="xr" href="#s10-2">10.2</a> gives \(\alpha/2\):</p>
+<p>Now the high side, in full. For \(x\le n-1\), \(\theta_U(x)\) solves \(P_\theta(X\le x)=\alpha/2\), and \(P_\theta(X\le x)=1-P_\theta(X\ge x+1)\) decreases strictly with \(\theta\), by Lemma <a class="xr" href="#L10-1b">10.1b</a>.</p>
+<p>The end \(\theta_U(x)\) increases with \(x\). Take \(0\le x\lt x'\le n-1\), and let \(\theta=\theta_U(x)\). The event \(X\ge x'+1\) lies inside \(X\ge x+1\), so \(P_\theta(X\ge x'+1)\le P_\theta(X\ge x+1)=1-\alpha/2\). The probability \(P_\theta(X\ge x'+1)\) increases with \(\theta\), and it reaches \(1-\alpha/2\) at \(\theta_U(x')\). So \(\theta_U(x')\ge\theta_U(x)\). Also \(\theta_U(n)=1\ge\theta_U(x)\) for every \(x\le n-1\).</p>
+<p>Fix the true \(\theta\lt1\). Let \(x_*\) be the largest \(x\) with \(\theta_U(x)&lt;\theta\). If no such \(x\) exists, a high miss is impossible. Because \(\theta_U(n)=1\gt\theta\), this \(x_*\) is at most \(n-1\). Because \(\theta_U\) increases with \(x\), the high miss \(\theta&gt;\theta_U(X)\) happens exactly when \(X\le x_*\). The true \(\theta\) is above \(\theta_U(x_*)\), and \(P_\theta(X\le x_*)\) decreases with \(\theta\). At \(\theta_U(x_*)\), the defining equation of <a class="xr" href="#s10-2">10.2</a> gives \(\alpha/2\):</p>
 \[ \begin{aligned} P_\theta\big(\theta&gt;\theta_U(X)\big) &= P_\theta(X\le x_*) \\ &&lt; P_{\theta_U(x_*)}(X\le x_*) &&\text{decreases with }\theta \\ &= \frac\alpha2 \end{aligned} \]
 <p>The probability of a union is at most the sum of the two probabilities. The symbol \(\notin\) reads "is not in".</p>
 \[ \begin{aligned} P_\theta\big(\theta\notin[\theta_L(X),\theta_U(X)]\big) &\le P_\theta\big(\theta&lt;\theta_L(X)\big)+P_\theta\big(\theta&gt;\theta_U(X)\big) \\ &\le \frac\alpha2+\frac\alpha2 \\ &= \alpha \end{aligned} \]
 <p>The coverage is 1 minus the miss probability, so it is at least \(1-\alpha\).</p>
 <p>This proves Theorem 10.3. ∎</p>
+</details>
+<details><summary>Second proof: Theorem 10.3 by test inversion <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must show that the interval is the set of the \(\theta\) that two one-sided tests do not reject, and then count the misses. Fix \(x\). By Lemma <a class="xr" href="#L10-1b">10.1b</a>, \(P_\theta(X\ge x)\) increases strictly with \(\theta\), and it equals \(\alpha/2\) at \(\theta_L(x)\) when \(x\ge1\). So for every \(\theta\in[0,1]\):</p>
+\[ \theta\ge\theta_L(x)\iff P_\theta(X\ge x)\ge\frac\alpha2 \]
+<p>For \(x=0\), both sides hold, because \(\theta_L(0)=0\) and \(P_\theta(X\ge0)=1\). In the same way, \(P_\theta(X\le x)\) decreases strictly with \(\theta\), and it equals \(\alpha/2\) at \(\theta_U(x)\) when \(x\le n-1\). So \(\theta\le\theta_U(x)\iff P_\theta(X\le x)\ge\alpha/2\), and for \(x=n\) both sides hold. So the interval is the inversion of two one-sided tests, as in <a class="xr" href="04-tests.html#s4-3">4.3</a>:</p>
+\[ \theta\in[\theta_L(x),\theta_U(x)]\iff P_\theta(X\ge x)\ge\frac\alpha2\ \text{ and }\ P_\theta(X\le x)\ge\frac\alpha2 \]
+<p>Fix the true \(\theta\). The interval misses \(\theta\) exactly when \(X\in A\cup B\), with \(A=\{x:P_\theta(X\ge x)\lt\alpha/2\}\) and \(B=\{x:P_\theta(X\le x)\lt\alpha/2\}\). The probability \(P_\theta(X\ge x)\) does not increase with \(x\), so \(A\) is empty or \(A=\{a,\dots,n\}\), and then \(P_\theta(X\in A)=P_\theta(X\ge a)\lt\alpha/2\), because \(a\in A\). In the same way, \(B\) is empty or \(B=\{0,\dots,b\}\), and \(P_\theta(X\in B)=P_\theta(X\le b)\lt\alpha/2\). The probability of a union is at most the sum:</p>
+\[ \begin{aligned} P_\theta(\text{miss}) &\le P_\theta(X\in A)+P_\theta(X\in B) \\ &\le \frac\alpha2+\frac\alpha2 \\ &= \alpha \end{aligned} \]
+<p>So the coverage is at least \(1-\alpha\). This proves Theorem 10.3. ∎</p>
 </details>
 
 <p>The inequality is strict for most \(\theta\), because \(X\) is discrete (compare the discrete case in <a class="xr" href="04-tests.html#s4-2">4.2</a>). So "exact" here means "guaranteed", not "exactly 95%". At \(\theta=0.5\) and \(n=10\), the true coverage is 0.9785.</p>

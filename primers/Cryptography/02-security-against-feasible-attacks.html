@@ -22,7 +22,7 @@
 <p class=src>Source: <a href="https://toc.cryptobook.us/">BS</a> 2.2, 2.3.</p>
 <p>It is a number from 0 to 1 that measures how differently $A$ behaves in the two worlds.</p>
 <div class="box thm def" id=D-2-2><p><b>Definition 2.2</b> (the secrecy game, semantic security). Let $(E,D)$ be a cipher. In the <b>secrecy game</b> in world <span class=nw>$b$,</span> for <span class=nw>$b=0,1$,</span> an attacker chooses two messages $m_0$ and $m_1$ of equal length. The challenger picks a uniform key <span class=nw>$k$,</span> and sends <span class=nw>$E(k,m_b)$.</span> The attacker outputs a bit.</p>
-<p>The cipher is <b>semantically secure</b> if every efficient attacker has a negligible advantage in this game.</p></div>
+<p>The cipher is <b>semantically secure</b> if every efficient attacker has a negligible advantage in this game. Here <em>efficient</em> means that the running time is bounded by a polynomial in the key length, and <em>negligible</em> means that the advantage is smaller than the inverse of every polynomial (<a class=xr href="a-proofs-and-discrete-mathematics.html#A7">A.7</a>).</p></div>
 
 <p class=src>Source: <a href="https://toc.cryptobook.us/">BS</a> attack game 2.1, definition 2.2.</p>
 <p>The attacker even picks the messages herself. If she cannot distinguish two messages that she chose, she cannot extract any property of an unknown message. A method that finds, say, the first bit would distinguish a pair that differs in it.</p>
@@ -100,7 +100,7 @@ for c = 0:15                            % small enough to try all rules
 end
 y = x(1:8);
 for t = 5:16, y(t+4) = mod(y(t:t+3) * best, 2); end
-fprintf('rule %s, prediction correct: %d\n', mat2str(best'), isequal(x, y));</pre><p class=outl>Output</p><pre class=out tabindex=0>rule [true true false false], prediction correct: 1</pre></figure>
+fprintf('rule %s, prediction correct: %d\n', mat2str(best'), isequal(x, y));</pre><p class=outl>Output</p><pre class=out tabindex=0>rule [1 1 0 0], prediction correct: 1</pre></figure>
 <div class="box mis"><h4>Common misconception</h4><p>Using <code>rand()</code>, or the default random generator of a numerical library, for keys. Those generators are good only for statistics. The Mersenne Twister, for example, is linear over <span class=nw>$\mathbb F_2$,</span> and 624 of its 32-bit outputs reveal its whole state.</p></div>
 <p class=src>Sources: <a href="https://toc.cryptobook.us/">BS</a> chapter 3.</p>
 <div class=drill><h4>Drill 2.2: by hand <span class="r g">● easy</span></h4><ol><li>The first eight bits of the register above from 0001</li><li>The number of possible outputs of a PRG with a 128-bit seed</li></ol><details><summary>Answers</summary><ol><li>0001 0011</li><li>At most $2^{128}$</li></ol></details></div>
@@ -125,7 +125,7 @@ fprintf('rule %s, prediction correct: %d\n', mat2str(best'), isequal(x, y));</pr
 <p><b>What does $A$ see?</b> If $y$ comes from <span class=nw>$D_0$,</span> only the first $i-1$ entries are from <span class=nw>$D_1$,</span> so the list is <span class=nw>$H_{i-1}$.</span> If $y$ comes from <span class=nw>$D_1$,</span> the list is <span class=nw>$H_i$.</span></p>
 <p><b>The advantage of <span class=nw>$B$.</span></b> Average over the uniform position <span class=nw>$i$:</span></p>
 <div class=eq>$$\begin{aligned}\Pr(B\to1|D_1)-\Pr(B\to1|D_0)&amp;=\frac1q\sum_{i=1}^q(p_i-p_{i-1})\\&amp;=\frac{p_q-p_0}q\end{aligned}$$</div>
-<p>Here $B\to1$ means "$B$ outputs 1". In the sum, each $p_i$ in the middle occurs once with a plus and once with a minus. Only the ends remain. The absolute value is <span class=nw>$\alpha/q$.</span> ∎</p></div></details>
+<p>Here $B\to1$ means "$B$ outputs 1". In the sum, each $p_i$ in the middle occurs once with a plus and once with a minus. Only the ends remain. Take the absolute value after the telescoping sum. The signed difference is exact, so nothing is lost, and the absolute value is <span class=nw>$\alpha/q$.</span> The samples of $B$ are independent of the coins of <span class=nw>$A$,</span> so $A$ behaves on the list exactly as in the game. ∎</p></div></details>
 
 <p class=src>Source: <a href="https://toc.cryptobook.us/">BS</a> 3.2.</p>
 <p><b>Remark.</b> It lets us prove security for <em>one</em> use, and get security for many uses. The bound on the advantage grows by the factor <span class=nw>$q$.</span> That is why building blocks can be defined with a single sample.</p>
@@ -159,18 +159,18 @@ fprintf('rule %s, prediction correct: %d\n', mat2str(best'), isequal(x, y));</pr
 <div class=eq>$$\frac{q(q-1)}{2^{n+1}}$$</div></div>
 <details class="box proof"><summary>Proof: Lemma 2.4 <span class="r b">■ medium</span></summary><div><p><b>Goal.</b> We must show that the worlds look the same as long as no answer repeats, and that a repetition is rare.</p>
 <p><b>Results used.</b></p>
-<ul><li><a class=xr href="a-proofs-and-discrete-mathematics.html#A6">A.6</a>: <b>The union bound.</b> The probability that at least one of several events happens is at most the sum of their probabilities.</li></ul>
-<p>Let <span class=nw>$N=2^n$.</span> Repeating a question gives a known answer, so we may assume that all $q$ questions are different.</p>
+<ul><li><a class=xr href="a-proofs-and-discrete-mathematics.html#A6">Section A.6</a>: <b>The union bound.</b> The probability that at least one of several events happens is at most the sum of their probabilities.</li></ul>
+<p>Let <span class=nw>$N=2^n$.</span> Repeating a question gives a known answer, so we may assume that all $q$ questions are different. We may also fix the coins of <span class=nw>$A$.</span> Then each question depends only on the earlier answers, and the attacker is a fixed rule.</p>
 <p><b>Without a repeated answer, the worlds look the same.</b> Take any list of $q$ different answers.</p>
 <ul><li>A random function gives this list with probability <span class=nw>$\frac1N\cdot\frac1N\cdots\frac1N=N^{-q}$.</span></li><li>A random permutation gives it with probability $\frac1N\cdot\frac1{N-1}\cdots\frac1{N-q+1}$, since each new answer avoids the old ones.</li></ul>
-<p>In both worlds, the number is the same for every such list. So all lists without repetition are equally likely in both worlds. If we look at the function only in the cases without a repetition, we see exactly the permutation.</p>
+<p>The two numbers differ, but inside each world, all lists of different answers have the same probability. So given that no answer repeats, both worlds give the uniform distribution on such lists. If we look at the function only in the cases without a repetition, we see exactly the permutation.</p>
 <p><b>Compare the attacker.</b> Let $p$ be the probability that $A$ outputs 1 with the permutation. For the function, let $c$ be the probability of a repetition. Without a repetition, $A$ outputs 1 with probability <span class=nw>$p$,</span> as we just saw. With one, she does so with some probability <span class=nw>$r$.</span> So for the function</p>
 <div class=eq>$$\begin{aligned}\Pr(A\to1)-p&amp;=(1-c)\,p+c\,r-p\\&amp;=c\,(r-p)\end{aligned}$$</div>
 <p>Since $r$ and $p$ lie between 0 and 1, <span class=nw>$|r-p|\le1$.</span> So the advantage is at most <span class=nw>$c$.</span></p>
 <p><b>Repetitions are rare.</b> There are $\frac{q(q-1)}2$ pairs of answers. Each pair is equal with probability <span class=nw>$\frac1N$.</span> By the union bound, $c\le\frac{q(q-1)}{2N}=\frac{q(q-1)}{2^{n+1}}$. ∎</p></div></details>
 
 <p class=src>Source: <a href="https://toc.cryptobook.us/">BS</a> 4.4, 4.6.</p>
-<p><b>Remark.</b> We prove things about random <em>functions</em>, because their outputs are independent. But AES is a <em>permutation</em>. This lemma bounds the effect of the exchange. The effect is small until $q$ comes near <span class=nw>$2^{n/2}$,</span> which is the birthday bound of <a class=xr href="04-integrity.html#s41">4.1</a>.</p>
+<p><b>Remark.</b> We prove things about random <em>functions</em>, because their outputs are independent. But AES is a <em>permutation</em>. This lemma bounds the effect of the exchange. The effect is small until $q$ comes near <span class=nw>$2^{n/2}$,</span> which is the birthday bound of <a class=xr href="04-integrity.html#s41">4.1</a>. That bound says that $q$ random $n$-bit values collide when $q$ is about <span class=nw>$2^{n/2}$.</span></p>
 <p><b>In numbers.</b> For blocks of 128 bits and <span class=nw>$q=2^{48}$,</span> the bound is <span class=nw>$2^{-33}$.</span> For the older block size of 64 bits, $q=2^{32}$ already makes the bound <span class=nw>$\frac12$.</span> That is only 32 GB of data. For this reason, do not use ciphers with 64-bit blocks, such as 3DES.</p>
 <div class="box mis"><h4>Common misconception</h4><p>Thinking that the key length alone decides. 3DES had a 168-bit key, but its short block length made it unsafe.</p></div>
 <p class=src>Sources: <a href="https://toc.cryptobook.us/">BS</a> chapter 4.</p>

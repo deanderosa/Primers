@@ -118,8 +118,17 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 </details>
 
 <p>Without parallel forms, the proof fails. Let a person take one test twice in one hour. The person remembers the answers, so \(\operatorname{Cov}(E,E')\gt0\) in the proof, and the correlation overstates the reliability.</p>
-<p>The same covariance algebra answers a second question: how much does noise weaken the correlation of two different traits? Let \(X=T_X+E_X\) and \(Y=T_Y+E_Y\), with errors uncorrelated with everything else. Then \(\operatorname{Cov}(X,Y)=\operatorname{Cov}(T_X,T_Y)\). By Definition <a class="xr" href="#L21-2">21.2</a>, \(\sigma_X=\sigma_{T_X}/\sqrt{\rho_{XX'}}\), and the same holds for \(Y\). Insert both into the correlation:</p>
+<p>The same covariance algebra answers a second question: how much does noise weaken the correlation of two different traits?</p>
+<div class="key"><p><span class="lab" id="L21-5a">Theorem 21.5a</span> (Spearman's attenuation formula). Let \(X=T_X+E_X\) and \(Y=T_Y+E_Y\), where the errors \(E_X\) and \(E_Y\) are uncorrelated with each other and with both true scores \(T_X\) and \(T_Y\). Let \(\sigma_{T_X}\gt0\) and \(\sigma_{T_Y}\gt0\), and let the reliabilities \(\rho_{XX'}=\sigma_{T_X}^2/\sigma_X^2\) and \(\rho_{YY'}=\sigma_{T_Y}^2/\sigma_Y^2\) of Definition <a class="xr" href="#L21-2">21.2</a> be positive. Then \(\operatorname{Corr}(X,Y)=\operatorname{Corr}(T_X,T_Y)\sqrt{\rho_{XX'}\rho_{YY'}}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 21.5a <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>Here \(\rho_{XX'}\) is the reliability of Definition <a class="xr" href="#L21-2">21.2</a>. It is a correlation of two tests only for parallel forms (Theorem <a class="xr" href="#L21-4">21.4</a>). The proof uses only the variance ratio. All covariances with an error are 0, so only \(\operatorname{Cov}(T_X,T_Y)\) is left:</p>
+\[ \operatorname{Cov}(X,Y)=\operatorname{Cov}(T_X,T_Y) \]
+<p>By Definition <a class="xr" href="#L21-2">21.2</a>, \(\sigma_X=\sigma_{T_X}/\sqrt{\rho_{XX'}}\), and the same holds for \(Y\). Insert both into the correlation:</p>
 \[ \begin{aligned} \operatorname{Corr}(X,Y)&=\frac{\operatorname{Cov}(T_X,T_Y)}{\sigma_X\sigma_Y}\\ &=\frac{\operatorname{Cov}(T_X,T_Y)}{\sigma_{T_X}\sigma_{T_Y}}\sqrt{\rho_{XX'}\rho_{YY'}}\\ &=\operatorname{Corr}(T_X,T_Y)\sqrt{\rho_{XX'}\rho_{YY'}} \end{aligned} \]
+<p>This proves Theorem 21.5a. ∎</p>
+</details>
 <p>This is Spearman's <span id="fm-attenuation"></span>attenuation formula (Sources: <a href="https://doi.org/10.2307/1412159">Spearman 1904</a>, <a href="https://en.wikipedia.org/wiki/Correction_for_attenuation">Wikipedia</a>). For example, true scores with the correlation 0.6, measured with the reliabilities 0.8 and 0.7, give the observed correlation \(0.6\sqrt{0.56}=0.449\).</p>
 <p>How many items does a test need? A longer test has a higher reliability, because its errors partly cancel. Let a test be the sum \(S=X_1+\dots+X_k\) of \(k\) parallel items \(X_j=T+E_j\). Each item has the reliability \(\rho\).</p>
 <div class="key"><p><span class="lab" id="L21-5">Theorem 21.5</span> (Spearman–Brown formula). Let \(k\ge1\) items \(X_j=T+E_j\) be parallel forms of each other, with uncorrelated errors and the reliability \(\rho\). Then the sum \(X_1+\dots+X_k\) has the reliability \(\rho_k=\dfrac{k\rho}{1+(k-1)\rho}\).</p>
@@ -221,7 +230,9 @@ ans =
 <p><b>1.</b> Compare the numerators:</p>
 \[ \begin{aligned} \alpha\le\omega&\iff \frac{k}{k-1}\Big[\Big(\sum_j\ell_j\Big)^2-\sum_j\ell_j^2\Big]\le\Big(\sum_j\ell_j\Big)^2 &&\text{multiply by }\operatorname{Var}(S)\gt0\\ &\iff k\Big(\sum_j\ell_j\Big)^2-k\sum_j\ell_j^2\le(k-1)\Big(\sum_j\ell_j\Big)^2 &&\text{multiply by }k-1\gt0\\ &\iff \Big(\sum_j\ell_j\Big)^2\le k\sum_j\ell_j^2 &&\text{subtract }(k-1)\Big(\sum_j\ell_j\Big)^2\text{, add }k\sum_j\ell_j^2 \end{aligned} \]
 <p>The last line is the Cauchy–Schwarz inequality, \((\ell\cdot\mathbf 1)^2\le|\ell|^2|\mathbf 1|^2\), for the vectors \(\ell\) and \(\mathbf 1=(1,\dots,1)\), with \(|\mathbf 1|^2=k\). Here \(|\ell|^2\) is the squared length of \(\ell\), the sum of the squares of its entries. So the last line is true. This proves part 1.</p>
-<p><b>2.</b> Equality holds if and only if \(\ell\) is a multiple of \(\mathbf 1\), that is, if all loadings are equal.</p>
+<p><b>2.</b> Every step of the chain above is an equivalence, so \(\alpha=\omega\) holds if and only if \((\sum_j\ell_j)^2=k\sum_j\ell_j^2\). Lagrange's identity expresses the gap:</p>
+\[ \begin{aligned} k\sum_j\ell_j^2-\Big(\sum_j\ell_j\Big)^2&=\sum_{i\lt j}(\ell_i-\ell_j)^2 \end{aligned} \]
+<p>The identity holds because each side equals \((k-1)\sum_j\ell_j^2-2\sum_{i\lt j}\ell_i\ell_j\). A sum of squares is 0 if and only if every term is 0. So equality holds if and only if \(\ell_i=\ell_j\) for all \(i\lt j\), that is, if all loadings are equal (Source: <a href="https://en.wikipedia.org/wiki/Lagrange%27s_identity">Wikipedia, Lagrange's identity</a>).</p>
 <p class="src"></p>
 <p>This proves part 2. ∎</p>
 </details>
@@ -285,7 +296,7 @@ ans =
 </div>
 <ul class="vars"><li>This \(\Sigma\) is a matrix, not a sum. It is symmetric, and its diagonal has the variances.</li></ul>
 <div class="key"><p><span class="lab" id="L21-11">Theorem 21.11</span> (covariance matrix of a linear map). Let the random vector \(X\) in \(\mathbb R^p\) have the covariance matrix \(\Sigma\). Then:</p>
-<ol><li>For every constant \(q\times p\) matrix \(A\), \(\operatorname{Cov}(AX)=A\Sigma A'\).</li><li>For every constant vector \(w\in\mathbb R^p\), \(\operatorname{Var}(w'X)=w'\Sigma w\ge0\). So \(\Sigma\) is positive semidefinite.</li></ol>
+<ol><li>For every constant \(q\times p\) matrix \(A\), \(\operatorname{Cov}(AX)=A\Sigma A'\).</li><li>For every constant vector \(w\in\mathbb R^p\), \(\operatorname{Var}(w'X)=w'\Sigma w\ge0\). So \(\Sigma\) is positive semidefinite. A symmetric matrix \(M\) is <b>positive semidefinite</b> if \(w'Mw\ge0\) for every vector \(w\) (<a class="xr" href="00-linalg.html#s0-7">A.7</a>).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <details><summary>Proof: Theorem 21.11 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
@@ -374,7 +385,7 @@ ans =
 <p><b>1.</b> Use \(\operatorname{Cov}(AX)=A\Sigma A'\) of Theorem <a class="xr" href="#L21-11">21.11</a> with \(A=V'\). Then insert \(\Sigma=VDV'\) and use \(V'V=I\):</p>
 \[ \begin{aligned} \operatorname{Cov}(Y)&=V'\Sigma V\\ &=V'VDV'V\\ &=IDI\\ &=D \end{aligned} \]
 <p>This proves part 1.</p>
-<p><b>2.</b> Let \(w\) be a unit vector orthogonal to \(v_1,\dots,v_{j-1}\). Write \(a_i=v_i'w\) for the coordinates of \(w\) along the eigenvectors. Then \(w'\Sigma w=\sum_i\lambda_ia_i^2\) and \(\sum_ia_i^2=|w|^2=1\). Here \(a_i=0\) for \(i\lt j\), so only the later terms are left. Replace each eigenvalue by the largest one among them:</p>
+<p><b>2.</b> Let \(w\) be a unit vector orthogonal to \(v_1,\dots,v_{j-1}\). Write \(a_i=v_i'w\) for the coordinates of \(w\) along the eigenvectors. By Theorem <a class="xr" href="#L21-11">21.11</a>, \(\operatorname{Var}(w'(X-\mu))=w'\Sigma w\). By \(\Sigma=\sum_i\lambda_iv_iv_i'\), \(w'\Sigma w=\sum_i\lambda_i(v_i'w)^2=\sum_i\lambda_ia_i^2\). Also \(\sum_ia_i^2=|w|^2=1\). Here \(a_i=0\) for \(i\lt j\), so only the later terms are left. Replace each eigenvalue by the largest one among them:</p>
 \[ \begin{aligned} w'\Sigma w&=\sum_{i\ge j}\lambda_ia_i^2\\ &\le\lambda_j\sum_{i\ge j}a_i^2 &&\lambda_i\le\lambda_j\text{ for }i\ge j\\ &=\lambda_j &&\sum_{i\ge j}a_i^2=|w|^2=1 \end{aligned} \]
 <p>The bound is reached at \(w=v_j\), and \(\operatorname{Var}(Y_j)=\lambda_j\) by part 1. This proves part 2.</p>
 <p><b>3.</b> The trace, the sum of the diagonal entries, obeys \(\operatorname{tr}(AB)=\operatorname{tr}(BA)\). So \(\sum_i\operatorname{Var}(X_i)=\operatorname{tr}(VDV')=\operatorname{tr}(DV'V)=\operatorname{tr}D=\sum_j\lambda_j\). ∎</p>
@@ -384,7 +395,7 @@ ans =
 <p>In the running example, the first component \((X_1+X_2)/\sqrt2\) explains \(3/4=75\%\) of the variance.</p>
 <p>Pearson's question has the same answer. For centered data \(x\) and a unit \(w\), the point \((w'x)w\) is the projection of \(x\) on the line. Its squared distance from \(x\) is</p>
 \[ \begin{aligned} |x-(w'x)w|^2&=x'x-2(w'x)^2+(w'x)^2\,w'w\\ &=x'x-(w'x)^2 \end{aligned} \]
-<p>Take the expectation. The mean squared distance is \(\operatorname{tr}\Sigma-w'\Sigma w\). So the line of the smallest squared distance is the direction of the largest variance.</p>
+<p>Take the expectation, with a centered \(X\) (mean 0) in place of \(x\). Then \(E[X'X]=\sum_i\operatorname{Var}(X_i)=\operatorname{tr}\Sigma\), and \(E[(w'X)^2]=\operatorname{Var}(w'X)=w'\Sigma w\), by Theorem <a class="xr" href="#L21-11">21.11</a>. The mean squared distance is \(\operatorname{tr}\Sigma-w'\Sigma w\). So the line of the smallest squared distance is the direction of the largest variance. For data that are not centered, the best line passes through the mean \(\mu\), and the same argument applies to \(X-\mu\).</p>
 <p>With data, \(\Sigma\) is unknown. Sample PCA uses the eigenvectors of the sample covariance matrix. The MATLAB function <code>pca</code> returns the eigenvectors (<code>coeff</code>), the eigenvalues (<code>latent</code>), and the percent shares (<code>explained</code>). Does a sample of \(10^4\) points recover the 75%?</p>
 <details><summary>MATLAB: Principal components of a sample, the effect of units, and the Karhunen–Loève <span class="ipa" title="pronunciation inferred from the spelling">(Loève, inferred: French [lɔɛv])</span> <span class="ipa" title="pronunciation">(Karhunen: Finnish [ˈkɑrhunen])</span> expansion</summary>
 <pre>rng(3); X = mvnrnd([0 0], [2 1; 1 2], 1e4);   % data with the covariance of 21.3
@@ -483,7 +494,7 @@ ans =
 <p>This proves part 2. ∎</p>
 </details>
 
-<p>How many factors do the data need? The fit uses maximum likelihood (<a class="xr" href="02-est.html#s2-4">2.4</a>), with normal data. The likelihood ratio test of <a class="xr" href="04-tests.html#s4-4">4.4</a> compares the model with an unrestricted \(\Sigma\). Its df is the number of free entries of \(\Sigma\) minus the number of free parameters. The model has \(pm\) loadings and \(p\) unique variances. The rotation freedom removes \(m(m-1)/2\) parameters:</p>
+<p>How many factors do the data need? The fit uses maximum likelihood (<a class="xr" href="02-est.html#s2-4">2.4</a>), with normal data. The likelihood ratio test of <a class="xr" href="04-tests.html#s4-4">4.4</a> compares the model with an unrestricted \(\Sigma\). Its df is the number of free entries of \(\Sigma\) minus the number of free parameters. The model has \(pm\) loadings and \(p\) unique variances. The rotation freedom removes \(m(m-1)/2\) parameters. The reason is that an \(m\times m\) orthogonal matrix \(Q\) has \(m^2\) entries and the conditions \(Q'Q=I\) fix \(m(m+1)/2\) of them, which leaves \(m^2-m(m+1)/2=m(m-1)/2\) free parameters. The formula assumes an identified model and normal data with a large \(n\). A test needs \(\mathrm{df}\gt0\).</p>
 \[ \begin{aligned} \mathrm{df}&=\frac{p(p+1)}{2}-\Big[pm+p-\frac{m(m-1)}{2}\Big]\\ &=\frac{p^2+p-2pm-2p+m^2-m}{2}\\ &=\frac{(p-m)^2-(p+m)}{2} \end{aligned} \]
 <ul class="vars"><li>\(p\): the number of variables. \(m\): the number of factors. \(p(p+1)/2\): the number of distinct entries of a symmetric \(p\times p\) matrix.</li></ul>
 <p>For \(p=6\) and \(m=2\), the df is \((16-8)/2=4\). One factor gives \((25-7)/2=9\) df. With three variables and one factor, \(\mathrm{df}=(4-4)/2=0\). Then the model fits a typical \(3\times3\) correlation matrix exactly, so the fit proves nothing.</p>

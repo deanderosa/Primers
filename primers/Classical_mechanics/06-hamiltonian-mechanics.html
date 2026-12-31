@@ -76,19 +76,20 @@
 </section>
 <section class=sub id=htu><h3>6.3 When is H the energy? <a class=hl href="#htu" aria-label="Link to this section">#</a></h3><p class=meta><span class="r b">■ medium</span><span>! important</span><span>10–15 min</span></p><p class=secq>When is H not the energy?</p><aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://davidmorin.physics.fas.harvard.edu/sites/g/files/omnuum12331/files/2025-10/cmchap15.pdf">Morin, Chapter 15, "Energy"</a>. When the energy function is the energy.</li><li>Taylor, <em>Classical Mechanics</em>, 13.3. The same condition, with an example.</li></ul></aside>
 
-<p>In most examples $H$ comes out as <span class=nw>$T+U$.</span> The bead on the rod in <a class=xr href="05-symmetry-gives-conservation-laws.html#ener">5.3</a> warned us that this is not automatic. Here is the exact condition.</p>
+<p>In most examples $H$ comes out as <span class=nw>$T+U$.</span> The bead on the rod in <a class=xr href="05-symmetry-gives-conservation-laws.html#ener">5.3</a> warned us that this is not automatic. Here is the exact condition, in both directions.</p>
 <div class="box thm" id=L-6-4>
-<p><b>Theorem 6.4</b> (Arnold §15B). If $T$ is purely quadratic in the velocities and $U$ does not depend on velocities, then <span class=nw>$H=T+U$.</span></p>
+<p><b>Theorem 6.4</b> (Arnold §15B). Let $U$ not depend on velocities. Then <span class=nw>$H=T+U$</span> if and only if $T$ is purely quadratic in the velocities. In general, write <span class=nw>$T=T_0+T_1+T_2$,</span> where $T_k$ has exactly $k$ velocity factors in every term. Then <span class=nw>$H=T_2-T_0+U$.</span></p>
 </div>
 <p>"Purely quadratic" means that every term of $T$ has exactly two velocity factors, for example $\dot X^2$ or <span class=nw>$\dot X\dot s$.</span> Then doubling all velocities multiplies $T$ by 4.</p>
 <details class="box proof"><summary>Proof: Theorem 6.4 <span class="r g">● easy</span></summary><div>
-<p>Scale all velocities by <span class=nw>$\lambda$.</span> Then $T(\lambda\dot q)=\lambda^2T(\dot q)$. Differentiate with respect to <span class=nw>$\lambda$,</span> and set <span class=nw>$\lambda=1$:</span></p>
-<div class=eq>$$\sum_i\frac{\partial T}{\partial\dot q_i}\dot q_i=2T$$</div>
-<p>Because $U$ has no velocities, <span class=nw>$p_i=\partial T/\partial\dot q_i$.</span> Therefore</p>
-<div class=eq>$$H=\sum_ip_i\dot q_i-\mathcal L=2T-(T-U)=T+U\qquad∎$$</div>
+<p>Because $U$ has no velocities, <span class=nw>$p_i=\partial T/\partial\dot q_i$.</span> Scale all velocities by <span class=nw>$\lambda$.</span> Then <span class=nw>$T_k(\lambda\dot q)=\lambda^kT_k(\dot q)$.</span> Differentiate with respect to <span class=nw>$\lambda$,</span> and set <span class=nw>$\lambda=1$:</span></p>
+<div class=eq>$$\sum_i\frac{\partial T}{\partial\dot q_i}\dot q_i=T_1+2T_2$$</div>
+<p>Then</p>
+<div class=eq>$$\begin{aligned}H&=\sum_ip_i\dot q_i-\mathcal L\\&=(T_1+2T_2)-(T_0+T_1+T_2-U)\\&=T_2-T_0+U\end{aligned}$$</div>
+<p>So <span class=nw>$H-(T+U)=-2T_0-T_1$.</span> The two parts have different degrees in the velocities, so this is zero for all velocities if and only if <span class=nw>$T_0=T_1=0$,</span> that is, if and only if $T$ is purely quadratic. In that case $T=T_2$, and <span class=nw>$H=T_2+U=T+U$.</span> ∎</p>
 </div></details>
 <p><b>Shortcut.</b> When this holds, skip the Legendre transform. Write $T+U$ and replace velocities with momenta.</p>
-<p><b>Non-example.</b> For the bead on the turning rod, $T=\tfrac12m\dot r^2+\tfrac12m\omega^2r^2$. The second term has no velocity factor. So <span class=nw>$H\neq T+U$.</span></p>
+<p><b>Non-example.</b> For the bead on the turning rod, $T=\tfrac12m\dot r^2+\tfrac12m\omega^2r^2$. The second term has no velocity factor. So <span class=nw>$H\neq T+U$.</span> In fact <span class=nw>$T_0=\tfrac12m\omega^2r^2$,</span> so <span class=nw>$H=\tfrac12m\dot r^2-\tfrac12m\omega^2r^2$.</span></p>
 <h4 class=st>Self-test 6.3</h4><div class="q" id=ex-6-3-1><p class=ql><a class=qn href="#ex-6-3-1">Exercise 6.3.1</a> <span class="r b">■ medium</span></p><div>Fill in the table with yes or no. Is $H$ conserved? Is <span class=nw>$H=T+U$?</span> (a) A pendulum. (b) The bead on the turning rod. (c) A pendulum whose support is shaken in a prescribed way.</div><details><summary>Hint</summary><div>First look for $t$ in <span class=nw>$\mathcal L$.</span> Then check that $T$ is purely quadratic.</div></details><details class=sol><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=veil-body>(a) $\mathcal L=\tfrac12ml^2\dot\theta^2+mgl\cos\theta$ has no <span class=nw>$t$,</span> and $T$ is purely quadratic: <b>conserved, and it is $T+U$</b>. (b) $\mathcal L=\tfrac12m\dot r^2+\tfrac12m\omega^2r^2$ has no <span class=nw>$t$,</span> but $T$ has a term with no velocity: <b>conserved, but not $T+U$</b>. (c) Let the support be at <span class=nw>$x_s(t)$.</span> Then the bob's sideways velocity is $\dot x_s(t)+l\dot\theta\cos\theta$. Its square has terms with 2, 1 and 0 factors of <span class=nw>$\dot\theta$,</span> and $t$ appears: <b>neither</b>.</div><span class=veil-cue>Click to reveal</span></div></details></div>
 <p class="bridge">Now we know what H means, and 6.4 computes it for real systems.</p>
 <label class=done><input type=checkbox id="d-htu"> Worked on paper</label>
@@ -106,9 +107,11 @@
 <p><b>Charge in a field.</b> From <a class=xr href="04-lagrangian-mechanics-at-work.html#mag">4.5</a>, <span class=nw>$\vec p=m\vec v+Q\vec A$,</span> so <span class=nw>$\vec v=(\vec p-Q\vec A)/m$.</span> Then</p>
 <div class=eq>$$\begin{aligned}H&=\vec p\cdot\vec v-\tfrac12m\vec v^{\,2}+Q\phi-Q\vec v\cdot\vec A\\&=(\vec p-Q\vec A)\cdot\vec v-\tfrac12m\vec v^{\,2}+Q\phi\\&=m\vec v^{\,2}-\tfrac12m\vec v^{\,2}+Q\phi\\&=\frac{(\vec p-Q\vec A)^2}{2m}+Q\phi\end{aligned}$$</div>
 <p>Its value is <span class=nw>$\tfrac12mv^2+Q\phi$.</span> The magnetic field adds no energy, and yet $\vec A$ sits inside $H$ and steers the motion.</p>
-<p><b>The wedge, a third time.</b> Release from rest, so $p_X=0$ forever. That gives $\dot X=-\dfrac{m\cos\alpha}{M+m}\dot s$. The other momentum is</p>
+<p><b>The wedge, a third time.</b> Release from rest. The coordinate $X$ does not appear in <span class=nw>$\mathcal L$,</span> so it is cyclic: $p_X$ stays constant, and it is 0 forever. Also $H$ does not depend on <span class=nw>$X$,</span> so the equation for $s$ does not involve $X$ and we may set <span class=nw>$p_X=0$</span> in $H$ before we use it. That gives $\dot X=-\dfrac{m\cos\alpha}{M+m}\dot s$. The other momentum is</p>
 <div class=eq>$$p_s=m\dot s+m\dot X\cos\alpha=\frac{m(M+m\sin^2\alpha)}{M+m}\,\dot s$$</div>
-<p>Its equation of motion is as simple as it can be:</p>
+<p>With $p_X=0$ the Hamiltonian is <span class=nw>$H=\tfrac12p^TA^{-1}p-mgs\sin\alpha$,</span> where $A$ is the mass matrix of $(X,s)$ and $p=(p_X,p_s)$. Inverting $A$ gives</p>
+<div class=eq>$$H=\frac{(M+m)\,p_s^2}{2m\,(M+m\sin^2\alpha)}-mgs\sin\alpha$$</div>
+<p>Check: <span class=nw>$\dot s=\partial H/\partial p_s=\dfrac{(M+m)\,p_s}{m\,(M+m\sin^2\alpha)}$,</span> which agrees with $p_s$ above. Its equation of motion is as simple as it can be:</p>
 <div class=eq>$$\dot p_s=-\frac{\partial H}{\partial s}=mg\sin\alpha$$</div>
 <p>So $p_s$ grows at a constant rate, and $\ddot s=\dfrac{(M+m)g\sin\alpha}{M+m\sin^2\alpha}$, as before.</p>
 <div class="scroll"><table class=stack><thead><tr><th></th><th>Newton</th><th>Lagrange</th><th>Hamilton</th></tr></thead><tbody><tr><td><b>Start from</b></td><td>force vectors</td><td>$\mathcal L=T-U$</td><td>$H=\sum p\dot q-\mathcal L$</td></tr><tr><td><b>Variables</b></td><td>$\vec r,\vec v$</td><td>$q,\dot q$</td><td>$q,p$</td></tr><tr><td><b>Equations</b></td><td>second order, vectors</td><td><span class=nw>$n$,</span> second order</td><td><span class=nw>$2n$,</span> first order</td></tr><tr><td><b>Constraint forces</b></td><td>must be found</td><td>drop out</td><td>drop out</td></tr><tr><td><b>Best for</b></td><td>friction, contact forces</td><td>finding equations of motion</td><td>structure, geometry, quantum theory</td></tr></tbody></table></div>

@@ -211,7 +211,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 </div>
 <details><summary>Proof: Theorem B.9 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
 <p>We prove the four parts in order.</p>
-<b>Part 1.</b> Integrate by parts on \([\varepsilon,c]\), with \(u(t)=t^a\) and \(v(t)=-e^{-t}\). This gives \(\int_\varepsilon^ct^ae^{-t}dt=\varepsilon^ae^{-\varepsilon}-c^ae^{-c}+a\int_\varepsilon^ct^{a-1}e^{-t}dt\). Let \(\varepsilon\to0\) and \(c\to\infty\). Both end terms have the limit 0, because \(a\gt0\). This is part 1.
+<b>Part 1.</b> Integrate by parts on \([\varepsilon,c]\), with \(u(t)=t^a\) and \(v(t)=-e^{-t}\). This gives \(\int_\varepsilon^ct^ae^{-t}dt=\varepsilon^ae^{-\varepsilon}-c^ae^{-c}+a\int_\varepsilon^ct^{a-1}e^{-t}dt\). Let \(\varepsilon\to0\) and \(c\to\infty\). Both end terms have the limit 0, because \(a\gt0\). Both integrals converge. Near 0, \(t^{a-1}e^{-t}\le t^{a-1}\), which has a finite integral because \(a\gt0\). For large \(t\), \(t^{a-1}e^{-t/2}\) is bounded, so \(t^{a-1}e^{-t}\) is at most a constant times \(e^{-t/2}\), which has a finite integral. The same holds for \(a+1\). This is part 1.
 <b>Part 2.</b> \(\Gamma(1)=\int_0^\infty e^{-t}dt=1=0!\). Part 1 then gives \(\Gamma(n)=(n-1)\,\Gamma(n-1)=\cdots=(n-1)!\). This is part 2.
 <b>Part 3.</b> Substitute \(t=x^2/2\), so \(dt=x\,dx\) and \(t^{-1/2}=\sqrt2/x\). Then \(\Gamma(\tfrac12)=\sqrt2\int_0^\infty e^{-x^2/2}dx\). By symmetry and Theorem <a class="xr" href="#L40-7">B.7</a>, the integral is \(\sqrt{2\pi}/2\). So \(\Gamma(\tfrac12)=\sqrt\pi\). This is part 3.
 <b>Part 4.</b> All functions below are nonnegative, so the order of integration does not matter (Tonelli's theorem).
@@ -302,7 +302,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <b>Part 1.</b> Let \(v\in\mathbb R^n\), and let \(q(t)=f(x^*+tv)\) for small \(|t|\). By the hypothesis, \(q\) has a local maximum at 0. So \(0=q'(0)=\nabla f(x^*)^{\mathsf T}v\) and \(0\ge q''(0)=v^{\mathsf T}H(x^*)v\), by calculus in one variable. The vector \(v\) was arbitrary. For \(v=\nabla f(x^*)\), the first equation gives \(\|\nabla f(x^*)\|^2=0\). This proves part 1.
 <b>Part 2.</b> The matrix \(-H(x^*)\) is symmetric, and all its eigenvalues are positive. Let \(\lambda\gt0\) be the smallest one. By the spectral theorem of <a class="xr" href="00-linalg.html#s0-6">A.6</a>, \(h^{\mathsf T}H(x^*)h\le-\lambda\|h\|^2\) for all \(h\in\mathbb R^n\).
 <p>The entries of \(H\) are continuous. So there exists an \(\varepsilon\gt0\) with \(|h^{\mathsf T}(H(x)-H(x^*))h|\le\frac\lambda2\|h\|^2\) for all \(h\) and all \(x\) with \(\|x-x^*\|\lt\varepsilon\). For these \(x\), \(h^{\mathsf T}H(x)h\le-\frac\lambda2\|h\|^2\).</p>
-<p>Let \(0\lt\|h\|\lt\varepsilon\). By Lemma <a class="xr" href="#L40-14">B.14</a> and \(\nabla f(x^*)=0\), there is an \(s\in(0,1)\) with \(f(x^*+h)-f(x^*)=\frac12h^{\mathsf T}H(x^*+sh)h\le-\frac\lambda4\|h\|^2\lt0\). This proves part 2.</p>
+<p>Take \(\varepsilon\) so small that the ball of radius \(\varepsilon\) around \(x^*\) lies in \(U\) (\(U\) is open). A ball contains the whole segment between its center and any of its points. Let \(0\lt\|h\|\lt\varepsilon\). By Lemma <a class="xr" href="#L40-14">B.14</a> and \(\nabla f(x^*)=0\), there is an \(s\in(0,1)\) with \(f(x^*+h)-f(x^*)=\frac12h^{\mathsf T}H(x^*+sh)h\le-\frac\lambda4\|h\|^2\lt0\). This proves part 2.</p>
 <b>Part 3.</b> Let \(x\in U\) and \(h=x-x^*\). By the hypothesis on \(U\), Lemma <a class="xr" href="#L40-14">B.14</a> applies. So \(f(x)-f(x^*)=\frac12h^{\mathsf T}H(x^*+sh)h\le0\) for some \(s\in(0,1)\). This proves part 3. ∎
 </details>
 <b>Example.</b> Let \(f(b)=b_1^2+2b_2^2+b_1b_2-3b_1\). We want its minimum, so all signs change. The gradient is \((2b_1+b_2-3,\ 4b_2+b_1)\), and the Hessian is \(\begin{pmatrix}2&1\\1&4\end{pmatrix}\) everywhere. Its eigenvalues are positive, so the one point with gradient 0 is the global minimum. It is \((12/7,-3/7)\).
@@ -339,7 +339,7 @@ minimum [ 1.71428571 -0.42857143]  eigenvalues of H [1.586 4.414]</pre></details
 <p class="src">(Source: Nguyen, <a href="https://bookdown.org/mike/data_analysis/">A Guide on Data Analysis</a>, Prerequisites, "Common Matrix Derivatives".)</p>
 </div>
 <details><summary>Proof: Lemma B.16 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
-<p>We prove the three parts in order. Each part expands the function at \(b+h\) for a vector \(h\in\mathbb R^n\). The gradient is the vector \(g\) for which the linear part in \(h\) is \(g^{\mathsf T}h\).</p>
+<p>We prove the three parts in order. Each part expands the function at \(b+h\) for a vector \(h\in\mathbb R^n\). The gradient is the vector \(g\) for which the linear part in \(h\) is \(g^{\mathsf T}h\). For a function with continuous partial derivatives, the entries of \(g\) are the partial derivatives, by the total differential.</p>
 <b>Part 1.</b> \(a^{\mathsf T}(b+h)=a^{\mathsf T}b+a^{\mathsf T}h\). The linear part is \(a^{\mathsf T}h\). This is part 1.
 <b>Part 2.</b> \((b+h)^{\mathsf T}A(b+h)=b^{\mathsf T}Ab+h^{\mathsf T}Ab+b^{\mathsf T}Ah+h^{\mathsf T}Ah\). The two middle terms are \(\big((A+A^{\mathsf T})b\big)^{\mathsf T}h\), because \(h^{\mathsf T}Ab=(Ab)^{\mathsf T}h\). The last term is quadratic. This is part 2.
 <b>Part 3.</b> \(\|y-Xb\|^2=y^{\mathsf T}y-2(X^{\mathsf T}y)^{\mathsf T}b+b^{\mathsf T}X^{\mathsf T}Xb\). Parts 1 and 2 give the gradient \(-2X^{\mathsf T}y+2X^{\mathsf T}Xb=-2X^{\mathsf T}(y-Xb)\). Row \(i\) of \(2X^{\mathsf T}Xb\) is linear in \(b\), with the coefficients of row \(i\) of \(2X^{\mathsf T}X\). So the Hessian is \(2X^{\mathsf T}X\). This is part 3. ∎
@@ -407,19 +407,20 @@ minimum [ 1.71428571 -0.42857143]  eigenvalues of H [1.586 4.414]</pre></details
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(\phi_X(t)\) is a complex number. The mean of a complex variable is the mean of its real part plus \(i\) times the mean of its imaginary part.</li><li>An engineer writes \(e^{-i\omega x}\) instead of \(e^{itx}\). So \(\phi_X(t)\) is the Fourier transform of \(f\) at \(\omega=-t\).</li></ul>
-<div class="key"><p><span class="lab" id="L40-21">Theorem B.21</span> (three properties of characteristic functions). Let \(X\) and \(Y\) be random variables with densities.</p>
-<ol><li>For all real \(t\), \(\phi_X(t)\) exists, \(|\phi_X(t)|\le1\), and \(\phi_X(0)=1\).</li><li>If \(X\) and \(Y\) are independent, then \(\phi_{X+Y}(t)=\phi_X(t)\,\phi_Y(t)\) for all real \(t\).</li><li>If \(X\sim N(0,1)\), then \(\phi_X(t)=e^{-t^2/2}\) for all real \(t\).</li></ol>
+<div class="key"><p><span class="lab" id="L40-21">Theorem B.21</span> (four properties of characteristic functions). Let \(X\) and \(Y\) be random variables with densities.</p>
+<ol><li>For all real \(t\), \(\phi_X(t)\) exists, \(|\phi_X(t)|\le1\), and \(\phi_X(0)=1\).</li><li>If \(X\) and \(Y\) are independent, then \(\phi_{X+Y}(t)=\phi_X(t)\,\phi_Y(t)\) for all real \(t\).</li><li>If \(X\sim N(0,1)\), then \(\phi_X(t)=e^{-t^2/2}\) for all real \(t\).</li><li>For real \(a\) and \(b\), \(\phi_{aX+b}(t)=e^{itb}\,\phi_X(at)\). So if \(X\sim N(0,1)\), then \(\sigma X\sim N(0,\sigma^2)\) has \(\phi(t)=e^{-\sigma^2t^2/2}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <details><summary>Proof: Theorem B.21 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
-<p>We prove the three parts in order. Let \(f\) be the density of \(X\), and let \(t\) be real.</p>
+<p>We prove the four parts in order. Let \(f\) be the density of \(X\), and let \(t\) be real.</p>
 <b>Part 1.</b> \(|f(x)e^{itx}|=f(x)\), and \(f\) has the integral 1. So the integral exists, and its size is at most 1. For \(t=0\), the integral is \(\int f\,dx=1\). This is part 1.
-<b>Part 2.</b> \(e^{it(X+Y)}=e^{itX}e^{itY}\). The two factors are functions of independent variables, so the mean of the product is the product of the means. This is part 2.
+<b>Part 2.</b> \(e^{it(X+Y)}=e^{itX}e^{itY}\). The two factors are functions of independent variables, so the mean of the product is the product of the means: \[ E\big[e^{itX}e^{itY}\big]=\iint e^{itx}e^{ity}f_X(x)f_Y(y)\,dx\,dy=\int e^{itx}f_X(x)\,dx\cdot\int e^{ity}f_Y(y)\,dy=\phi_X(t)\,\phi_Y(t) \] This is part 2.
 <b>Part 3.</b> Now \(f=\varphi\), the normal density, with \(\varphi'(x)=-x\varphi(x)\). The function \(|x|\varphi(x)\) has a finite integral, so the derivative can move into the integral:
 \[ \begin{aligned} \phi_X'(t)&=\int_{-\infty}^\infty ix\,\varphi(x)\,e^{itx}\,dx=-i\int_{-\infty}^\infty\varphi'(x)\,e^{itx}\,dx\\ &=i\int_{-\infty}^\infty\varphi(x)\,it\,e^{itx}\,dx &&\text{by parts, and the end terms are 0}\\ &=-t\,\phi_X(t) \end{aligned} \]
-<p>So the derivative of \(\phi_X(t)\,e^{t^2/2}\) is \((-t+t)\,\phi_X(t)\,e^{t^2/2}=0\). This product is constant, and its value at \(t=0\) is 1. So \(\phi_X(t)=e^{-t^2/2}\). This is part 3. ∎</p>
+<p>So the derivative of \(\phi_X(t)\,e^{t^2/2}\) is \((-t+t)\,\phi_X(t)\,e^{t^2/2}=0\). This product is constant, and its value at \(t=0\) is 1. So \(\phi_X(t)=e^{-t^2/2}\). This is part 3.</p>
+<b>Part 4.</b> \(\phi_{aX+b}(t)=E[e^{it(aX+b)}]=e^{itb}E[e^{i(at)X}]=e^{itb}\phi_X(at)\). With \(a=\sigma\) and \(b=0\), part 3 gives \(\phi_{\sigma X}(t)=e^{-\sigma^2t^2/2}\). This is part 4. ∎
 </details>
-<b>Example.</b> Let \(X\) and \(Y\) be independent \(N(0,1)\). Then \(\phi_{X+Y}(t)=e^{-t^2}\), which is the characteristic function of \(N(0,2)\). A density is fixed by its characteristic function (a quoted fact, the inversion formula). So \(X+Y\sim N(0,2)\).
+<b>Example.</b> Let \(X\) and \(Y\) be independent \(N(0,1)\). Then \(\phi_{X+Y}(t)=e^{-t^2}\), which is the characteristic function of \(N(0,2)\) by part 4 with \(\sigma^2=2\). A density is fixed by its characteristic function (a quoted fact, the inversion formula). So \(X+Y\sim N(0,2)\).
 <b>Connection.</b> The density of \(X+Y\) is the convolution of the two densities. So part 2 is the convolution theorem of signals: a convolution in \(x\) is a product in \(t\). The moment generating function \(E[e^{sX}]\) of <a class="xr" href="01-prob.html#s1-11">1.11</a> is the Laplace version, with \(s=it\).
 <b>Non-example.</b> The Cauchy distribution has the characteristic function \(e^{-|t|}\) (quoted). The moment generating function does not exist for it at any \(s\ne0\), but this function always exists. Its corner at \(t=0\) shows that the mean does not exist.
 <p class="tie">All results so far are exact. Section <a class="xr" href="#s40-9">B.9</a> asks what remains of them on a computer with 16 digits.</p>

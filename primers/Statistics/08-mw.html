@@ -86,11 +86,15 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 \[ U=\sum_{i=1}^{n_A}\sum_{j=1}^{n_B}\mathbf 1\{a_i\gt b_j\} \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<p>In the sorted 9 values, A has the ranks 4, 6, 8, and 9. So \(W=27\) and \(U=27-4\cdot5/2=17\).</p>
-<details><summary>Why \(U=W-n_A(n_A+1)/2\) <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
-<p>The rank of \(a_i\) is 1 plus the number of values below it. Those are the B values below it (the wins of \(a_i\)) and the A values below it. Add over \(i\). The wins add to \(U\). The counts of A values below each \(a_i\) add to \(0+1+\dots+(n_A-1)\). The smallest A value has no A value below it, the next one has one, and so on:</p>
+<div class="key"><p><span class="lab" id="L8-1a">Lemma 8.1a</span> (Mann–Whitney statistic and rank sum). Let \(U\) be as in Definition <a class="xr" href="#L8-1">8.1</a>. Rank all \(N\) values together from 1 (smallest) to \(N\), and let \(W\) be the sum of the ranks of group A. Then \(U=W-n_A(n_A+1)/2\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 8.1a <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must show that the rank sum counts the wins of A plus a constant. The rank of \(a_i\) is 1 plus the number of values below it. Those are the B values below it (the wins of \(a_i\)) and the A values below it. Add over \(i\). The wins add to \(U\). The counts of A values below each \(a_i\) add to \(0+1+\dots+(n_A-1)\). The smallest A value has no A value below it, the next one has one, and so on:</p>
 \[ \begin{aligned} W &= \sum_{i\in A}\big(1+\#\{j\in B:b_j&lt;a_i\}+\#\{l\in A:a_l&lt;a_i\}\big) \\ &= n_A+U+\big(0+1+\dots+(n_A-1)\big) \\ &= n_A+U+\frac{n_A(n_A-1)}2 \\ &= U+\frac{n_A\big(2+(n_A-1)\big)}2 \\ &= U+\frac{n_A(n_A+1)}2 \end{aligned} \]
+<p>This proves Lemma 8.1a. ∎</p>
 </details>
+<p>In the sorted 9 values, A has the ranks 4, 6, 8, and 9. So \(W=27\) and \(U=27-4\cdot5/2=17\), by Lemma <a class="xr" href="#L8-1a">8.1a</a>.</p>
 
 <details class="steps" id="m-mw"><summary>Steps: the Mann–Whitney test</summary>
 <p><b>Use it when</b> you have two independent groups, and the values are ordinal, strongly skewed, or have outliers that you may not remove.</p>
@@ -138,6 +142,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 \[ \begin{aligned} \operatorname{Var}(W) &= \sum_{i\in A}\operatorname{Var}(R_i)+\sum_{i\ne j\in A}\operatorname{Cov}(R_i,R_j) \\ &= n_A\frac{N^2-1}{12}-n_A(n_A-1)\frac{N+1}{12} \\ &= \frac{n_A(N+1)}{12}\big[(N-1)-(n_A-1)\big] \\ &= \frac{n_A(N+1)}{12}\,(N-n_A) \\ &= \frac{n_An_B(N+1)}{12} \end{aligned} \]
 
 <p>This proves part 2. ∎</p>
+</details>
+<details><summary>Second proof: Theorem 8.1b by sampling without replacement <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find the mean and the variance of \(W\) from the law of the set of ranks of A. Every one of the \(\binom{N}{n_A}\) rank sets of A has the same probability. So the \(n_A\) ranks of A are a simple random sample, drawn without replacement, from the population \(\{1,\dots,N\}\). This population has the mean \(\mu=(N+1)/2\) and the variance \(\sigma^2=(N^2-1)/12\), by the sums in the first proof.</p>
+<p>The sample sum has the mean \(n_A\mu\). For a sample of size \(n_A\) without replacement from a population of size \(N\), the variance of the sample sum is \(n_A\sigma^2(N-n_A)/(N-1)\). The factor \((N-n_A)/(N-1)\) is the finite population correction. It comes from the covariance \(-\sigma^2/(N-1)\) of two sampled values, which is \(-(N+1)/12\) here, as in the first proof: \(n_A\sigma^2\big(1-\frac{n_A-1}{N-1}\big)=n_A\sigma^2\frac{N-n_A}{N-1}\). So:</p>
+\[ \begin{aligned} E[U]&=E[W]-\frac{n_A(n_A+1)}2 \\ &=\frac{n_A(N+1)}2-\frac{n_A(n_A+1)}2 \\ &=\frac{n_A(N-n_A)}2=\frac{n_An_B}2 \\ \operatorname{Var}(U)&=\operatorname{Var}(W) \\ &=n_A\,\frac{N^2-1}{12}\,\frac{N-n_A}{N-1} \\ &=\frac{n_An_B(N+1)}{12} \end{aligned} \]
+<p>This agrees with Theorem 8.1b. ∎</p>
 </details>
 
 <p>Then \(z=(U-E[U])/\sqrt{\operatorname{Var}(U)}\) is approximately \(N(0,1)\). The example has \(n_A=4\), \(n_B=5\), and \(N=9\):</p>
@@ -206,7 +216,8 @@ ranksum p = 0.063492, enumeration p = 0.063492</code></pre>
 <aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://hbiostat.org/bbr/nonpar">Harrell, Biostatistics for Biomedical Research, chapter 7</a>: what the rank tests estimate.</li><li><a href="https://doi.org/10.1214/aoms/1177730491">Mann and Whitney, 1947</a>: which alternatives the test can detect. ◆&nbsp;hard</li></ul></aside>
 <p class="tie">Section <a class="xr" href="#s8-2">8.2</a> gave a p-value. This subsection asks which hypothesis it judges.</p>
 <p>Which difference does the test detect? Each pair is a win with the probability \(P(A&gt;B)\) that a random value of A beats a random value of B. So \(E[U]=n_An_B\,P(A&gt;B)\), and \(U/(n_An_B)\) estimates \(P(A&gt;B)\), here \(17/20=0.85\).</p>
-<p>Under \(H_0\), \(P(A&gt;B)=1/2\), so the test detects \(P(A&gt;B)\ne1/2\). It is not a test of equal medians in general. Two groups with the same median but different shapes can give \(P(A&gt;B)\ne1/2\). Two groups that differ only in spread, such as \(N(0,1)\) and \(N(0,9)\), give \(P(A&gt;B)=1/2\), and the test hardly detects them.</p>
+<p>The null hypothesis of the test is \(H_0\): both groups have the same continuous distribution. The exact p-value and the variance of 8.2 hold under this \(H_0\) only. Under \(H_0\), \(P(A&gt;B)=1/2\), and the test detects \(P(A&gt;B)\ne1/2\). It is not a test of equal medians in general. Two groups with the same median but different shapes can give \(P(A&gt;B)\ne1/2\). Two groups that differ only in spread, such as \(N(0,1)\) and \(N(0,9)\), give \(P(A&gt;B)=1/2\), and the test does not detect that they differ.</p>
+<p>These two groups are not a case of \(H_0\), because their distributions differ. For the weaker hypothesis \(P(A&gt;B)=1/2\) with different shapes, the plain test can have the wrong level when the group sizes differ. A simulation of \(N(0,1)\) against \(N(0,9)\) at the level 0.05 rejects in 0.1% of the repeats for \(n_A=5\), \(n_B=45\), and in 17% of the repeats for \(n_A=45\), \(n_B=5\). To test \(P(A&gt;B)=1/2\) with different shapes, use the Fligner–Policello or the Brunner–Munzel test (Source: <a href="https://en.wikipedia.org/wiki/Mann%E2%80%93Whitney_U_test">Wikipedia</a>).</p>
 <p>The test compares medians only if one distribution is a shifted copy of the other. Then \(P(A&gt;B)=1/2\) holds exactly when the shift is zero. Section <a class="xr" href="#s8-5">8.5</a> gives a test that also detects a change of spread.</p>
 <details><summary>MATLAB: Count U and run ranksum</summary>
 <pre>A = [12 15 18 20]; B = [9 10 11 14 16];
@@ -223,25 +234,16 @@ W = 27, U = W - 10 = 17, one-sided p = 0.0556, two-sided p = 0.1111</pre>
 <div class="selftest"><h4>Self-test 8.3</h4>
 <div class="quiz" id="ex-8-3-1"><p><a class="qn" href="#ex-8-3-1">Exercise 8.3.1</a> <span class="r k">◆ hard</span> <p>Let \(E_1\) and \(E_2\) be independent exponential values with \(P(E\gt t)=e^{-t}\). Set \(A=E_1-\ln2\) and \(B=\ln2-E_2\). Both medians are 0. Compute \(P(A\gt B)\). Is this an example of the misconception in <a class="xr" href="#s8-3">8.3</a>?</p></p>
 <details class="hint"><summary>Hint</summary><div><p>\(A\gt B\) means \(E_1+E_2\gt2\ln2\). For a sum of two such exponentials, \(P(E_1+E_2\gt c)=(1+c)e^{-c}\).</p></div></details>
-<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The median of \(E\) is \(\ln2\), because \(e^{-\ln2}=1/2\). So both \(A\) and \(B\) have the median 0.</p><p>Add \(E_2+\ln2\) to both sides of the event \(A\gt B\):</p>\[ \begin{aligned} A\gt B &\iff E_1-\ln2\gt\ln2-E_2 \\ &\iff E_1+E_2\gt2\ln2 \end{aligned} \]<p>Set \(c=2\ln2=1.386\).</p><p>Condition on \(E_1=s\). For \(s\lt c\), the event needs \(E_2\gt c-s\), with the probability \(e^{-(c-s)}\). For \(s\ge c\), the event is certain:</p>\[ \begin{aligned} P(E_1+E_2\gt c) &= \int_0^c e^{-s}\,e^{-(c-s)}\,ds+\int_c^\infty e^{-s}\,ds \\ &= \int_0^c e^{-c}\,ds+e^{-c} \\ &= c\,e^{-c}+e^{-c} \\ &= (1+c)\,e^{-c} \end{aligned} \]<p>With \(e^{-c}=e^{-2\ln2}=1/4\):</p>\[ \begin{aligned} (1+c)\,e^{-c} &= 2.386\cdot0.25 \\ &= 0.597 \end{aligned} \]<p>A simulation with \(10^6\) draws gives 0.596.</p><p>So \(P(A\gt B)\ne1/2\), although the medians are equal. A is skewed to the right and B to the left.</p><p>Answer: \(P(A\gt B)=0.597\). Yes, this is an example of the misconception. Mann–Whitney tests \(P(A\gt B)=1/2\), not equal medians, and it has power to reject here (<a class="xr" href="#s8-3">8.3</a>).</p><p class="src">(Source: Mann and Whitney (1947), <a href="https://doi.org/10.1214/aoms/1177730491">On a test of whether one of two random variables is stochastically larger than the other</a>, Annals of Mathematical Statistics 18(1))</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The median of \(E\) is \(\ln2\), because \(e^{-\ln2}=1/2\). So both \(A\) and \(B\) have the median 0.</p><p>Add \(E_2+\ln2\) to both sides of the event \(A\gt B\):</p>\[ \begin{aligned} A\gt B &\iff E_1-\ln2\gt\ln2-E_2 \\ &\iff E_1+E_2\gt2\ln2 \end{aligned} \]<p>Set \(c=2\ln2=1.386\).</p><p>Condition on \(E_1=s\). For \(s\lt c\), the event needs \(E_2\gt c-s\), with the probability \(e^{-(c-s)}\). For \(s\ge c\), the event is certain:</p>\[ \begin{aligned} P(E_1+E_2\gt c) &= \int_0^c e^{-s}\,e^{-(c-s)}\,ds+\int_c^\infty e^{-s}\,ds \\ &= \int_0^c e^{-c}\,ds+e^{-c} \\ &= c\,e^{-c}+e^{-c} \\ &= (1+c)\,e^{-c} \end{aligned} \]<p>With \(e^{-c}=e^{-2\ln2}=1/4\):</p>\[ \begin{aligned} (1+c)\,e^{-c} &= 2.386\cdot0.25 \\ &= 0.597 \end{aligned} \]<p>A simulation with \(10^6\) draws gives 0.596.</p><p>So \(P(A\gt B)\ne1/2\), although the medians are equal. A is skewed to the right and B to the left.</p><p>Answer: \(P(A\gt B)=0.597\). Yes, this is an example of the misconception. Mann–Whitney detects \(P(A\gt B)\ne1/2\), not a difference of medians, and it has power to reject here (<a class="xr" href="#s8-3">8.3</a>).</p><p class="src">(Source: Mann and Whitney (1947), <a href="https://doi.org/10.1214/aoms/1177730491">On a test of whether one of two random variables is stochastically larger than the other</a>, Annals of Mathematical Statistics 18(1))</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
 <div class="quiz" id="ex-8-3-2"><p><a class="qn" href="#ex-8-3-2">Exercise 8.3.2</a> <span class="r g">● easy</span> <span class="tag">Multiple choice</span> <p>Two groups have the same median but different shapes. A Mann–Whitney test rejects \(H_0\) at the 5% level. Which reading is correct?</p><ol type="A"><li>The test made an error, because equal medians imply that the groups do not differ.</li><li>The data give evidence that \(P(A\gt B)\) differs from \(1/2\).</li><li>The data give evidence that the two means differ.</li><li>The data give evidence that the two medians differ.</li></ol></p>
 <details class="hint"><summary>Hint</summary><div><p>Ask which quantity \(U/(n_An_B)\) estimates.</p></div></details>
-<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Answer: B.</p><p>Mann–Whitney is a test of \(P(A\gt B)=1/2\), and \(U/(n_An_B)\) estimates \(P(A\gt B)\) (by <a class="xr" href="#s8-3">8.3</a>).</p><p>A fails, because two groups with equal medians and different shapes can have \(P(A\gt B)\ne1/2\). C fails, because \(U\) uses only the order of the values, not their size (by <a class="xr" href="#s8-1">8.1</a>).</p><p>D fails, because the test is a test of medians only when one distribution is a shifted copy of the other (by <a class="xr" href="#s8-3">8.3</a>).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Answer: B.</p><p>Under \(H_0\) of identical distributions, Mann–Whitney detects \(P(A\gt B)\ne1/2\), and \(U/(n_An_B)\) estimates \(P(A\gt B)\) (by <a class="xr" href="#s8-3">8.3</a>).</p><p>A fails, because two groups with equal medians and different shapes can have \(P(A\gt B)\ne1/2\). C fails, because \(U\) uses only the order of the values, not their size (by <a class="xr" href="#s8-1">8.1</a>).</p><p>D fails, because the test is a test of medians only when one distribution is a shifted copy of the other (by <a class="xr" href="#s8-3">8.3</a>).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
 </div>
 <h3 id="s8-4">8.4 Methods without a distribution model <a class="hl" href="#s8-4" aria-label="Link to this section">#</a></h3>
 <p class="meta"><span class="r b">■ medium</span><span>15–20 min</span></p>
 <p class="secq">What can be done without assuming a distribution?</p>
 <aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://web.stanford.edu/~hastie/CASI_files/PDF/casi_corrected_11102017.pdf">Efron and Hastie, Computer Age Statistical Inference</a>, section 4.4: permutation and randomization tests.</li></ul></aside>
 <p>The exact p-value of <a class="xr" href="#s8-2">8.2</a> never used the distribution of the data. Which property gives this, and which other methods share it?</p>
-<div class="key"><p><span class="lab" id="L8-1a">Lemma 8.1a</span> (Mann–Whitney statistic and rank sum). Let \(U\) be as in Definition <a class="xr" href="#L8-1">8.1</a>. Rank all \(N\) values together from 1 (smallest) to \(N\), and let \(W\) be the sum of the ranks of group A. Then \(U=W-n_A(n_A+1)/2\).</p>
-<p class="src">(No source found in the opened textbooks.)</p>
-</div>
-<details><summary>Proof: Lemma 8.1a <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
-<p>We must show that the rank sum counts the wins of A plus a constant. The rank of \(a_i\) is the number of values at or below \(a_i\) in both groups. Add over \(i\):</p>
-\[ W=\sum_i\#\{l:a_l\le a_i\}+\sum_i\#\{j:b_j\lt a_i\} \]
-<p>In the first sum, the smallest A value counts 1, the next one 2, and so on up to \(n_A\). So the first sum is \(1+2+\dots+n_A=n_A(n_A+1)/2\). The second sum is \(U\). So \(W=n_A(n_A+1)/2+U\). ∎</p>
-</details>
-
 <div class="key"><p><span class="lab" id="L8-2">Definition 8.2</span> (parametric model and nonparametric method).</p>
 <ol><li>A <b>parametric model</b> is a family of distributions in which a list of finitely many numbers, of a fixed length, selects each distribution.</li><li>A <b>nonparametric</b> (distribution-free) method makes no assumption of such a family. Its error rate holds for a much larger class, for example for every continuous distribution.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
@@ -302,7 +304,7 @@ u = sort(rand(R, n), 2);                    % uniform data, true median 0.5
 <tr><td>nonparametric against assumption-free</td><td>nonparametric methods still assume independent units</td><td>a Mann–Whitney test on the 60 against 60 neurons of section 7 is pseudoreplicated too. Its exact null distribution assumes that the 120 ranks are exchangeable (every order of them is equally likely), and the mice make them dependent.</td></tr>
 <tr><td>nonparametric against exact</td><td>exact is about the error rate at a finite \(n\). Nonparametric is about the model.</td><td>Student's test is exact but parametric. Mann–Whitney with the z approximation is nonparametric but approximate. Its exact version is both.</td></tr>
 </table>
-<p>The CLT (<a class="xr" href="02-est.html#s2-5">2.5</a>) is the other way to avoid a normal model. Welch's test is valid for large \(n\) without normal data (<a class="xr" href="05-ttests.html#s5-5">5.5</a>). A rank test is valid at every \(n\), but it answers another question: \(P(A&gt;B)=\frac12\), not \(\mu_A=\mu_B\), by <a class="xr" href="#s8-3">8.3</a>. BH of section 9 is model-free too, because it needs only uniform null p-values (<a class="xr" href="04-tests.html#s4-2">4.2</a>) and independence.</p>
+<p>The CLT (<a class="xr" href="02-est.html#s2-5">2.5</a>) is the other way to avoid a normal model. Welch's test is valid for large \(n\) without normal data (<a class="xr" href="05-ttests.html#s5-5">5.5</a>). A rank test is valid at every \(n\) for the null of identical distributions. It then detects \(P(A&gt;B)\ne\frac12\), not \(\mu_A\ne\mu_B\), by <a class="xr" href="#s8-3">8.3</a>. BH of section 9 is model-free too, because it needs only uniform null p-values (<a class="xr" href="04-tests.html#s4-2">4.2</a>) and independence.</p>
 
 <h4>The cost of ranks <span class="r g">● easy</span></h4>
 <p>A rank test discards the sizes of the values. How much power does it lose?</p>
@@ -400,14 +402,14 @@ u = sort(rand(R, n), 2);                    % uniform data, true median 0.5
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>Read \(\sup_x\) as "the largest value over all \(x\)", or the least upper bound if no largest value exists.</li></ul>
-<p><b>Remark.</b> With the sorted data, \(D_n=\max_{1\le i\le n}\max\Big(\dfrac in-F(X_{(i)}),\ F(X_{(i)})-\dfrac{i-1}n\Big)\). The reason is that \(F_n\) is constant between two neighboring values, and \(F\) does not decrease there. So the largest gap occurs at a value or just before it.</p>
+<p><b>Remark.</b> With the sorted data, \(D_n=\max_{1\le i\le n}\max\Big(\dfrac in-F(X_{(i)}),\ F(X_{(i)})-\dfrac{i-1}n\Big)\). The reason is that \(F_n\) is constant between two neighboring values, and \(F\) does not decrease there. So the largest gap occurs at a value or just before it. Just before \(X_{(i)}\), \(F_n\) equals \((i-1)/n\), and \(F\) is continuous, so the gap there tends to \(F(X_{(i)})-(i-1)/n\) from below. The supremum reaches this limit, which is why the second term uses \(i-1\).</p>
 <p>For the four measurements against Uniform(0,1), \(F(x)=x\). The gaps above the model are \(0.25-0.2\), \(0.5-0.5\), \(0.75-0.6\), and \(1-0.9\), with the maximum 0.15. The gaps below are \(0.2-0\), \(0.5-0.25\), \(0.6-0.5\), and \(0.9-0.75\), with the maximum 0.25. So \(D_4=0.25\). MATLAB <code>kstest</code> gives the same value below.</p>
 <div class="key"><p><span class="lab" id="L8-9">Theorem 8.9</span> (the KS statistic is distribution-free). Let \(X_1,\dots,X_n\) be iid with a continuous CDF \(F\), and let \(D_n\) be the KS statistic against this \(F\). Then the distribution of \(D_n\) is the same for every continuous \(F\). It is the distribution of \(D_n\) for data that are uniform on \([0,1]\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <details><summary>Proof: Theorem 8.9 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
 <p>We must show that \(D_n\) is a function of uniform variables that does not contain \(F\).</p>
-<p>Let \(U_i=F(X_i)\). The \(U_i\) are independent. By part 2 of Theorem <a class="xr" href="04-tests.html#L4-5">4.5</a>, applied to the statistic \(-X_i\), each \(U_i\) is uniform on \([0,1]\). \(F\) does not decrease, so \(X_i\le x\) implies \(U_i\le F(x)\). The reverse also holds with probability 1.</p>
+<p>Let \(U_i=F(X_i)\). The \(U_i\) are independent. Each \(U_i\) is uniform on \([0,1]\), by the probability integral transform. Here is the direct argument. Fix \(u\in(0,1)\). The CDF \(F\) is continuous and goes from 0 to 1, so \(\{x:F(x)\le u\}\) is a closed half-line \((-\infty,x_u]\) with \(F(x_u)=u\). Then \(P(U_i\le u)=P(X_i\le x_u)=F(x_u)=u\) (Source: Casella and Berger, Statistical Inference, Theorem 2.1.10). \(F\) does not decrease, so \(X_i\le x\) implies \(U_i\le F(x)\). The reverse also holds with probability 1.</p>
 <p>If \(U_i\le F(x)\) but \(X_i\gt x\), then \(F\) is flat on \([x,X_i]\), and a flat part of \(F\) holds no probability. The flat parts are countable, because each one contains a different rational number. So with probability 1, no \(X_i\) falls in any flat part. Then the two indicators agree for all \(x\) at once, and so do the two counts:</p>
 \[ \begin{aligned} F_n(x)&=\frac1n\#\{i:X_i\le x\}\\ &=\frac1n\#\{i:U_i\le F(x)\}\\ &=G_n\big(F(x)\big) \end{aligned} \]
 <p>Here \(G_n\) is the EDF of the uniforms. A continuous CDF takes every value \(u\) in \((0,1)\), by the intermediate value theorem. So the substitution \(u=F(x)\) runs over all of \((0,1)\):</p>
@@ -417,10 +419,10 @@ u = sort(rand(R, n), 2);                    % uniform data, true median 0.5
 </details>
 
 <p>The ranks in <a class="xr" href="#s8-4">8.4</a> use the same argument.</p>
-<div class="key"><p><span class="lab" id="L8-10">Theorem 8.10</span> (kolmogorov limit). Let \(X_1,X_2,\dots\) be iid with a continuous CDF \(F\), and let \(D_n\) be the KS statistic of the first \(n\) values against \(F\). Then for every \(t\gt0\),</p>
+<div class="key"><p><span class="lab" id="L8-10">Theorem 8.10</span> (Kolmogorov limit). Let \(X_1,X_2,\dots\) be iid with a continuous CDF \(F\), and let \(D_n\) be the KS statistic of the first \(n\) values against \(F\). Then for every \(t\gt0\),</p>
 \[ P\big(\sqrt n\,D_n\le t\big)\to K(t)=1-2\sum_{k=1}^{\infty}(-1)^{k-1}e^{-2k^2t^2}\quad\text{as }n\to\infty \]
 <p>This theorem is stated, not proved here.</p>
-<p class="src">(No source found in the opened textbooks.)</p>
+<p class="src">(Sources: Kolmogorov (1933), Sulla determinazione empirica di una legge di distribuzione, Giornale dell'Istituto Italiano degli Attuari 4, 83–91, <a href="https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Smirnov_test">Wikipedia</a>)</p>
 </div>
 <ul class="vars"><li>\(K\) is the CDF of the Kolmogorov distribution.</li></ul>
 <p>The 95% point of \(K\) is 1.3581. So the test rejects at the level 0.05 when \(D_n\gt1.3581/\sqrt n\). For \(n=20\), this limit gives 0.3037, and the exact value is 0.2941 (python3 <code>scipy.stats.kstwo</code>). The simulation below gives the 95% points 0.2935 for normal data and 0.2959 for exponential data. They agree, because \(D_n\) is distribution-free.</p>
@@ -487,7 +489,7 @@ powerShift =
 \[ W=\frac{\Big(\sum_{i=1}^na_iX_{(i)}\Big)^2}{\sum_{i=1}^n(X_i-\bar X)^2},\qquad a^{\mathsf T}=\frac{m^{\mathsf T}V^{-1}}{\big(m^{\mathsf T}V^{-1}V^{-1}m\big)^{1/2}} \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<ul class="vars"><li>\(m=(m_1,\dots,m_n)^\top\): the expected normal order statistics, with no unit. \(V\): their \(n\times n\) covariance matrix. \(a\): the weights, a unit vector. The sorted data follow \(X_{(i)}=\mu+\sigma m_i+\text{error}\), with error covariance \(\sigma^2V\). Generalized least squares gives \(\hat\sigma=m^\top V^{-1}X_{()}/(m^\top V^{-1}m)\), because \(m^\top V^{-1}\mathbf 1=0\) by symmetry. So the sum \(\sum a_iX_{(i)}\) is a constant times this best linear unbiased estimate of \(\sigma\). \(W\): a number between 0 and 1. The test rejects for small \(W\).</li></ul>
+<ul class="vars"><li>\(m=(m_1,\dots,m_n)^\top\): the expected normal order statistics, with no unit. \(V\): their \(n\times n\) covariance matrix. \(a\): the weights, a unit vector. The sorted data follow \(X_{(i)}=\mu+\sigma m_i+\text{error}\), with error covariance \(\sigma^2V\). Let \(X_{(\cdot)}=(X_{(1)},\dots,X_{(n)})^\top\) be the vector of the sorted data. Generalized least squares of \(X_{(\cdot)}\) on the columns \(\mathbf 1\) and \(m\) gives \(\hat\sigma=m^\top V^{-1}X_{(\cdot)}/(m^\top V^{-1}m)\), because \(m^\top V^{-1}\mathbf 1=0\). To see this, let \(J\) be the matrix that reverses the order of a vector, so \(J\mathbf 1=\mathbf 1\) and \(J^{-1}=J\). The law of \(N(0,1)\) is symmetric, so \(-X_{(n+1-i)}\) has the law of \(X_{(i)}\). This gives \(Jm=-m\) and \(JVJ=V\), so \(JV^{-1}J=V^{-1}\). Then \(m^\top V^{-1}\mathbf 1=(-Jm)^\top V^{-1}(J\mathbf 1)=-m^\top JV^{-1}J\mathbf 1=-m^\top V^{-1}\mathbf 1\), which is 0. So the sum \(\sum a_iX_{(i)}\) is a constant times this best linear unbiased estimate of \(\sigma\). \(W\): a number between 0 and 1. The test rejects for small \(W\).</li></ul>
 <div class="key"><p><span class="lab" id="L8-13a">Lemma 8.13a</span> (the Shapiro–Francia form is a squared correlation). In Definition <a class="xr" href="#L8-13">8.13</a>, replace \(a\) by \(m/\|m\|\). Then \(W\) equals the squared correlation of the pairs \((m_i,X_{(i)})\), \(i=1,\dots,n\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
@@ -634,13 +636,14 @@ tLevel =
 </div>
 <details><summary>Proof: Theorem 8.17 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
 <p>We must show that the \(n\) signs, listed by rank, are independent fair coins.</p>
+<p>The \(D_i\) are continuous and independent. So with probability 1, no \(D_i\) is 0 and no two \(|D_i|\) are equal, because \(P(D_i=0)=0\) and, given \(D_j\), \(P(D_i=\pm D_j)=0\). Hence the ranks are defined with probability 1.</p>
 <p>Fix \(a\gt0\). By symmetry, \(P(0\lt D\le a)=P(-a\le D\lt0)\). The two events together are \(\{|D|\le a\}\), except for \(D=0\), which has probability 0:</p>
 \[ \begin{aligned} P\big(D\gt0,\ |D|\le a\big)&=P(0\lt D\le a)\\ &=\tfrac12P(|D|\le a)\\ &=P(D\gt0)\,P(|D|\le a) \end{aligned} \]
-<p>The last line uses \(P(D\gt0)=\tfrac12\). So the sign of \(D\) is a fair coin, independent of \(|D|\). The units are independent, so the \(n\) pairs of a sign and an absolute value, one pair per unit, are independent too. Together, the \(n\) signs are independent fair coins, and they are independent of the whole vector \((|D_1|,\dots,|D_n|)\).</p>
+<p>The last line uses \(P(D\gt0)=\tfrac12\). The same steps hold with any Borel set \(B\subset(0,\infty)\) in place of \((0,a]\), because symmetry gives \(P(D\in B)=P(D\in-B)\). The events \(\{|D|\in B\}\) are all the events of \(|D|\). So the sign of \(D\) is a fair coin, independent of \(|D|\). The units are independent, so the \(n\) pairs of a sign and an absolute value, one pair per unit, are independent too. Together, the \(n\) signs are independent fair coins, and they are independent of the whole vector \((|D_1|,\dots,|D_n|)\).</p>
 <p>The ranks are a function of the \(|D_i|\) alone. So given the ranks, the \(n\) signs are still independent fair coins. Given the ranks, the sign at rank \(k\) is the sign of one known unit. So the sign pattern listed by rank is a fixed reordering of the \(n\) signs. Each of the \(2^n\) patterns then has the probability \(2^{-n}\).</p>
 <p>This proves Theorem 8.17. ∎</p>
 </details>
-<p><b>Remark.</b> So the exact distribution of \(W^+\) follows by counting.</p>
+<p><b>Remark.</b> So the exact distribution of \(W^+\) follows by counting. It is symmetric about \(n(n+1)/4\). Flipping every sign maps \(W^+\) to \(n(n+1)/2-W^+\), and by Theorem <a class="xr" href="#L8-17">8.17</a> the flipped pattern has the same probability. So the two-sided p-value is twice the smaller one-sided p-value.</p>
 
 <p>For the resistors, \(W^+\ge20\) needs all six signs positive (\(W^+=21\)) or only rank 1 negative (\(W^+=20\)). That is 2 of 64 patterns. So the one-sided \(p=2/64=0.03125\), and the two-sided \(p=0.0625\). With \(n=6\), no two-sided p-value is below 0.03125.</p>
 <div class="key"><p><span class="lab" id="L8-18">Theorem 8.18</span> (null mean and variance of the signed-rank statistic). Let \(D_1,\dots,D_n\) be iid with a continuous distribution that is symmetric about 0. Then:</p>
@@ -658,8 +661,10 @@ tLevel =
 <p>This proves part 2. ∎</p>
 </details>
 
-<p>For \(n=6\), these give 10.5 and 22.75, as the 64 patterns do. Unlike the ranks of <a class="xr" href="#s8-2">8.2</a>, the terms \(kI_k\) are independent. So the Lyapunov <span class="ipa" title="pronunciation">(Russian [lʲɪpʊˈnof])</span> CLT, a CLT for independent terms with different distributions, applies (Source: <a href="https://en.wikipedia.org/wiki/Central_limit_theorem#Lyapunov_CLT">Wikipedia</a>). The z value \((W^+-E[W^+])/\sqrt{\operatorname{Var}(W^+)}\) is approximately \(N(0,1)\) for large \(n\). MATLAB <code>signrank</code> uses the exact count for \(n\le15\) and this approximation for larger \(n\).</p>
-<p>A zero difference has no sign. Wilcoxon's rule, also in MATLAB <code>signrank</code>, drops the zeros and reduces \(n\). Pratt's rule keeps the zeros in the ranking but not in the sum. Tied absolute values get the mean of their ranks, the midrank. A group of \(t\) tied values replaces \(t\) different squared ranks by \(t\) equal ones. This lowers \(\sum_kk^2\) by \((t^3-t)/12\), so the variance falls by \((t^3-t)/48\) per group.</p>
+<p>For \(n=6\), these give 10.5 and 22.75, as the 64 patterns do. Unlike the ranks of <a class="xr" href="#s8-2">8.2</a>, the terms \(kI_k\) are independent. So the Lyapunov <span class="ipa" title="pronunciation">(Russian [lʲɪpʊˈnof])</span> CLT, a CLT for independent terms with different distributions, applies (Source: <a href="https://en.wikipedia.org/wiki/Central_limit_theorem#Lyapunov_CLT">Wikipedia</a>). The condition holds. The centered terms \(kI_k-k/2\) have the absolute third moment \(k^3/8\). With \(\sum_k k^3/8=n^2(n+1)^2/32\le n^4/8\) and \(\operatorname{Var}(W^+)\ge n^3/12\), the Lyapunov ratio is at most \((n^4/8)/(n^3/12)^{3/2}=12^{3/2}/(8\sqrt n)\), which goes to 0. The z value \((W^+-E[W^+])/\sqrt{\operatorname{Var}(W^+)}\) is approximately \(N(0,1)\) for large \(n\). MATLAB <code>signrank</code> uses the exact count for \(n\le15\) and this approximation for larger \(n\).</p>
+<p>A zero difference has no sign. Wilcoxon's rule, also in MATLAB <code>signrank</code>, drops the zeros and reduces \(n\). Pratt's rule keeps the zeros in the ranking but not in the sum. Tied absolute values get the mean of their ranks, the midrank. Given the absolute values, the signs are still independent fair coins, so \(\operatorname{Var}(W^+)=\frac14\sum r_k^2\) for the midranks \(r_k\). A group of \(g\) tied values with the ranks \(r+1,\dots,r+g\) replaces these \(g\) different squared ranks by \(g\) equal squared midranks. The midrank is the mean of the ranks, so the sum of squares falls by the sum of the squared deviations of \(g\) consecutive whole numbers from their mean:</p>
+\[ \sum_{j=1}^{g}\Big(j-\frac{g+1}2\Big)^2=\frac{g(g^2-1)}{12}=\frac{g^3-g}{12} \]
+<p>So the variance falls by \((g^3-g)/48\) per group.</p>
 <h4>What the signed-rank test tests <span class="r b">■ medium</span></h4>
 <div class="key"><p><span class="lab" id="L8-19">Definition 8.19.</span> <span id="fm-walsh-average"></span>(Walsh average.) Let \(D_1,\dots,D_n\) be numbers. For each pair of indices with \(1\le i\le j\le n\), the number \((D_i+D_j)/2\) is a <b>Walsh average</b>.</p>
 <p class="src">(No source found in the opened textbooks.)</p>
@@ -692,7 +697,7 @@ tLevel =
 <p><b>Remark.</b> For iid differences from a distribution that is symmetric about \(\theta\), it estimates \(\theta\).</p>
 <p>Subtract this estimate from all \(D_i\). Then about half of the Walsh averages are positive, and \(W^+\) sits at its null mean. The median of the \(D_i\) is the estimate of the sign test instead.</p>
 <h4>EE example: new firmware on 12 boards <span class="r g">● easy</span></h4>
-<p>An engineer measures the idle current of 12 boards with the old and the new firmware. The board currents spread from 45.8 to 55.3 mA. The differences, new minus old, are in the table, in mA.</p>
+<p>An engineer measures the idle current of 12 boards with the old and the new firmware. The old currents spread from 45.8 to 55.3 mA, and the new ones from 45.2 to 58.1 mA. The differences, new minus old, are in the table, in mA.</p>
 <table>
 <tr><th>Board</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
 <tr><td>\(D_i\)</td><td class="n">−1.1</td><td class="n">−0.7</td><td class="n">−1.6</td><td class="n">−0.4</td><td class="n">−0.9</td><td class="n">0.3</td><td class="n">−1.3</td><td class="n">−0.8</td><td class="n">−1.2</td><td class="n">−0.6</td><td class="n">4.0</td><td class="n">−1.0</td></tr>
@@ -786,10 +791,10 @@ hl =
 </details>
 <h4>Efficiency <span class="r b">■ medium</span></h4>
 <p>How much power does the signed-rank test lose against the paired t-test? Let \(D_i=\theta+e_i\), with \(e_i\) iid with a symmetric density \(f\) and the variance \(\sigma^2\).</p>
-<div class="key"><p><span class="lab" id="L8-22">Theorem 8.22</span> (efficiency of the signed-rank test). Let \(D_i=\theta+e_i\), where the \(e_i\) are iid with a density \(f\) that is symmetric about 0, a finite variance \(\sigma^2\), and a finite \(\int f(x)^2\,dx\). Then the asymptotic relative efficiency of the signed-rank test against the paired t-test, for \(H_0:\theta=0\), is</p>
+<div class="key"><p><span class="lab" id="L8-22">Theorem 8.22</span> (efficiency of the signed-rank test). Let \(D_i=\theta+e_i\), where the \(e_i\) are iid with a density \(f\) that is symmetric about 0, a finite variance \(\sigma^2\), and a finite \(\int f(x)^2\,dx\). Then the asymptotic relative efficiency of the signed-rank test against the paired t-test, for \(H_0:\theta=0\) and the local alternatives \(\theta_n=c/\sqrt n\) with a fixed \(c\gt0\), is</p>
 \[ \mathrm{ARE}=12\,\sigma^2\Big(\int_{-\infty}^{\infty}f(x)^2\,dx\Big)^2 \]
-<p>This theorem is stated with a sketch, not with a full proof.</p>
-<p class="src">(No source found in the opened textbooks.)</p>
+<p>This theorem is stated with a sketch, not with a full proof. The sketch is a heuristic.</p>
+<p class="src">(Sources: <a href="https://doi.org/10.1214/aoms/1177728261">Hodges and Lehmann 1956</a>, the first proof. van der Vaart, Asymptotic Statistics, chapter 14, the general method.)</p>
 </div>
 <details><summary>Proof: Theorem 8.22 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
 <p>For an approximately normal statistic, the power depends on one number: the mean shift of the statistic over its standard deviation. For the t-test, \(\bar D\) shifts by \(\theta\) with the standard deviation \(\sigma/\sqrt n\). So the number is \(\sqrt n\,\theta/\sigma\).</p>
@@ -799,8 +804,7 @@ hl =
 \[ \begin{aligned} \frac{n^2\,\theta\int f^2}{\sqrt{n^3/12}}&=\sqrt{12n}\,\theta\int f^2 \end{aligned} \]
 <p>Equal numbers give equal power. Set them equal, with \(n_t\) pairs for the t-test and \(n_W\) for the signed-rank test:</p>
 \[ \begin{aligned} \frac{\sqrt{n_t}\,\theta}{\sigma}&=\sqrt{12n_W}\,\theta\int f^2\\ \frac{n_t}{\sigma^2}&=12n_W\Big(\int f^2\Big)^2\\ \frac{n_t}{n_W}&=12\,\sigma^2\Big(\int f^2\Big)^2 \end{aligned} \]
-<p>This sketch uses the null standard deviation near \(\theta=0\). Pitman's method makes it rigorous.</p>
-<p class="src"></p>
+<p>This sketch uses the null standard deviation near \(\theta=0\). It assumes that both statistics are approximately normal under the alternatives \(\theta_n=c/\sqrt n\), with the mean shifts above. A rigorous proof, by Pitman's method, shows this normality under the alternatives (Sources: Hodges and Lehmann 1956, van der Vaart, Asymptotic Statistics, chapter 14).</p>
 <p>This proves Theorem 8.22. ∎</p>
 </details>
 
@@ -942,22 +946,22 @@ pPlus =
 
 <p>So the KDE is biased for every fixed \(h\). It estimates a blurred copy of \(f\). In the frequency domain, the filter multiplies the characteristic function of \(f\) by the transform of \(K_h\). For the normal kernel, that transform is \(e^{-h^2\omega^2/2}\), a lowpass filter with the cutoff near \(1/h\). Fine detail of \(f\) above the cutoff is lost.</p>
 <h4>Bias and variance <span class="r k">◆ hard</span></h4>
-<div class="key"><p><span class="lab" id="L8-26">Theorem 8.26</span> (bias and variance of a KDE). Let \(X_1,X_2,\dots\) be iid with a density \(f\) that has a bounded continuous second derivative. Let the kernel \(K\) have a finite \(R(K)=\int K(u)^2\,du\). For each \(n\), let \(\hat f_h\) be the KDE of the first \(n\) values, with a bandwidth \(h=h_n\) such that \(h_n\to0\) and \(nh_n\to\infty\). Then for every real \(x\), as \(n\to\infty\):</p>
+<div class="key"><p><span class="lab" id="L8-26">Theorem 8.26</span> (bias and variance of a KDE). Let \(X_1,X_2,\dots\) be iid with a density \(f\) that has a bounded continuous second derivative. Let the kernel \(K\) have a finite \(R(K)=\int K(u)^2\,du\). For each \(n\), let \(\hat f_h\) be the KDE of the first \(n\) values, with a bandwidth \(h=h_n\) such that \(h_n\to0\). Then for every real \(x\), as \(n\to\infty\):</p>
 <ol><li>\(\dfrac{E[\hat f_h(x)]-f(x)}{h^2}\to\dfrac{\sigma_K^2f''(x)}2\).</li><li>\(nh\operatorname{Var}(\hat f_h(x))\to f(x)R(K)\).</li></ol>
-<p class="src">(No source found in the opened textbooks.)</p>
+<p class="src">(Sources: Wasserman, All of Statistics, section 20.3, Wand and Jones, Kernel Smoothing, chapter 2, <a href="https://en.wikipedia.org/wiki/Kernel_density_estimation">Wikipedia</a>)</p>
 </div>
 <ul class="vars"><li>\(f''(x)\): the curvature of the density at \(x\).</li><li>\(R(K)=\int K(u)^2\,du\): the roughness of the kernel. For \(\varphi\), \(R(\varphi)=1/(2\sqrt\pi)=0.2821\).</li></ul>
 <details><summary>Proof: Theorem 8.26 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
 <p>We must find the limits of the scaled bias and of the scaled variance.</p>
 <p><b>1.</b> Start from the integral of Theorem <a class="xr" href="#L8-25">8.25</a>, and substitute \(y=x-hu\). Then \(dy=-h\,du\), and the limits swap, which cancels the sign. The factor \(h\) cancels the \(1/h\) in \(K_h\):</p>
 \[ \begin{aligned} E[\hat f_h(x)]&=\int\frac1hK\Big(\frac{x-y}h\Big)f(y)\,dy\\ &=\int K(u)\,f(x-hu)\,du \end{aligned} \]
-<p>\(K\) is a density, so \(\int K(u)\,du=1\), and \(f(x)=\int K(u)\,f(x)\,du\). Subtract this from the mean. Then expand \(f\) by Taylor's theorem with the remainder at a point \(\xi_u\) between \(x-hu\) and \(x\):</p>
+<p>\(K\) is a density, so \(\int K(u)\,du=1\), and \(f(x)=\int K(u)\,f(x)\,du\). Subtract this from the mean. The integrals below are finite, because \(\int|u|K(u)\,du\le1+\sigma_K^2\). Then expand \(f\) by Taylor's theorem with the remainder at a point \(\xi_u\) between \(x-hu\) and \(x\):</p>
 \[ f(x-hu)=f(x)-hu\,f'(x)+\tfrac12h^2u^2f''(\xi_u) \]
 <p>Insert the expansion, and split the integral into two parts. The term in \(h\) vanishes, because \(K\) is symmetric and so \(\int uK(u)\,du=0\):</p>
 \[ \begin{aligned} E[\hat f_h(x)]-f(x)&=\int K(u)\big(f(x-hu)-f(x)\big)\,du\\ &=\int K(u)\Big(-hu\,f'(x)+\tfrac12h^2u^2f''(\xi_u)\Big)\,du\\ &=-h\,f'(x)\int uK(u)\,du+\tfrac12h^2\int u^2K(u)f''(\xi_u)\,du\\ &=\tfrac12h^2\int u^2K(u)f''(\xi_u)\,du \end{aligned} \]
 <p>Divide by \(h^2\). As \(h\to0\), \(\xi_u\to x\) for each fixed \(u\). So \(f''(\xi_u)\to f''(x)\), because \(f''\) is continuous. Let \(M\) bound \(|f''|\). Then the integrand is at most \(Mu^2K(u)\) in absolute value, and this bound has the finite integral \(M\sigma_K^2\). So the dominated convergence theorem moves the limit inside the integral:</p>
 \[ \int u^2K(u)f''(\xi_u)\,du\to f''(x)\int u^2K(u)\,du=\sigma_K^2f''(x) \]
-<p>This proves part 1.</p>
+<p>The function \(u\mapsto u^2K(u)f''(\xi_u)\) equals \(2h^{-2}K(u)\big(f(x-hu)-f(x)+hu\,f'(x)\big)\), which is measurable in \(u\), because \(f\) and \(f'\) are continuous. This proves part 1.</p>
 <p><b>2.</b> The \(n\) terms are iid. By the variance rule of <a class="xr" href="01-prob.html#s1-2">1.2</a> for independent sums, the factor \(1/n^2\) meets \(n\) equal variances:</p>
 \[ \begin{aligned} \operatorname{Var}(\hat f_h(x))&=\frac1{n^2}\cdot n\operatorname{Var}\big(K_h(x-X_1)\big)\\ &=\frac1n\Big(E\big[K_h(x-X_1)^2\big]-\big(E[K_h(x-X_1)]\big)^2\Big) \end{aligned} \]
 <p>The same substitution \(y=x-hu\) handles the square. Now \(K_h^2\) has the factor \(1/h^2\), and \(dy\) gives one \(h\):</p>
@@ -969,12 +973,13 @@ pPlus =
 <p>The integrand \(K(u)^2f(x-hu)\) is thus at most \((4M)^{1/3}K(u)^2\), and \(\int K(u)^2\,du=R(K)\) is finite. Dominated convergence gives \(\int K(u)^2f(x-hu)\,du\to f(x)R(K)\).</p>
 <p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Dominated_convergence_theorem">Wikipedia</a>)</p>
 <p>This proves part 2. ∎</p>
+<p><b>Remark.</b> The two limits use only \(h_n\to0\). The condition \(nh_n\to\infty\) is not needed for them. It is needed for consistency: it makes the variance \(f(x)R(K)/(nh)\) go to 0, so that \(\hat f_h(x)\to f(x)\) in mean square.</p>
 </details>
 <p>In words, the bias is about \(h^2\sigma_K^2f''(x)/2\), and the variance is about \(f(x)R(K)/(nh)\).</p>
 
 <p>The bias is negative at a peak, where \(f''\lt0\), and positive in a valley. So a wide bandwidth flattens peaks and fills valleys. The variance is large where \(nh\) is small, that is, where few values lie within one bandwidth.</p>
 <h4>The choice of the bandwidth <span class="r b">■ medium</span></h4>
-<p>One number summarizes the error over the whole axis. The mean integrated squared error is \(\operatorname{MISE}(h)=E\int(\hat f_h-f)^2\,dx\) (Source: <a href="https://en.wikipedia.org/wiki/Mean_integrated_squared_error">Wikipedia, Mean integrated squared error</a>). Integrate the squared bias plus the variance of Theorem <a class="xr" href="#L8-26">8.26</a> over \(x\). This gives the asymptotic MISE:</p>
+<p>One number summarizes the error over the whole axis. The mean integrated squared error is \(\operatorname{MISE}(h)=E\int(\hat f_h-f)^2\,dx\) (Source: <a href="https://en.wikipedia.org/wiki/Mean_integrated_squared_error">Wikipedia, Mean integrated squared error</a>). Theorem <a class="xr" href="#L8-26">8.26</a> is a limit at one point \(x\). The <b>asymptotic MISE</b> (AMISE) is defined as the integral over \(x\) of its two leading terms, the squared bias plus the variance. The variance term integrates to \(R(K)/(nh)\), because \(f\) integrates to 1. The error of this replacement is of smaller order under extra smoothness, for example \(R(f'')\lt\infty\) and uniform control of the remainders:</p>
 \[ \operatorname{AMISE}(h)=\frac{h^4\sigma_K^4R(f'')}4+\frac{R(K)}{nh} \]
 <ul class="vars"><li>\(R(f'')=\int f''(x)^2\,dx\): the roughness of the density, large for a density with sharp peaks.</li></ul>
 <p>The optimal bandwidth needs \(R(f'')\). The next lemma computes it for a normal density.</p>

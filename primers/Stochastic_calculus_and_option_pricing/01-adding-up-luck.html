@@ -18,7 +18,7 @@
 <div class=eq>$$\varphi(z)=\frac1{\sqrt{2\pi}}e^{-z^2/2},\qquad N(x)=P(Z\le x)=\int_{-\infty}^x\varphi(z)\,dz$$</div>
 <p>Statistics primers write $\Phi$ for <span class=nw>$N$.</span> Finance writes <span class=nw>$N$,</span> and so does this course. (See <a href="../Statistics/01-prob.html#s1-9">statistics primer, 1.9</a> for the basics.)</p>
 <p><b>Fact 1: scaling.</b> $\mu+\sigma Z$ has the distribution <span class=nw>$N(\mu,\sigma^2)$.</span> So every normal question becomes a question about <span class=nw>$Z$.</span></p>
-<p><b>Fact 2: symmetry.</b> <span class=nw>$N(-x)=1-N(x)$.</span></p>
+<p><b>Fact 2: symmetry.</b> <span class=nw>$N(-x)=1-N(x)$.</span> The reason is that the density is even, <span class=nw>$\varphi(-z)=\varphi(z)$.</span> So the area to the left of $-x$ equals the area to the right of <span class=nw>$x$:</span> $N(-x)=\int_{-\infty}^{-x}\varphi(z)\,dz=\int_x^\infty\varphi(z)\,dz=1-N(x)$.</p>
 <p><b>Fact 3: the exponential moment.</b> For every number <span class=nw>$a$,</span></p>
 <div class=eq>$$E\big[e^{aZ}\big]=e^{a^2/2}$$</div>
 <details class="box proof"><summary>Proof: Fact 3 <span class="r g">● easy</span></summary><div>
@@ -43,11 +43,11 @@ The last integral is the total area under a bell curve that has been shifted by 
 <div class=eq>$$P\Big(\frac{X_1+\dots+X_n}{\sqrt n}\le x\Big)\to N(x)\qquad(n\to\infty)$$</div>
 </div>
 <details class="box proof"><summary>Proof, when the moment generating function exists <span class="r b">■ medium</span></summary><div>
-<div class=p>Let $M(a)=E[e^{aX}]$ be finite near 0. Expand it, with $E[X]=0$ and <span class=nw>$E[X^2]=1$:</span>
+<div class=p>Let $M(a)=E[e^{aX}]$ be the <em>moment generating function</em> (mgf) of $X$, and let it be finite near 0. Expand it, with $E[X]=0$ and <span class=nw>$E[X^2]=1$:</span>
 $$M(a)=1+a\cdot0+\frac{a^2}2+O(a^3)$$
 The variables are independent, so the expected value of the product is the product of the expected values:
 $$\begin{aligned}E\big[e^{a(X_1+\dots+X_n)/\sqrt n}\big]&=M\Big(\frac a{\sqrt n}\Big)^n\\&=\Big(1+\frac{a^2}{2n}+O(n^{-3/2})\Big)^n\\&\to e^{a^2/2}\end{aligned}$$
-By Fact 3 of <a class=xr href="#s11">1.1</a>, this is the function of a standard normal. Convergence of these functions implies convergence of the distributions. That last step is a theorem that I use here without proof. (A complete proof by another route is in <a class=xr href="11-the-proofs-in-full.html#s111">11.1</a>.) ∎</div>
+By Fact 3 of <a class=xr href="#s11">1.1</a>, the limit $e^{a^2/2}$ is the mgf of a standard normal. The last step is the <em>continuity theorem for moment generating functions</em>: if the mgfs of $S_n$ converge to the mgf of $Z$ for all $a$ near 0, then the distribution functions converge to $N$ at every $x$. I use this theorem here without proof (see <a href="https://en.wikipedia.org/wiki/Moment-generating_function">Wikipedia, Moment-generating function</a>). (A complete proof by another route is in <a class=xr href="11-the-proofs-in-full.html#s111">11.1</a>.) ∎</div>
 </div></details>
 <p><b>What the theorem forgets.</b> Only the mean and the variance of $X$ are left in the limit. A coin and a die give the same result, once both are scaled to the same mean and variance. This is good news for a model of prices. If a price moves by very many small independent pushes, then you do not need to know the pushes one by one, but only their average and their variance.</p>
 <p><b>What the theorem needs.</b> The variance must be finite. If single pushes can be huge, then the limit is not normal, or it is reached so slowly that it does not help in practice. Your statistics primer treats that case in <a href="../Statistics/27-tails.html#s27-1">statistics primer, 27.1</a>. We set it aside until 9.5, where it turns out to be the main weakness of the whole theory.</p>
@@ -65,7 +65,7 @@ By Fact 3 of <a class=xr href="#s11">1.1</a>, this is the function of a standard
 <div class="box note"><h4>New notation</h4>
 <p>$E_t[Y]$ means "the average of <span class=nw>$Y$,</span> given everything that has happened up to time <span class=nw>$t$".</span> Many books write <span class=nw>$E[Y\mid\mathcal F_t]$,</span> where $\mathcal F_t$ stands for that information.</p>
 </div>
-<p>Four rules are enough for this course. In each of them, $X$ is a quantity that is known at time <span class=nw>$t$,</span> while $Y$ is not yet known.</p>
+<p>Four rules are enough for this course. In each of them, $X$ is a quantity that is known at time <span class=nw>$t$,</span> while $Y$ is not yet known. All averages must exist, for example $E|Y|&lt;\infty$ and <span class=nw>$E|XY|&lt;\infty$.</span> The proofs are in Shreve II, Theorem 2.3.2.</p>
 <div class="scroll"><table class=stack><thead><tr><th>Rule</th><th>In symbols</th><th>In words</th></tr></thead><tbody><tr><td>Known things come out</td><td>$E_t[XY]=X\,E_t[Y]$</td><td>What you know is a constant</td></tr><tr><td>Independent news</td><td>$E_t[Y]=E[Y]$ if $Y$ is independent of the past</td><td>The past does not help</td></tr><tr><td>Linear</td><td>$E_t[aY+bW]=aE_t[Y]+bE_t[W]$</td><td>As always</td></tr><tr><td>Tower</td><td>$E_s\big[E_t[Y]\big]=E_s[Y]$ for $s&lt;t$</td><td>Today's guess of tomorrow's guess is today's guess</td></tr></tbody></table></div>
 <p><b>Example.</b> You roll a die twice, and $Y$ is the sum of the two rolls. Before the first roll, your best guess is <span class=nw>$E_0[Y]=7$.</span> If the first roll shows 5, the guess changes to <span class=nw>$E_1[Y]=5+3.5=8.5$,</span> because the first roll is now known and the second is still news. Averaged over all possible first rolls, this second guess is $3.5+3.5=7$ again, as the tower rule says.</p>
 <p><b>Non-example.</b> After the same first roll, $E_1[Y^2]$ is not <span class=nw>$(E_1[Y])^2$,</span> because a best guess does not pass through a square. The difference between the two is the conditional variance, here that of one die: <span class=nw>$E_1[Y^2]=8.5^2+\frac{35}{12}$.</span></p>

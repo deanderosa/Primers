@@ -125,14 +125,17 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p>Second, the same weight combines two noisy sensors that measure one quantity \(x\). Let the readings be \(z_1=x+v_1\) and \(z_2=x+v_2\), with independent noises of mean 0 and the variances \(\sigma_1^2\) and \(\sigma_2^2\). Any mix \(\hat x=c\,z_1+(1-c)\,z_2\) is unbiased, because the two weights add to 1.</p>
 \[ \hat x=c\,z_1+(1-c)\,z_2,\qquad c=\frac{1/\sigma_1^2}{1/\sigma_1^2+1/\sigma_2^2},\qquad \operatorname{Var}(\hat x)=\frac{1}{1/\sigma_1^2+1/\sigma_2^2} \]
 <ul class="vars"><li>\(z_1\), \(z_2\): the two readings. \(v_1\), \(v_2\): their noises. \(c\): the weight of the first reading. \(\hat x\): the combined estimate.</li></ul>
-<details><summary>Derivation: Best weight for two sensors <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<div class="key"><p><span class="lab" id="L22-3a">Theorem 22.3a</span> (best weight for two sensors). Let \(z_1=x+v_1\) and \(z_2=x+v_2\), where the noises \(v_1\) and \(v_2\) are independent with the mean 0 and the variances \(\sigma_1^2\gt0\) and \(\sigma_2^2\gt0\). Among the unbiased mixes \(c\,z_1+(1-c)\,z_2\), the variance is smallest for \(c=\dfrac{1/\sigma_1^2}{1/\sigma_1^2+1/\sigma_2^2}\), and the smallest variance is \(\dfrac{1}{1/\sigma_1^2+1/\sigma_2^2}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 22.3a <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
 <p>The error is \(\hat x-x=c\,v_1+(1-c)\,v_2\). The noises are independent, so their variances add, by <a class="xr" href="01-prob.html#s1-2">1.2</a>:</p>
 \[ \operatorname{Var}(\hat x)=c^2\sigma_1^2+(1-c)^2\sigma_2^2 \]
-<p>This is the same parabola as in the proof of Theorem <a class="xr" href="#L22-3">22.3</a>. Set its derivative to 0:</p>
+<p>This is the same parabola as in the proof of Theorem <a class="xr" href="#L22-3">22.3</a>. It opens upward, so its one stationary point is the minimum. Set its derivative to 0:</p>
 \[ \begin{aligned} 2c\,\sigma_1^2-2(1-c)\,\sigma_2^2&=0\\ c\,(\sigma_1^2+\sigma_2^2)&=\sigma_2^2\\ c&=\frac{\sigma_2^2}{\sigma_1^2+\sigma_2^2}=\frac{1/\sigma_1^2}{1/\sigma_1^2+1/\sigma_2^2} \end{aligned} \]
 <p>The last form divides the numerator and the denominator by \(\sigma_1^2\sigma_2^2\). Then \(1-c=\sigma_1^2/(\sigma_1^2+\sigma_2^2)\). Insert both weights into the variance and cancel one factor \(\sigma_1^2+\sigma_2^2\):</p>
 \[ \begin{aligned} \operatorname{Var}(\hat x)&=\frac{\sigma_2^4\sigma_1^2+\sigma_1^4\sigma_2^2}{(\sigma_1^2+\sigma_2^2)^2}\\ &=\frac{\sigma_1^2\sigma_2^2\,(\sigma_2^2+\sigma_1^2)}{(\sigma_1^2+\sigma_2^2)^2}\\ &=\frac{\sigma_1^2\sigma_2^2}{\sigma_1^2+\sigma_2^2}=\frac{1}{1/\sigma_1^2+1/\sigma_2^2} \end{aligned} \]
-<p>∎</p>
+<p>This proves Theorem 22.3a. ∎</p>
 </details>
 <p>So each reading gets a weight proportional to \(1/\sigma^2\), and the precisions add. For example, take readings 58 and 50 with the variances 12 and 4. Then \(c=(1/12)/(1/12+1/4)=0.25\), the estimate is \(0.25\cdot58+0.75\cdot50=52\), and its variance is \(1/(1/12+1/4)=3\).</p>
 <p>Now map the schools onto the sensors. The school mean \(\bar Y_i\) is a reading of \(\mu_i\) with the noise \(\bar e_i\), of variance \(\sigma^2/n_i\). The grand mean \(\mu\) is a second reading of \(\mu_i\), with the noise \(-b_i\), of variance \(\tau^2\).</p>
@@ -140,13 +143,23 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p>Theorem <a class="xr" href="#L22-3">22.3</a> assumes that \(\mu\), \(\tau^2\), and \(\sigma^2\) are known. In practice \(\mu\) is unknown. Each school mean has the variance \(v_i=\tau^2+\sigma^2/n_i\). The best linear unbiased estimate of \(\mu\) weights each school mean by \(1/v_i\), from the first proof in <a class="xr" href="07-mice.html#s7-2">7.2</a>:</p>
 \[ \hat\mu=\frac{\sum_iv_i^{-1}\bar Y_i}{\sum_iv_i^{-1}} \]
 <ul class="vars"><li>\(v_i\): the variance of \(\bar Y_i\) around \(\mu\). \(\hat\mu\): the inverse-variance weighted mean.</li></ul>
-<details><summary>Derivation: Inverse-variance weights give the smallest variance <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<div class="key"><p><span class="lab" id="L22-3b">Theorem 22.3b</span> (best linear unbiased combination). Let \(\bar Y_1,\dots,\bar Y_J\) be independent with the same mean \(\mu\) and the variances \(v_1,\dots,v_J\gt0\). Among the weights \(c_1,\dots,c_J\) with \(\sum_ic_i=1\), the variance \(\sum_ic_i^2v_i\) of \(\sum_ic_i\bar Y_i\) is smallest for \(c_i=v_i^{-1}/\sum_kv_k^{-1}\), and the smallest variance is \(1/\sum_kv_k^{-1}\).</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Inverse-variance_weighting">Wikipedia, Inverse-variance weighting</a>.)</p>
+</div>
+<details><summary>Proof: Theorem 22.3b <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
 <p>Look for weights \(c_i\) with \(\sum_ic_i=1\), so that \(\sum_ic_i\bar Y_i\) is unbiased. The \(\bar Y_i\) are independent, so its variance is \(\sum_ic_i^2v_i\), by <a class="xr" href="01-prob.html#s1-2">1.2</a>. Add a Lagrange multiplier \(\lambda\) for the constraint. Then set the derivative with respect to \(c_i\) to 0:</p>
 \[ \begin{aligned} \frac{\partial}{\partial c_i}\Big[\sum_kc_k^2v_k-\lambda\Big(\sum_kc_k-1\Big)\Big]&=2c_iv_i-\lambda=0\\ c_i&=\frac{\lambda}{2v_i} \end{aligned} \]
 <p>So \(c_i\) is proportional to \(1/v_i\). Insert this form into the constraint to find the constant:</p>
 \[ \begin{aligned} \sum_kc_k=\frac{\lambda}{2}\sum_kv_k^{-1}&=1\\ \frac{\lambda}{2}&=\frac{1}{\sum_kv_k^{-1}}\\ c_i&=\frac{v_i^{-1}}{\sum_kv_k^{-1}} \end{aligned} \]
 <p>The variance \(\sum_kc_k^2v_k\) is a sum of upward parabolas in the \(c_k\). So its only stationary point on the plane \(\sum_kc_k=1\) is the minimum.</p>
-<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Lagrange_multiplier">Wikipedia</a>) ∎</p>
+<p>The smallest variance is \(\sum_kc_k^2v_k=\sum_kv_k^{-1}/(\sum_kv_k^{-1})^2=1/\sum_kv_k^{-1}\).</p>
+<p>This proves Theorem 22.3b. ∎</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Lagrange_multiplier">Wikipedia</a>)</p>
+</details>
+<details><summary>Second proof: Theorem 22.3b <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>The Cauchy–Schwarz inequality is \((\sum_ia_ib_i)^2\le(\sum_ia_i^2)(\sum_ib_i^2)\), with equality if and only if the vector \(a\) is a multiple of the vector \(b\) (Source: <a href="https://en.wikipedia.org/wiki/Cauchy%E2%80%93Schwarz_inequality">Wikipedia</a>). Take \(a_i=c_i\sqrt{v_i}\) and \(b_i=1/\sqrt{v_i}\). Then \(a_ib_i=c_i\):</p>
+\[ \begin{aligned} 1&=\Big(\sum_ic_i\Big)^2\\ &=\Big(\sum_ic_i\sqrt{v_i}\cdot\frac{1}{\sqrt{v_i}}\Big)^2\\ &\le\Big(\sum_ic_i^2v_i\Big)\Big(\sum_iv_i^{-1}\Big) \end{aligned} \]
+<p>So \(\sum_ic_i^2v_i\ge1/\sum_kv_k^{-1}\) for every admissible \(c\). Equality holds if and only if \(c_i\sqrt{v_i}=t/\sqrt{v_i}\) for one constant \(t\), that is, \(c_i=t/v_i\). The constraint \(\sum_ic_i=1\) gives \(t=1/\sum_kv_k^{-1}\). This proves Theorem 22.3b. ∎</p>
 </details>
 <p>This is the two-sensor rule, extended to \(J\) sensors. The pair of \(\hat\mu\) and the shrunken school means is the best linear unbiased prediction, or <span id="fm-blup"></span>BLUP (Sources: <a href="https://en.wikipedia.org/wiki/Best_linear_unbiased_prediction">Wikipedia</a>, Henderson 1975, <a href="https://doi.org/10.2307/2529430">doi:10.2307/2529430</a>). The variances \(\tau^2\) and \(\sigma^2\) are also unknown. A REML fit, as in <a class="xr" href="07-mice.html#s7-5">7.5</a>, estimates them, so the data choose the degree of pooling through \(\hat\tau^2\). The result is the empirical BLUP. In MATLAB, fitlme fits the model, and randomEffects returns the shrunken offsets \(w_i(\bar Y_i-\hat\mu)\).</p>
 <p>Does Theorem <a class="xr" href="#L22-3">22.3</a> with the estimated variances match fitlme? The snippet simulates 8 schools with 2 to 50 pupils, \(\tau=3\), and \(\sigma=6\).</p>
@@ -257,7 +270,9 @@ disp(compare(lme1, lme2))                        % likelihood ratio test of the 
 <p>This step uses \(\pi_i\gt0\). This proves part 1.</p>
 <p><b>2.</b> Let \(a_i=y_i/\pi_i\). The variance of a sum is the sum of all covariances, by <a class="xr" href="01-prob.html#s1-2">1.2</a> and the proof of Theorem <a class="xr" href="07-mice.html#L7-4">7.4</a>. The covariance of two indicators follows from \(I_iI_k=1\) exactly when both units are in \(S\):</p>
 \[ \begin{aligned} \operatorname{Cov}(I_i,I_k)&=E[I_iI_k]-E[I_i]\,E[I_k]\\ &=\pi_{ik}-\pi_i\pi_k\\ \operatorname{Var}\Big(\sum_iI_ia_i\Big)&=\sum_i\sum_ka_ia_k\operatorname{Cov}(I_i,I_k) \end{aligned} \]
-<p>Insert the covariances. ∎</p>
+<p>Insert the covariances and \(a_i=y_i/\pi_i\):</p>
+\[ \begin{aligned} \operatorname{Var}(\hat T_{\mathrm{HT}})&=\sum_i\sum_ka_ia_k\,(\pi_{ik}-\pi_i\pi_k)\\ &=\sum_{i=1}^N\sum_{k=1}^N\big(\pi_{ik}-\pi_i\pi_k\big)\,\frac{y_i}{\pi_i}\,\frac{y_k}{\pi_k} \end{aligned} \]
+<p>For \(i=k\), \(I_i^2=I_i\), so \(\pi_{ii}=\pi_i\) and the term is \(\pi_i(1-\pi_i)\,a_i^2\). This proves part 2. ∎</p>
 </details>
 
 <p>Poisson sampling draws each unit by an independent coin with the probability \(\pi_i\) (Source: <a href="https://en.wikipedia.org/wiki/Poisson_sampling">Wikipedia</a>). Its sample size is random. The coins are independent, so \(\pi_{ik}=\pi_i\pi_k\) for \(i\ne k\), and only the diagonal terms remain:</p>
@@ -385,7 +400,9 @@ expected n = 95.0, mean Kish n_eff = 54.9</pre>
 
 <p>Check with the tiny example. \(E[\pi]=0.7\) and \(E[\pi Y]=0.5\cdot0.9\cdot120+0.5\cdot0.5\cdot140=89\). So \(\operatorname{Cov}=89-130\cdot0.7=-2\), and the bias is \(-2/0.7=-2.857\). Indeed \(130-2.857=127.14\). Under MCAR, \(\pi\) is a constant, its covariance with \(Y\) is 0, and the complete cases are unbiased. They only lose precision.</p>
 <p>The second claim gives the repair. It is Theorem <a class="xr" href="#L22-6">22.6</a> again: the response is a second stage of sampling, with the inclusion probability \(\pi(X)\). Its name is <span id="fm-inverse-probability-weighting"></span>inverse probability weighting, or IPW (Source: <a href="https://en.wikipedia.org/wiki/Inverse_probability_weighting">Wikipedia</a>). In the tiny example, the weights \(1/0.9\) and \(1/0.5\) restore the share of the old patients to one half, and the mean to 130. In practice \(\pi(X)\) is unknown. A logistic regression of \(R\) on \(X\), as in section 16, estimates it.</p>
-<p>A regression of \(Y\) on \(X\) needs no repair. Under MAR, \(R\) depends only on \(X\). So, for a fixed \(X\), the observed \(Y\) have the same distribution as all \(Y\), and \(E[Y\mid X,R=1]=E[Y\mid X]\). The complete-case regression line is unbiased, although the complete-case mean is not (Source: Wooldridge, Introductory Econometrics, 9.5).</p>
+<p>A regression of \(Y\) on \(X\) needs no repair. Under MAR, \(R\) depends only on \(X\). So, for a fixed \(X\), the observed \(Y\) have the same distribution as all \(Y\), and \(E[Y\mid X,R=1]=E[Y\mid X]\). The calculation uses \(\pi(X)=P(R=1\mid X)\gt0\). Under MAR, \(E[R\mid X,Y]=\pi(X)\), so \(E[R\mid X]=\pi(X)\) and</p>
+\[ \begin{aligned} E[Y\mid X,R=1]&=\frac{E[RY\mid X]}{P(R=1\mid X)}\\ &=\frac{E\big[E[R\mid X,Y]\,Y\mid X\big]}{\pi(X)}\\ &=\frac{\pi(X)\,E[Y\mid X]}{\pi(X)}\\ &=E[Y\mid X] \end{aligned} \]
+<p>So the complete-case regression line is unbiased, although the complete-case mean is not, provided that the regression model for \(E[Y\mid X]\) is correct (Source: Wooldridge, Introductory Econometrics, 9.5).</p>
 <p>Do these claims hold in each of the three cases? The snippet simulates \(10^5\) people with age uniform on 20 to 80 and \(Y=100+0.5\,\mathrm{age}+\) noise with the SD 10. So \(E[Y]=125\) and the slope is 0.5.</p>
 <details><summary>MATLAB: Complete cases and IPW under MCAR, MAR, and MNAR</summary>
 <pre>rng(4)

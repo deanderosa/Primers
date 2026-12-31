@@ -103,10 +103,10 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 </div>
 <details><summary>Proof: Lemma 27.3 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
 <p>We must compute a fourth moment. Let \(\varphi\) be the density of \(Z\).</p>
-<p><b>1.</b> Use \(\varphi'(t)=-t\varphi(t)\) and integrate by parts, with \(u=t^3\) and \(dv=t\varphi(t)\,dt=-d\varphi\):</p>
+<p><b>1.</b> Use \(\varphi'(t)=-t\varphi(t)\) and integrate by parts, with \(u=t^3\) and \(dv=t\varphi(t)\,dt=-d\varphi\). The boundary term is 0, because \(t^3\varphi(t)=t^3e^{-t^2/2}/\sqrt{2\pi}\to0\) as \(|t|\to\infty\). The exponential \(e^{-t^2/2}\) falls faster than any power of \(t\) grows. Also \(E[Z^2]=\mathrm{Var}(Z)=1\), because \(E[Z]=0\):</p>
 \[ \begin{aligned} E[Z^4]&=\int_{-\infty}^{\infty}t^3\cdot t\varphi(t)\,dt\\ &=\Big[-t^3\varphi(t)\Big]_{-\infty}^{\infty}+\int_{-\infty}^{\infty}3t^2\varphi(t)\,dt\\ &=0+3E[Z^2]\\ &=3 \end{aligned} \]
 <p>This proves part 1.</p>
-<p><b>2.</b> For \(X=\mu+\sigma Z\), the ratio \(E[(X-\mu)^4]/\sigma^4\) equals \(E[Z^4]\).</p>
+<p><b>2.</b> Let \(X=\mu+\sigma Z\). Then \(X-\mu=\sigma Z\), so \((X-\mu)^4/\sigma^4=Z^4\). Take the mean. The ratio \(E[(X-\mu)^4]/\sigma^4\) equals \(E[Z^4]=3\).</p>
 <p class="src"></p>
 <p>This proves part 2. ∎</p>
 </details>
@@ -179,7 +179,9 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p>By independence, \(P(\max(X_1,X_2)\gt x)=1-(1-\bar F(x))^2=2\bar F(x)-\bar F(x)^2\). Divide it by \(\bar F(x)\). The result tends to 2. The numerator over \(\bar F(x)\) also tends to 2, by Definition <a class="xr" href="#L27-5">27.5</a>. So the ratio of the two tends to 1.</p>
 <p>This proves Corollary 27.9. ∎</p>
 </details>
-<p><b>Remark.</b> So a very large sum comes, with a probability near 1, from one very large value.</p>
+<p><b>Remark.</b> So a very large sum comes, with a probability near 1, from one very large value. The values are positive, so the event \(\{\max(X_1,X_2)\gt x\}\) lies inside the event \(\{X_1+X_2\gt x\}\). Hence</p>
+\[ P\big(\max(X_1,X_2)\gt x\mid X_1+X_2\gt x\big)=\frac{P(\max(X_1,X_2)\gt x)}{P(X_1+X_2\gt x)}\to1 \]
+<p>The ratio is the inverse of the ratio in Corollary <a class="xr" href="#L27-9">27.9</a>, and that one tends to 1.</p>
 
 <p>The same holds for \(n\) values. With high probability, a large total of a subexponential sample is one large value (Source: <a href="https://arxiv.org/pdf/2001.10488#page=106">Taleb, Statistical Consequences of Fat Tails, 5.0.1</a>). Total insured losses in a year are a standard example, where one catastrophe dominates (Source: Embrechts, Klüppelberg, and Mikosch, Modelling Extremal Events, 1.3).</p>
 <h4>Level 3: power laws <span class="r b">■ medium</span></h4>
@@ -304,6 +306,7 @@ alpha =
 <p>The form of \(c_n\) is a theorem that is stated, not proved here.</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
+<p>A distribution is <b>stable</b> if for every \(n\ge1\) there are numbers \(c_n\gt0\) and \(d_n\) such that \(X_1+\dots+X_n\) has the distribution of \(c_nX_1+d_n\). A shift \(d_n\) is allowed. It is strictly stable when every \(d_n=0\). Every strictly stable distribution is stable, and the converse fails.</p>
 <p><b>Example.</b> The distribution \(N(0,\sigma^2)\) is strictly stable with the index 2, because the variance of the sum is \(n\sigma^2\).</p>
 <p>Then \(c_n=n^{1/\alpha}\) for an index \(\alpha\) in \((0,2]\). This fact is stated and not proved here (Source: Feller, An Introduction to Probability Theory and Its Applications, Vol. 2, VI.1, Theorem 1). The normal \(N(0,1)\) is stable with \(\alpha=2\), since a sum of \(n\) values is \(N(0,n)\), the distribution of \(\sqrt n\,X_1\).</p>
 <div class="key"><p><span class="lab" id="L27-14">Theorem 27.14</span> (stability of the Cauchy distribution). Let \(X_1,\dots,X_n\) be iid with the standard Cauchy distribution. Then:</p>
@@ -319,12 +322,12 @@ alpha =
 <p>This proves part 2. ∎</p>
 </details>
 
-<p>So a Cauchy average of a million values is as uncertain as one value. Averaging gains nothing. The exponential is a non-example of a stable law. The sum of two exponential values has the density \(xe^{-x}\) of Lemma <a class="xr" href="#L27-6">27.6</a>, which is zero at 0 and so is no rescaled exponential.</p>
+<p>So a Cauchy average of a million values is as uncertain as one value. Averaging gains nothing. The exponential is a non-example of a stable law. The survival function of the sum of two exponential values is \((1+x)e^{-x}\), by Lemma <a class="xr" href="#L27-6">27.6</a>. Its negative derivative is the density \(xe^{-x}\), which is zero at 0. A rescaled exponential \(cX_1\) with \(c\gt0\) has the density \(e^{-x/c}/c\), which is \(1/c\gt0\) at 0. So the sum is no rescaled exponential.</p>
 <div class="key"><p><span class="lab" id="L27-15">Theorem 27.15.</span> <span id="fm-generalized-clt"></span><span id="fm-centering"></span>(Generalized CLT.) Let \(X_1,X_2,\dots\) be iid. Let \(0\lt\alpha\lt2\), and let \(x^\alpha P(X_1\gt x)\to c_+\) and \(x^\alpha P(X_1\lt-x)\to c_-\) as \(x\to\infty\), with \(c_+,c_-\ge0\) and \(c_++c_-\gt0\). Then there are constants \(b_n\) such that \((X_1+\dots+X_n-b_n)/n^{1/\alpha}\) converges in distribution to a stable law with the index \(\alpha\).</p>
 <p>This theorem is stated, not proved here.</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<ul class="vars"><li>For \(\alpha\gt1\), the centering constant is \(b_n=n\mu\) with the mean \(\mu\).</li></ul>
+<ul class="vars"><li>For \(1\lt\alpha\lt2\), the centering constant is \(b_n=n\mu\) with the mean \(\mu\), and the limit is strictly stable. For \(\alpha\lt1\), the choice \(b_n=0\) works. For \(\alpha=1\), the centering depends on the tails and is not \(n\mu\), because the mean is infinite. For another \(b_n\), the limit is stable and not strictly stable (Source: <a href="https://en.wikipedia.org/wiki/Stable_distribution">Wikipedia: Stable distribution</a>).</li></ul>
 <p>So the mean error of a heavy-tailed sample shrinks like \(n^{1/\alpha-1}\), not \(n^{-1/2}\). For \(\alpha=1.5\), that is \(n^{-1/3}\). Halving the error then takes 8 times the data, where a normal sample needs 4 times.</p>
 <h4>The speed before the limit <span class="r b">■ medium</span></h4>
 <p>A finite variance gives the rate \(n^{-1/2}\) in the limit. But the shape of the distribution of the mean can stay far from normal for a long time. <span id="fm-cumulant"></span>Cumulants measure the shape. The cumulant generating function is \(K(t)=\log E[e^{tX}]\), and the cumulant \(k_r\) is its \(r\)-th derivative at 0 (Source: <a href="https://en.wikipedia.org/wiki/Cumulant">Wikipedia</a>). The first three are the mean, the variance, and \(E[(X-\mu)^3]\).</p>
@@ -361,7 +364,7 @@ alpha =
 <p class="src"></p>
 <p>This proves Theorem 27.18. ∎</p>
 </details>
-<p><b>Remark.</b> For the normal distribution, \(\alpha=2\) and \(k=0\). For \(1\lt\alpha\), the mean is always finite. This is a known fact about stable laws.</p>
+<p><b>Remark.</b> For the normal distribution, \(\alpha=2\) and \(k=0\). For \(1\lt\alpha\), the mean of a stable law is always finite, because \(E|X|^p\) is finite for every \(p\lt\alpha\). So the hypothesis of a finite \(E|X_1|\) in the theorem holds for every \(\alpha\gt1\) (Source: Samorodnitsky and Taqqu, Stable Non-Gaussian Random Processes, Property 1.2.16).</p>
 
 <p>For other distributions, \(k\) depends on \(n_0\) and \(n\). Taleb's Table 8.3 gives \(k_{1,30}=0.191\) for the Student t with 3 df and 0.325 for the Pareto with \(\alpha=3\). Both have finite variances. Taleb reads any value above 0.15 as a warning about the normal approximation (Source: <a href="https://arxiv.org/pdf/2001.10488#page=173">Taleb, Statistical Consequences of Fat Tails, 8.3.2</a>).</p>
 <h4>How much data matches 30 normal values? <span class="r b">■ medium</span></h4>
@@ -380,7 +383,7 @@ alpha =
 
 <p>For a stable law with \(\alpha=1.5\), \(k=0.5\) and the exponent is 1.5. So \(n=30^{1.5}=164\) values match 30 normal values. For the 80/20 index \(\alpha=1.16\), the exponent is 3.6, and \(n\) is about \(2\times10^5\).</p>
 <p>For the t with 3 df, the theorem with \(k=k_{1,30}=0.191\) gives \(n=45\). A simulation in the snippet below gives 43. For the Pareto with \(\alpha=3\), the theorem gives 68, and a simulation gives about 62.</p>
-<p>Taleb's eq. 8.8 uses the exponent \(1/(1-k)\) in place of \((2-k)/(2(1-k))\), with \(k_1=0.29\). That equation reports 120 and 543. The factor \((2-k)/2\) in the exponent explains most of the gap.</p>
+<p>Taleb's eq. 8.8 uses the exponent \(1/(1-k)\) in place of \((2-k)/(2(1-k))\), and a different \(k\) for each law. For the Student t with 3 df, \(k_1=0.29\) gives \(30^{1/0.71}=120\), and Taleb reports 120. For the Pareto with \(\alpha=3\), \(k_1=0.465\) gives \(30^{1/0.535}=577\), and Taleb reports 543, which the exponent gives for \(k=0.46\). The factor \((2-k)/2\) in the exponent lowers the Student result from 120 to 60. The rest of the gap to the value 45 above comes from the smaller \(k_{1,30}=0.191\) in place of \(k_1\).</p>
 <p>A common misconception says that \(n=30\) suffices for the CLT. The rule fits only distributions close to the normal. For an exponential, the mean of 30 values still has the skewness 0.37 by Theorem <a class="xr" href="#L27-16">27.16</a>. For a stable law with \(\alpha\lt2\), no \(n\) suffices, because the limit is not normal.</p>
 <p>A confused pair is the convergence of the mean and the convergence of its shape. <span class="pat-s">Separating attribute:</span> the target. The law of large numbers needs only a finite mean, and \(M(n)/n\to0\). The CLT needs a finite variance, and the shape of the standardized mean tends to \(\varphi\). A Pareto with \(\alpha=1.5\) has the first and not the second.</p>
 <details><summary>MATLAB: Average Cauchy and normal values, estimate the kappa metric, and find the equal-accuracy n</summary>
@@ -454,7 +457,7 @@ k12 = 2 - log(2)/log(M2/M1)     % Taleb Table 8.3: 0.465
 \[ P\Big(\frac{M_n}{x_m n^{1/\alpha}}\le y\Big)\to e^{-y^{-\alpha}}\quad\text{as }n\to\infty \]
 <p class="src">(Source: Taleb, <a href="https://arxiv.org/pdf/2001.10488">Statistical Consequences of Fat Tails</a>, Property 5 (Section 9.1.1).)</p>
 </div>
-<ul class="vars"><li>The limit is the CDF of the <b>Fréchet distribution</b>.</li></ul>
+<ul class="vars"><li>The limit is the CDF of the <b>Fréchet distribution</b> with the index \(\alpha\), \(\Phi_\alpha(y)=e^{-y^{-\alpha}}\) for \(y\gt0\). It is the GEV of Definition <a class="xr" href="#L27-21">27.21</a> after a shift and a scale change: put \(\xi=1/\alpha\) and \(y=1+\xi x\) in \(G_\xi(x)\). The Fisher–Tippett–Gnedenko theorem below gives a GEV limit only up to such a shift and scale.</li></ul>
 <details><summary>Proof: Theorem 27.20 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
 <p>We must find the limit of the CDF of the scaled maximum.</p>
 <p>Put \(x=x_m n^{1/\alpha}y\). For \(n\) large, \(x\ge x_m\), so \(F(x)=1-(x_m/x)^\alpha=1-y^{-\alpha}/n\). Then</p>
@@ -502,21 +505,27 @@ k12 = 2 - log(2)/log(M2/M1)     % Taleb Table 8.3: 0.465
 <ul class="vars"><li>\(k\) is the number of tail values in use. The threshold is the next value, \(X_{(k+1)}\).</li></ul>
 <p>The sum reads "add up the log-ratios of the \(k\) largest values to the threshold". Hill introduced the estimator in 1975 (Source: <a href="https://en.wikipedia.org/wiki/Heavy-tailed_distribution">Wikipedia, Heavy-tailed distribution, Hill's tail-index estimator</a>). Taleb applies it to the deaths of pandemics (Source: <a href="https://arxiv.org/pdf/2001.10488#page=366">Taleb, Statistical Consequences of Fat Tails, 19.2</a>).</p>
 <div class="key"><p><span class="lab" id="L27-24">Theorem 27.24</span> (hill estimator for a Pareto tail). Let \(X_1,\dots,X_k\), \(k\ge1\), be the values of an iid Pareto sample that exceed a fixed threshold \(u\ge x_m\), given their number \(k\). Let \(\alpha\) be the tail index, \(\xi=1/\alpha\), and \(\hat\xi=\frac1k\sum_{i=1}^k\log(X_i/u)\). Then:</p>
-<ol><li>\(E[\hat\xi]=\xi\).</li><li>\(\operatorname{Var}(\hat\xi)=\xi^2/k\).</li><li>\(1/\hat\xi\) is the maximum likelihood estimate of \(\alpha\) from these \(k\) values.</li></ol>
+<ol><li>\(E[\hat\xi]=\xi\).</li><li>\(\operatorname{Var}(\hat\xi)=\xi^2/k\).</li><li>\(1/\hat\xi\) is the maximum likelihood estimate of \(\alpha\) from these \(k\) values.</li>
+<li>Let \(X_{(1)}\ge\dots\ge X_{(n)}\) be the sorted values of an iid Pareto sample with the tail index \(\alpha\) and the scale \(x_m\), and let \(1\le k\lt n\). Then the Hill estimator \(\hat\xi_k\) of Definition <a class="xr" href="#L27-23">27.23</a>, which uses the random threshold \(X_{(k+1)}\), also has \(E[\hat\xi_k]=\xi\) and \(\operatorname{Var}(\hat\xi_k)=\xi^2/k\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <details><summary>Proof: Theorem 27.24 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
 <p>We must find two moments and a maximum.</p>
 <p><b>1 and 2.</b> By Theorem <a class="xr" href="#L27-22">27.22</a>, the \(k\) log-ratios are iid exponential with the mean \(\xi\). An exponential value has the variance equal to its squared mean. So the average of \(k\) of them has the mean \(\xi\) and the variance \(\xi^2/k\).</p>
-<p>This proves parts 1 and 2.</p>
+<p>This proves parts 1 and 2, for a fixed threshold \(u\).</p>
 <p><b>3.</b> Given \(X\gt u\), the density of \(X\) is \(\alpha u^\alpha x^{-\alpha-1}\) for \(x\gt u\). The log-likelihood of the exceedances \(x_1,\ldots,x_k\) and its derivative are</p>
 \[ \begin{aligned} \ell(\alpha)&=k\log\alpha+k\alpha\log u-(\alpha+1)\sum_{i=1}^k\log x_i\\ \ell'(\alpha)&=\frac k\alpha-\sum_{i=1}^k\log\frac{x_i}{u} \end{aligned} \]
 <p>The derivative is zero at \(\alpha=k/\sum\log(x_i/u)=1/\hat\xi\). The derivative is positive below this point and negative above it, so the point is the maximum.</p>
 <p class="src"></p>
-<p>This proves part 3. ∎</p>
+<p>This proves part 3.</p>
+<p><b>4.</b> Condition on the threshold, \(X_{(k+1)}=t\), with \(t\ge x_m\). Given \(X_{(k+1)}=t\), the \(k\) larger values are iid, each with the distribution of \(X\) given \(X\gt t\) (Source: <a href="https://en.wikipedia.org/wiki/Order_statistic">Wikipedia, Order statistic</a>). That distribution is Pareto with the tail index \(\alpha\) and the scale \(t\), because \(P(X\gt x\mid X\gt t)=(t/x)^\alpha\) for \(x\ge t\). By Theorem <a class="xr" href="#L27-22">27.22</a> with \(u=t\), the \(k\) log-ratios \(\log(X_{(i)}/t)\) are iid exponential with the mean \(\xi\). So parts 1 and 2 give</p>
+\[ E[\hat\xi_k\mid X_{(k+1)}=t]=\xi,\qquad \operatorname{Var}(\hat\xi_k\mid X_{(k+1)}=t)=\xi^2/k \]
+<p>Neither value depends on \(t\). By the law of total expectation, \(E[\hat\xi_k]=\xi\). By the law of total variance, \(\operatorname{Var}(\hat\xi_k)=E[\xi^2/k]+\operatorname{Var}(\xi)=\xi^2/k\), because the conditional mean \(\xi\) is a constant and has the variance 0.</p>
+<p>This proves part 4. ∎</p>
 </details>
 
-<p>This is the maximum likelihood method of <a class="xr" href="02-est.html#s2-4">2.4</a> applied to the tail alone. By the CLT of <a class="xr" href="02-est.html#s2-5">2.5</a>, an approximate 95% interval is \(\hat\xi(1\pm1.96/\sqrt k)\). With \(k=50\) and \(\hat\xi=0.5\), the interval for \(\xi\) is 0.361 to 0.639. So \(\alpha\) lies between 1.57 and 2.77. Fifty tail values cannot decide whether the variance is finite, which needs \(\alpha\gt2\).</p>
+<p>This is the maximum likelihood method of <a class="xr" href="02-est.html#s2-4">2.4</a> applied to the tail alone. By the CLT of <a class="xr" href="02-est.html#s2-5">2.5</a>, an approximate 95% interval is \(\hat\xi(1\pm1.96/\sqrt k)\). The standard deviation of \(\hat\xi\) is \(\xi/\sqrt k\) and \(\xi\) is unknown, so the interval replaces \(\xi\) by \(\hat\xi\) in it. With \(k=50\) and \(\hat\xi=0.5\), the interval for \(\xi\) is 0.361 to 0.639. So \(\alpha\) lies between 1.57 and 2.77. Fifty tail values cannot decide whether the variance is finite, which needs \(\alpha\gt2\).</p>
+<p>An exact interval exists. Each log-ratio is exponential with the mean \(\xi\), so \(k\hat\xi/\xi\) is the sum of \(k\) iid exponential values with the mean 1. It has the gamma distribution with the shape \(k\) and the scale 1. Let \(g_{p}\) be the \(p\)-quantile of this gamma distribution. Then \(P(g_{0.025}\le k\hat\xi/\xi\le g_{0.975})=0.95\), and the interval for \(\xi\) is \(\big(k\hat\xi/g_{0.975},\,k\hat\xi/g_{0.025}\big)\). For \(k=50\) and \(\hat\xi=0.5\), it is 0.386 to 0.674, and \(\alpha\) lies between 1.48 and 2.59. It is skewed to the right, as it must be. For small \(k\) it is better than the symmetric interval. For \(k=10\), it is 0.293 to 1.043, and the symmetric interval is 0.190 to 0.810.</p>
 <p>The threshold sets a trade-off. A small \(k\) uses only the tail, but the variance \(\xi^2/k\) is large. A large \(k\) reaches into the body of the distribution, where the Pareto form fails, and the estimate is biased. A <span id="fm-hill-plot"></span>Hill plot shows \(\hat\alpha_k\) against \(k\). A flat stretch of the plot supports a power tail.</p>
 <p>Simulated samples of \(n=10^4\) values show the trade-off. The table gives \(\hat\alpha_k\) for \(k=50\), 200, and 1000.</p>
 <table><tr><th>Data</th><th>True tail</th><th>\(k=50\)</th><th>\(k=200\)</th><th>\(k=1000\)</th></tr>
@@ -534,7 +543,7 @@ k12 = 2 - log(2)/log(M2/M1)     % Taleb Table 8.3: 0.465
 </div>
 <details><summary>Proof: Lemma 27.25 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
 <p>We must find two distributions.</p>
-<p><b>1.</b> For a continuous \(F\), \(P(F(X)\le w)=w\) for \(0\le w\le1\). This is the probability integral transform. So \(F(X)\) is uniform, and so is \(1-F(X)\). This proves part 1.</p>
+<p><b>1.</b> For a continuous \(F\), \(P(F(X)\le w)=w\) for \(0\le w\le1\). This is the probability integral transform, proved as Theorem <a class="xr" href="04-tests.html#L4-5">4.5</a>. In short, \(F\) is continuous, so it takes every value in \((0,1)\), and \(F(X)\le w\) holds exactly when \(X\) is below the point where \(F\) reaches \(w\), which has the probability \(w\). So \(F(X)\) is uniform, and so is \(1-F(X)\). This proves part 1.</p>
 <p><b>2.</b> The function \(1-F\) does not increase, so \(1-F(M_n)=\min_i\big(1-F(X_i)\big)\). The minimum exceeds \(v\) exactly when all \(n\) uniform values exceed \(v\), with probability \((1-v)^n\).</p>
 <p class="src"></p>
 <p>This proves part 2. ∎</p>
@@ -551,15 +560,18 @@ k12 = 2 - log(2)/log(M2/M1)     % Taleb Table 8.3: 0.465
 <p>We must find two expectations and one limit.</p>
 <p><b>1.</b> Let \(U=1-F(M_n)\). By Lemma <a class="xr" href="#L27-25">27.25</a>, \(P(U\gt u)=(1-u)^n\) on \([0,1]\). The derivative of \(1-(1-u)^n\) gives the density \(n(1-u)^{n-1}\) of \(U\). Integrate by parts, with \(dv=n(1-u)^{n-1}du\) and \(v=-(1-u)^n\):</p>
 \[ \begin{aligned} E[U]&=\int_0^1u\,n(1-u)^{n-1}\,du\\ &=\Big[-u(1-u)^n\Big]_0^1+\int_0^1(1-u)^n\,du\\ &=0+\frac1{n+1} \end{aligned} \]
-<p>This proves part 1.</p>
+<p>A shorter route uses \(E[U]=\int_0^1P(U\gt u)\,du\) for a value \(U\ge0\), the area under the survival function. By Lemma <a class="xr" href="#L27-25">27.25</a>,</p>
+\[ E[U]=\int_0^1(1-u)^n\,du=\frac1{n+1} \]
+<p>This needs no density. This proves part 1.</p>
 <p><b>2.</b> For the Pareto, the part of the mean above a level \(K\ge x_m\) is</p>
 \[ \begin{aligned} \int_K^\infty x\cdot\alpha x_m^\alpha x^{-\alpha-1}\,dx&=\frac{\alpha x_m^\alpha K^{1-\alpha}}{\alpha-1}\\ &=\mu\,(x_m/K)^{\alpha-1}\\ &=\mu\,U^{s},\quad s=1-1/\alpha \end{aligned} \]
 <p>The second line uses \(\mu=\alpha x_m/(\alpha-1)\). The last line uses \(U=1-F(M_n)=(x_m/M_n)^\alpha\) at \(K=M_n\), so \((x_m/K)^{\alpha-1}=U^{(\alpha-1)/\alpha}\). So the share of the mean above \(M_n\) is \(U^s\), and its expectation is \(E[U^s]\). With the density of \(U\), this is a Beta integral:</p>
 \[ \begin{aligned} E[U^s]&=n\int_0^1u^{s}(1-u)^{n-1}\,du\\ &=n\,\frac{\Gamma(s+1)\,\Gamma(n)}{\Gamma(n+s+1)} &&\int_0^1u^{a-1}(1-u)^{b-1}du=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)},\ a=s+1,\ b=n\\ &=\frac{\Gamma(s+1)\,\Gamma(n+1)}{\Gamma(n+s+1)} &&n\,\Gamma(n)=\Gamma(n+1) \end{aligned} \]
-<p>This proves part 2.</p>
-<p><b>3.</b> By Stirling's formula, \(n^s\,\Gamma(n+1)/\Gamma(n+1+s)\to1\) as \(n\to\infty\).</p>
 <p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Beta_function">Wikipedia, Beta function</a>)</p>
-<p>This proves part 3. ∎</p>
+<p>This proves part 2.</p>
+<p><b>3.</b> We must show that \(n^s\,\Gamma(n+1)/\Gamma(n+1+s)\to1\) as \(n\to\infty\). Stirling's formula says that \(\Gamma(z+1)\) behaves like \(\sqrt{2\pi z}\,(z/e)^z\) for large \(z\), in the sense that the ratio of the two tends to 1. Apply it at \(z=n\) and at \(z=n+s\), and divide:</p>
+\[ \begin{aligned} n^s\,\frac{\Gamma(n+1)}{\Gamma(n+1+s)}&\sim n^s\,\frac{\sqrt{2\pi n}\,n^ne^{-n}}{\sqrt{2\pi(n+s)}\,(n+s)^{n+s}e^{-n-s}}\\ &=\sqrt{\frac{n}{n+s}}\;e^{s}\,\Big(\frac{n}{n+s}\Big)^{n+s}\\ &=\sqrt{\frac{n}{n+s}}\;e^{s}\,\Big(1+\frac sn\Big)^{-n}\Big(1+\frac sn\Big)^{-s} \end{aligned} \]
+<p>As \(n\to\infty\), the square root tends to 1, \((1+s/n)^{-s}\) tends to 1, and \((1+s/n)^{-n}\) tends to \(e^{-s}\). The product tends to \(e^{s}e^{-s}=1\). This proves part 3 (Source: <a href="https://en.wikipedia.org/wiki/Stirling%27s_approximation">Wikipedia, Stirling's approximation</a>). ∎</p>
 </details>
 
 <p>The first part holds for every continuous distribution. A sample of 1000 values leaves the probability \(1/1001\) above its record, whatever the tail. The second part depends on the tail. For the 80/20 tail \(\alpha=1.16\) and \(n=1000\), the expected hidden share of the mean is 36%. At \(n=10^6\), it is still 14%. For \(\alpha=1.5\), the share is 8.9% at \(n=1000\), and for \(\alpha=3\) it is 0.9%.</p>
