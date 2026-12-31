@@ -103,7 +103,7 @@ $$\begin{aligned}df&=f_t\,dt+f_x(a\,dt+b\,dW)+\tfrac12f_{xx}b^2\,dt\\&=\Big(f_t+
 <p><b>Noise in an RC circuit.</b> Thermal noise drives a capacitor with a resistor across it. The voltage relaxes to zero, and is kicked all the time:</p>
 <div class=eq>$$dV=-\kappa V\,dt+\beta\,dW$$</div>
 <p>where $\kappa=1/RC$ is the relaxation rate (1/s), and $\beta$ is the noise strength (V/√s). In mathematics this is the <b>Ornstein–Uhlenbeck process</b>. In finance it models interest rates.</p>
-<p><em>Step 1: remove the relaxation.</em> As for every linear equation (<a href="https://claude.ai/artifact/FSWuBhUH27k29BYU95AHST">classical mechanics primer, E.1</a>), multiply by the integrating factor <span class=nw>$e^{\kappa t}$.</span> The factor is not random, so the ordinary product rule holds:</p>
+<p><em>Step 1: remove the relaxation.</em> As for every linear equation (<a href="../Classical_mechanics/e-differential-equations-review.html#e1">classical mechanics primer, E.1</a>), multiply by the integrating factor <span class=nw>$e^{\kappa t}$.</span> The factor is not random, so the ordinary product rule holds:</p>
 <div class=eq>$$\begin{aligned}d\big(e^{\kappa t}V\big)&=\kappa e^{\kappa t}V\,dt+e^{\kappa t}\,dV\\&=e^{\kappa t}\beta\,dW\end{aligned}$$</div>
 <p><em>Step 2: integrate.</em></p>
 <div class=eq>$$V_t=e^{-\kappa t}V_0+\beta\int_0^te^{-\kappa(t-s)}\,dW_s$$</div>

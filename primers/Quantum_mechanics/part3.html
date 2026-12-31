@@ -19,7 +19,7 @@
 <div class=eq>$$V(x)=\begin{cases}0&amp;0&lt;x&lt;L\\\infty&amp;\text{elsewhere}\end{cases}$$</div>
 <p>Outside, <span class=nw>$\psi=0$,</span> because a particle with a finite energy cannot be where the potential is infinite. (<a class=x href="part4.html#finitewell">4.2</a> confirms this as the limit of high walls.) Inside, <span class=nw>$V=0$,</span> and $\hat H\varphi=E\varphi$ becomes</p>
 <div class=eq>$$\begin{aligned}-\frac{\hbar^2}{2m}\varphi''&amp;=E\varphi\\\varphi''&amp;=-k^2\varphi,\qquad k=\frac{\sqrt{2mE}}\hbar\end{aligned}$$</div>
-<p>This is the oscillator equation, with $x$ in place of the time (<a href="https://claude.ai/artifact/FSWuBhUH27k29BYU95AHST#e3">classical mechanics primer, E.3</a>). Its general solution is</p>
+<p>This is the oscillator equation, with $x$ in place of the time (<a href="../Classical_mechanics/e-differential-equations-review.html#e3">classical mechanics primer, E.3</a>). Its general solution is</p>
 <div class=eq>$$\varphi=A\sin kx+B\cos kx$$</div>
 <h4>Boundary conditions <span class="r g">● easy</span></h4>
 <p>So far, every $k$ is allowed. The walls change that. Since $\varphi$ is continuous, and zero outside, it must vanish at both walls:</p>
@@ -139,7 +139,7 @@
 <div class=eq>$$\psi(x,0)=\sum_{n=1}^\infty c_n\varphi_n(x)$$</div>
 <p>To find one coefficient, multiply both sides by <span class=nw>$\varphi_m$,</span> and integrate. Orthogonality removes every term except one:</p>
 <div class=eq>$$\int_0^L\varphi_m\,\psi(x,0)\,dx=\sum_nc_n\,\delta_{mn}=c_m$$</div>
-<p>You know this sum already, as a Fourier sine series. Dirichlet’s theorem says that it reaches every reasonable function (<a href="https://claude.ai/artifact/FSWuBhUH27k29BYU95AHST#e7">classical mechanics primer, E.7</a>). For this reason, the set $\varphi_n$ is called <b>complete</b>. It helps to think of $\psi$ as a vector, of the $\varphi_n$ as perpendicular unit vectors, and of the $c_n$ as the coordinates.</p>
+<p>You know this sum already, as a Fourier sine series. Dirichlet’s theorem says that it reaches every reasonable function (<a href="../Classical_mechanics/e-differential-equations-review.html#e7">classical mechanics primer, E.7</a>). For this reason, the set $\varphi_n$ is called <b>complete</b>. It helps to think of $\psi$ as a vector, of the $\varphi_n$ as perpendicular unit vectors, and of the $c_n$ as the coordinates.</p>
 <h4>What the coefficients mean <span class="r b">■ medium</span></h4>
 <p>The coordinates have a physical meaning. To see it, insert the series into the normalization, and into the mean energy:</p>
 <div class=eq>$$\begin{aligned}1&amp;=\int|\psi|^2dx=\sum_n|c_n|^2\\\langle E\rangle&amp;=\int\psi^*\hat H\psi\,dx=\sum_n|c_n|^2E_n\end{aligned}$$</div>
