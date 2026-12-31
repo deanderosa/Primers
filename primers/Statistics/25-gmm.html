@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="24-ts.html">Previous: Section 24. Time series</a><a class="up" href="index.html">Contents</a><a href="26-bayes.html">Next: Section 26. Bayesian inference</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="24-ts.html">← Section 24. Time series</a><a class=up href="index.html">Contents</a><a class=nx href="26-bayes.html">Section 26. Bayesian inference →</a></nav>
 
 <h2 id="gmm">Section 25. GMM and the bootstrap <a class="hl" href="#gmm" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">More ways to estimate: GMM, quantile regression, and the bootstrap</p>
 <p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>3–4 hours</span></p>
-<nav class="subs"><ul><li><a href="#s25-1">25.1 The generalized method of moments</a> <span class="diff" title="very hard"><span style="color:#000">◆◆</span></span> <small class="time">60–80 min</small></li><li><a href="#s25-2">25.2 Quantile regression</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">25–30 min</small></li><li><a href="#s25-3">25.3 The bootstrap: the idea</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">20–25 min</small></li><li><a href="#s25-4">25.4 The bootstrap: use and limits</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">20–25 min</small></li><li><a href="#s25-5">25.5 Permutation tests and the jackknife</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li><li><a href="#s25-6">25.6 Hidden groups in the data: mixture models and the EM algorithm</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">50–70 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s25-1">25.1 The generalized method of moments</a> <span class="r k" title="very hard">◆◆</span> <small class="time">60–80 min</small></li><li><a href="#s25-2">25.2 Quantile regression</a> <span class="r b" title="medium">■</span> <small class="time">25–30 min</small></li><li><a href="#s25-3">25.3 The bootstrap: the idea</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">20–25 min</small></li><li><a href="#s25-4">25.4 The bootstrap: use and limits</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">20–25 min</small></li><li><a href="#s25-5">25.5 Permutation tests and the jackknife</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li><li><a href="#s25-6">25.6 Hidden groups in the data: mixture models and the EM algorithm</a> <span class="r k" title="hard">◆</span> <small class="time">50–70 min</small></li></ul></nav>
 <p>The goal of this section is to extend the method of moments to more equations than unknowns, and to fit conditional quantiles instead of means. The section also estimates standard errors by resampling when no formula exists.</p>
 <h3 id="s25-1">25.1 The generalized method of moments <a class="hl" href="#s25-1" aria-label="Link to this section">#</a></h3>
 <p class="meta"><span class="r k">◆◆ very hard</span><span>60–80 min</span></p>
@@ -106,7 +106,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(Source: Zivot, <a href="https://faculty.washington.edu/ezivot/econ583/gmm.pdf">Generalized Method of Moments (chapter)</a>, equation 1.7 (p. iv).)</p>
 </div>
 <ul class="vars"><li>For instruments \(z_i\) and the model \(y_i=x_i^{\mathsf T}\theta_0+u_i\), \(a=Z^{\mathsf T}y/n\) and \(\hat G=Z^{\mathsf T}X/n\).</li></ul>
-<details><summary>Proof: Theorem 25.3 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 25.3 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must minimize a quadratic function of \(\theta\).</p>
 <p><b>1.</b> From matrix calculus: the gradient of \(b^{\mathsf T}\theta\) is \(b\), and the gradient of \(\theta^{\mathsf T}A\theta\) is \(2A\theta\) for a symmetric \(A\). Expand \(Q\). The two cross terms are equal scalars, because \(W\) is symmetric:</p>
 \[ \begin{aligned} Q(\theta)&=(a-\hat G\theta)^{\mathsf T}W(a-\hat G\theta)\\ &=a^{\mathsf T}Wa-2\,\theta^{\mathsf T}\hat G^{\mathsf T}Wa+\theta^{\mathsf T}\hat G^{\mathsf T}W\hat G\,\theta \end{aligned} \]
@@ -133,7 +133,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(Source: Zivot, <a href="https://faculty.washington.edu/ezivot/econ583/gmm.pdf">Generalized Method of Moments (chapter)</a>, equation 1.8 (p. v).)</p>
 </div>
 <ul class="vars"><li>\(S\) is the covariance matrix of one term \(z_iu_i\). \(V_W\) is the asymptotic covariance matrix of the estimator.</li></ul>
-<details><summary>Proof: Theorem 25.4 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 25.4 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must write the error of the estimator as a matrix times a sum of iid terms.</p>
 <p>Substitute \(y=X\theta_0+u\) into \(a\). This gives \(a=\hat G\theta_0+Z^{\mathsf T}u/n\). Insert it into Theorem <a class="xr" href="#L25-3">25.3</a>. That theorem needs \(\hat G\) of the rank \(k\), and \(\hat G\) is random. By the LLN of <a class="xr" href="02-est.html#s2-5">2.5</a>, \(\hat G\to G\) in probability, so \(\hat G^{\mathsf T}W\hat G\to G^{\mathsf T}WG\), which is invertible because \(G\) has the rank \(k\). The determinant is continuous, so \(\hat G^{\mathsf T}W\hat G\) is invertible with probability tending to 1, and so is the formula of Theorem <a class="xr" href="#L25-3">25.3</a>. An event of probability tending to 1 does not change a limit in distribution. So we can work on that event. The \(\theta_0\) terms cancel:</p>
 \[ \begin{aligned} \hat\theta_W-\theta_0&=\big(\hat G^{\mathsf T}W\hat G\big)^{-1}\hat G^{\mathsf T}W\Big(\hat G\theta_0+\frac1nZ^{\mathsf T}u\Big)-\theta_0\\ &=\theta_0+\big(\hat G^{\mathsf T}W\hat G\big)^{-1}\hat G^{\mathsf T}W\,\frac1nZ^{\mathsf T}u-\theta_0\\ \sqrt n\,\big(\hat\theta_W-\theta_0\big)&=\big(\hat G^{\mathsf T}W\hat G\big)^{-1}\hat G^{\mathsf T}W\,\frac1{\sqrt n}\sum_{i=1}^nz_iu_i \end{aligned} \]
@@ -150,7 +150,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>For \(W=S^{-1}\), \(V_W=V_{\mathrm{opt}}\).</li><li>\(V_W-V_{\mathrm{opt}}\) is positive semidefinite for every such \(W\).</li></ol>
 <p class="src">(Source: Zivot, <a href="https://faculty.washington.edu/ezivot/econ583/gmm.pdf">Generalized Method of Moments (chapter)</a>, equation 1.10 (p. v).)</p>
 </div>
-<details><summary>Proof: Theorem 25.5 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 25.5 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must compute one covariance matrix, and compare all others with it.</p>
 <p><b>1.</b> Put \(W=S^{-1}\) into \(V_W\). The middle \(S^{-1}SS^{-1}\) is \(S^{-1}\), and one factor cancels its inverse:</p>
 \[ \begin{aligned} V_{S^{-1}}&=\big(G^{\mathsf T}S^{-1}G\big)^{-1}G^{\mathsf T}S^{-1}SS^{-1}G\big(G^{\mathsf T}S^{-1}G\big)^{-1}\\ &=\big(G^{\mathsf T}S^{-1}G\big)^{-1}\big(G^{\mathsf T}S^{-1}G\big)\big(G^{\mathsf T}S^{-1}G\big)^{-1}\\ &=\big(G^{\mathsf T}S^{-1}G\big)^{-1} \end{aligned} \]
@@ -182,7 +182,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(Source: Zivot, <a href="https://faculty.washington.edu/ezivot/econ583/gmm.pdf">Generalized Method of Moments (chapter)</a>, equation 1.15 (p. vii).)</p>
 </div>
 <ul class="vars"><li>\(m-k\) is the number of overidentifying restrictions, the conditions beyond the \(k\) that the fit needs.</li></ul>
-<details><summary>Proof: Theorem 25.7 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 25.7 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must show that \(J\) is, in the limit, the squared length of a projected standard normal vector.</p>
 <p>Write \(\hat g_0=\hat g(\theta_0)\) and \(\xi_n=\sqrt n\,S^{-1/2}\hat g_0\). By the CLT step of Theorem <a class="xr" href="#L25-4">25.4</a>, \(\xi_n\to\xi\sim N(0,I_m)\), because \(S^{-1/2}SS^{-1/2}=I_m\). Here \(\sim\) reads 'is distributed as', and \(I_m\) is the \(m\times m\) identity matrix. First take the weight \(S^{-1}\) itself. The paragraph before the rotation argument replaces \(S\) by \(\hat S\), by Slutsky's theorem (Theorem <a class="xr" href="02-est.html#L2-22">2.22</a>).</p>
 <p>The gaps are linear, so \(\hat g(\hat\theta)=\hat g_0-\hat G(\hat\theta-\theta_0)\). Also \(\hat g_0=a-\hat G\theta_0=Z^{\mathsf T}u/n\). So the proof of Theorem <a class="xr" href="#L25-4">25.4</a> gives \(\hat\theta-\theta_0=\big(\hat G^{\mathsf T}S^{-1}\hat G\big)^{-1}\hat G^{\mathsf T}S^{-1}\hat g_0\) with \(W=S^{-1}\):</p>
@@ -229,7 +229,7 @@ end</pre>
 <div class="key"><p><span class="lab" id="L25-7a">Theorem 25.7a</span> (j under homoskedasticity). Let \(\hat u=y-X\hat\theta\) be the residuals of the 2SLS fit with the instrument matrix \(Z\) of the rank \(m\). Let the constant be a column of both \(X\) and \(Z\), and \(\hat u\ne0\). Let \(\hat g=Z^{\mathsf T}\hat u/n\) and \(\hat S=\hat\sigma^2Z^{\mathsf T}Z/n\) with \(\hat\sigma^2=\hat u^{\mathsf T}\hat u/n\). Then \(J=n\,\hat g^{\mathsf T}\hat S^{-1}\hat g=nR^2\), where \(R^2\) belongs to the regression of \(\hat u\) on \(Z\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 25.7a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 25.7a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must simplify the formula of \(J\).</p>
 <p>Use \(\hat S=\hat\sigma^2Z^{\mathsf T}Z/n\) with \(\hat\sigma^2=\hat u^{\mathsf T}\hat u/n\), and \(\hat g=Z^{\mathsf T}\hat u/n\). The factors of \(n\) collect into one:</p>
 \[ \begin{aligned} J&=n\cdot\frac1nZ^{\mathsf T}\hat u\cdot\Big(\hat\sigma^2\frac{Z^{\mathsf T}Z}n\Big)^{-1}\cdot\frac1nZ^{\mathsf T}\hat u\\ &=\frac{\hat u^{\mathsf T}Z\big(Z^{\mathsf T}Z\big)^{-1}Z^{\mathsf T}\hat u}{\hat\sigma^2}\\ &=n\,\frac{\hat u^{\mathsf T}P_Z\hat u}{\hat u^{\mathsf T}\hat u}\\ &=n\,\frac{\|P_Z\hat u\|^2}{\|\hat u\|^2} \end{aligned} \]
@@ -290,7 +290,7 @@ end</pre>
 <ol><li>For odd \(n\), \(f\) is smallest at exactly one point, the middle value \(x_{((n+1)/2)}\).</li><li>For even \(n\), \(f\) is smallest at exactly the points of the interval \([x_{(n/2)},x_{(n/2+1)}]\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 25.8 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 25.8 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find where \(f\) is smallest. The function \(f\) is continuous, and it is linear between neighboring data values. For \(c\) that is not a data value, let \(N_\lt(c)\) and \(N_\gt(c)\) be the numbers of data values below and above \(c\). Each term \(|x_i-c|\) has the slope \(+1\) if \(x_i\lt c\), and \(-1\) if \(x_i\gt c\). So</p>
 \[ f'(c)=N_\lt(c)-N_\gt(c)=2N_\lt(c)-n \]
 <p>The slope is negative while \(N_\lt(c)\lt n/2\), and positive when \(N_\lt(c)\gt n/2\).</p>
@@ -309,7 +309,7 @@ end</pre>
 <div class="key"><p><span class="lab" id="L25-9a">Theorem 25.9a</span> (the check loss is minimized at a \(\tau\)-quantile). Let \(x_1,\dots,x_n\) be real numbers, let \(0\lt\tau\lt1\), and let \(L_\tau(c)=\sum_{i=1}^n\rho_\tau(x_i-c)\) for \(c\in\mathbb R\). Let \(N_\lt(c)\) and \(N_\le(c)\) be the numbers of values below \(c\), and at or below \(c\). Then \(L_\tau\) is smallest at exactly those \(c\) with \(N_\lt(c)\le\tau n\le N_\le(c)\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 25.9a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 25.9a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must compare the one-sided slopes of \(L_\tau\) at \(c\). Each term \(\rho_\tau(x_i-c)\) is a convex function of \(c\), with a corner at \(c=x_i\). So \(L_\tau\) is convex, and it is piecewise linear. A convex function of one variable is smallest at \(c\) exactly when its slope from the left is at most 0, and its slope from the right is at least 0.</p>
 <p>Move \(c\) to the right by a small \(h\gt0\). A value with \(x_i\le c\) lies below the new \(c\), and its term grows by \((1-\tau)h\). A value with \(x_i\gt c\) stays above for a small \(h\), and its term falls by \(\tau h\). So the slope from the right is:</p>
 \[ \begin{aligned} L_\tau'(c^+)&=(1-\tau)N_\le(c)-\tau\big(n-N_\le(c)\big)\\ &=N_\le(c)-\tau n \end{aligned} \]
@@ -585,7 +585,7 @@ ans =
 <div class="key"><p><span class="lab" id="L25-19a">Theorem 25.19a</span> (the permutation p-value is valid). Let \(X=(X_1,\dots,X_N)\) be random values whose joint distribution does not change under any reordering of the values (exchangeable). Let \(T(X)\) be a statistic of the ordered vector, where the first \(n_1\) places form group 1. Let \(p\) be the share of the \(N!\) reorderings \(\pi X\) with \(T(\pi X)\ge T(X)\). Then \(P(p\le\alpha)\le\alpha\) for every \(\alpha\in[0,1]\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 25.19a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 25.19a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that \(T(X)\) is a uniform draw from a list of \(N!\) numbers, and that \(p\) is its upper rank share.</p>
 <p>Fix the set of pooled values, as a multiset. The \(N!\) reorderings of \(X\) are the same vectors for every ordering of the data. Given the pooled values, exchangeability makes \(X\) equally likely to be each of the \(N!\) reorderings. So \(T(X)\) is one entry of the list \(t_1,\dots,t_M\), with \(M=N!\), and each entry has the probability \(1/M\).</p>
 <p>The p-value of the entry \(t\) is \(p(t)=\#\{j:t_j\ge t\}/M\). Let \(S\) be the set of entries with \(p(t)\le\alpha\), and let \(t^*\) be the smallest value in \(S\). Every entry of \(S\) is at least \(t^*\), so:</p>
@@ -604,7 +604,7 @@ ans =
 <div class="key"><p><span class="lab" id="L25-21">Theorem 25.21</span> (jackknife variance of the mean). Let \(T=\bar x\) be the mean of \(n\ge2\) values \(x_1,\dots,x_n\) with the sample variance \(s^2\). Then \(v_{\mathrm{jack}}=s^2/n\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 25.21 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 25.21 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must compute the jackknife estimate for the mean.</p>
 <p>Leaving out \(x_i\) leaves the sum \(n\bar x-x_i\) of \(n-1\) values. Subtract \(\bar x\):</p>
 \[ \begin{aligned} T_{(-i)}&=\frac{n\bar x-x_i}{n-1}\\ T_{(-i)}-\bar x&=\frac{n\bar x-x_i-(n-1)\bar x}{n-1}=\frac{\bar x-x_i}{n-1} \end{aligned} \]
@@ -698,7 +698,7 @@ jm = jackknife(@median, B)&#x27;                       % leave-one-out medians o
 <p>Then \(Q\) has exactly one maximum, and the formulas of the M step in Definition <a class="xr" href="#L25-25">25.25</a> give it.</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 25.25a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 25.25a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must maximize \(Q\). Let \(R=\sum_ir_i\), so \(0\lt R\lt n\) by hypothesis. The function \(Q\) is a sum of three parts: one with \(\pi\) only, one with \((\mu_1,\sigma_1^2)\) only, and one with \((\mu_2,\sigma_2^2)\) only. So maximize each part alone.</p>
 <p><b>The weight \(\pi\).</b> Its part is \(R\ln\pi+(n-R)\ln(1-\pi)\). The derivative is \(\frac R\pi-\frac{n-R}{1-\pi}=\frac{R-n\pi}{\pi(1-\pi)}\). It is positive for \(\pi\lt R/n\) and negative for \(\pi\gt R/n\). So the only maximum is \(\pi=R/n\).</p>
 <p><b>The mean \(\mu_1\).</b> Let \(m=\frac1R\sum_ir_ix_i\) and \(v=\frac1R\sum_ir_i(x_i-m)^2\). Without a constant, the part of component 1 is</p>
@@ -765,7 +765,7 @@ llOne =
 <div class="key"><p><span class="lab" id="L25-26">Theorem 25.26</span> (EM never lowers the likelihood). Let \(\theta^{(t)}\) and \(\theta^{(t+1)}\) be two consecutive values of the EM algorithm of Definition <a class="xr" href="#L25-25">25.25</a>, for data that are not all equal. Let \(L(\theta)=\prod_if(x_i;\theta)\) be the likelihood of the mixture. Then \(\ln L\big(\theta^{(t+1)}\big)\ge\ln L\big(\theta^{(t)}\big)\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 25.26 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 25.26 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that one iteration does not lower \(\ln L\). The idea is a lower bound of \(\ln L\) that touches it at \(\theta^{(t)}\).</p>
 <p>Fix \(i\) and any \(q_i\) with \(0\lt q_i\lt1\). Let \(\varphi_{ik}=\varphi(x_i;\mu_k,\sigma_k^2)\). Let \(a=\pi\varphi_{i1}\), \(b=(1-\pi)\varphi_{i2}\), and \(f_i=a+b\). Jensen's inequality of <a class="xr" href="02-est.html#s2-3">2.3</a> holds for the concave logarithm and the two weights \(q_i\) and \(1-q_i\):</p>
 \[ \begin{aligned} \ln f_i&=\ln\Big(q_i\,\frac a{q_i}+(1-q_i)\,\frac b{1-q_i}\Big)\\ &\ge q_i\ln\frac a{q_i}+(1-q_i)\ln\frac b{1-q_i}=B_i(\theta;q_i) \end{aligned} \]
@@ -934,7 +934,7 @@ true share in this sample 0.61</pre></details>
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>The bootstrap uses the sample as a model of the population. It repairs a missing formula and not a bad sample. Permutation tests need only that the labels are exchangeable.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Parametric bootstrap</b></td><td><b>Nonparametric bootstrap</b></td><td>The source of the resamples: a fitted model \(F_{\hat\theta}\), or \(\hat F_n\), the data themselves. (<a class="xr" href="#s25-3">25.3</a>)</td></tr><tr><td><b>A mixture of two normals</b></td><td><b>A sum of two normals</b></td><td>What adds. In a mixture, the densities add with weights, and there can be two humps. In a sum \(X=A+B\) of independent normals, the values add, and \(X\) is again normal, with one hump. (<a class="xr" href="#s25-6">25.6</a>)</td></tr><tr><td><b>EM</b></td><td><b>Multiple imputation</b></td><td>The output: one parameter estimate, or \(m\) completed data sets and a variance by Rubin's rules. Both handle unobserved values. (<a class="xr" href="#s25-6">25.6</a>)</td></tr><tr><td><b>An exactly identified model</b></td><td><b>an overidentified model</b></td><td>The count of moments against parameters: \(m=k\) or \(m\gt k\). With \(m=k\), \(J=0\) for every data set, so no J test is possible (<a class="xr" href="#s25-1">25.1</a>).</td></tr><tr><td><b>The mean</b></td><td><b>the median</b></td><td>The loss that they minimize: the sum of squares or the sum of absolute values. For the data 1, 2, 9, the mean is 4 and the median is 2 (<a class="xr" href="#s25-2">25.2</a>).</td></tr><tr><td><b>The cluster bootstrap</b></td><td><b>the iid bootstrap</b></td><td>The unit that is resampled: a whole cluster or a single value. For 10 mice with 20 neurons each, they give the SEs 0.200 and 0.075 (<a class="xr" href="#s25-4">25.4</a>).</td></tr><tr><td><b>The responsibility \(r_i\)</b></td><td><b>the label \(Z_i\)</b></td><td>\(r_i\) is a probability, but \(Z_i\) is the hidden component itself. A 102 Ω resistor has \(r=0.5065\), so its line stays uncertain (<a class="xr" href="#s25-6">25.6</a>).</td></tr><tr><td><b>The bootstrap-t interval</b></td><td><b>the percentile interval</b></td><td>Whether the resampled statistic is studentized, that is, divided by its own SE. For skewed data with \(n=15\), their coverages are 0.935 and 0.885 (<a class="xr" href="#s25-4">25.4</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="24-ts.html">Previous: Section 24. Time series</a><a class="up" href="index.html">Contents</a><a href="26-bayes.html">Next: Section 26. Bayesian inference</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="24-ts.html">← Section 24. Time series</a><a class=up href="index.html">Contents</a><a class=nx href="26-bayes.html">Section 26. Bayesian inference →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

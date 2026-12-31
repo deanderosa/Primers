@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="28-tailstat.html">Previous: Section 28. Statistics under fat tails</a><a class="up" href="index.html">Contents</a><a href="33-scores.html">Next: Section 30. Test scores</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="28-tailstat.html">← Section 28. Statistics under fat tails</a><a class=up href="index.html">Contents</a><a class=nx href="33-scores.html">Section 30. Test scores →</a></nav>
 
 <h2 id="taildec">Section 29. Decisions under fat tails <a class="hl" href="#taildec" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">How to know and act when the worst case has no bound</p>
 <p class="meta"><span class="r b">■ medium</span><span>! important</span><span>1.5–2 hours</span></p>
-<nav class="subs"><ul><li><a href="#s29-1">29.1 Knowledge in Extremistan</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">35–45 min</small></li><li><a href="#s29-2">29.2 Exposure, fragility, and ruin</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s29-3">29.3 Binary bets, payoffs, and scores</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">30–45 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s29-1">29.1 Knowledge in Extremistan</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">35–45 min</small></li><li><a href="#s29-2">29.2 Exposure, fragility, and ruin</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s29-3">29.3 Binary bets, payoffs, and scores</a> <span class="r b" title="medium">■</span> <small class="time">30–45 min</small></li></ul></nav>
 <p>The goal of this section is to turn the measures of fat tails into rules for knowledge and action. It covers what a sample can show, <span id="fm-exposure"></span>exposure and ruin, and how to score a forecast.</p>
 
 <h3 id="s29-1">29.1 Knowledge in Extremistan <a class="hl" href="#s29-1" aria-label="Link to this section">#</a></h3>
@@ -96,7 +96,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(s\): the observed sum. \(f_S\): the density of the sum, a constant once \(s\) is fixed.</li><li>\(g(x)\): the density of the first value, given the sum.</li></ul>
-<details><summary>Proof: Theorem 29.2 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 29.2 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the conditional density, and then its largest values.</p>
 <p><b>1.</b> The joint density of \((X_1,X_2)\) is \(f(x)f(y)\). On the line \(y=s-x\), it is \(f(x)f(s-x)\). Division by its integral \(f_S(s)\) gives the conditional density. This proves part 1. Now take logarithms:</p>
 \[ \log g(x)=\log f(x)+\log f(s-x)-\log f_S(s) \]
@@ -131,7 +131,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>A likelihood ratio \(\Lambda\) below 1 favors \(H_0\).</li></ul>
-<details><summary>Proof: Theorem 29.4 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 29.4 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must compute two likelihood ratios.</p>
 <p>Under each model, \(N\) is binomial with \(n\) trials. The binomial coefficient cancels in the ratio of the two probabilities:</p>
 \[ \begin{aligned} \Lambda(N=k)&=\frac{p^k(1-p)^{n-k}}{q^k(1-q)^{n-k}}\\ &=\Big(\frac pq\Big)^k\Big(\frac{1-p}{1-q}\Big)^{n-k} \end{aligned} \]
@@ -152,7 +152,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>If \(X\) is Pareto with \(\alpha\gt1\) and \(K\ge x_m\), then \(e(K)=\dfrac{K}{\alpha-1}\).</li><li>If \(X\) is exponential with the rate \(\lambda\) and \(K\ge0\), then \(e(K)=1/\lambda\).</li><li>If \(X\sim N(0,1)\) and \(K\gt1\), then \(0\lt e(K)\lt\dfrac{K}{K^2-1}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 29.6 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 29.6 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find three conditional means.</p>
 <p><b>1.</b> Given \(X\gt K\), the survival function of \(X\) is \(\bar F(x)/\bar F(K)=(K/x)^\alpha\) for \(x\ge K\). This is a Pareto with the scale \(K\). Its mean is \(\alpha K/(\alpha-1)\), by Theorem <a class="xr" href="27-tails.html#L27-10">27.10</a> with \(p=1\). Subtract \(K\):</p>
 \[ \begin{aligned} e(K)&=\frac{\alpha K}{\alpha-1}-K\\ &=\frac{K}{\alpha-1} \end{aligned} \]
@@ -176,7 +176,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L29-7">Theorem 29.7</span> (values below the mean). Let \(X\) be Pareto with \(\alpha\gt1\) and the mean \(\mu\). Then \(P(X\lt\mu)=1-(1-1/\alpha)^\alpha\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 29.7 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 29.7 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must put the mean into the survival function.</p>
 <p>The mean is \(\mu=\alpha x_m/(\alpha-1)\gt x_m\), by Theorem <a class="xr" href="27-tails.html#L27-10">27.10</a> with \(p=1\). Put it into the survival function:</p>
 \[ \begin{aligned} P(X\gt\mu)&=\Big(\frac{x_m(\alpha-1)}{\alpha x_m}\Big)^\alpha\\ &=\Big(1-\frac1\alpha\Big)^\alpha \end{aligned} \]
@@ -192,7 +192,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L29-8">Theorem 29.8.</span> <span id="fm-rule-of-succession"></span><span id="fm-posterior"></span>(Rule of succession.) Let \(\theta\) have the uniform prior on \([0,1]\). Given \(\theta\), let the trials be independent, each a success with probability \(\theta\). Then, given \(n\ge0\) successes in the first \(n\) trials, the next trial is a success with the probability \(\dfrac{n+1}{n+2}\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 29.8 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 29.8 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find a posterior mean.</p>
 <p>The posterior density of \(\theta\) is proportional to \(\theta^n\). Given \(\theta\), the next trial succeeds with the probability \(\theta\). By the law of total probability, the probability of the next success is the integral of \(\theta\) times the posterior density, which is the posterior mean of \(\theta\). With \(\int_0^1\theta^m\,d\theta=1/(m+1)\):</p>
 \[ \begin{aligned} P(\text{success}\mid\text{data})&=\frac{\int_0^1\theta\cdot\theta^n\,d\theta}{\int_0^1\theta^n\,d\theta}\\ &=\frac{1/(n+2)}{1/(n+1)}\\ &=\frac{n+1}{n+2} \end{aligned} \]
@@ -284,7 +284,7 @@ turkey =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(g(h)\) is the average payoff if \(X\) is \(\mu+h\) or \(\mu-h\), each with probability \(\tfrac12\). A larger \(h\) is a more variable \(X\) with the same mean.</li></ul>
-<details><summary>Proof: Theorem 29.10 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 29.10 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must compare two averages of \(F\).</p>
 <p><b>1.</b> Let \(F\) be concave and \(0\le h_1\lt h_2\). Let \(\lambda=\tfrac12(1+h_1/h_2)\), so \(\tfrac12\le\lambda\lt1\). Then \(\mu+h_1\) and \(\mu-h_1\) are weighted averages of the two outer points:</p>
 \[ \begin{aligned} \mu+h_1&=\lambda(\mu+h_2)+(1-\lambda)(\mu-h_2)\\ \mu-h_1&=(1-\lambda)(\mu+h_2)+\lambda(\mu-h_2) \end{aligned} \]
@@ -309,7 +309,7 @@ turkey =
 <div class="key"><p><span class="lab" id="L29-12">Theorem 29.12</span> (repeated exposure). Let each of \(n\) independent exposures cause ruin with the probability \(p\), \(0\lt p\le1\). Then the probability of at least one ruin in the \(n\) exposures is \(1-(1-p)^n\), and it tends to 1 as \(n\to\infty\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 29.12 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 29.12 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the probability of no ruin.</p>
 <p>The path survives only if every exposure is survived. By independence, that probability is \((1-p)^n\), and \(0\le1-p\lt1\) gives \((1-p)^n\to0\).</p>
 <p>This proves Theorem 29.12. ∎</p>
@@ -321,7 +321,7 @@ turkey =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(W_n\) is the wealth after \(n\) rounds, if the start is 1.</li></ul>
-<details><summary>Proof: Theorem 29.13 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 29.13 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find a mean, and then a limit in probability.</p>
 <p><b>1.</b> The mean follows from independence, with \(E[R_i]=\tfrac12(1.5+0.6)=1.05\):</p>
 \[ E[W_n]=E[R_1]\cdots E[R_n]=1.05^n \]
@@ -395,7 +395,7 @@ W = prod(R);
 <ol><li>\(R(K)=1+e(K)/K\), with the mean excess \(e(K)\).</li><li>If \(X\) is Pareto with \(\alpha\gt1\) and \(K\ge x_m\), then \(R(K)=\alpha/(\alpha-1)\).</li><li>If \(X\sim N(0,1)\) and \(K\gt1\), then \(1\lt R(K)\lt1+\dfrac1{K^2-1}\). So \(R(K)\to1\) as \(K\to\infty\).</li></ol>
 <p class="src">(Source: Taleb, <a href="https://arxiv.org/pdf/2001.10488">Statistical Consequences of Fat Tails</a>, Theorem 2 (Section 11.2).)</p>
 </div>
-<details><summary>Proof: Theorem 29.16 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 29.16 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must compare the expected payoff \(I_1\) with the simple product \(I_2\).</p>
 <p><b>1.</b> The integral \(I_1\) is the mean of \(X\) on the event \(X\gt K\), times the probability of that event:</p>
 \[ \begin{aligned} I_1&=E\big[X\,\mathbf 1\{X\gt K\}\big]\\ &=p_K\,E[X\mid X\gt K]\\ &=p_K\,\big(K+e(K)\big) \end{aligned} \]
@@ -418,7 +418,7 @@ W = prod(R);
 <ol><li>For a Pareto distribution with \(\alpha\gt1\) and \(K\ge x_m\), \(p^*/p_K=\alpha/(\alpha-1)\).</li><li>For \(N(0,1)\), \(p^*/p_K\to1\) as \(K\to\infty\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Corollary 29.18 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Corollary 29.18 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must divide \(p^*\) by \(p_K\).</p>
 <p>By Definition <a class="xr" href="#L29-17">29.17</a>, \(p^*=I_1/K\). So \(p^*/p_K=I_1/(K\,p_K)=I_1/I_2=R(K)\). Theorem <a class="xr" href="#L29-16">29.16</a> gives the two cases.</p>
 <p>This proves Corollary 29.18. ∎</p>
@@ -435,7 +435,7 @@ W = prod(R);
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>In the example, \(X_0\) is the value of a venture in money.</li></ul>
-<details><summary>Proof: Theorem 29.19 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 29.19 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must compute a probability and an expectation. Let \(\varphi\) be the density of \(N(0,1)\).</p>
 <p><b>1.</b> Let \(\ln X=\mu+\sigma Z\) with \(Z\sim N(0,1)\) and \(\mu=\ln X_0-\sigma^2/2\). The event \(X\gt X_0\) is \(Z\gt(\ln X_0-\mu)/\sigma=\sigma/2\). So \(P(X\gt X_0)=1-\Phi(\sigma/2)=\Phi(-\sigma/2)\). This proves part 1.</p>
 <p><b>2.</b> Complete the square in the exponent, \(e^{\sigma z}\varphi(z)=e^{\sigma^2/2}\varphi(z-\sigma)\):</p>
@@ -457,7 +457,7 @@ W = prod(R);
 <ol><li>\(E\big[(f-\mathbf 1_A)^2\big]=(f-p)^2+p(1-p)\).</li><li>The expected score is smallest at exactly one forecast, \(f=p\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 29.21 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 29.21 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must compute the expected score.</p>
 <p><b>1.</b> The term is \((1-f)^2\) with probability \(p\) and \(f^2\) with probability \(1-p\):</p>
 \[ \begin{aligned} E\big[(f-\mathbf 1_A)^2\big]&=p(1-f)^2+(1-p)f^2\\ &=f^2-2pf+p\\ &=(f-p)^2+p-p^2 \end{aligned} \]
@@ -473,7 +473,7 @@ W = prod(R);
 <ol><li>Every \(Y_t\) and \(\lambda_n\) have values in \([0,1]\). So all their moments are finite.</li><li>If the events are independent, then \(\operatorname{SD}(\lambda_n)\le\dfrac1{2\sqrt n}\).</li></ol>
 <p class="src">(Source: Taleb, <a href="https://arxiv.org/pdf/2001.10488">Statistical Consequences of Fat Tails</a>, Theorem 3 (Section 11.4.1).)</p>
 </div>
-<details><summary>Proof: Theorem 29.22 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 29.22 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must bound the terms and then the variance.</p>
 <p><b>1.</b> Both \(f_t\) and \(\mathbf 1_{A_t}\) are in \([0,1]\), so \(Y_t\) is in \([0,1]\). The mean \(\lambda_n\) of such terms is in \([0,1]\) too. This proves part 1.</p>
 <p><b>2.</b> With \(m=E[Y_t]\), use \(Y_t^2\le Y_t\):</p>
@@ -493,7 +493,7 @@ W = prod(R);
 <ol><li>\(E\big[g(X)\,\mathbf 1_A\big]\ge P(A)\,g\big(E[X\mid A]\big)\).</li><li>If \(g(x)=a+bx\) on the interval, then equality holds.</li></ol>
 <p class="src">(Source: Taleb, <a href="https://arxiv.org/pdf/2001.10488">Statistical Consequences of Fat Tails</a>, Remark 15 (Section 11.5).)</p>
 </div>
-<details><summary>Proof: Theorem 29.23 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 29.23 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must compare a mean payoff with the payoff of a mean.</p>
 <p><b>1.</b> Apply Jensen's inequality to the conditional distribution of \(X\) given \(A\), which gives \(E[g(X)\mid A]\ge g(E[X\mid A])\) for convex \(g\). Multiply by \(P(A)\), and use \(E[g(X)\mathbf 1_A]=P(A)\,E[g(X)\mid A]\). This proves part 1.</p>
 <p><b>2.</b> For \(g(x)=a+bx\), linearity of the mean gives \(E[g(X)\mid A]=g(E[X\mid A])\).</p>
@@ -641,7 +641,7 @@ mean(mean((0.98 - ~crash).^2))        % about 0.0196
 <p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p><p>The true mean is \(-0.22\) per day, or \(-55\) per year. Most years still show a profit, while the Brier score stays near 0.0196.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
 </div>
 <div class="keep"><p class="box-t">What to carry forward</p><p>What matters is the size of the consequence and not only its probability. Avoid a risk of ruin at any price that you repeat. A good forecast of an event can still be a bad guide for a payoff.</p></div>
-<nav class="pager" aria-label="Sections"><a href="28-tailstat.html">Previous: Section 28. Statistics under fat tails</a><a class="up" href="index.html">Contents</a><a href="33-scores.html">Next: Section 30. Test scores</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="28-tailstat.html">← Section 28. Statistics under fat tails</a><a class=up href="index.html">Contents</a><a class=nx href="33-scores.html">Section 30. Test scores →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

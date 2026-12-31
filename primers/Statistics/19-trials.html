@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="18-cox.html">Previous: Section 18. The Cox model</a><a class="up" href="index.html">Contents</a><a href="20-meta.html">Next: Section 20. Meta-analysis</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="18-cox.html">← Section 18. The Cox model</a><a class=up href="index.html">Contents</a><a class=nx href="20-meta.html">Section 20. Meta-analysis →</a></nav>
 
 <h2 id="trials">Section 19. Clinical trials <a class="hl" href="#trials" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Fair groups, "not worse" claims, and early looks at the data</p>
 <p class="meta"><span class="r b">■ medium</span><span>2–2.5 hours</span></p>
-<nav class="subs"><ul><li><a href="#s19-1">19.1 Randomization and intention to treat</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">15–25 min</small></li><li><a href="#s19-2">19.2 Equivalence and non-inferiority by two one-sided tests</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">25–30 min</small></li><li><a href="#s19-3">19.3 Repeated looks inflate the false alarm rate</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s19-4">19.4 Alpha spending and the data monitoring committee</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="optional">?</span> <small class="time">15–20 min</small></li><li><a href="#s19-5">19.5 Wald's sequential probability ratio test</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="optional">?</span> <small class="time">40–50 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s19-1">19.1 Randomization and intention to treat</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">15–25 min</small></li><li><a href="#s19-2">19.2 Equivalence and non-inferiority by two one-sided tests</a> <span class="r b" title="medium">■</span> <small class="time">25–30 min</small></li><li><a href="#s19-3">19.3 Repeated looks inflate the false alarm rate</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s19-4">19.4 Alpha spending and the data monitoring committee</a> <span class="r b" title="medium">■</span> <span class="imp" title="optional">?</span> <small class="time">15–20 min</small></li><li><a href="#s19-5">19.5 Wald's sequential probability ratio test</a> <span class="r k" title="hard">◆</span> <span class="imp" title="optional">?</span> <small class="time">40–50 min</small></li></ul></nav>
 <div class="cue"><p><span class="lab">Companion reading.</span> Why can no stopping rule beat a fair game? <a href="https://napkin.evanchen.cc/Parts/part-11-napkin-probability-to-do.pdf">Chen, <i>An Infinitely Large Napkin</i>, chapter 42</a> explains stopped martingales, the mathematics behind the early looks of <a class="xr" href="#s19-4">19.4</a>. Its proof of the main theorem is still missing. ◆ hard.</p></div>
 
 <p>The goal of this section is to show why randomization and <span id="fm-intention-to-treat"></span>intention to treat make a trial comparison fair. The section tests equivalence and non-inferiority with two one-sided tests. It also shows how to look at the data during a trial without inflating the false alarm rate.</p>
@@ -106,7 +106,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>Only the assignment is random. The variable can be seen or unseen.</li></ul>
-<details><summary>Proof: Theorem 19.3 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 19.3 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the mean and the variance of the imbalance \(D\).</p>
 <p>Let \(T_i\) be the indicator of <a class="xr" href="01-prob.html#s1-5">1.5</a> that patient \(i\) is treated. Write \(a_i=u_i-\bar u\), so \(\sum_ia_i=0\). Exactly \(n\) patients are treated, so \(\sum_iT_i=n\). Use \(\sum_i(1-T_i)a_i=\sum_ia_i-\sum_iT_ia_i=-\sum_iT_ia_i\). The \(\bar u\) parts cancel in the difference:</p>
 \[ \begin{aligned} D&=\frac1n\sum_iT_iu_i-\frac1n\sum_i(1-T_i)u_i\\ &=\frac1n\sum_iT_ia_i-\frac1n\sum_i(1-T_i)a_i\\ &=\frac1n\sum_iT_ia_i+\frac1n\sum_iT_ia_i\\ &=\frac2n\sum_iT_ia_i \end{aligned} \]
@@ -196,7 +196,7 @@ pp =
 <div class="key"><p><span class="lab" id="L19-6">Theorem 19.6</span> (TOST has the level α). Let \(\hat\theta\sim N(\theta,\mathrm{se}^2)\) with a known \(\mathrm{se}\gt0\), let \(\Delta\gt0\) and \(0\lt\alpha\lt\tfrac12\). The <b>two one-sided tests</b> (TOST) declare equivalence if both \(Z_L=(\hat\theta+\Delta)/\mathrm{se}\gt z_{1-\alpha}\) and \(Z_U=(\hat\theta-\Delta)/\mathrm{se}\lt-z_{1-\alpha}\). Then for every \(\theta\) with \(|\theta|\ge\Delta\), TOST declares equivalence with a probability of at most \(\alpha\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 19.6 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 19.6 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must bound the probability of a false claim of equivalence.</p>
 <p>Take a \(\theta\le-\Delta\). TOST needs both rejections, so its probability is at most the probability of the lower rejection alone. Write \(\hat\theta=\theta+\mathrm{se}\,Z_0\) with \(Z_0\sim N(0,1)\), as in <a class="xr" href="04-tests.html#s4-5">4.5</a>. The tilde \(\sim\) is read "is distributed as". Recall that \(\Phi(x)\) is the chance that a standard normal variable is below \(x\):</p>
 \[ \begin{aligned} P(\text{TOST rejects})&\le P(Z_L\gt z_{1-\alpha})\\ &=P\Big(Z_0+\frac{\theta+\Delta}{\mathrm{se}}\gt z_{1-\alpha}\Big)\\ &=\Phi\Big(\frac{\theta+\Delta}{\mathrm{se}}-z_{1-\alpha}\Big)\\ &\le\Phi(-z_{1-\alpha})\\ &=\alpha \end{aligned} \]
@@ -209,7 +209,7 @@ pp =
 <div class="key"><p><span class="lab" id="L19-7">Theorem 19.7</span> (TOST and the interval). In the setting of Theorem <a class="xr" href="#L19-6">19.6</a>, TOST declares equivalence if and only if the interval \(\big[\hat\theta-z_{1-\alpha}\,\mathrm{se},\ \hat\theta+z_{1-\alpha}\,\mathrm{se}\big]\) lies inside \((-\Delta,\Delta)\). This is the confidence interval for \(\theta\) with the level \(1-2\alpha\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 19.7 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 19.7 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that the two rules agree for every value of \(\hat\theta\).</p>
 <p>Solve each rejection rule for \(\hat\theta\). Multiply by \(\mathrm{se}\gt0\), which keeps the direction of the inequality. The arrow \(\iff\) is read "if and only if":</p>
 \[ \begin{aligned} Z_L\gt z_{1-\alpha}&\iff\hat\theta+\Delta\gt z_{1-\alpha}\,\mathrm{se}\\ &\iff\hat\theta-z_{1-\alpha}\,\mathrm{se}\gt-\Delta\\ Z_U\lt-z_{1-\alpha}&\iff\hat\theta-\Delta\lt-z_{1-\alpha}\,\mathrm{se}\\ &\iff\hat\theta+z_{1-\alpha}\,\mathrm{se}\lt\Delta \end{aligned} \]
@@ -307,7 +307,7 @@ zpow =
 <div class="key"><p><span class="lab" id="L19-9">Theorem 19.9</span> (correlation of the looks). Let \(X_1,X_2,\dots\) be iid with the mean \(\delta\) and the variance 1. For \(m\ge1\), let \(S_m=X_1+\dots+X_m\) and \(Z_m=S_m/\sqrt m\). Then for all \(1\le m\le m'\), \(\operatorname{Corr}(Z_m,Z_{m'})=\sqrt{m/m'}\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 19.9 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 19.9 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the correlation of the statistics at two looks.</p>
 <p>Split the later sum into the earlier sum and the new part, \(S_{m'}=S_m+(S_{m'}-S_m)\). The new part uses only the pairs after \(m\), so it is independent of \(S_m\). The covariance rules of <a class="xr" href="01-prob.html#s1-2">1.2</a> give:</p>
 \[ \begin{aligned} \operatorname{Cov}(S_m,S_{m'})&=\operatorname{Cov}(S_m,S_m)+\operatorname{Cov}(S_m,S_{m'}-S_m)\\ &=\operatorname{Var}(S_m)+0\\ &=m \end{aligned} \]
@@ -435,7 +435,7 @@ meanEst =
 <div class="key"><p><span class="lab" id="L19-11">Theorem 19.11</span> (the budget holds). Let \(0\lt t_1\lt\dots\lt t_K\le1\) be the information times of the looks, fixed without knowledge of the observed differences, and let \(t_0=0\). Let \(\alpha(t)\) be a spending function. For each look \(k\), let the boundary be such that, under \(H_0\), the probability of the first crossing at look \(k\) is \(\alpha(t_k)-\alpha(t_{k-1})\). Then under \(H_0\), the probability that any look crosses its boundary is \(\alpha(t_K)\). For \(t_K=1\), it is \(\alpha\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 19.11 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 19.11 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the total false alarm rate.</p>
 <p>Let \(A_k\) be the event "the first crossing is at look \(k\)". These events are disjoint, because a trial stops at its first crossing. So their probabilities add. Each term is the new part of the budget, and the sum telescopes:</p>
 \[ \begin{aligned} P_{H_0}(\text{some crossing})&=\sum_{k=1}^KP_{H_0}(A_k)\\ &=\sum_{k=1}^K\big[\alpha(t_k)-\alpha(t_{k-1})\big]\\ &=\alpha(t_K)-\alpha(t_0)\\ &=\alpha(t_K)-0 \end{aligned} \]
@@ -539,7 +539,7 @@ c =
 <ol><li>\(A\le\dfrac{1-\beta}{\alpha}\).</li><li>\(B\ge\dfrac{\beta}{1-\alpha}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 19.14 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 19.14 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show the two bounds. The idea of the proof is to compare \(f_1\) with \(f_0\) on each path that stops.</p>
 <p><b>1.</b> Let \(R\) be the set of data paths that stop with a rejection. Take one such path. The path stops at some \(m\), with \(f_1(x_1,\dots,x_m)\ge A\,f_0(x_1,\dots,x_m)\). Sum, or integrate, this inequality over all paths in \(R\). The left side gives \(P_{H_1}(R)\), and the right side gives \(A\,P_{H_0}(R)\):</p>
 \[ \begin{aligned} 1-\beta&=P_{H_1}(R)\\ &\ge A\,P_{H_0}(R)\\ &=A\,\alpha \end{aligned} \]
@@ -561,7 +561,7 @@ c =
 <div class="key"><p><span class="lab" id="L19-14a">Theorem 19.14a</span> (Wald's identity). Let \(z_1,z_2,\dots\) be iid random variables with a finite \(E|z_1|\). Let \(N\ge1\) be a random whole number with a finite \(E[N]\). For each \(i\), let the event \(N\ge i\) be independent of \(z_i\). Then \(E\big[z_1+\dots+z_N\big]=E[N]\,E[z_1]\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 19.14a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 19.14a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the average of a sum with a random number of terms. Let \(L_N=z_1+\dots+z_N\). With indicators, \(L_N=\sum_{i\ge1}z_i\,\mathbf 1\{N\ge i\}\). By hypothesis, \(\mathbf 1\{N\ge i\}\) is independent of \(z_i\). So \(E\big[|z_i|\,\mathbf 1\{N\ge i\}\big]=E|z_1|\,P(N\ge i)\).</p>
 <p>For a random whole number \(N\ge1\), \(N=\sum_{i\ge1}\mathbf 1\{N\ge i\}\), so \(\sum_{i\ge1}P(N\ge i)=E[N]\). So the sum of the absolute terms has the finite expectation \(E|z_1|\,E[N]\). This allows us to exchange the sum and the expectation (dominated convergence):</p>
 \[ E[L_N]=\sum_{i\ge1}E\big[z_i\,\mathbf 1\{N\ge i\}\big]=E[z_1]\sum_{i\ge1}P(N\ge i)=E[z_1]\,E[N] \]
@@ -669,7 +669,7 @@ boundOneOverA =
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>Randomization makes the groups comparable. Analyze people in the group to which they were assigned. Plan every look at the data in advance.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>ITT analysis</b></td><td><b>Per-protocol analysis</b></td><td>What happens to patients after randomization: the first keeps every patient in the assigned group, and the second drops patients for later events. (<a class="xr" href="#s19-1">19.1</a>)</td></tr><tr><td><b>A significant difference</b></td><td><b>A failed equivalence test</b></td><td>The null hypothesis. The ordinary test rejects \(\theta=0\), and TOST rejects \(|\theta|\ge\Delta\). (<a class="xr" href="#s19-2">19.2</a>)</td></tr><tr><td><b><span id="fm-alpha-spending-function"></span>The SPRT</b></td><td><b>Alpha spending (<a class="xr" href="#s19-4">19.4</a>)</b></td><td>A planned largest sample size. Alpha spending plans a largest information \(t=1\) and spends \(\alpha\) up to it. The SPRT has none. Both look many times and keep the level. (<a class="xr" href="#s19-5">19.5</a>)</td></tr><tr><td><b>Equivalence test</b></td><td><b>non-inferiority test</b></td><td>The number of sides of the null hypothesis. Equivalence rejects \(|\theta|\ge\Delta\), and non-inferiority rejects only \(\theta\le-\Delta\). The new antibiotic is non-inferior, because the lower end \(-0.0755\) lies above \(-0.10\), by <a class="xr" href="#s19-2">19.2</a>.</td></tr><tr><td><b>Pocock boundary</b></td><td><b>O'Brien–Fleming boundary</b></td><td>The scale on which the boundary is constant, the z scale or the walk \(B(t)\). For 5 looks, Pocock uses 2.413 at each look, and O'Brien–Fleming falls from 4.562 to 2.040 (<a class="xr" href="#s19-3">19.3</a>).</td></tr><tr><td><b>Group sequential design</b></td><td><b>alpha spending</b></td><td>The schedule of the looks. A group sequential design fixes \(K\) and the times \(t_k\) in advance, and alpha spending accepts unplanned times. Looks at 0.3, 0.65, and 1 get the boundaries 3.578, 2.435, and 2.011 (<a class="xr" href="#s19-4">19.4</a>).</td></tr><tr><td><b>Power</b></td><td><b>conditional power</b></td><td>The conditioning on the data so far, \(B(t)=b\). At \(t=0.5\) with \(Z=1.0\), the conditional power under the planned drift is 0.689 (<a class="xr" href="#s19-4">19.4</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="18-cox.html">Previous: Section 18. The Cox model</a><a class="up" href="index.html">Contents</a><a href="20-meta.html">Next: Section 20. Meta-analysis</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="18-cox.html">← Section 18. The Cox model</a><a class=up href="index.html">Contents</a><a class=nx href="20-meta.html">Section 20. Meta-analysis →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

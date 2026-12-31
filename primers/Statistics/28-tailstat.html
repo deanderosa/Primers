@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="27-tails.html">Previous: Section 27. Fat tails</a><a class="up" href="index.html">Contents</a><a href="29-taildec.html">Next: Section 29. Decisions under fat tails</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="27-tails.html">← Section 27. Fat tails</a><a class=up href="index.html">Contents</a><a class=nx href="29-taildec.html">Section 29. Decisions under fat tails →</a></nav>
 
 <h2 id="tailstat">Section 28. Statistics under fat tails <a class="hl" href="#tailstat" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Which familiar statistics break when one value dominates?</p>
 <p class="meta"><span class="r k">◆ hard</span><span>2.5–3.5 hours</span></p>
-<nav class="subs"><ul><li><a href="#s28-1">28.1 Correlation and regression under fat tails</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">35–45 min</small></li><li><a href="#s28-2">28.2 Gini and top shares under fat tails</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">35–45 min</small></li><li><a href="#s28-3">28.3 Wars and pandemics</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">40–50 min</small></li><li><a href="#s28-4">28.4 Layers of uncertainty</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">40–60 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s28-1">28.1 Correlation and regression under fat tails</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">35–45 min</small></li><li><a href="#s28-2">28.2 Gini and top shares under fat tails</a> <span class="r b" title="medium">■</span> <small class="time">35–45 min</small></li><li><a href="#s28-3">28.3 Wars and pandemics</a> <span class="r k" title="hard">◆</span> <small class="time">40–50 min</small></li><li><a href="#s28-4">28.4 Layers of uncertainty</a> <span class="r b" title="medium">■</span> <small class="time">40–60 min</small></li></ul></nav>
 <p>The goal of this section is to show which familiar statistics break when one value can dominate the sample. It covers correlation and regression, inequality measures, the record of wars and pandemics, and the error of an error rate.</p>
 
 <h3 id="s28-1">28.1 Correlation and regression under fat tails <a class="hl" href="#s28-1" aria-label="Link to this section">#</a></h3>
@@ -92,7 +92,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L28-2">Lemma 28.2</span> (correlation of the bivariate t distribution). Let \((X,Y)\) have the bivariate t distribution with \(\nu\gt2\) degrees of freedom and the shape correlation \(\rho\). Then \(\operatorname{Corr}(X,Y)=\rho\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 28.2 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 28.2 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the covariance and the variances.</p>
 <p>Put \(S=\nu/W\), so \(X=\sqrt S\,Z_1\) and \(Y=\sqrt S\,Z_2\). The normal pair is independent of \(S\). First compute \(E[1/W]\) from the \(\chi^2_\nu\) density \(w^{\nu/2-1}e^{-w/2}/\big(2^{\nu/2}\Gamma(\nu/2)\big)\) for \(w\gt0\):</p>
 \[ \begin{aligned} E[1/W]&=\frac{1}{2^{\nu/2}\Gamma(\nu/2)}\int_0^\infty w^{\nu/2-2}e^{-w/2}\,dw\\ &=\frac{2^{\nu/2-1}\,\Gamma(\nu/2-1)}{2^{\nu/2}\,\Gamma(\nu/2)} &&\text{substitute }w=2v\text{, valid for }\nu/2-1\gt0\\ &=\frac{1}{2\,(\nu/2-1)}=\frac{1}{\nu-2} &&\Gamma(z+1)=z\,\Gamma(z) \end{aligned} \]
@@ -110,7 +110,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>The new pair moves out along a fixed ray. The limit is \(\operatorname{sign}(cd)\).</li></ul>
-<details><summary>Proof: Theorem 28.3 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 28.3 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the limit of the correlation. The idea is that the new pair dominates both centered vectors.</p>
 <p>Let \(e\) be the centered indicator of the new pair. It has the entry \(1-1/n\) at the new pair and \(-1/n\) at the others. The centered vectors of Section <a class="xr" href="13-corr.html#s13-1">13.1</a> are then \(u(t)=tc\,e+u_0\) and \(v(t)=td\,e+v_0\). Here \(u_0\) and \(v_0\) are the centered vectors with the new entry 0, and they do not depend on \(t\). To see the split, write the data vector of \(x\) as a sum of two parts.</p>
 <p>The first part is the old data with 0 in the new entry. The second part is \(tc\) times the indicator of the new pair. Centering subtracts the mean from each entry, so it is linear. It maps the first part to \(u_0\) and the indicator to \(e\). Divide each vector by \(t\):</p>
@@ -141,7 +141,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L28-4">Theorem 28.4.</span> <span id="fm-kendall-s-tau"></span>(Kendall's tau of elliptical laws.) Let \((X,Y)\) have an elliptical law with a density and the shape correlation \(\rho\), \(-1\lt\rho\lt1\). Then Kendall's tau of \((X,Y)\) is \(\tau=\tfrac2\pi\arcsin\rho\). So \(\rho=\sin(\pi\tau/2)\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 28.4 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 28.4 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the probability that two independent copies are concordant, as in Definition <a class="xr" href="13-corr.html#L13-8">13.8</a>. The idea is that this probability depends only on a direction, and the direction is uniform.</p>
 <p>Let \((X_1,Y_1)\) and \((X_2,Y_2)\) be independent copies, with \((X_j,Y_j)=\mu+R_jAU_j\). Ties have probability 0, so \(\tau=P(\text{concordant})-P(\text{discordant})=2P(\text{concordant})-1\). The shift \(\mu\) cancels in the differences:</p>
 \[ \begin{aligned} (X_1-X_2,\;Y_1-Y_2)&=A\,V &&V=R_1U_1-R_2U_2\\ &=|V|\,(a_1\cdot\Theta,\;a_2\cdot\Theta) &&V=|V|\,\Theta \end{aligned} \]
@@ -161,7 +161,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>The population \(R^2\) is \(\dfrac{a^2}{a^2+s^2}\).</li><li>If \(\varepsilon=\sigma T\) with \(\sigma\gt0\) and a t variable \(T\) with \(\nu\gt2\) degrees of freedom, then \(R^2=\dfrac{a^2(\nu-2)}{a^2(\nu-2)+\nu\sigma^2}\).</li><li>In part 2, \(R^2\to0\) as \(\nu\to2\) from above.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 28.6 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 28.6 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the variance of \(Y\).</p>
 <p><b>1.</b> \(X\) and \(\varepsilon\) are independent, so their variances add:</p>
 \[ \begin{aligned} \operatorname{Var}Y&=a^2\operatorname{Var}X+\operatorname{Var}\varepsilon\\ &=a^2+s^2\\ 1-\frac{\operatorname{Var}\varepsilon}{\operatorname{Var}Y}&=\frac{a^2}{a^2+s^2} \end{aligned} \]
@@ -318,7 +318,7 @@ sin(pi tau/2), t2/3, n = 10000   q05 0.740  q50 0.750  q95 0.761</pre>
 <div class="key"><p><span class="lab" id="L28-8">Lemma 28.8</span> (mean absolute difference). Let \(X'\) and \(X''\) be independent, both nonnegative with the CDF \(F\) and a finite mean. Then \(E|X'-X''|=2\displaystyle\int_0^\infty F(x)\,\big(1-F(x)\big)\,dx\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 28.8 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 28.8 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must write the mean gap as an integral of probabilities.</p>
 <p>For two numbers \(a\) and \(b\), the gap \(|a-b|\) is the length of the interval between them. So it is the integral of the indicator of that interval:</p>
 \[ |a-b|=\int_0^\infty\Big(\mathbf 1\{a\le x\lt b\}+\mathbf 1\{b\le x\lt a\}\Big)\,dx \]
@@ -332,7 +332,7 @@ sin(pi tau/2), t2/3, n = 10000   q05 0.740  q50 0.750  q95 0.761</pre>
 <div class="key"><p><span class="lab" id="L28-9">Theorem 28.9</span> (Gini index of a Pareto distribution). Let \(X\) have the Pareto distribution with the tail index \(\alpha\gt1\) and any scale \(x_m\gt0\). Then its Gini index is \(g=\dfrac{1}{2\alpha-1}\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 28.9 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 28.9 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must compute \(E|X'-X''|\) with Lemma <a class="xr" href="#L28-8">28.8</a>, and divide it by \(2\mu\).</p>
 <p>Below \(x_m\), \(F(x)=0\), so the integrand of Lemma <a class="xr" href="#L28-8">28.8</a> is 0 there. Above \(x_m\), \(1-F(x)=(x_m/x)^\alpha\). Both integrals below converge because \(\alpha\gt1\):</p>
 \[ \begin{aligned} E|X'-X''|&=2\int_{x_m}^\infty\Big(1-(x_m/x)^\alpha\Big)(x_m/x)^\alpha\,dx\\ &=2\int_{x_m}^\infty(x_m/x)^\alpha\,dx-2\int_{x_m}^\infty(x_m/x)^{2\alpha}\,dx\\ &=\frac{2x_m}{\alpha-1}-\frac{2x_m}{2\alpha-1}\\ &=\frac{2x_m\,\alpha}{(\alpha-1)(2\alpha-1)} \end{aligned} \]
@@ -371,7 +371,7 @@ sin(pi tau/2), t2/3, n = 10000   q05 0.740  q50 0.750  q95 0.761</pre>
 <ol><li>Each \(Y_i\) is exponential with the rate \(\alpha\).</li><li>The MLE of \(\alpha\) is \(\hat\alpha=1/\bar Y\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 28.12 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma 28.12 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find a distribution and a maximum.</p>
 <p><b>1.</b> For \(y\ge0\), \(P(Y\gt y)=P(X\gt x_me^y)=(x_m/(x_me^y))^\alpha=e^{-\alpha y}\). This is the exponential survival function with the rate \(\alpha\). This proves part 1.</p>
 <p><b>2.</b> The log-likelihood of the \(Y_i\) is \(\ell(\alpha)=n\ln\alpha-\alpha\sum_iY_i\). Set the derivative to 0:</p>
@@ -385,7 +385,7 @@ sin(pi tau/2), t2/3, n = 10000   q05 0.740  q50 0.750  q95 0.761</pre>
 \[ \sqrt n\,\big(G^{ML}-g\big)\to N\Big(0,\ \frac{4\alpha^2}{(2\alpha-1)^4}\Big) \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 28.13 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 28.13 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the limit of a function of the mean \(\bar Y\) of Lemma <a class="xr" href="#L28-12">28.12</a>. The tools are the CLT and the delta method.</p>
 <p>By Lemma <a class="xr" href="#L28-12">28.12</a>, the \(Y_i\) are iid exponential with the mean \(1/\alpha\) and the variance \(1/\alpha^2\). The exponential has every moment, so the CLT of Theorem <a class="xr" href="02-est.html#L2-11">2.11</a> applies: \(\sqrt n(\bar Y-1/\alpha)\to N(0,1/\alpha^2)\).</p>
 <p>Write the estimator as a function of \(\bar Y\). With \(\hat\alpha=1/\bar Y\), \(G^{ML}=h(\bar Y)\) for \(h(y)=y/(2-y)\). Its derivative at \(y=1/\alpha\) is</p>
@@ -411,7 +411,7 @@ sin(pi tau/2), t2/3, n = 10000   q05 0.740  q50 0.750  q95 0.761</pre>
 \[ \hat\kappa_q(\text{all})\ \ge\ \frac{S}{S''}\,\hat\kappa_q(\text{group 1})+\frac{S'}{S''}\,\hat\kappa_q(\text{group 2}) \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 28.15 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 28.15 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must compare the largest values of the pooled sample with those of the two groups.</p>
 <p>Let \(A\) be the sum of the largest \(qm\) values of group 1, and \(A'\) the sum of the largest \(qn\) values of group 2. Let \(A''\) be the sum of the largest \(q(m+n)\) values of the pooled sample. The \(qm+qn\) values that form \(A+A'\) are one choice of \(q(m+n)\) values of the pooled sample. The largest values give the largest sum among all such choices. So \(A+A'\le A''\). Divide by \(S''\):</p>
 \[ \begin{aligned} \hat\kappa_q(\text{all})&=\frac{A''}{S''}\\ &\ge\frac{A}{S''}+\frac{A'}{S''}\\ &=\frac{S}{S''}\cdot\frac{A}{S}+\frac{S'}{S''}\cdot\frac{A'}{S'} \end{aligned} \]
@@ -515,7 +515,7 @@ ans =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>The ratio \(M_n/S_n\) is the share of the largest value in the total.</li></ul>
-<details><summary>Proof: Theorem 28.16 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 28.16 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must show part 1. The plan is to show \(M_n/n\to0\), and then to divide by \(S_n/n\).</p>
 <p><b>1.</b> Let \(X\) have the distribution of the \(X_n\). The proof uses the tail integral of a nonnegative \(X\). The value \(X\) is the length of the interval \([0,X]\), so \(X=\int_0^\infty\mathbf 1\{X\gt u\}\,du\). Take the mean of both sides. Then exchange the mean and the integral. This step is valid for nonnegative integrands:</p>
 \[ E[X]=\int_0^\infty P(X\gt u)\,du \]
@@ -543,7 +543,7 @@ ans =
 <ol><li>\(\varphi\) is increasing on \([L,H)\), with \(\varphi(L)=L\) and \(\varphi(y)\to\infty\) as \(y\to H\).</li><li>Its inverse is \(\varphi^{-1}(z)=H-(H-L)\,e^{(L-z)/H}\) for \(z\ge L\).</li><li>\(y\le\varphi(y)\le y+\dfrac{y\,(y-L)}{H-y}\) for every \(y\) in \([L,H)\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 28.18 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 28.18 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must study \(\varphi\), find its inverse, and bound it.</p>
 <p><b>1.</b> The derivative is \(\varphi'(y)=H/(H-y)\gt0\), so \(\varphi\) increases. At \(y=L\), the logarithm is \(\log1=0\). As \(y\to H\), \((H-y)/(H-L)\to0\), so \(-\log\) of it tends to \(\infty\). This proves part 1.</p>
 <p><b>2.</b> Solve \(z=\varphi(y)\) for \(y\):</p>
@@ -565,7 +565,7 @@ ans =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(\alpha\) is the tail index of the dual variable, and \(\sigma\) is its scale.</li></ul>
-<details><summary>Proof: Theorem 28.19 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 28.19 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must carry the tail of \(Z\) back to \(Y\).</p>
 <p><b>1.</b> The function \(\varphi\) increases, by Lemma <a class="xr" href="#L28-18">28.18</a>. So \(Y\gt y\) holds exactly when \(Z\gt\varphi(y)\). Here \(\varphi(y)-L=H\log\big((H-L)/(H-y)\big)\). Insert this into the tail of \(Z\):</p>
 \[ \begin{aligned} P(Y\gt y)&=P\big(Z\gt\varphi(y)\big)\\ &=\Big(1+\frac{\varphi(y)-L}{\alpha\sigma}\Big)^{-\alpha}\\ &=\Big(1+\frac{H}{\alpha\sigma}\log\frac{H-L}{H-y}\Big)^{-\alpha} \end{aligned} \]
@@ -581,7 +581,7 @@ ans =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(c\) is the scale of the tail as a fraction of the bound, a number without a unit.</li></ul>
-<details><summary>Proof: Theorem 28.20 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 28.20 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must integrate the tail of \(Y\).</p>
 <p>Apply the tail integral of the proof of Theorem <a class="xr" href="#L28-16">28.16</a> to the nonnegative value \(Y-L\). It gives \(E[Y-L]=\int_0^\infty P(Y\gt L+u)\,du\). Put \(y=L+u\), and use \(P(Y\gt y)=0\) for \(y\ge H\). So \(E[Y]=L+\int_L^H P(Y\gt y)\,dy\).</p>
 <p>Substitute \(w=\varphi(y)-L\). By Lemma <a class="xr" href="#L28-18">28.18</a>, \(y=H-(H-L)e^{-w/H}\), so \(dy=\frac{H-L}{H}e^{-w/H}\,dw\), and \(w\) runs from 0 to \(\infty\). With Theorem <a class="xr" href="#L28-19">28.19</a>,</p>
@@ -603,7 +603,7 @@ ans =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>In the example, the events are large wars, and the unit of \(\mu\) and \(t\) is years.</li></ul>
-<details><summary>Proof: Theorem 28.21 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 28.21 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the probability of a calm period, and solve an inequality for \(t\).</p>
 <p><b>1.</b> A gap \(T\) is exponential with the mean \(\mu\), so \(P(T\gt t)=e^{-t/\mu}\). Let \(s\) years pass since the last event. By the memoryless property,</p>
 \[ \begin{aligned} P(T\gt s+t\mid T\gt s)&=\frac{e^{-(s+t)/\mu}}{e^{-s/\mu}}\\ &=e^{-t/\mu} \end{aligned} \]
@@ -750,7 +750,7 @@ MS_alpha3 =
 <ol><li>\(E|X_N|=\sigma\sqrt{2/\pi}\).</li><li>\(E[X_N^2]=\sigma^2\displaystyle\prod_{j=1}^{N}\big(1+a_j^2\big)\).</li><li>The kurtosis of \(X_N\) is \(\kappa_{X_N}=3\displaystyle\prod_{j=1}^{N}\frac{1+6a_j^2+a_j^4}{\big(1+a_j^2\big)^2}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 28.23 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 28.23 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find three moments of the product \(\sigma_NZ\).</p>
 <p>The factors \(1+\varepsilon_j a_j\) are independent, so the mean of their product is the product of their means. One factor has these three moments:</p>
 \[ \begin{aligned} E\big[1+\varepsilon a\big]&=\tfrac12\big[(1+a)+(1-a)\big]=1\\ E\big[(1+\varepsilon a)^2\big]&=\tfrac12\big[(1+a)^2+(1-a)^2\big]=1+a^2\\ E\big[(1+\varepsilon a)^4\big]&=\tfrac12\big[(1+a)^4+(1-a)^4\big]=1+6a^2+a^4 \end{aligned} \]
@@ -768,7 +768,7 @@ MS_alpha3 =
 <ol><li>\(E[X_N^2]=\sigma^2(1+a^2)^N\to\infty\).</li><li>\(\kappa_{X_N}\to\infty\).</li><li>\(E|X_N|=\sigma\sqrt{2/\pi}\) does not change.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Corollary 28.24 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Corollary 28.24 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must read the three limits from Theorem <a class="xr" href="#L28-23">28.23</a>.</p>
 <p>Put \(a_j=a\) in Theorem <a class="xr" href="#L28-23">28.23</a>. The factors \(1+a^2\) and \(1+4a^2/(1+a^2)^2\) are constants above 1, and their \(N\)-th powers grow without bound. The mean absolute deviation does not depend on the \(a_j\).</p>
 <p class="src"></p>
@@ -784,7 +784,7 @@ MS_alpha3 =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(i\) is the number of layers with the sign \(+1\). \(\operatorname{erfc}(x)=\frac2{\sqrt\pi}\int_x^\infty e^{-t^2}dt\) is the complementary error function.</li></ul>
-<details><summary>Proof: Theorem 28.25 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 28.25 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find a tail probability. The idea is to condition on the number of plus signs.</p>
 <p>With a constant rate, \(\sigma_N\) depends only on the count \(I\) of plus signs. \(I\) is binomial with \(N\) trials and success probability \(\tfrac12\), so \(P(I=i)=\binom Ni2^{-N}\). Given \(I=i\), the value \(X_N\) is normal with the scale \(s_i=\sigma(1+a)^i(1-a)^{N-i}\), because \(Z\) is independent of the signs. By Theorem <a class="xr" href="01-prob.html#L1-26">1.26</a>, \(P(X_N\gt K\mid I=i)=1-\Phi(K/s_i)=\tfrac12\operatorname{erfc}\big(K/(\sqrt2\,s_i)\big)\). The law of total probability adds the \(N+1\) cases. A non-example is a rate \(a_j\) that changes with \(j\). Then \(\sigma_N\) depends on the whole path of signs and not on their count, and the binomial sum fails.</p>
 <p class="src"></p>
@@ -805,7 +805,7 @@ MS_alpha3 =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(m\lt0\) and \(c\gt0\) are the mean and the SD of \(\log(1+\varepsilon_ja)\).</li></ul>
-<details><summary>Proof: Theorem 28.26 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 28.26 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must study a sum of iid terms.</p>
 <p><b>1.</b> Take logarithms, so the product of Definition <a class="xr" href="#L28-22">28.22</a> becomes a sum of iid terms:</p>
 \[ \log(\sigma_N/\sigma)=\sum_{j=1}^{N}\log\big(1+\varepsilon_j a\big) \]
@@ -828,7 +828,7 @@ MS_alpha3 =
 <ol><li>\(\lim_{N\to\infty}E[X_N^2]\) is finite if and only if \(\sum_ja_j^2\) is finite.</li><li>If \(\sum_ja_j^2\) is finite, then \(\lim_{N\to\infty}\kappa_{X_N}\) exists, and it is at most \(3\exp\Big(4\displaystyle\sum_{j\ge1}a_j^2\Big)\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 28.27 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 28.27 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must study two infinite products.</p>
 <p><b>1.</b> By Theorem <a class="xr" href="#L28-23">28.23</a>, \(E[X_N^2]=\sigma^2\prod_{j=1}^N(1+a_j^2)\). The factors are at least 1, so the <span id="fm-partial-effect"></span>partial products increase with \(N\). An increasing sequence has a limit, finite or infinite. The logarithm turns the product into the sum of the \(\log(1+a_j^2)\). So the product has a finite limit exactly when this sum is finite.</p>
 <p>Compare each term with \(a_j^2\). For \(0\le x\le1\), the concave function \(\log(1+x)\) lies above its chord from \((0,0)\) to \((1,\log2)\), and below its tangent \(x\) at 0. Also \(\log2=0.693\gt\tfrac12\). Together:</p>
@@ -853,7 +853,7 @@ MS_alpha3 =
 <ol><li>\(E[X^p]\ge\dfrac{\bar\alpha\,x_m^p}{\bar\alpha-p}\).</li><li>Equality holds if and only if \(\alpha\) is constant with probability 1.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 28.28 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 28.28 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must average the moment of Theorem <a class="xr" href="27-tails.html#L27-10">27.10</a> over \(\alpha\).</p>
 <p><b>1.</b> By Theorem <a class="xr" href="27-tails.html#L27-10">27.10</a>, \(E[X^p\mid\alpha]=x_m^p\,h(\alpha)\) with \(h(\alpha)=\alpha/(\alpha-p)=1+p/(\alpha-p)\). Differentiate twice:</p>
 \[ \begin{aligned} h'(\alpha)&=-\frac{p}{(\alpha-p)^2}\\ h''(\alpha)&=\frac{2p}{(\alpha-p)^3}\gt0 \end{aligned} \]
@@ -872,7 +872,7 @@ MS_alpha3 =
 
 <p>For example, let \(x_m=1\) and let \(\alpha\) be 1.2 or 2.0 with probability \(\tfrac12\) each. The mean exponent is 1.6, which gives the mean \(1.6/0.6=2.67\). The mixture has the mean \(\tfrac12(6+2)=4\), which is 50% higher. A simulation of \(10^6\) values gives the sample mean 3.61. It falls short because the half with \(\alpha=1.2\) has an infinite variance, and its sample mean settles slowly, as Section <a class="xr" href="27-tails.html#s27-2">27.2</a> shows.</p>
 <p>A smooth uncertainty gives the same effect. Let \(\alpha-1\) be lognormal with the mean \(\alpha_0-1\) and the log standard deviation \(s\).</p>
-<details open><summary>Derivation: Mean under a lognormal exponent <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details open><summary>Derivation: Mean under a lognormal exponent <span class="r b" title="Proof: medium">■</span></summary>
 <p>Write \(W=\alpha-1\), so \(\log W\sim N(\mu_W,s^2)\). The mean of \(e^{tY}\) for \(Y\sim N(\mu_W,s^2)\) is \(e^{t\mu_W+t^2s^2/2}\). With \(t=1\), this gives \(E[W]=e^{\mu_W+s^2/2}\). The mean of \(W\) is \(\alpha_0-1\), so \(\mu_W=\log(\alpha_0-1)-s^2/2\).</p>
 <p>Theorem <a class="xr" href="27-tails.html#L27-10">27.10</a> with \(p=1\) gives \(E[X\mid\alpha]=x_m\alpha/(\alpha-1)=x_m(1+1/W)\). Average over \(W\) by Adam's law, and write \(1/W=e^{-\log W}\):</p>
 \[ \begin{aligned} E[X]&=x_m\Big(1+E\big[e^{-\log W}\big]\Big)\\ &=x_m\Big(1+e^{-\mu_W+s^2/2}\Big) &&t=-1\\ &=x_m\Big(1+e^{-\log(\alpha_0-1)+s^2}\Big) &&\text{insert }\mu_W\\ &=x_m\Big(1+\frac{e^{s^2}}{\alpha_0-1}\Big) \end{aligned} \]
@@ -1003,7 +1003,7 @@ fixed =
 <details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Treat \(\alpha\) as a random variable, and let \(X\) be the loss. Given \(\alpha\), the mean loss is \(E[X\mid\alpha]=\alpha/(\alpha-1)\). The tower rule gives \(E[X]=E\big[\alpha/(\alpha-1)\big]\).</p><p>The true mean is \(\tfrac12(1.4/0.4+2.2/1.2)=\tfrac12(3.5+1.833)=2.67\). The function \(\alpha/(\alpha-1)\) is convex, so by Jensen's inequality the average over \(\alpha\) exceeds the value at the mean exponent.</p><p>Answer: 2.67, about 18% above the plug-in 2.25.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
 </div>
 <div class="keep"><p class="box-t">What to carry forward</p><p>Under fat tails, the sample correlation, the Gini index and the record so far all mislead. They usually look too calm.</p></div>
-<nav class="pager" aria-label="Sections"><a href="27-tails.html">Previous: Section 27. Fat tails</a><a class="up" href="index.html">Contents</a><a href="29-taildec.html">Next: Section 29. Decisions under fat tails</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="27-tails.html">← Section 27. Fat tails</a><a class=up href="index.html">Contents</a><a class=nx href="29-taildec.html">Section 29. Decisions under fat tails →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

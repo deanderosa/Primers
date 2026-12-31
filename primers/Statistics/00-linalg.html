@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><span></span><a class="up" href="index.html">Contents</a><a href="40-calc.html">Next: Section B. Calculus and analysis</a></nav>
+<nav class="pager" aria-label="Sections"><span></span><a class=up href="index.html">Contents</a><a class=nx href="40-calc.html">Section B. Calculus and analysis →</a></nav>
 
 <h2 id="linalg">Section A. Linear algebra <a class="hl" href="#linalg" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Which directions does a matrix keep, stretch, or drop?</p>
 <p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>2.5–3.5 hours</span></p>
-<nav class="subs"><ul><li><a href="#s0-1">A.1 Lengths and angles: inner products and orthogonality</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li><li><a href="#s0-2">A.2 Matrices as maps: column space, null space, and rank</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li><li><a href="#s0-3">A.3 Inverses, determinants, and the invertible matrix theorem</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li><li><a href="#s0-4">A.4 Eigenvalues, eigenvectors, and diagonalization</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">20–30 min</small></li><li><a href="#s0-5">A.5 Maps that keep lengths, and maps that drop a part: orthogonal matrices and projections</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">20–25 min</small></li><li><a href="#s0-6">A.6 The spectral theorem and quadratic forms</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="very important">!!</span> <small class="time">20–30 min</small></li><li><a href="#s0-7">A.7 Positive semidefinite matrices, Gram matrices, and the Cholesky factor</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">20–25 min</small></li><li><a href="#s0-8">A.8 The singular value decomposition and principal components</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s0-1">A.1 Lengths and angles: inner products and orthogonality</a> <span class="r g" title="easy">●</span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li><li><a href="#s0-2">A.2 Matrices as maps: column space, null space, and rank</a> <span class="r g" title="easy">●</span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li><li><a href="#s0-3">A.3 Inverses, determinants, and the invertible matrix theorem</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li><li><a href="#s0-4">A.4 Eigenvalues, eigenvectors, and diagonalization</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">20–30 min</small></li><li><a href="#s0-5">A.5 Maps that keep lengths, and maps that drop a part: orthogonal matrices and projections</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">20–25 min</small></li><li><a href="#s0-6">A.6 The spectral theorem and quadratic forms</a> <span class="r k" title="hard">◆</span> <span class="imp" title="very important">!!</span> <small class="time">20–30 min</small></li><li><a href="#s0-7">A.7 Positive semidefinite matrices, Gram matrices, and the Cholesky factor</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">20–25 min</small></li><li><a href="#s0-8">A.8 The singular value decomposition and principal components</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li></ul></nav>
 <div class="cue"><p><span class="lab">Companion reading.</span> <a href="https://napkin.evanchen.cc/Napkin.pdf">Chen, <i>An Infinitely Large Napkin</i></a>, Part IV, tells linear algebra through maps instead of arrays. Read its chapters on eigenvalues and on inner product spaces. They give a second view of <a class="xr" href="#s0-7">A.7</a> and the sections around it. ◆ hard.</p></div>
 
 <p>Statistics with several variables is linear algebra with noise. A <span id="fm-covariance-matrix"></span>covariance matrix is symmetric, a least squares fit is a projection, and <span id="fm-principal-component"></span>principal components are <span id="fm-eigenvector-and-eigenvalue"></span>eigenvectors. This section reminds the reader of undergraduate linear algebra and builds the tools that later sections use. It proves the <span id="fm-spectral-theorem"></span>spectral theorem, the link between <span id="fm-positive-semidefinite-matrix"></span>positive semidefinite matrices and Gram matrices, and the <span id="fm-singular-value-decomposition"></span>singular value decomposition.</p>
@@ -99,7 +99,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L0-2">Lemma A.2</span> (Pythagoras in n dimensions). Let \(x,y\in\mathbb R^n\) be orthogonal. Then \(\|x+y\|^2=\|x\|^2+\|y\|^2\).</p>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 6.12 (p. 187).)</p>
 </div>
-<details><summary>Proof: Lemma A.2 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma A.2 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that the squared length of \(x+y\) is the sum of the squared lengths of \(x\) and \(y\).</p>
 \[ \begin{aligned} \|x+y\|^2&=(x+y)^{\mathsf T}(x+y) &&\text{definition of the length}\\ &=x^{\mathsf T}x+x^{\mathsf T}y+y^{\mathsf T}x+y^{\mathsf T}y &&\text{the inner product is linear in each vector}\\ &=x^{\mathsf T}x+2\,x^{\mathsf T}y+y^{\mathsf T}y &&y^{\mathsf T}x=\sum_iy_ix_i=x^{\mathsf T}y\\ &=\|x\|^2+\|y\|^2 &&x^{\mathsf T}y=0\text{, the hypothesis} \end{aligned} \]
 <p>This is the claim. ∎</p>
@@ -157,7 +157,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L0-5">Theorem A.5</span> (rank–nullity theorem). Let \(A\) be a real \(m\times n\) matrix. Let \(r\) be its rank, and let \(k\) be the dimension of its null space. Then \(r+k=n\).</p>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 3.21 (pp. 62–63).)</p>
 </div>
-<details><summary>Proof: Theorem A.5 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem A.5 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that the column space of \(A\) has the dimension \(n-k\).</p>
 <p>Let \(v_1,\dots,v_k\) be a basis of the null space. (For \(k=0\), this list is empty.) Extend it to a basis \(v_1,\dots,v_n\) of \(\mathbb R^n\), which is possible for every independent list. We show that the \(n-k\) vectors \(Av_{k+1},\dots,Av_n\) are a basis of the column space.</p>
 <p><b>1. They give the whole column space.</b> Let \(Ax\) be any vector of the column space, with \(x\in\mathbb R^n\). The \(v_j\) are a basis of \(\mathbb R^n\), so \(x=\sum_{j=1}^nc_jv_j\) for some numbers \(c_1,\dots,c_n\). Then</p>
@@ -218,7 +218,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol type="a"><li>\(A\) is invertible.</li><li>The null space of \(A\) is \(\{0\}\): the only \(x\in\mathbb R^n\) with \(Ax=0\) is \(x=0\).</li><li>The columns of \(A\) are linearly independent.</li><li>The rank of \(A\) is \(n\), so the column space is \(\mathbb R^n\).</li><li>For every \(b\in\mathbb R^n\), there is exactly one \(x\in\mathbb R^n\) with \(Ax=b\).</li><li>\(\det A\ne0\).</li></ol>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 3.65 (p. 84), 3.68 (p. 85) and 9.50 (p. 357).)</p>
 </div>
-<details><summary>Proof: Theorem A.8 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem A.8 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that each of the six statements implies every other one. We prove the loop (a) ⇒ (b) ⇒ (d) ⇒ (e) ⇒ (a), and then (b) ⇔ (c), (a) ⇒ (f) and (f) ⇒ (c).</p>
 <p>Let \(a_1,\dots,a_n\) be the columns of \(A\).</p>
 <p><b>(a) ⇒ (b).</b> Let \(x\in\mathbb R^n\) with \(Ax=0\). By (a), \(A^{-1}\) exists, and \(x=A^{-1}Ax=A^{-1}0=0\). This proves (b).</p>
@@ -281,7 +281,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>Let \(P\) be an \(n\times n\) matrix with the columns \(v_1,\dots,v_n\), and let \(D\) be the diagonal matrix with the diagonal entries \(\lambda_1,\dots,\lambda_n\). Then \(P\) is invertible with \(A=PDP^{-1}\) if and only if \(v_1,\dots,v_n\) are linearly independent and \(Av_j=\lambda_jv_j\) for every \(j\).</li><li>\(A\) is diagonalizable if and only if it has \(n\) linearly independent eigenvectors.</li><li>\(A\) is invertible if and only if 0 is not an eigenvalue of \(A\).</li></ol>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 5.55 (p. 165) for part 2, and 5.7 (p. 135) for part 3.)</p>
 </div>
-<details><summary>Proof: Theorem A.11 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem A.11 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show the three equivalences.</p>
 <p><b>1.</b> Column \(j\) of \(AP\) is \(Av_j\), and column \(j\) of \(PD\) is \(\lambda_jv_j\). So \(AP=PD\) holds if and only if \(Av_j=\lambda_jv_j\) for every \(j\). By the invertible matrix theorem (Theorem <a class="xr" href="#L0-8">A.8</a>), \(P\) is invertible if and only if its columns are independent. If \(P\) is invertible, then \(AP=PD\) is the same as \(A=PDP^{-1}\): multiply by \(P^{-1}\) or by \(P\) on the right. This proves part 1.</p>
 <p><b>2.</b> If \(A=PDP^{-1}\), part 1 says that the columns of \(P\) are \(n\) independent vectors with \(Av_j=\lambda_jv_j\). They are not 0, because they are independent, so they are eigenvectors. Conversely, put \(n\) independent eigenvectors into the columns of a matrix \(P\) and their eigenvalues into \(D\). Part 1 gives \(A=PDP^{-1}\). This proves part 2.</p>
@@ -294,7 +294,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>Let \(k\ge1\), and let \(v_1,\dots,v_k\) be eigenvectors of \(A\) for the eigenvalues \(\lambda_1,\dots,\lambda_k\), no two of which are equal. Then \(v_1,\dots,v_k\) are linearly independent.</li><li>If \(A\) has \(n\) eigenvalues, no two of which are equal, then \(A\) is diagonalizable.</li></ol>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 5.11 (p. 136) for part 1, and 5.58 (p. 166) for part 2.)</p>
 </div>
-<details><summary>Proof: Lemma A.12 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma A.12 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that the eigenvectors in part 1 are independent, and that part 2 follows.</p>
 <p><b>1.</b> Suppose that part 1 is false. Among all lists that break it, choose one with the fewest vectors, and call it \(v_1,\dots,v_k\). It is dependent, so there are numbers \(c_1,\dots,c_k\), not all 0, with</p>
 \[ c_1v_1+\dots+c_kv_k=0 \]
@@ -314,7 +314,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L0-13">Lemma A.13</span> (cyclic rule of the trace). Let \(m,n\ge1\). Let \(A\) be an \(m\times n\) matrix with the entries \(a_{ij}\), and \(B\) an \(n\times m\) matrix with the entries \(b_{ji}\). Then \(\operatorname{tr}(AB)=\operatorname{tr}(BA)\).</p>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 8.49 (p. 326).)</p>
 </div>
-<details><summary>Proof: Lemma A.13 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma A.13 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that the \(m\times m\) matrix \(AB\) and the \(n\times n\) matrix \(BA\) have the same sum of diagonal entries.</p>
 \[ \begin{aligned} \operatorname{tr}(AB)&=\sum_{i=1}^m\sum_{j=1}^na_{ij}b_{ji} &&\text{diagonal entry }i\text{ of }AB\\ &=\sum_{j=1}^n\sum_{i=1}^mb_{ji}a_{ij} &&\text{a finite sum may be added in any order}\\ &=\operatorname{tr}(BA) &&\text{diagonal entry }j\text{ of }BA \end{aligned} \]
 <p>This is the claim. ∎</p>
@@ -325,7 +325,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>\(\operatorname{tr}A=\lambda_1+\dots+\lambda_n\).</li><li>\(\det A=\lambda_1\lambda_2\cdots\lambda_n\).</li></ol>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 8.52 (p. 327) and 9.55 (p. 359).)</p>
 </div>
-<details><summary>Proof: Theorem A.14 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem A.14 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that the trace and the determinant of \(A\) are those of \(D\).</p>
 <p><b>1.</b> Apply the cyclic rule (Lemma <a class="xr" href="#L0-13">A.13</a>: \(\operatorname{tr}(XY)=\operatorname{tr}(YX)\)) with \(X=P\) and \(Y=DP^{-1}\):</p>
 \[ \operatorname{tr}A=\operatorname{tr}(P\cdot DP^{-1})=\operatorname{tr}(DP^{-1}\cdot P)=\operatorname{tr}D=\lambda_1+\dots+\lambda_n \]
@@ -422,7 +422,7 @@ err =
 <ol><li>\((Qx)^{\mathsf T}(Qy)=x^{\mathsf T}y\) for all \(x,y\in\mathbb R^n\).</li><li>\(\|Qx\|=\|x\|\) for all \(x\in\mathbb R^n\).</li><li>\(\det Q=1\) or \(\det Q=-1\).</li><li>Every eigenvalue \(\lambda\) of \(Q\), real or complex, has \(|\lambda|=1\).</li></ol>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 7.49 (p. 259) for parts 1 and 2, and 7.54 (p. 262) for part 4. For part 3, no source found.)</p>
 </div>
-<details><summary>Proof: Theorem A.16 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem A.16 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show the four claims from \(Q^{\mathsf T}Q=I\).</p>
 <p><b>1.</b> The transpose of a product reverses the factors, so \((Qx)^{\mathsf T}(Qy)=x^{\mathsf T}Q^{\mathsf T}Qy=x^{\mathsf T}y\). This proves part 1.</p>
 <p><b>2.</b> Part 1 with \(y=x\) gives \(\|Qx\|^2=\|x\|^2\). Lengths are not negative, so \(\|Qx\|=\|x\|\). This proves part 2.</p>
@@ -449,7 +449,7 @@ err =
 <div class="key"><p><span class="lab" id="L0-18">Lemma A.18</span> (when the Gram matrix is invertible). Let \(n,p\ge1\), and let \(X\) be a real \(n\times p\) matrix. Then \(X^{\mathsf T}X\) is invertible if and only if \(X\) has the rank \(p\).</p>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 7.64(b) and (d) (p. 270).)</p>
 </div>
-<details><summary>Proof: Lemma A.18 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma A.18 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that the \(p\times p\) matrix \(X^{\mathsf T}X\) is invertible exactly when the rank of \(X\) is \(p\).</p>
 <p><b>1. \(X\) and \(X^{\mathsf T}X\) have the same null space.</b> Let \(b\in\mathbb R^p\). If \(Xb=0\), then \(X^{\mathsf T}Xb=0\). Conversely, let \(X^{\mathsf T}Xb=0\). Multiply by \(b^{\mathsf T}\) on the left:</p>
 \[ 0=b^{\mathsf T}X^{\mathsf T}Xb=(Xb)^{\mathsf T}(Xb)=\|Xb\|^2 \]
@@ -463,7 +463,7 @@ err =
 <ol><li>\(H\) is an orthogonal projection.</li><li>The residual \(y-Hy\) is orthogonal to every vector in \(C\).</li><li>\(Hy\) is in \(C\), and \(\|y-Hy\|\lt\|y-z\|\) for every other \(z\in C\).</li><li>\(\operatorname{tr}H=p\).</li><li>Every eigenvalue of \(H\) is 0 or 1.</li></ol>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 6.57 (p. 215) and 6.61 (p. 217) for parts 1 to 3. For parts 4 and 5, no source found.)</p>
 </div>
-<details><summary>Proof: Theorem A.19 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem A.19 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show the five claims. The inverse in \(H\) exists by Lemma <a class="xr" href="#L0-18">A.18</a>, because \(X\) has the rank \(p\). Write \(M=X^{\mathsf T}X\), a symmetric \(p\times p\) matrix, so \(H=XM^{-1}X^{\mathsf T}\).</p>
 <p><b>1.</b> First, \(M^{-1}\) is symmetric: transpose \(MM^{-1}=I\) to get \((M^{-1})^{\mathsf T}M=I\), so \((M^{-1})^{\mathsf T}=M^{-1}\). Then \(H^{\mathsf T}=X(M^{-1})^{\mathsf T}X^{\mathsf T}=XM^{-1}X^{\mathsf T}=H\). Second, \(H^2=XM^{-1}(X^{\mathsf T}X)M^{-1}X^{\mathsf T}=XM^{-1}X^{\mathsf T}=H\). Both conditions of Definition <a class="xr" href="#L0-17">A.17</a> hold, which proves part 1.</p>
 <p><b>2.</b> A vector of \(C\) has the form \(Xc\) with \(c\in\mathbb R^p\). First, \(X^{\mathsf T}Hy=X^{\mathsf T}XM^{-1}X^{\mathsf T}y=X^{\mathsf T}y\). So \((Xc)^{\mathsf T}(y-Hy)=c^{\mathsf T}(X^{\mathsf T}y-X^{\mathsf T}Hy)=0\). This proves part 2.</p>
@@ -511,7 +511,7 @@ err =
 <div class="key"><p><span class="lab" id="L0-20">Lemma A.20</span> (symmetric matrices have real eigenvalues). Let \(A\) be a real symmetric \(n\times n\) matrix, and let \(\lambda\) be an eigenvalue of \(A\), possibly complex. Then \(\lambda\) is real.</p>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 7.12 (p. 233).)</p>
 </div>
-<details><summary>Proof: Lemma A.20 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma A.20 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that \(\lambda\) equals its complex conjugate \(\bar\lambda\).</p>
 <p>Let \(v\ne0\) be an eigenvector for \(\lambda\), with possibly complex entries \(v_i\). Let \(\bar v\) be the vector of their conjugates. Conjugate the equation \(Av=\lambda v\). \(A\) is real, so \(A\bar v=\bar\lambda\bar v\). Now compute the number \(\bar v^{\mathsf T}Av\) in two ways:</p>
 \[ \begin{aligned} \bar v^{\mathsf T}Av&=\bar v^{\mathsf T}(\lambda v)=\lambda\,\bar v^{\mathsf T}v\\ \bar v^{\mathsf T}Av&=(A\bar v)^{\mathsf T}v=\bar\lambda\,\bar v^{\mathsf T}v &&A^{\mathsf T}=A\text{, the symmetry} \end{aligned} \]
@@ -522,7 +522,7 @@ err =
 <div class="key"><p><span class="lab" id="L0-21">Lemma A.21</span> (symmetric matrices have orthogonal eigenvectors). Let \(A\) be a real symmetric \(n\times n\) matrix. Let \(u,v\in\mathbb R^n\) be eigenvectors of \(A\) for the eigenvalues \(\lambda\) and \(\mu\), with \(\lambda\ne\mu\). Then \(u^{\mathsf T}v=0\).</p>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 7.22 (p. 238), which proves it for all normal operators.)</p>
 </div>
-<details><summary>Proof: Lemma A.21 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma A.21 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that \(u\) and \(v\) are orthogonal. Compute the number \(u^{\mathsf T}Av\) in two ways:</p>
 \[ \begin{aligned} u^{\mathsf T}Av&=u^{\mathsf T}(\mu v)=\mu\,u^{\mathsf T}v &&Av=\mu v\\ u^{\mathsf T}Av&=(Au)^{\mathsf T}v=\lambda\,u^{\mathsf T}v &&A^{\mathsf T}=A\text{ and }Au=\lambda u \end{aligned} \]
 <p>So \((\lambda-\mu)\,u^{\mathsf T}v=0\). By hypothesis \(\lambda-\mu\ne0\), so \(u^{\mathsf T}v=0\). ∎</p>
@@ -534,7 +534,7 @@ err =
 <ol><li>\(A=V\Lambda V^{\mathsf T}\).</li><li>\(A=\sum_{i=1}^n\lambda_i\,v_iv_i^{\mathsf T}\).</li><li>\(Av_i=\lambda_iv_i\) for every \(i\). So \(v_1,\dots,v_n\) is an orthonormal basis of eigenvectors.</li></ol>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 7.29 (p. 245). Axler proves it with triangular matrices; the proof here uses induction.)</p>
 </div>
-<details><summary>Proof: Theorem A.22 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem A.22 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must show that such \(V\) and \(\Lambda\) exist. We first prove part 1 by induction on \(n\), and then derive parts 2 and 3.</p>
 <p><b>1, for \(n=1\).</b> Take \(V=(1)\) and \(\Lambda=A\).</p>
 <p><b>1, for \(n\ge2\).</b> Assume that part 1 holds for symmetric matrices of the size \(n-1\).</p>
@@ -567,7 +567,7 @@ err =
 <ol><li>For every \(x\in\mathbb R^n\), \(q(x)=\sum_{i=1}^n\lambda_iy_i^2\), where \(y_1,\dots,y_n\) are the entries of \(y=V^{\mathsf T}x\).</li><li>For every unit vector \(x\), \(q(x)\le\lambda_{\max}\).</li><li>If \(\lambda_k=\lambda_{\max}\), then \(q(v_k)=\lambda_{\max}\).</li></ol>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 9.23(b) (p. 343) for part 1. For parts 2 and 3, no source found.)</p>
 </div>
-<details><summary>Proof: Corollary A.24 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Corollary A.24 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show the formula in part 1, the bound in part 2, and that \(v_k\) reaches it.</p>
 <p><b>1.</b> Insert \(A=V\Lambda V^{\mathsf T}\): \(q(x)=x^{\mathsf T}V\Lambda V^{\mathsf T}x=y^{\mathsf T}\Lambda y=\sum_i\lambda_iy_i^2\). This proves part 1.</p>
 <p><b>2.</b> Let \(\|x\|=1\). The matrix \(V^{\mathsf T}\) is orthogonal, so it keeps lengths (Theorem <a class="xr" href="#L0-16">A.16</a>), and \(\sum_iy_i^2=\|y\|^2=\|x\|^2=1\). By part 1,</p>
@@ -614,7 +614,7 @@ err =
 <ol><li>The following statements are equivalent: (a) \(A\) is positive semidefinite. (b) Every eigenvalue of \(A\) is at least 0. (c) There exists a real \(n\times n\) matrix \(P\) with \(A=PP^{\mathsf T}\).</li><li>The following statements are equivalent: (a) \(A\) is positive definite. (b) Every eigenvalue of \(A\) is greater than 0. (c) There exists an invertible real \(n\times n\) matrix \(P\) with \(A=PP^{\mathsf T}\).</li></ol>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 7.38 (p. 252) for part 1, and 7.61 (p. 266), the operator version of part 2.)</p>
 </div>
-<details><summary>Proof: Theorem A.26 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem A.26 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show (a) ⇒ (b) ⇒ (c) ⇒ (a) in each part. By the spectral theorem (Theorem <a class="xr" href="#L0-22">A.22</a>), \(A=V\Lambda V^{\mathsf T}\) with an orthogonal \(V\) and the eigenvalues \(\lambda_1,\dots,\lambda_n\) on the diagonal of \(\Lambda\).</p>
 <p><b>1, (a) ⇒ (b).</b> Let \(\lambda\) be an eigenvalue with a real unit eigenvector \(v\). Then \(\lambda=\lambda v^{\mathsf T}v=v^{\mathsf T}Av\ge0\) by (a).</p>
 <p><b>1, (b) ⇒ (c).</b> By (b), the roots \(\sqrt{\lambda_i}\) are real. Let \(R\) be the diagonal matrix with the entries \(\sqrt{\lambda_i}\), so \(RR=\Lambda\), and let \(P=VR\). Then \(PP^{\mathsf T}=VRRV^{\mathsf T}=V\Lambda V^{\mathsf T}=A\).</p>
@@ -631,7 +631,7 @@ err =
 <div class="key"><p><span class="lab" id="L0-27">Theorem A.27</span> (Cholesky decomposition). Let \(n\ge1\), and let \(A\) be a positive definite \(n\times n\) matrix. Then there exists exactly one lower triangular \(n\times n\) matrix \(L\) with positive diagonal entries and \(A=LL^{\mathsf T}\).</p>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 7.63 (p. 268). Axler derives it from the QR factorization; the proof here uses induction.)</p>
 </div>
-<details><summary>Proof: Theorem A.27 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem A.27 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that such an \(L\) exists, and that there is no second one. Both follow by induction on \(n\).</p>
 <p><b>For \(n=1\).</b> \(A=(a)\) with a number \(a\gt0\), and \(l^2=a\) has exactly one positive solution, \(l=\sqrt a\).</p>
 <p><b>For \(n\ge2\).</b> Assume the theorem for the size \(n-1\). Write \(A\) in blocks, with a number \(a\), a vector \(b\in\mathbb R^{n-1}\) and a symmetric matrix \(C\) of the size \(n-1\). Write a lower triangular matrix \(L\) in the same blocks. It has a number \(l\gt0\), a vector \(m\), and a lower triangular \(K\) with positive diagonal entries:</p>
@@ -695,7 +695,7 @@ C =
 <ol><li>\(Av_i=\sigma_iu_i\) for \(i\le r\), and \(Av_i=0\) for \(i\gt r\).</li><li>\(A=\sum_{i=1}^r\sigma_i\,u_iv_i^{\mathsf T}\).</li><li>\(A=U\Sigma V^{\mathsf T}\), where \(\Sigma\) is the \(m\times n\) matrix with \(\sigma_1,\dots,\sigma_r\) as its first diagonal entries and 0 everywhere else.</li></ol>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 7.70 (p. 273) and 7.80 (p. 277).)</p>
 </div>
-<details><summary>Proof: Theorem A.28 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem A.28 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must find \(U\), \(V\) and the numbers \(\sigma_i\), and show the three claims.</p>
 <p><b>The input directions \(v_i\).</b> \(A^{\mathsf T}A\) is a symmetric \(n\times n\) matrix, and \(x^{\mathsf T}A^{\mathsf T}Ax=\|Ax\|^2\ge0\) for every \(x\), so it is positive semidefinite. By the spectral theorem (Theorem <a class="xr" href="#L0-22">A.22</a>), \(\mathbb R^n\) has an orthonormal basis \(v_1,\dots,v_n\) of eigenvectors of \(A^{\mathsf T}A\). By Theorem <a class="xr" href="#L0-26">A.26</a> (a PSD matrix has no negative eigenvalue), we can order them so that the eigenvalues are \(\mu_1\ge\dots\ge\mu_n\ge0\). Let \(V\) have the columns \(v_i\). For all \(i,j\),</p>
 \[ (Av_i)^{\mathsf T}(Av_j)=v_i^{\mathsf T}A^{\mathsf T}Av_j=\mu_j\,v_i^{\mathsf T}v_j \]
@@ -717,7 +717,7 @@ C =
 <ol><li>\(\|A-A_k\|_F^2=\sum_{i=k+1}^r\sigma_i^2\).</li><li>\(\|A-B\|_F^2\ge\|A-A_k\|_F^2\) for every real \(m\times n\) matrix \(B\) of rank at most \(k\).</li></ol>
 <p class="src">(Source: Blum, Hopcroft and Kannan, <a href="https://www.cs.cornell.edu/jeh/book.pdf">Foundations of Data Science</a>, Theorem 3.6 (p. 48).)</p>
 </div>
-<details><summary>Proof: Theorem A.29 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem A.29 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must show the formula for the error of \(A_k\), and that no \(B\) of rank at most \(k\) has a smaller error. Two facts about \(\|\cdot\|_F\) are used. First, \(\|M\|_F^2=\operatorname{tr}(M^{\mathsf T}M)\), because diagonal entry \(j\) of \(M^{\mathsf T}M\) is the sum of the squared entries of column \(j\). Second, let \(w_1,\dots,w_n\) be any orthonormal basis of \(\mathbb R^n\), and let \(W\) be the orthogonal matrix with these columns. By the cyclic rule of the trace (Lemma <a class="xr" href="#L0-13">A.13</a>) and \(WW^{\mathsf T}=I\),</p>
 \[ \|M\|_F^2=\operatorname{tr}(M^{\mathsf T}M\,WW^{\mathsf T})=\operatorname{tr}\big((MW)^{\mathsf T}(MW)\big)=\sum_{j=1}^n\|Mw_j\|^2 \]
 <p><b>1.</b> Take the basis \(v_1,\dots,v_n\) of the singular value decomposition, and \(M=A-A_k=\sum_{i=k+1}^r\sigma_iu_iv_i^{\mathsf T}\). Then \(Mv_j=\sigma_ju_j\) for \(k\lt j\le r\), and \(Mv_j=0\) for all other \(j\). The \(u_j\) are unit vectors, so \(\|M\|_F^2=\sum_{j=k+1}^r\sigma_j^2\). This proves part 1.</p>
@@ -812,7 +812,7 @@ latent =
     1.3333</code></pre><p>The singular values 6 and 2 are \(\sqrt{36}\) and \(\sqrt4\). Their squares over \(n-1=3\) equal the variances latent of pca, and the columns of coeff are the principal directions \((1,1)/\sqrt2\) and \((-1,1)/\sqrt2\).</p><p class="src">(Source: MATLAB <a href="https://www.mathworks.com/help/stats/pca.html">pca</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
 </div>
 <div class="keep"><p class="box-t">What to carry forward</p><p>A matrix is a map. Eigenvectors and singular vectors show its natural directions. Least squares is a projection.</p></div>
-<nav class="pager" aria-label="Sections"><span></span><a class="up" href="index.html">Contents</a><a href="40-calc.html">Next: Section B. Calculus and analysis</a></nav>
+<nav class="pager" aria-label="Sections"><span></span><a class=up href="index.html">Contents</a><a class=nx href="40-calc.html">Section B. Calculus and analysis →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

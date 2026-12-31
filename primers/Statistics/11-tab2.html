@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="10-cp.html">Previous: Section 10. Clopper–Pearson</a><a class="up" href="index.html">Contents</a><a href="12-diag.html">Next: Section 12. Diagnostic tests</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="10-cp.html">← Section 10. Clopper–Pearson</a><a class=up href="index.html">Contents</a><a class=nx href="12-diag.html">Section 12. Diagnostic tests →</a></nav>
 
 <h2 id="tab2">Section 11. Two-by-two tables <a class="hl" href="#tab2" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Yes-or-no outcomes in two groups</p>
 <p class="meta"><span class="r b">■ medium</span><span>1.5–2 hours</span></p>
-<nav class="subs"><ul><li><a href="#s11-1">11.1 Risk difference, relative risk, odds ratio, and number needed to treat</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li><li><a href="#s11-2">11.2 An interval for the odds ratio by the delta method</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">30–40 min</small></li><li><a href="#s11-3">11.3 The chi-square test of independence</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">20–25 min</small></li><li><a href="#s11-4">11.4 Fisher's exact test</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">15–25 min</small></li><li><a href="#s11-5">11.5 Diagnostic tests and Bayes' rule</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s11-1">11.1 Risk difference, relative risk, odds ratio, and number needed to treat</a> <span class="r g" title="easy">●</span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li><li><a href="#s11-2">11.2 An interval for the odds ratio by the delta method</a> <span class="r b" title="medium">■</span> <small class="time">30–40 min</small></li><li><a href="#s11-3">11.3 The chi-square test of independence</a> <span class="r b" title="medium">■</span> <small class="time">20–25 min</small></li><li><a href="#s11-4">11.4 Fisher's exact test</a> <span class="r b" title="medium">■</span> <small class="time">15–25 min</small></li><li><a href="#s11-5">11.5 Diagnostic tests and Bayes' rule</a> <span class="r g" title="easy">●</span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li></ul></nav>
 <p>Many studies count yes or no outcomes in two groups. This section measures the effect in such a <span id="fm-two-by-two-table"></span>two-by-two table, and builds an interval with the delta method. Then it tests the effect with the chi-square test and Fisher's exact test. It ends with diagnostic tests and Bayes' rule.</p>
 <h3 id="s11-1">11.1 Risk difference, relative risk, odds ratio, and number needed to treat <a class="hl" href="#s11-1" aria-label="Link to this section">#</a></h3>
 <p class="meta"><span class="r g">● easy</span><span>! important</span><span>10–15 min</span></p>
@@ -175,7 +175,7 @@ RRcc =
 <p class="src">(Source: Wasserman, <a href="https://www.stat.cmu.edu/~larry/=stat705/Lecture6.pdf">36-705 lecture notes 6</a>, Section 6 (pp. 5–6).)</p>
 </div>
 <ul class="vars"><li>In practice, the theorem is used as \(\operatorname{Var}\big(g(T_n)\big)\approx g'(\theta)^2\,\sigma^2/n\).</li></ul>
-<details><summary>Proof: Theorem 11.3 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 11.3 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the limit of the scaled error of \(g(T_n)\). Let \(Z\sim N(0,\sigma^2)\), and let \(J\) be the open interval around \(\theta\) on which \(g'\) is continuous.</p>
 <p><b>Step 1. \(T_n\) converges in probability to \(\theta\).</b> Write \(T_n-\theta=\frac1{\sqrt n}\cdot\sqrt n\,(T_n-\theta)\). The first factor goes to 0, and the second converges in distribution to \(Z\). By Slutsky's theorem (Theorem <a class="xr" href="02-est.html#L2-22">2.22</a>), the product converges in distribution to 0. The CDF of the constant 0 is continuous at every \(c\ne0\). So \(P(|T_n-\theta|\gt c)\to0\) for every \(c\gt0\).</p>
 <p><b>Step 2. Expand \(g\).</b> Let \(E_n\) be the event \(T_n\in J\). By step 1, \(P(E_n)\to1\). Define \(h(t)=\dfrac{g(t)-g(\theta)}{t-\theta}\) for \(t\in J\) with \(t\ne\theta\), and \(h(\theta)=g'(\theta)\). The function \(h\) is continuous on \(J\), because \(g\) is differentiable. So \(h(T_n)\) is a random variable on \(E_n\). Let \(H_n=h(T_n)\) on \(E_n\), and \(H_n=g'(\theta)\) off \(E_n\). On \(E_n\),</p>
@@ -280,7 +280,7 @@ ans =
 \[ X^2=\frac{N\,(ad-bc)^2}{n_1\,n_2\,m_1\,m_2}=z^2 \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 11.5 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 11.5 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that \(X^2\) and \(z^2\) both equal the middle fraction.</p>
 <p><b>1. Pearson's statistic.</b> All four gaps \(O_{ij}-E_{ij}\) have the same size. Take the top left cell. Write \(N=a+b+c+d\), and expand the two products:</p>
 \[ \begin{aligned} a-\frac{n_1m_1}N&=\frac{aN-(a+b)(a+c)}N\\ &=\frac{(a^2+ab+ac+ad)-(a^2+ac+ab+bc)}N\\ &=\frac{ad-bc}N \end{aligned} \]
@@ -537,7 +537,7 @@ ans =
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>The odds ratio, the relative risk and the risk difference answer different questions. For small tables, use an exact test. The meaning of a positive result depends on how common the condition is.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Risk</b></td><td><b>odds</b></td><td>The denominator: the risk divides the events by all units, and the odds divide them by the non-events. Odds of 2 mean \(p=2/3\), by <a class="xr" href="#s11-1">11.1</a>.</td></tr><tr><td><b>Cohort study</b></td><td><b>case-control study</b></td><td>Which totals the design fixes: the row totals of the exposure groups, or the column totals of cases and controls. Only the odds ratio survives the case-control design (<a class="xr" href="#s11-1">11.1</a>).</td></tr><tr><td><b>Pearson's \(X^2\) test</b></td><td><b>Fisher's exact test</b></td><td>The null distribution: the \(\chi^2_1\) limit, or the exact hypergeometric distribution with all margins fixed. The tea table has \(E_{ij}=2\), so it needs Fisher's test (<a class="xr" href="#s11-4">11.4</a>).</td></tr><tr><td><b>Pearson's \(X^2\) test</b></td><td><b>McNemar's test</b></td><td>The unit: independent subjects, or pairs. For the Hodgkin siblings, the wrong Pearson test gives \(X^2=1.53\), and McNemar's test gives 2.91 (<a class="xr" href="#s11-4">11.4</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="10-cp.html">Previous: Section 10. Clopper–Pearson</a><a class="up" href="index.html">Contents</a><a href="12-diag.html">Next: Section 12. Diagnostic tests</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="10-cp.html">← Section 10. Clopper–Pearson</a><a class=up href="index.html">Contents</a><a class=nx href="12-diag.html">Section 12. Diagnostic tests →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

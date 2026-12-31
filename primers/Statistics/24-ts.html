@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="23-causal.html">Previous: Section 23. Causal inference</a><a class="up" href="index.html">Contents</a><a href="25-gmm.html">Next: Section 25. GMM and the bootstrap</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="23-causal.html">← Section 23. Causal inference</a><a class=up href="index.html">Contents</a><a class=nx href="25-gmm.html">Section 25. GMM and the bootstrap →</a></nav>
 
 <h2 id="ts">Section 24. Time series <a class="hl" href="#ts" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Data in time order</p>
 <p class="meta"><span class="r k">◆ hard</span><span>2–2.5 hours</span></p>
-<nav class="subs"><ul><li><a href="#s24-1">24.1 Stationarity, the autocorrelation function, and the long-run variance</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">40–50 min</small></li><li><a href="#s24-2">24.2 AR and MA models: noise through sampled filters</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">40–50 min</small></li><li><a href="#s24-3">24.3 Unit roots, spurious regression, and cointegration</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">20–25 min</small></li><li><a href="#s24-4">24.4 VAR models, Granger causality, and GARCH</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="optional">?</span> <small class="time">25–30 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s24-1">24.1 Stationarity, the autocorrelation function, and the long-run variance</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">40–50 min</small></li><li><a href="#s24-2">24.2 AR and MA models: noise through sampled filters</a> <span class="r b" title="medium">■</span> <small class="time">40–50 min</small></li><li><a href="#s24-3">24.3 Unit roots, spurious regression, and cointegration</a> <span class="r k" title="hard">◆</span> <small class="time">20–25 min</small></li><li><a href="#s24-4">24.4 VAR models, Granger causality, and GARCH</a> <span class="r k" title="hard">◆</span> <span class="imp" title="optional">?</span> <small class="time">25–30 min</small></li></ul></nav>
 <p>The goal of this section is to analyze data that come in time order, where neighbors are correlated. The section builds the <span id="fm-autocorrelation-function"></span>autocorrelation function, the spectral density, ARMA models as filters on white noise, <span id="fm-unit-root"></span>unit root and <span id="fm-cointegration"></span>cointegration tests, <span id="fm-var-model"></span>VAR models, and GARCH.</p>
 <h3 id="s24-1">24.1 Stationarity, the autocorrelation function, and the long-run variance <a class="hl" href="#s24-1" aria-label="Link to this section">#</a></h3>
 <p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>40–50 min</span></p>
@@ -124,7 +124,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(\sum_h|\gamma(h)|\lt\infty\) reads 'the sum of all \(|\gamma(h)|\) is finite'. \(\sum_{|h|\lt n}\) means 'add up over all lags from \(-(n-1)\) to \(n-1\)'. The arrow \(\longrightarrow\) reads 'approaches'. \(X_n(\omega)\): the Fourier transform of the first \(n\) values, after the mean is removed. \(|X_n|^2/n\) is the periodogram (Source: <a href="https://en.wikipedia.org/wiki/Periodogram">Wikipedia</a>). The factor \(1-|h|/n\) is a triangle window.</li></ul>
-<details><summary>Proof: Theorem 24.5 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 24.5 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must compute an expectation, and then its limit.</p>
 <p><b>1.</b> Let \(y_t=x_t-\mu\). The squared magnitude of a complex number is the number times its conjugate. So \(|X_n|^2\) is a double sum over all pairs of times:</p>
 \[ \begin{aligned} |X_n(\omega)|^2&=\Big(\sum_{t=1}^n y_te^{-i\omega t}\Big)\Big(\sum_{s=1}^n y_se^{i\omega s}\Big)\\ &=\sum_{t=1}^n\sum_{s=1}^n y_ty_s\,e^{-i\omega(t-s)} \end{aligned} \]
@@ -145,7 +145,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Theorem 3.1 (p. 19).)</p>
 </div>
 <ul class="vars"><li>\(S(0)\): the <span id="fm-long-run-variance"></span>long-run variance, the spectral density at zero frequency. \(1+2\sum\rho(h)\): the long-run factor. It plays the role of the design effect \(\mathrm{deff}\) of <a class="xr" href="07-mice.html#s7-4">7.4</a>. \(n_{\mathrm{eff}}=n/(1+2\sum\rho(h))\) is the effective sample size.</li></ul>
-<details><summary>Proof: Theorem 24.6 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 24.6 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the variance of the mean and its limit.</p>
 <p><b>1.</b> Use Theorem <a class="xr" href="#L24-5">24.5</a> at \(\omega=0\), where every factor \(e^{-i\omega h}\) is 1. There, \(X_n(0)=\sum_{t=1}^n(x_t-\mu)=n(\bar x-\mu)\). So \(\frac1nE\big[|X_n(0)|^2\big]=nE\big[(\bar x-\mu)^2\big]=n\operatorname{Var}(\bar x)\). Part 1 of that theorem is the claim. This proves part 1.</p>
 <p><b>2.</b> This is part 2 of Theorem <a class="xr" href="#L24-5">24.5</a> at \(\omega=0\). This proves part 2.</p>
@@ -256,7 +256,7 @@ acf =
 <p>The autocovariance of the output follows from 1.2. The \(e_t\) are uncorrelated, so only the terms with the same noise sample survive:</p>
 \[ \begin{aligned} \gamma(h)&=\operatorname{Cov}\Big(\sum_k h_ke_{t-k},\ \sum_j h_je_{t+h-j}\Big)\\ &=\sum_k h_k\,h_{k+h}\,\sigma^2 \end{aligned} \]
 <ul class="vars"><li>\(h_k\): the impulse response of the filter (here \(h\) is also the lag, and the subscript makes the difference clear). The pair \((k,j)\) gives the same noise sample when \(t-k=t+h-j\), that is \(j=k+h\).</li></ul>
-<details><summary>Derivation: the spectrum \(S_x=|H|^2\sigma^2\) of filtered white noise <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Derivation: the spectrum \(S_x=|H|^2\sigma^2\) of filtered white noise <span class="r g" title="Proof: easy">●</span></summary>
 <p>Insert \(\gamma(h)\) into the definition of the spectral density, with \(h_k=0\) for \(k\lt0\). The double sum converges absolutely, because \(\sum_k\sum_m|h_kh_m|=(\sum_k|h_k|)^2\lt\infty\). So the order of the sums can change. Substitute \(m=k+h\) for \(h\), so that \(e^{-i\omega h}=e^{i\omega k}e^{-i\omega m}\):</p>
 \[ \begin{aligned} S_x(\omega)&=\sum_h\gamma(h)\,e^{-i\omega h}\\ &=\sigma^2\sum_k\sum_m h_kh_m\,e^{i\omega k}e^{-i\omega m}\\ &=\sigma^2\Big(\sum_kh_ke^{i\omega k}\Big)\Big(\sum_mh_me^{-i\omega m}\Big)\\ &=\sigma^2\,\overline{H(e^{i\omega})}\,H(e^{i\omega})\\ &=|H(e^{i\omega})|^2\sigma^2 \end{aligned} \]
 <p>The fourth line uses that \(h_k\) is real, so the first sum is the conjugate of \(H(e^{i\omega})\). ∎</p>
@@ -283,7 +283,7 @@ acf =
 <p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Example 2.1 (p. 15), for the autocovariance.)</p>
 </div>
 <ul class="vars"><li>The last ratio is the long-run factor of Theorem <a class="xr" href="#L24-6">24.6</a>.</li></ul>
-<details><summary>Proof: Theorem 24.13 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 24.13 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that \(x_t\) solves the model, and find its autocovariance and spectral density. The sum \(\sum_k|\phi|^k\) is finite, so the series for \(x_t\) converges in mean square.</p>
 <p><b>The solution.</b> Take the first term out of the sum: \(x_t=e_t+\phi\sum_{k\ge0}\phi^ke_{t-1-k}=e_t+\phi x_{t-1}\). The mean of \(x_t\) is 0. For \(h\ge0\), only equal times of the noise have a covariance, so</p>
 \[ \gamma(h)=\operatorname{Cov}(x_t,x_{t+h})=\sigma^2\sum_{k\ge0}\phi^k\phi^{k+h}=\phi^h\,\sigma^2\sum_{k\ge0}\phi^{2k}=\phi^h\,\frac{\sigma^2}{1-\phi^2} \]
@@ -332,7 +332,7 @@ ans =
 <p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Theorem 2.3 (p. 14).)</p>
 </div>
 <ul class="vars"><li>The solution is <b>causal</b>: it depends only on the present and the past noise. The roots are the poles of the filter.</li></ul>
-<details><summary>Proof: Theorem 24.14 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 24.14 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must find the numbers \(\psi_k\). Let \(r_1,\dots,r_p\) be the roots. For a complex number \(w\), let \(a(w)=1-\phi_1w-\dots-\phi_pw^p\) and \(b(w)=1+\theta_1w+\dots+\theta_qw^q\). Then \(a(w)=(1-r_1w)\cdots(1-r_pw)\).</p>
 <p><b>The numbers \(\psi_k\).</b> By hypothesis \(|r_j|\lt1\). So \(1/(1-r_jw)=\sum_kr_j^kw^k\) is a geometric series that converges absolutely for \(|w|\le1\). A product of absolutely convergent series is absolutely convergent. So \(b(w)/a(w)=\sum_{k\ge0}\psi_kw^k\) with \(\sum_k|\psi_k|\lt\infty\).</p>
 <p><b>The solution.</b> Let \(x_t=\sum_{k\ge0}\psi_ke_{t-k}\), which converges in mean square. The power series satisfy \(a(w)\sum_k\psi_kw^k=b(w)\). Compare the factors of \(w^k\) on both sides. Put \(\theta_0=1\), \(\theta_k=0\) for \(k\gt q\), and \(\psi_j=0\) for \(j\lt0\). Then for every \(k\ge0\):</p>
@@ -349,7 +349,7 @@ ans =
 <p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Definition 5.5 and Theorem 5.2 (p. 41).)</p>
 </div>
 <p>It is 0 beyond lag \(p\) for an AR(\(p\)) model.</p>
-<details><summary>Proof that the partial autocorrelation of a causal AR(\(p\)) model is 0 beyond lag \(p\) <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof that the partial autocorrelation of a causal AR(\(p\)) model is 0 beyond lag \(p\) <span class="r g" title="Proof: easy">●</span></summary>
 <p>The best linear prediction is the one whose error is uncorrelated with every value used in the prediction. It is unique when the covariance matrix of the \(h\) values is invertible, which holds when \(S(\omega)\gt0\) for all \(\omega\). Let \(h\gt p\) and take the prediction \(\phi_1x_{t-1}+\dots+\phi_px_{t-p}\), with the coefficient 0 on \(x_{t-h}\). Its error is \(e_t\). The causal solution of the model uses only the noise up to time \(t-1\) in \(x_{t-1},x_{t-2},\dots\), and white noise is uncorrelated. So \(e_t\) is uncorrelated with \(x_{t-1},\dots,x_{t-h}\). So this prediction is the best one, and \(\beta_{h,h}=0\). ∎</p>
 </details>
 <table><tr><th>Model</th><th>Filter</th><th>ACF</th><th>Partial ACF</th></tr>
@@ -525,7 +525,7 @@ fprintf('levels %.4f, differences %.4f\n', rejL/R, rejD/R)</code></pre>
 <ol><li>\(r_t\) is white noise with the variance \(\omega/(1-\alpha-\beta)\).</li><li>Let \(\alpha\gt0\), let \(\varepsilon_t^2\) not be constant, and let \(r_t^2\) be weakly stationary with a finite variance. Then \(\operatorname{Cov}(r_t^2,r_{t+h}^2)\gt0\) for every \(h\ge1\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 24.24 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 24.24 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the covariances of the returns and of their squares.</p>
 <p><b>1.</b> The mean is \(E[r_t]=E[\sigma_t]\,E[\varepsilon_t]=0\). The noise \(\varepsilon_t\) is independent of the past, and \(\sigma_t\) and \(r_{t-h}\) depend only on the past. So the expectation of the product splits, for \(h\ge1\):</p>
 \[ \begin{aligned} E[r_tr_{t-h}]&=E[\varepsilon_t\,\sigma_tr_{t-h}]\\ &=E[\varepsilon_t]\,E[\sigma_tr_{t-h}]\\ &=0 \end{aligned} \]
@@ -594,7 +594,7 @@ ans =
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>Values close in time are not independent. Remove a unit root before you use regression. Two unrelated random walks often look strongly related.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b><span id="fm-ma-model"></span>AR</b></td><td><b>MA</b></td><td>Feedback. An AR model feeds past outputs back, so it has poles and an infinite memory. An MA model uses only past inputs, so its memory ends after \(q\) samples. (<a class="xr" href="#s24-2">24.2</a>)</td></tr><tr><td><b>The ACF</b></td><td><b>the partial ACF</b></td><td>Whether the regression holds the intermediate lags fixed. For an AR(1) series, the ACF is \(\phi^h\), but the partial ACF is 0 beyond lag 1 (<a class="xr" href="#s24-2">24.2</a>).</td></tr><tr><td><b>The variance \(\gamma(0)\)</b></td><td><b>the long-run variance \(S(0)\)</b></td><td>Whether the autocovariances at all lags enter. For an AR(1) series, \(S(0)/\gamma(0)=(1+\phi)/(1-\phi)\), which is 19 for \(\phi=0.9\), by <a class="xr" href="#s24-2">24.2</a>.</td></tr><tr><td><b>A spurious regression</b></td><td><b>a cointegrating regression</b></td><td>Whether some \(y_t-\beta x_t\) is I(0). For \(y_t=2x_t+\varepsilon_t\), egcitest gives the p-value 0.001, and for an independent walk 0.739 (<a class="xr" href="#s24-3">24.3</a>).</td></tr><tr><td><b>An I(0) series</b></td><td><b>an I(1) series</b></td><td>Whether the series itself or only its first difference is stationary. The random walk is I(1), with a pole at \(z=1\), by <a class="xr" href="#s24-2">24.2</a>.</td></tr><tr><td><b>The conditional variance \(\sigma_t^2\)</b></td><td><b>the unconditional variance \(\omega/(1-\alpha-\beta)\)</b></td><td>Whether the variance uses the past. With \(\omega=0.02\), \(\alpha=0.08\), \(\beta=0.9\), \(r_{t-1}=3\), and \(\sigma_{t-1}^2=1\), they are 1.64 and 1 (<a class="xr" href="#s24-4">24.4</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="23-causal.html">Previous: Section 23. Causal inference</a><a class="up" href="index.html">Contents</a><a href="25-gmm.html">Next: Section 25. GMM and the bootstrap</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="23-causal.html">← Section 23. Causal inference</a><a class=up href="index.html">Contents</a><a class=nx href="25-gmm.html">Section 25. GMM and the bootstrap →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="20-meta.html">Previous: Section 20. Meta-analysis</a><a class="up" href="index.html">Contents</a><a href="22-multi.html">Next: Section 22. Multilevel models</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="20-meta.html">← Section 20. Meta-analysis</a><a class=up href="index.html">Contents</a><a class=nx href="22-multi.html">Section 22. Multilevel models →</a></nav>
 
 <h2 id="meas">Section 21. Measurement <a class="hl" href="#meas" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Does a questionnaire measure well? Reliability, principal components, and factor analysis</p>
 <p class="meta"><span class="r b">■ medium</span><span>1.5–2 hours</span></p>
-<nav class="subs"><ul><li><a href="#s21-1">21.1 Classical test theory and reliability</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">20–25 min</small></li><li><a href="#s21-2">21.2 Cronbach's alpha</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="optional">?</span> <small class="time">20–30 min</small></li><li><a href="#s21-3">21.3 Covariance matrices and the variance of a weighted sum</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li><li><a href="#s21-4">21.4 Principal components</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">20–30 min</small></li><li><a href="#s21-5">21.5 Factor analysis</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="optional">?</span> <small class="time">20–30 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s21-1">21.1 Classical test theory and reliability</a> <span class="r b" title="medium">■</span> <small class="time">20–25 min</small></li><li><a href="#s21-2">21.2 Cronbach's alpha</a> <span class="r b" title="medium">■</span> <span class="imp" title="optional">?</span> <small class="time">20–30 min</small></li><li><a href="#s21-3">21.3 Covariance matrices and the variance of a weighted sum</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li><li><a href="#s21-4">21.4 Principal components</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">20–30 min</small></li><li><a href="#s21-5">21.5 Factor analysis</a> <span class="r k" title="hard">◆</span> <span class="imp" title="optional">?</span> <small class="time">20–30 min</small></li></ul></nav>
 <p>The goal of this section is to measure a hidden trait with noisy items, and find the structure in many correlated variables. The section builds reliability, <span id="fm-cronbach-s-alpha"></span>Cronbach's <span class="ipa" title="pronunciation inferred from the spelling">(inferred: /ˈkrɒnbæk/)</span> alpha, principal components, and <span id="fm-factor-analysis"></span>factor analysis from the variance of a sum.</p>
 <p>Many quantities of the social sciences cannot be measured directly. Examples are anxiety, reading skill, and trust in a government. A questionnaire measures them with noise, through many items.</p>
 <p>An item is one question, and its score is one number. This section asks three questions. How much of a score is noise? Which weighted sum of many items carries the most information? Which hidden variables explain the covariances of the items?</p>
@@ -107,7 +107,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L21-4">Theorem 21.4</span> (reliability is the correlation of parallel forms). Let \(X\) and \(X'\) be parallel forms with \(\sigma_X^2\gt0\). Then \(\operatorname{Corr}(X,X')=\sigma_T^2/\sigma_X^2\), the reliability of \(X\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 21.4 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 21.4 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the covariance of \(X\) and \(X'\), and divide it by the two SDs.</p>
 <p>The covariance is linear in each argument, by <a class="xr" href="01-prob.html#s1-2">1.2</a>. All covariances with an error are 0, so only \(\operatorname{Cov}(T,T)\) is left:</p>
 \[ \begin{aligned} \operatorname{Cov}(X,X')&=\operatorname{Cov}(T+E,\;T+E')\\ &=\operatorname{Cov}(T,T)+\operatorname{Cov}(T,E')+\operatorname{Cov}(E,T)+\operatorname{Cov}(E,E')\\ &=\sigma_T^2+0+0+0\\ &=\sigma_T^2 \end{aligned} \]
@@ -122,7 +122,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L21-5a">Theorem 21.5a</span> (Spearman's attenuation formula). Let \(X=T_X+E_X\) and \(Y=T_Y+E_Y\), where the errors \(E_X\) and \(E_Y\) are uncorrelated with each other and with both true scores \(T_X\) and \(T_Y\). Let \(\sigma_{T_X}\gt0\) and \(\sigma_{T_Y}\gt0\), and let the reliabilities \(\rho_{XX'}=\sigma_{T_X}^2/\sigma_X^2\) and \(\rho_{YY'}=\sigma_{T_Y}^2/\sigma_Y^2\) of Definition <a class="xr" href="#L21-2">21.2</a> be positive. Then \(\operatorname{Corr}(X,Y)=\operatorname{Corr}(T_X,T_Y)\sqrt{\rho_{XX'}\rho_{YY'}}\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 21.5a <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 21.5a <span class="r g" title="Proof: easy">●</span></summary>
 <p>Here \(\rho_{XX'}\) is the reliability of Definition <a class="xr" href="#L21-2">21.2</a>. It is a correlation of two tests only for parallel forms (Theorem <a class="xr" href="#L21-4">21.4</a>). The proof uses only the variance ratio. All covariances with an error are 0, so only \(\operatorname{Cov}(T_X,T_Y)\) is left:</p>
 \[ \operatorname{Cov}(X,Y)=\operatorname{Cov}(T_X,T_Y) \]
 <p>By Definition <a class="xr" href="#L21-2">21.2</a>, \(\sigma_X=\sigma_{T_X}/\sqrt{\rho_{XX'}}\), and the same holds for \(Y\). Insert both into the correlation:</p>
@@ -134,7 +134,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L21-5">Theorem 21.5</span> (Spearman–Brown formula). Let \(k\ge1\) items \(X_j=T+E_j\) be parallel forms of each other, with uncorrelated errors and the reliability \(\rho\). Then the sum \(X_1+\dots+X_k\) has the reliability \(\rho_k=\dfrac{k\rho}{1+(k-1)\rho}\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 21.5 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 21.5 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the share of the variance of the sum \(S\) that comes from its true part. The sum is \(S=kT+(E_1+\dots+E_k)\). The true part \(kT\) has the variance \(k^2\sigma_T^2\). The \(k\) errors are uncorrelated, so their variances add to \(k\sigma_E^2\). Let \(\sigma_X^2=\sigma_T^2+\sigma_E^2\) be the variance of one item, so \(\sigma_T^2=\rho\sigma_X^2\) and \(\sigma_E^2=(1-\rho)\sigma_X^2\):</p>
 \[ \begin{aligned} \rho_k&=\frac{k^2\sigma_T^2}{k^2\sigma_T^2+k\sigma_E^2}\\ &=\frac{k\sigma_T^2}{k\sigma_T^2+\sigma_E^2} &&\text{divide by }k\\ &=\frac{k\rho}{k\rho+1-\rho} &&\text{divide by }\sigma_X^2\\ &=\frac{k\rho}{1+(k-1)\rho} \end{aligned} \]
 <p>This is the claim. ∎</p>
@@ -221,7 +221,7 @@ ans =
 <ol><li>\(\alpha\le\omega\).</li><li>\(\alpha=\omega\) if and only if all loadings are equal.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 21.9 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 21.9 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must compare the two numbers. Both have the denominator \(\operatorname{Var}(S)\).</p>
 <p>Item \(j\) has the variance \(\ell_j^2+\sigma_j^2\). The errors are uncorrelated, so \(\operatorname{Var}(S)=\big(\sum_j\ell_j\big)^2+\sum_j\sigma_j^2\). The error variances cancel in the difference:</p>
 \[ \begin{aligned} \operatorname{Var}(S)-\sum_j\operatorname{Var}(X_j)&=\Big(\sum_j\ell_j\Big)^2+\sum_j\sigma_j^2-\sum_j\ell_j^2-\sum_j\sigma_j^2\\ &=\Big(\sum_j\ell_j\Big)^2-\sum_j\ell_j^2 \end{aligned} \]
@@ -299,7 +299,7 @@ ans =
 <ol><li>For every constant \(q\times p\) matrix \(A\), \(\operatorname{Cov}(AX)=A\Sigma A'\).</li><li>For every constant vector \(w\in\mathbb R^p\), \(\operatorname{Var}(w'X)=w'\Sigma w\ge0\). So \(\Sigma\) is positive semidefinite. A symmetric matrix \(M\) is <b>positive semidefinite</b> if \(w'Mw\ge0\) for every vector \(w\) (<a class="xr" href="00-linalg.html#s0-7">A.7</a>).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 21.11 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 21.11 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must move constants out of the expectation. Let \(\mu=E[X]\).</p>
 <p><b>1.</b> By linearity, \(E[AX]=A\mu\). So the deviation of \(AX\) from its mean is \(A(X-\mu)\):</p>
 \[ \begin{aligned} \operatorname{Cov}(AX)&=E\big[A(X-\mu)\,(A(X-\mu))'\big]\\ &=E\big[A(X-\mu)(X-\mu)'A'\big] &&(AB)'=B'A'\\ &=A\,E\big[(X-\mu)(X-\mu)'\big]\,A' &&\text{linearity}\\ &=A\Sigma A' \end{aligned} \]
@@ -380,7 +380,7 @@ ans =
 <ol><li>\(\operatorname{Cov}(Y)=D\). So \(Y_j\) has the variance \(\lambda_j\), and the components are uncorrelated.</li><li>For every \(j\), \(\lambda_j\) is the largest variance of \(w'(X-\mu)\) over all unit vectors \(w\) that are orthogonal to \(v_1,\dots,v_{j-1}\). The vector \(w=v_j\) reaches it.</li><li>\(\sum_j\lambda_j=\sum_i\operatorname{Var}(X_i)\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 21.12 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 21.12 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the covariance matrix of \(Y\), the largest variances, and the total variance.</p>
 <p><b>1.</b> Use \(\operatorname{Cov}(AX)=A\Sigma A'\) of Theorem <a class="xr" href="#L21-11">21.11</a> with \(A=V'\). Then insert \(\Sigma=VDV'\) and use \(V'V=I\):</p>
 \[ \begin{aligned} \operatorname{Cov}(Y)&=V'\Sigma V\\ &=V'VDV'V\\ &=IDI\\ &=D \end{aligned} \]
@@ -483,7 +483,7 @@ ans =
 <ol><li>\(\Sigma=LL'+\Psi\).</li><li>For every orthogonal \(m\times m\) matrix \(Q\), \((LQ)(LQ)'+\Psi=\Sigma\). So the data cannot tell \(L\) from \(LQ\) by the covariances.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 21.14 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 21.14 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must compute \(\Sigma\), and show that a rotation does not change it.</p>
 <p><b>1.</b> Stack the factors and the errors into one vector \(Z=(F',e')'\). Then \(X-\mu=AZ\) with \(A=\begin{pmatrix}L&I\end{pmatrix}\), and \(\operatorname{Cov}(Z)\) is block diagonal. Apply Theorem <a class="xr" href="#L21-11">21.11</a>:</p>
 \[ \begin{aligned} \Sigma&=A\operatorname{Cov}(Z)A'\\ &=\begin{pmatrix}L&I\end{pmatrix}\begin{pmatrix}I_m&0\\0&\Psi\end{pmatrix}\begin{pmatrix}L'\\ I\end{pmatrix}\\ &=LL'+\Psi \end{aligned} \]
@@ -555,7 +555,7 @@ ans =
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>An observed score is a true value plus an error. Reliability limits every correlation. Alpha measures how the items hang together, and not whether they measure one thing.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Tau-equivalent items</b></td><td><b>congeneric items</b></td><td>The loadings, equal or free. Items with the loadings \((1,0.6,0.2)\) are congeneric but not tau-equivalent (<a class="xr" href="#s21-2">21.2</a>).</td></tr><tr><td><b>Cronbach's alpha</b></td><td><b>McDonald's omega</b></td><td>The input. Alpha needs only the item variances and the variance of the sum, and omega needs the loadings. For the loadings \((0.9,0.9,0.3)\), \(\alpha=0.722\) and \(\omega=0.786\), by <a class="xr" href="#s21-2">21.2</a>.</td></tr><tr><td><b>Eigenvector</b></td><td><b>eigenvalue</b> of a covariance matrix</td><td>The kind of object. The eigenvector is a direction, and the eigenvalue is the variance along it. For 2 on the diagonal and 1 off it, the direction \((1,1)'/\sqrt2\) has the variance 3 (<a class="xr" href="#s21-3">21.3</a>).</td></tr><tr><td><b>Communality</b></td><td><b>unique variance</b></td><td>The source of the variance, the common factors or the own error of the variable. A loading of 0.9 on one factor gives the communality 0.81 and the unique variance 0.19 (<a class="xr" href="#s21-5">21.5</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="20-meta.html">Previous: Section 20. Meta-analysis</a><a class="up" href="index.html">Contents</a><a href="22-multi.html">Next: Section 22. Multilevel models</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="20-meta.html">← Section 20. Meta-analysis</a><a class=up href="index.html">Contents</a><a class=nx href="22-multi.html">Section 22. Multilevel models →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

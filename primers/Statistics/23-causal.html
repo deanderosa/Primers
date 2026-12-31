@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="22-multi.html">Previous: Section 22. Multilevel models</a><a class="up" href="index.html">Contents</a><a href="24-ts.html">Next: Section 24. Time series</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="22-multi.html">← Section 22. Multilevel models</a><a class=up href="index.html">Contents</a><a class=nx href="24-ts.html">Section 24. Time series →</a></nav>
 
 <h2 id="causal">Section 23. Causal inference <a class="hl" href="#causal" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Cause and effect without an experiment</p>
 <p class="meta"><span class="r k">◆ hard</span><span>2–3 hours</span></p>
-<nav class="subs"><ul><li><a href="#s23-1">23.1 Potential outcomes and confounding</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">20–30 min</small></li><li><a href="#s23-2">23.2 Instrumental variables</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">40–50 min</small></li><li><a href="#s23-3">23.3 Panel data: fixed effects and difference-in-differences</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">35–45 min</small></li><li><a href="#s23-4">23.4 Regression discontinuity and synthetic control</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="optional">?</span> <small class="time">30–40 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s23-1">23.1 Potential outcomes and confounding</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">20–30 min</small></li><li><a href="#s23-2">23.2 Instrumental variables</a> <span class="r k" title="hard">◆</span> <small class="time">40–50 min</small></li><li><a href="#s23-3">23.3 Panel data: fixed effects and difference-in-differences</a> <span class="r k" title="hard">◆</span> <small class="time">35–45 min</small></li><li><a href="#s23-4">23.4 Regression discontinuity and synthetic control</a> <span class="r b" title="medium">■</span> <span class="imp" title="optional">?</span> <small class="time">30–40 min</small></li></ul></nav>
 <p>The goal of this section is to estimate a causal effect from data that no experiment produced. The section shows why a confounder biases a plain regression. It then builds five designs that remove the bias under stated assumptions: instruments, fixed effects, <span id="fm-difference-in-differences"></span>difference-in-differences, <span id="fm-regression-discontinuity"></span>regression discontinuity, and <span id="fm-synthetic-control"></span>synthetic control.</p>
 <h3 id="s23-1">23.1 Potential outcomes and confounding <a class="hl" href="#s23-1" aria-label="Link to this section">#</a></h3>
 <p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>20–30 min</span></p>
@@ -118,7 +118,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>\(\tilde\beta_1=\hat\beta_1+\hat\beta_2\tilde\delta_1\).</li><li>If \(y_i=\beta_0+\beta_1x_i+\beta_2w_i+u_i\) with \(E[u_i\mid x,w]=0\) for every \(i\), then \(E[\tilde\beta_1\mid x,w]=\beta_1+\beta_2\tilde\delta_1\).</li><li>In part 2, the bias \(\beta_2\tilde\delta_1\) is 0 if and only if \(\beta_2=0\) or \(x\) and \(w\) are uncorrelated in the sample.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 23.4 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 23.4 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must compare the slopes of the two regressions.</p>
 <p><b>1.</b> The OLS fit of the long model has residuals \(\hat u_i\) with \(\sum_i\hat u_i=0\) and \(\sum_i x_i\hat u_i=0\). These are the normal equations of <a class="xr" href="14-reg.html#s14-1">14.1</a>. Write each \(y_i\) as its long fit plus its residual. Then put this into the short slope:</p>
 \[ \begin{aligned} y_i&=\hat\beta_0+\hat\beta_1x_i+\hat\beta_2w_i+\hat u_i\\ \tilde\beta_1&=\frac{\sum_i(x_i-\bar x)\,y_i}{\sum_i(x_i-\bar x)^2}\\ &=\hat\beta_1\frac{\sum_i(x_i-\bar x)x_i}{\sum_i(x_i-\bar x)^2}+\hat\beta_2\frac{\sum_i(x_i-\bar x)w_i}{\sum_i(x_i-\bar x)^2}+\frac{\sum_i(x_i-\bar x)\hat u_i}{\sum_i(x_i-\bar x)^2}\\ &=\hat\beta_1\cdot1+\hat\beta_2\,\tilde\delta_1+0 \end{aligned} \]
@@ -193,7 +193,7 @@ ans =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>The superscript IV is a label, not a power.</li></ul>
-<details><summary>Proof: Theorem 23.7 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 23.7 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find \(\beta_1\) from covariances, and then study the estimator.</p>
 <p><b>1.</b> Take the covariance of both sides of the model with \(z\). Use the linearity of covariance from 1.2, and \(\operatorname{Cov}(z,\beta_0)=0\):</p>
 \[ \begin{aligned} \operatorname{Cov}(z,y)&=\operatorname{Cov}(z,\beta_0+\beta_1x+u)\\ &=\beta_1\operatorname{Cov}(z,x)+\operatorname{Cov}(z,u)\\ &=\beta_1\operatorname{Cov}(z,x) \end{aligned} \]
@@ -208,7 +208,7 @@ ans =
 
 <p>A harder example comes from control engineering, in closed-loop system identification (Source: <a href="https://en.wikipedia.org/wiki/System_identification">Wikipedia</a>). A plant has the gain \(g\) and output noise \(v\). A controller feeds the output back, so the plant input is \(x=r-ky\).</p>
 <p>A known test signal \(r\) enters at the reference (Source: <a href="https://en.wikipedia.org/wiki/Closed-loop_transfer_function">Wikipedia</a>). The noise travels around the loop into \(x\). So \(x\) is endogenous, and OLS of \(y\) on \(x\) is biased. The test signal \(r\) is uncorrelated with \(v\) and moves \(x\), so \(r\) is an instrument.</p>
-<details><summary>Derivation: Closed-loop bias <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Derivation: Closed-loop bias <span class="r b" title="Proof: medium">■</span></summary>
 <p>Solve the two loop equations for \(x\) and \(y\). Insert \(y\) into the equation for \(x\), and collect the terms in \(x\):</p>
 \[ \begin{aligned} y&=gx+v,\qquad x=r-ky\\ x&=r-kgx-kv\\ x&=\frac{r-kv}{1+kg} \end{aligned} \]
 <p>Insert this \(x\) into \(y=gx+v\), and put both terms over the denominator \(1+kg\). The terms \(\pm kgv\) cancel:</p>
@@ -249,7 +249,7 @@ ans =
 <ol><li>\(\hat\beta^{\mathrm{2SLS}}=(X^{\mathsf T}P_ZX)^{-1}X^{\mathsf T}P_Zy\).</li><li>If \(m=k\), then \(\hat\beta^{\mathrm{2SLS}}=(Z^{\mathsf T}X)^{-1}Z^{\mathsf T}y\).</li><li>Let \(y=X\beta+u\). Let the rows \((x_i,z_i,u_i)\) be iid with finite second moments, \(E[z_iu_i]=0\), an invertible \(E[z_iz_i^{\mathsf T}]\), and \(E[z_ix_i^{\mathsf T}]\) of the rank \(k\). Then \(\hat\beta^{\mathrm{2SLS}}\) is consistent for \(\beta\).</li></ol>
 <p class="src">(Source: Zivot, <a href="https://faculty.washington.edu/ezivot/econ583/gmm.pdf">Generalized Method of Moments (chapter)</a>, "Two Stage Least Squares" (p. viii), for the formula.)</p>
 </div>
-<details><summary>Proof: Theorem 23.8 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 23.8 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the formula, simplify it for \(m=k\), and find its limit.</p>
 <p><b>1.</b> The matrix \(X^{\mathsf T}P_ZX=(Z^{\mathsf T}X)^{\mathsf T}(Z^{\mathsf T}Z)^{-1}(Z^{\mathsf T}X)\) is positive definite, because \(Z^{\mathsf T}X\) has the rank \(k\). So it is invertible. The second stage is OLS of \(y\) on \(\hat X\). Use \(\hat X=P_ZX\), and then \(P_Z^{\mathsf T} P_Z=P_Z^2=P_Z\):</p>
 \[ \begin{aligned} \hat\beta^{\mathrm{2SLS}}&=(\hat X^{\mathsf T}\hat X)^{-1}\hat X^{\mathsf T} y\\ &=(X^{\mathsf T} P_Z^{\mathsf T} P_ZX)^{-1}X^{\mathsf T} P_Z^{\mathsf T} y\\ &=(X^{\mathsf T} P_ZX)^{-1}X^{\mathsf T} P_Zy \end{aligned} \]
@@ -315,7 +315,7 @@ ans =
 \[ \hat\beta=(X^{\mathsf T}M_DX)^{-1}X^{\mathsf T}M_Dy \]
 <p class="src">(Sources: <a href="https://en.wikipedia.org/wiki/Frisch%E2%80%93Waugh%E2%80%93Lovell_theorem">Wikipedia, Frisch–Waugh–Lovell theorem</a>, Wooldridge, Introductory Econometrics, 3.2, partialling out.)</p>
 </div>
-<details><summary>Proof: Theorem 23.10 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 23.10 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that both regressions give the same \(\hat\beta\).</p>
 <p>Let the dummy regression give \(y=X\hat\beta+D\hat\alpha+e\). Its residual \(e\) is orthogonal to all regressors, so \(X^{\mathsf T} e=0\) and \(D^{\mathsf T} e=0\). The second fact gives \(P_De=0\), so \(M_De=e\). Multiply the fit by \(M_D\), and use \(M_DD=0\):</p>
 \[ \begin{aligned} M_Dy&=M_DX\hat\beta+M_DD\hat\alpha+M_De\\ &=M_DX\hat\beta+e\\ X^{\mathsf T} M_Dy&=X^{\mathsf T} M_DX\hat\beta+X^{\mathsf T} e\\ &=X^{\mathsf T} M_DX\hat\beta \end{aligned} \]
@@ -337,7 +337,7 @@ ans =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(\mathrm{post}\) is 1 after the policy and 0 before it. \(\mathrm{treat}\) is 1 for the treated group and 0 for the control group. Part 2 does not need parallel trends.</li></ul>
-<details><summary>Proof: Theorem 23.11 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 23.11 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the population difference, and then the OLS coefficient.</p>
 <p><b>1.</b> The treated group is untreated before the policy and treated after it. The control group is untreated in both periods. Write the population DiD in potential outcomes. Add and subtract \(E[Y(0)_{\mathrm{post}}\mid \mathrm{tr}]\):</p>
 \[ \begin{aligned} \delta&=E[Y(1)_{\mathrm{post}}-Y(0)_{\mathrm{pre}}\mid \mathrm{tr}]-E[Y(0)_{\mathrm{post}}-Y(0)_{\mathrm{pre}}\mid \mathrm{co}]\\ &=E[Y(1)_{\mathrm{post}}-Y(0)_{\mathrm{post}}\mid \mathrm{tr}]+\big(E[Y(0)_{\mathrm{post}}-Y(0)_{\mathrm{pre}}\mid \mathrm{tr}]-E[Y(0)_{\mathrm{post}}-Y(0)_{\mathrm{pre}}\mid \mathrm{co}]\big)\\ &=\mathrm{ATT}+0 \end{aligned} \]
@@ -424,7 +424,7 @@ ans =
 <div class="key"><p><span class="lab" id="L23-12a">Proposition 23.12a</span> (identification at the cutoff). Let \(D=\mathbf 1\{r\ge c\}\), \(Y=Y(1)\) if \(D=1\) and \(Y=Y(0)\) if \(D=0\), and let \(E[Y(0)\mid r]\) and \(E[Y(1)\mid r]\) be continuous at \(c\). Then \(\tau_c=E[Y(1)-Y(0)\mid r=c]\).</p>
 <p class="src">(Source: Imbens and Lemieux 2008, <a href="https://doi.org/10.1016/j.jeconom.2007.05.001">doi:10.1016/j.jeconom.2007.05.001</a>.)</p>
 </div>
-<details><summary>Proof: Proposition 23.12a <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Proposition 23.12a <span class="r g" title="Proof: easy">●</span></summary>
 <p>For \(r\ge c\), \(D=1\), so \(E[Y\mid r]=E[Y(1)\mid r]\). For \(r\lt c\), \(D=0\), so \(E[Y\mid r]=E[Y(0)\mid r]\). Take the two limits at \(c\) and use continuity:</p>
 \[ \begin{aligned} \lim_{r\downarrow c}E[Y\mid r]&=\lim_{r\downarrow c}E[Y(1)\mid r]\\ &=E[Y(1)\mid r=c]\\ \lim_{r\uparrow c}E[Y\mid r]&=\lim_{r\uparrow c}E[Y(0)\mid r]\\ &=E[Y(0)\mid r=c] \end{aligned} \]
 <p>Subtract the second line from the first. The difference is \(\tau_c\) by its definition, and it equals \(E[Y(1)-Y(0)\mid r=c]\) by linearity. This proves Proposition 23.12a. ∎</p>
@@ -516,7 +516,7 @@ ans =
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>A cause is a comparison between two possible outcomes, and we see only one. Each design replaces the missing one with a different assumption. State that assumption.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>The ATE</b></td><td><b>the ATT</b></td><td>The set of units in the average: all units or the treated units only. If only the patients with the largest gains get the drug, the ATT exceeds the ATE (<a class="xr" href="#s23-1">23.1</a>).</td></tr><tr><td><b>A confounder</b></td><td><b>an instrument</b></td><td>Whether the variable affects \(y\) other than through \(x\). The health before the drug drives the outcome directly, but a school lottery moves only attendance (<a class="xr" href="#s23-2">23.2</a>).</td></tr><tr><td><b>An endogenous regressor</b></td><td><b>an exogenous regressor</b></td><td>Whether \(\operatorname{Cov}(x,u)\) is zero. Schooling in a wage equation is endogenous, because ability is in \(u\) and goes with schooling (<a class="xr" href="#s23-2">23.2</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="22-multi.html">Previous: Section 22. Multilevel models</a><a class="up" href="index.html">Contents</a><a href="24-ts.html">Next: Section 24. Time series</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="22-multi.html">← Section 22. Multilevel models</a><a class=up href="index.html">Contents</a><a class=nx href="24-ts.html">Section 24. Time series →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

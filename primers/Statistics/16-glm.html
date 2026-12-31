@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="15-regp.html">Previous: Section 15. Regression in practice</a><a class="up" href="index.html">Contents</a><a href="17-surv.html">Next: Section 17. Survival analysis</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="15-regp.html">← Section 15. Regression in practice</a><a class=up href="index.html">Contents</a><a class=nx href="17-surv.html">Section 17. Survival analysis →</a></nav>
 
 <h2 id="glm">Section 16. Generalized linear models <a class="hl" href="#glm" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Models for yes-or-no outcomes and counts</p>
 <p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>2.5–3.5 hours</span></p>
-<nav class="subs"><ul><li><a href="#s16-1">16.1 Why a straight line fails for a probability</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">25–30 min</small></li><li><a href="#s16-2">16.2 Fitting by maximum likelihood</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">40–50 min</small></li><li><a href="#s16-3">16.3 The three classic tests: Wald, score, and likelihood ratio</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">50–60 min</small></li><li><a href="#s16-4">16.4 Probit, counts, and ordered outcomes: other links and families</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">40–50 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s16-1">16.1 Why a straight line fails for a probability</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">25–30 min</small></li><li><a href="#s16-2">16.2 Fitting by maximum likelihood</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">40–50 min</small></li><li><a href="#s16-3">16.3 The three classic tests: Wald, score, and likelihood ratio</a> <span class="r k" title="hard">◆</span> <small class="time">50–60 min</small></li><li><a href="#s16-4">16.4 Probit, counts, and ordered outcomes: other links and families</a> <span class="r k" title="hard">◆</span> <small class="time">40–50 min</small></li></ul></nav>
 <p>The goal of this section is to model a yes-or-no outcome, a count, or an ordered answer with a <span id="fm-linear-predictor"></span>linear predictor on a suitable scale. The section builds logistic regression, its fit by <span id="fm-irls"></span>IRLS, the Wald, score, and likelihood ratio tests, and the Poisson, probit <span class="ipa" title="pronunciation">(/ˈprɒbɪt/)</span>, and ordinal models.</p>
 <h3 id="s16-1">16.1 Why a straight line fails for a probability <a class="hl" href="#s16-1" aria-label="Link to this section">#</a></h3>
 <p class="meta"><span class="r b">■ medium</span><span>! important</span><span>25–30 min</span></p>
@@ -181,7 +181,7 @@ ans =
 <ol><li>\(U(\beta)=X^{\mathsf T}(y-p)\).</li><li>\(H(\beta)=-X^{\mathsf T}WX\).</li><li>If the columns of \(X\) are linearly independent, then \(\ell\) is strictly concave. So it has at most one maximum, and a zero of \(U\) is this maximum.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 16.5 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 16.5 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the first and the second derivatives, and show the concavity. The log-likelihood is \(\ell(\beta)=\sum_i\big[y_i\eta_i-\ln(1+e^{\eta_i})\big]\) with \(\eta_i=x_i^{\mathsf T}\beta\).</p>
 <p><b>1.</b> The linear predictor gives \(\partial\eta_i/\partial\beta_j=x_{ij}\). The derivative of the second term of \(\ell\) is a probability:</p>
 \[ \begin{aligned} \frac{d}{d\eta}\ln(1+e^{\eta})&=\frac{e^{\eta}}{1+e^{\eta}}\\ &=\sigma(\eta)=p \end{aligned} \]
@@ -221,7 +221,7 @@ ans =
 <p class="src">(Source: Shalizi, <a href="https://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/ADAfaEPoV.pdf">Advanced Data Analysis from an Elementary Point of View</a>, Section 12.1 (p. 290).)</p>
 </div>
 <ul class="vars"><li>The \(z_i\) are called the working responses.</li></ul>
-<details><summary>Proof: Theorem 16.6 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 16.6 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that Newton's step is a weighted least squares fit. By Theorem <a class="xr" href="#L16-5">16.5</a>, \(\beta_{s+1}=\beta_s+(X^{\mathsf T}WX)^{-1}X^{\mathsf T}(y-p)\).</p>
 <p><b>1.</b> Write \(\beta_s\) as \((X^{\mathsf T}WX)^{-1}X^{\mathsf T}WX\beta_s\). Then insert \(I=WW^{-1}\) in front of \((y-p)\). The diagonal \(W\) has positive entries, so \(W^{-1}\) exists:</p>
 \[ \begin{aligned} \beta_{s+1}&=(X^{\mathsf T}WX)^{-1}\big[X^{\mathsf T}WX\beta_s+X^{\mathsf T}(y-p)\big]\\ &=(X^{\mathsf T}WX)^{-1}\big[X^{\mathsf T}WX\beta_s+X^{\mathsf T}WW^{-1}(y-p)\big]\\ &=(X^{\mathsf T}WX)^{-1}X^{\mathsf T}W\big[X\beta_s+W^{-1}(y-p)\big]\\ &=(X^{\mathsf T}WX)^{-1}X^{\mathsf T}Wz \end{aligned} \]
@@ -344,7 +344,7 @@ ans =
 <ol><li>The difference of any two of \(T_{\mathrm W}\), \(T_{\mathrm S}\) and \(\mathrm{LR}\) converges in probability to 0.</li><li>Each of the three converges in distribution to \(\chi^2_r\).</li></ol>
 <p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/hyptest.html">Statistical Inference</a>, Theorem 6.2, for the statistic LR in a general model.)</p>
 </div>
-<details><summary>Proof: Theorem 16.8 <span class="diff" title="Proof: very hard"><span style="color:#000">◆◆</span></span></summary>
+<details><summary>Proof: Theorem 16.8 <span class="r k" title="Proof: very hard">◆◆</span></summary>
 <p>We must show that the conditions of Theorem <a class="xr" href="02-est.html#L2-44">2.44</a> hold for this GLM. That theorem then gives both claims.</p>
 
 <p>The statistics match those of <a class="xr" href="02-est.html#s2-10">2.10</a>. Write \(\hat I_n=X^{\mathsf T}\hat WX/n\). Then \(\widehat{\operatorname{Cov}}(\hat\beta_{(r)})\) is the block of \((n\hat I_n)^{-1}\), and the factor \(n\) moves out of the inverse:</p>
@@ -396,7 +396,7 @@ ans =
 <div class="key"><p><span class="lab" id="L16-9a">Theorem 16.9a</span> (the score test of a two-by-two table is Pearson's test). In a two-by-two table, let the first row \((a,b)\) have the events and non-events of treated units. Let the second row \((c,d)\) have those of controls. Let all row and column totals be greater than 0. In the logistic regression of the event on the constant and a 0/1 treatment indicator, let \(H_0\) say that the treatment coefficient is 0. Then the score statistic \(T_{\mathrm S}\) equals Pearson's statistic \(X^2\) of Definition <a class="xr" href="11-tab2.html#L11-4">11.4</a>.</p>
 <p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c3s3.html">Lecture Notes on Generalized Linear Models</a>, 3.3.4, for one example.)</p>
 </div>
-<details><summary>Proof: Theorem 16.9a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 16.9a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that both statistics are the same fraction. By Theorem <a class="xr" href="11-tab2.html#L11-5">11.5</a>, \(X^2=N(ad-bc)^2/(n_1n_2m_1m_2)\).</p>
 <p>Let the row totals be \(n_1,n_2\), the column totals \(m_1,m_2\), and the number of units \(N\). Under \(H_0\), every \(p_i=p_0=m_1/N\). The intercept entry of \(U\) is \(\sum(y_i-p_0)=m_1-Np_0=0\). The treatment entry adds \(y_i-p_0\) over the treated units:</p>
 \[ \begin{aligned} U_2&=a-n_1p_0=a-\frac{n_1m_1}{N}\\ &=\frac{a(a+b+c+d)-(a+b)(a+c)}{N}\\ &=\frac{ad-bc}{N} \end{aligned} \]
@@ -545,7 +545,7 @@ ans =
 <ol><li>\(U(\beta)=X^{\mathsf T}(y-\mu)\).</li><li>\(H(\beta)=-X^{\mathsf T}WX\).</li><li>If \(X^{\mathsf T}WX\) is invertible and all \(w_i\gt0\), Newton's step is the weighted least squares fit of Theorem <a class="xr" href="#L16-6">16.6</a>, with \(z_i=\eta_i+(y_i-\mu_i)/w_i\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 16.16 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 16.16 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the derivatives of the log-likelihood. For this family, \(E[y_i]=b'(\theta_i)\) and \(\operatorname{Var}(y_i)=b''(\theta_i)\). Both follow from Lemma <a class="xr" href="02-est.html#L2-24a">2.24a</a>: the score \(y-b'(\theta)\) has the mean 0, and its variance is \(b''(\theta)\).</p>
 <p>With \(\theta_i=\eta_i\), the log-likelihood is \(\ell=\sum_i[y_i\eta_i-b(\eta_i)]\) plus terms without \(\beta\). This is the form of <a class="xr" href="#s16-2">16.2</a> with \(b(\eta)=\ln(1+e^{\eta})\). The chain rule with \(\partial\eta_i/\partial\beta_j=x_{ij}\) gives:</p>
 \[ \begin{aligned} \frac{\partial\ell}{\partial\beta_j}&=\sum_i\big[y_i-b'(\eta_i)\big]x_{ij}=\sum_ix_{ij}(y_i-\mu_i)\\ \frac{\partial^2\ell}{\partial\beta_j\,\partial\beta_k}&=-\sum_ib''(\eta_i)\,x_{ij}x_{ik}=-\sum_ix_{ij}\operatorname{Var}(y_i)\,x_{ik} \end{aligned} \]
@@ -616,7 +616,7 @@ ans =
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>A link function connects a straight line to a probability or a count. Maximum likelihood fits the model. Coefficients are on the scale of the link, for example log odds.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Logit link</b></td><td><b>probit link</b></td><td>The distribution of the latent noise, logistic or normal. For the capacitors, both links put \(p=\tfrac12\) at \(x=5.50\) and differ mainly in the tails (<a class="xr" href="#s16-4">16.4</a>).</td></tr><tr><td><b>Odds ratio</b></td><td><b>rate ratio</b></td><td>The quantity on which \(e^{\beta_j}\) acts, the odds of a 1 or the event rate per unit of exposure. Logistic regression gives the odds ratio 1.97 for the capacitors, and Poisson regression gives the rate ratio 1.867 for the suppliers (<a class="xr" href="#s16-4">16.4</a>).</td></tr><tr><td><b>Saturated model</b></td><td><b>intercept-only model</b></td><td>The number of parameters, one per unit or one in total. For the capacitors, the intercept-only model has the deviance 13.863, and the saturated model has the deviance 0 (<a class="xr" href="#s16-3">16.3</a>).</td></tr><tr><td><b>Newton's method</b></td><td><b>Fisher scoring</b></td><td>The Hessian, the observed one or its expected value. With a canonical link such as the logit, the Hessian contains no \(y\), so the two methods coincide (<a class="xr" href="#s16-4">16.4</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="15-regp.html">Previous: Section 15. Regression in practice</a><a class="up" href="index.html">Contents</a><a href="17-surv.html">Next: Section 17. Survival analysis</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="15-regp.html">← Section 15. Regression in practice</a><a class=up href="index.html">Contents</a><a class=nx href="17-surv.html">Section 17. Survival analysis →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

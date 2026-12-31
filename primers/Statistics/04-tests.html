@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="03-normal.html">Previous: Section 3. Normal theory</a><a class="up" href="index.html">Contents</a><a href="05-ttests.html">Next: Section 5. Two-sample t-tests</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="03-normal.html">← Section 3. Normal theory</a><a class=up href="index.html">Contents</a><a class=nx href="05-ttests.html">Section 5. Two-sample t-tests →</a></nav>
 
 <h2 id="tests">Section 4. Tests and intervals <a class="hl" href="#tests" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Is it chance? Tests, p-values, and confidence intervals</p>
 <p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>2–2.5 hours</span></p>
-<nav class="subs"><ul><li><a href="#s4-1">4.1 The parts of a test</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="very important">!!</span> <small class="time">5–10 min</small></li><li><a href="#s4-2">4.2 The p-value</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">15–20 min</small></li><li><a href="#s4-3">4.3 Confidence intervals by test inversion</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">10–15 min</small></li><li><a href="#s4-4">4.4 Comparing models by likelihood: the likelihood ratio test and Wilks' theorem</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s4-5">4.5 Power, effect size, and sample size</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">30–40 min</small></li><li><a href="#s4-6">4.6 The distribution of p under an effect</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">30–40 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s4-1">4.1 The parts of a test</a> <span class="r g" title="easy">●</span> <span class="imp" title="very important">!!</span> <small class="time">5–10 min</small></li><li><a href="#s4-2">4.2 The p-value</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">15–20 min</small></li><li><a href="#s4-3">4.3 Confidence intervals by test inversion</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">10–15 min</small></li><li><a href="#s4-4">4.4 Comparing models by likelihood: the likelihood ratio test and Wilks' theorem</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s4-5">4.5 Power, effect size, and sample size</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">30–40 min</small></li><li><a href="#s4-6">4.6 The distribution of p under an effect</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">30–40 min</small></li></ul></nav>
 <p>Sections <a class="xr" href="02-est.html">2</a> and <a class="xr" href="03-normal.html">3</a> gave the distributions of statistics. This section turns a distribution into a decision, and a family of decisions into an interval. It ends with the likelihood ratio, a general recipe for a test.</p>
 <h3 id="s4-1">4.1 The parts of a test <a class="hl" href="#s4-1" aria-label="Link to this section">#</a></h3>
 <p class="meta"><span class="r g">● easy</span><span>!! very important</span><span>5–10 min</span></p>
@@ -136,7 +136,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>\(P(p\le u)\le u\) for every \(u\in(0,1)\).</li><li>If the CDF of \(T\) is continuous, then \(P(p\le u)=u\) for every \(u\in(0,1)\), so \(p\) is uniform on \([0,1]\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 4.5 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 4.5 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must bound \(P(p\le u)\), and find it for a continuous CDF. Let \(u\in(0,1)\), and let \(A\) be the set of all \(t\) with \(S(t)\le u\).</p>
 <p>The function \(S\) does not increase. So if \(t\) is in \(A\), then every larger number is in \(A\) too. Also \(S(t)\to1\) as \(t\to-\infty\), and \(S(t)\to0\) as \(t\to\infty\), so \(A\) is neither empty nor the whole line. So for some number \(a\), either \(A=[a,\infty)\) or \(A=(a,\infty)\). The event \(p\le u\) is the event that \(T\) lies in \(A\).</p>
 <p><b>1.</b> If \(A=[a,\infty)\), then \(P(p\le u)=P(T\ge a)=S(a)\le u\), because \(a\in A\). If \(A=(a,\infty)\), then \(P(p\le u)=P(T\gt a)\), the limit of \(S(t)\) as \(t\) falls to \(a\). Each of these \(S(t)\) is at most \(u\), so the limit is too. This proves part 1.</p>
@@ -211,7 +211,7 @@ shift 0.5: P(p &lt;= 0.05) = 0.2922</code></pre><p>Under the null hypothesis eac
 <p>You can build a CI from a test. The \(1-\alpha\) CI is the set of all values \(\theta_0\) that a level-\(\alpha\) test of \(H_0:\theta=\theta_0\) does not reject. For the mean of normal data, the t test with the pivot of <a class="xr" href="03-normal.html#s3-3">3.3</a> does not reject \(\mu_0\) exactly when \(|\bar x-\mu_0|\le t_{n-1,1-\alpha/2}\,s/\sqrt n\). Solve this for \(\mu_0\), and you get this interval:</p>
 \[ \bar x\pm t_{n-1,\,1-\alpha/2}\,\frac{s}{\sqrt n} \]
 <ul class="vars"><li>\(t_{n-1,1-\alpha/2}\): the \(1-\alpha/2\) quantile of \(t_{n-1}\), for example 2.26 for \(n=10\) and \(\alpha=0.05\). The \(q\) quantile of a distribution is the value with probability \(q\) below it. The first subscript is the df, and the second is \(q\).</li></ul>
-<details><summary>Why the coverage is at least \(1-\alpha\) <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Why the coverage is at least \(1-\alpha\) <span class="r g" title="Proof: easy">●</span></summary>
 <p>The true \(\theta\) is in the interval exactly when the test of \(H_0:\theta=\theta_{\mathrm{true}}\) does not reject. That null hypothesis is true, so a level-\(\alpha\) test rejects it with probability at most \(\alpha\). So the set misses the true \(\theta\) with probability at most \(\alpha\), and the coverage is at least \(1-\alpha\). It is exactly \(1-\alpha\) when the test rejects a true \(H_0\) with probability exactly \(\alpha\), as the t test does. For a general test, the set of accepted \(\theta_0\) need not be an interval. Then take its hull, the smallest interval that contains it. The hull has coverage at least \(1-\alpha\) too (Source: Casella and Berger, Statistical Inference, Theorem 9.2.2).</p>
 </details>
 <p>Section <a class="xr" href="10-cp.html">10</a> builds the Clopper–Pearson interval with the same inversion.</p>
@@ -262,7 +262,7 @@ mean(ci(1, :) &lt;= 3 &amp; 3 &lt;= ci(2, :))     % coverage</pre>
 \[ -2\ln\Lambda=n\ln\Big(1+\frac{t^2}{n-1}\Big) \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 4.7a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 4.7a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must compute both maxima of the likelihood.</p>
 <p>Write \(SS(\mu)=\sum(x_i-\mu)^2\). Then \(\ln L(\mu,\sigma^2)=-\frac n2\ln(2\pi\sigma^2)-\frac{SS(\mu)}{2\sigma^2}\).</p>
 <p>For a fixed \(\mu\), \(SS(\mu)\gt0\). As in the proof of Theorem <a class="xr" href="02-est.html#L2-8a">2.8a</a>, the only maximum over \(\sigma^2\) is at the zero of the derivative:</p>
@@ -283,7 +283,7 @@ mean(ci(1, :) &lt;= 3 &amp; 3 &lt;= ci(2, :))     % coverage</pre>
 <div class="key"><p><span class="lab" id="L4-8">Theorem 4.8</span> (Wilks' theorem for the likelihood ratio). Let the conditions of Theorem <a class="xr" href="02-est.html#L2-44">2.44</a> hold: the data are iid from a model that is regular at the true parameter \(\theta_0\) (Definition <a class="xr" href="02-est.html#L2-37">2.37</a>, which needs \(\theta_0\) to be an interior point of \(\Theta\)). Write \(\theta=(\psi,\lambda)\), where \(\psi\) holds \(r\) of the \(k\) coordinates, \(1\le r\lt k\). The null hypothesis is \(H_0:\psi=\psi_0\), so \(\Theta_0\) is the set of all \(\theta\) with \(\psi=\psi_0\), and \(H_0\) is true. Both maximum likelihood estimates converge in probability to \(\theta_0\). Then \(-2\ln\Lambda\) converges in distribution to \(\chi^2_r\) as the sample size \(n\to\infty\).</p>
 <p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/hyptest.html">Statistical Inference</a>, Theorem 6.2.)</p>
 </div>
-<details><summary>Proof: Theorem 4.8 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 4.8 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show the limit of \(-2\ln\Lambda\). Let \(\ell_n\) be the log-likelihood, \(\hat\theta_n\) the MLE over \(\Theta\), and \(\tilde\theta_n\) the MLE over \(\Theta_0\). By Definition <a class="xr" href="#L4-7">4.7</a>,</p>
 \[ -2\ln\Lambda=-2\ln\frac{L(\tilde\theta_n)}{L(\hat\theta_n)}=2\big[\ell_n(\hat\theta_n)-\ell_n(\tilde\theta_n)\big] \]
 <p>This is the statistic LR of Theorem <a class="xr" href="02-est.html#L2-44">2.44</a> (Wilks' theorem). Part 2 of that theorem says that it converges in distribution to \(\chi^2_r\).</p>
@@ -362,7 +362,7 @@ n = 30: rate 0.056</pre>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(\pi_1,\pi_2\): the power functions, that is, the probability of a rejection as a function of the true \(\lambda\). Here \(\pi\) names a function. It is not the number 3.14.</li></ul>
-<details><summary>Proof: Theorem 4.10 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 4.10 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the two probabilities of a rejection. Let \(Z_0=(\bar X-\mu)/(\sigma/\sqrt n)\sim N(0,1)\).</p>
 <p>Then \(Z=Z_0+\lambda\).</p>
 <p><b>1.</b> Move \(\lambda\) to the right side. Then use \(P(Z_0\gt x)=1-\Phi(x)=\Phi(-x)\):</p>
@@ -524,7 +524,7 @@ pwLess =
 <ol><li>\(P(P\le u)=1-\Phi(z_{1-u}-\lambda)\).</li><li>\(P\) has the density \(f_P(u)=\exp\big(\lambda z_{1-u}-\tfrac{\lambda^2}{2}\big)\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 4.13 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 4.13 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the CDF and the density of the p-value.</p>
 <p><b>1.</b> The p-value decreases in \(Z\). So \(P\le u\) if and only if \(Z\ge z_{1-u}\). Standardize \(Z-\lambda\sim N(0,1)\):</p>
 \[ \begin{aligned} P(P\le u)&=P\big(Z\ge z_{1-u}\big)\\ &=1-\Phi\big(z_{1-u}-\lambda\big) \end{aligned} \]
@@ -542,7 +542,7 @@ pwLess =
 <div class="key"><p><span class="lab" id="L4-14">Corollary 4.14</span> (median of the p-value). Let \(Z\sim N(\lambda,1)\) and \(P=1-\Phi(Z)\). Then the median of \(P\) is \(1-\Phi(\lambda)\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Corollary 4.14 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Corollary 4.14 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the number that \(P\) exceeds with the probability \(\frac12\).</p>
 <p>The median of \(Z\) is \(\lambda\). The map \(z\mapsto1-\Phi(z)\) is decreasing, so it sends the median of \(Z\) to the median of \(P\).</p>
 <p>This proves Corollary 4.14. ∎</p>
@@ -552,7 +552,7 @@ pwLess =
 <div class="key"><p><span class="lab" id="L4-15">Lemma 4.15</span> (a difference of two normal values). Let \(Z'\) and \(W\) be independent \(N(0,1)\) variables, and let \(c\) be a real number. Then \(P(Z'\gt c+W)=1-\Phi(c/\sqrt2)\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 4.15 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma 4.15 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the probability that \(Z'-W\) is above \(c\).</p>
 <p>The difference \(Z'-W\) is a linear combination of independent normal values, so it is normal by the definition of a normal vector in <a class="xr" href="01-prob.html#s1-9">1.9</a>. By Theorem <a class="xr" href="01-prob.html#L1-21">1.21</a>, its mean is 0 and its variance is \(1+1=2\). So \((Z'-W)/\sqrt2\sim N(0,1)\), and \(P(Z'-W\gt c)=1-\Phi(c/\sqrt2)\).</p>
 <p>This proves Lemma 4.15. ∎</p>
@@ -561,7 +561,7 @@ pwLess =
 <div class="key"><p><span class="lab" id="L4-16">Theorem 4.16</span> (mean of the p-value). Let \(Z\sim N(\lambda,1)\) and \(P=1-\Phi(Z)\). Then \(E[P]=1-\Phi(\lambda/\sqrt2)\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 4.16 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 4.16 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the average of the p-value.</p>
 <p>Write \(Z=\lambda+W\) with \(W\sim N(0,1)\). Let \(Z'\sim N(0,1)\) be independent of \(W\). Given \(W\), the p-value \(1-\Phi(\lambda+W)\) is the probability \(P(Z'\gt\lambda+W\mid W)\). Average over \(W\) with Adam's law of <a class="xr" href="01-prob.html#s1-3">1.3</a>:</p>
 \[ \begin{aligned} E[P]&=E\big[P(Z'\gt\lambda+W\mid W)\big]\\ &=P(Z'\gt\lambda+W)\\ &=1-\Phi(\lambda/\sqrt2) \end{aligned} \]
@@ -579,7 +579,7 @@ pwLess =
 <div class="key"><p><span class="lab" id="L4-17">Corollary 4.17.</span> <span id="fm-replication-probability"></span>(Replication probability.) Let \(0\lt\alpha\lt1\), and let \(\lambda=z_{1-\alpha}\) be the true noncentrality of a study. Let \(P=1-\Phi(Z)\) with \(Z\sim N(\lambda,1)\) be the p-value of the study. Then \(P(P\le\alpha)=\tfrac12\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Corollary 4.17 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Corollary 4.17 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the probability of a p-value of at most \(\alpha\).</p>
 <p>Put \(u=\alpha\) and \(\lambda=z_{1-\alpha}\) in Theorem <a class="xr" href="#L4-13">4.13</a>. Then \(P(P\le\alpha)=1-\Phi(0)=\tfrac12\).</p>
 <p class="src"></p>
@@ -592,7 +592,7 @@ pwLess =
 <div class="key"><p><span class="lab" id="L4-18">Theorem 4.18</span> (smallest of several p-values). Let \(m\ge1\), and let \(P_1,\dots,P_m\) be independent random variables, each with the CDF \(F\). Then \(P(\min_iP_i\le u)=1-(1-F(u))^m\) for every real \(u\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 4.18 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 4.18 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the CDF of the minimum.</p>
 <p>The minimum is above \(u\) if and only if every \(P_i\) is above \(u\). By independence, that probability is the product \((1-F(u))^m\). Take the complement.</p>
 <p>This proves Theorem 4.18. ∎</p>
@@ -657,7 +657,7 @@ thy = normcdf(norminv(1 - u) - lam, 'upper')   % 0.0924 0.2595 0.5629
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>A p-value measures surprise if the null hypothesis is true. A confidence interval holds the values that the test does not reject. Plan the power before you collect data.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>The probability of the procedure</b></td><td><b>The probability of one computed interval</b></td><td>What is still random. Before the data, the interval is random, and it covers the mean with probability 0.95. After the computation, the interval and the mean are both fixed numbers. (<a class="xr" href="#s4-3">4.3</a>)</td></tr><tr><td><b>The effect size \(d\)</b></td><td><b>The z statistic</b></td><td>The growth with \(n\): \(z=d\sqrt n\) grows, and \(d\) does not. (<a class="xr" href="#s4-5">4.5</a>)</td></tr><tr><td><b>Type I error</b></td><td><b>Type II error</b></td><td>The truth of \(H_0\). A Type I error rejects a true \(H_0\), and a Type II error keeps a false one. With 40 true nulls at \(\alpha=0.05\), the expected number of Type I errors is 2 (<a class="xr" href="#s4-1">4.1</a>).</td></tr><tr><td><b>Conservative test</b></td><td><b>liberal test</b></td><td>The side of \(\alpha\) on which the Type I error rate falls: below or above. Null rejection rates of 0.0310 and 0.0812 at \(\alpha=0.05\) show the two cases (<a class="xr" href="#s4-1">4.1</a>).</td></tr><tr><td><b>One-sided test</b></td><td><b>two-sided test</b></td><td>The rejection region: one tail, or both tails with \(\alpha/2\) each. At \(\lambda=2\) and \(\alpha=0.05\), the power is 0.639 one-sided and 0.516 two-sided (<a class="xr" href="#s4-5">4.5</a>).</td></tr><tr><td><b>Null distribution</b></td><td><b>alternative distribution</b> of \(Z\)</td><td>The center: \(Z\sim N(0,1)\) under \(H_0\), and \(Z\sim N(\lambda,1)\) under the true \(\mu\). The variance is 1 in both cases (<a class="xr" href="#s4-5">4.5</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="03-normal.html">Previous: Section 3. Normal theory</a><a class="up" href="index.html">Contents</a><a href="05-ttests.html">Next: Section 5. Two-sample t-tests</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="03-normal.html">← Section 3. Normal theory</a><a class=up href="index.html">Contents</a><a class=nx href="05-ttests.html">Section 5. Two-sample t-tests →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="13-corr.html">Previous: Section 13. Correlation</a><a class="up" href="index.html">Contents</a><a href="15-regp.html">Next: Section 15. Regression in practice</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="13-corr.html">← Section 13. Correlation</a><a class=up href="index.html">Contents</a><a class=nx href="15-regp.html">Section 15. Regression in practice →</a></nav>
 
 <h2 id="reg">Section 14. Linear regression <a class="hl" href="#reg" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Fitting a line, and robust standard errors</p>
 <p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>3.5–4.5 hours</span></p>
-<nav class="subs"><ul><li><a href="#s14-1">14.1 Least squares as a projection</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">35–50 min</small></li><li><a href="#s14-2">14.2 The variance and the t-test</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s14-3">14.3 Unequal noise: heteroskedasticity and the sandwich estimator</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">35–45 min</small></li><li><a href="#s14-4">14.4 Clustered standard errors</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">40–50 min</small></li><li><a href="#s14-5">14.5 Overfitting, the bias–variance tradeoff, and cross-validation</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="very important">!!</span> <small class="time">60–80 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s14-1">14.1 Least squares as a projection</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">35–50 min</small></li><li><a href="#s14-2">14.2 The variance and the t-test</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s14-3">14.3 Unequal noise: heteroskedasticity and the sandwich estimator</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">35–45 min</small></li><li><a href="#s14-4">14.4 Clustered standard errors</a> <span class="r k" title="hard">◆</span> <small class="time">40–50 min</small></li><li><a href="#s14-5">14.5 Overfitting, the bias–variance tradeoff, and cross-validation</a> <span class="r k" title="hard">◆</span> <span class="imp" title="very important">!!</span> <small class="time">60–80 min</small></li></ul></nav>
 <p>The goal of this section is to fit the linear model \(y=X\beta+\varepsilon\) by least squares, and test its coefficients with the t-test. The section then repairs the standard error when the noise variance differs between observations or when observations come in correlated <span id="fm-cluster"></span><span id="fm-cluster-sampling"></span>clusters.</p>
 <p>Section <a class="xr" href="05-ttests.html">5</a> compares the means of two groups. Section <a class="xr" href="07-mice.html">7</a> handles neurons that share a mouse. Linear regression puts both tasks, and many more, into one model (Source: <a href="https://en.wikipedia.org/wiki/Linear_regression">Wikipedia</a>).</p>
 
@@ -121,7 +121,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>\(\hat\beta=(X^{\mathsf T}X)^{-1}X^{\mathsf T}y\) is the only OLS estimate.</li><li>\(\hat\beta\) is the only solution of the <b>normal equations</b> \(X^{\mathsf T}X\hat\beta=X^{\mathsf T}y\).</li><li>The residual \(e=y-X\hat\beta\) obeys \(X^{\mathsf T}e=0\).</li></ol>
 <p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s2.html">Lecture Notes on Generalized Linear Models</a>, 2.2.1, the normal equations.)</p>
 </div>
-<details><summary>Proof: Theorem 14.2a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 14.2a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that the sum of squares has exactly one minimum, and find it. By Lemma <a class="xr" href="00-linalg.html#L0-18">A.18</a>, \(X^{\mathsf T}X\) is invertible, because \(X\) has the rank \(p\). So the normal equations have exactly one solution, the vector \(\hat\beta\) of part 1. This proves part 2. They say \(X^{\mathsf T}(y-X\hat\beta)=0\), which is part 3.</p>
 <p><b>1.</b> Let \(\beta\in\mathbb R^p\). The displayed identity of this subsection says \(S(\beta)=S(\hat\beta)+\|X(\hat\beta-\beta)\|^2\), because \(e\perp X(\hat\beta-\beta)\) by part 3. So \(S(\beta)\ge S(\hat\beta)\), and \(\hat\beta\) is an OLS estimate. Now let \(S(\beta)=S(\hat\beta)\). Then \(X(\hat\beta-\beta)=0\). The columns of \(X\) are independent, so \(\hat\beta-\beta=0\). So \(\hat\beta\) is the only OLS estimate. This proves part 1. (Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a> gives the same fact for the vector \(X\hat\beta\).) ∎</p>
 </details>
@@ -205,7 +205,7 @@ ans =
 <ol><li>\(\hat\beta\) and \(s^2\) are independent.</li><li>\((n-p)s^2/\sigma^2\sim\chi^2_{n-p}\).</li><li>\(T_j\sim t_{n-p}\) for every \(j\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 14.5a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 14.5a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the joint law of \(\hat\beta\) and \(s^2\). Choose an orthonormal basis \(q_1,\dots,q_p\) of the column space of \(X\), and extend it by \(q_{p+1},\dots,q_n\) to an orthonormal basis of \(\mathbb R^n\). The vectors \(q_{p+1},\dots,q_n\) span the residual space, so \(\sum_{j\le p}q_jq_j^{\mathsf T}=H\) and \(\sum_{j\gt p}q_jq_j^{\mathsf T}=I-H\). Let \(c_j=q_j^{\mathsf T}\varepsilon\). By Lemma <a class="xr" href="03-normal.html#L3-6a">3.6a</a>, \(c_1,\dots,c_n\) are iid \(N(0,\sigma^2)\).</p>
 \[ \begin{aligned} \hat\beta-\beta&=A\varepsilon=AH\varepsilon=\sum_{j\le p}A q_j\,c_j &&AX=I_p\text{ and }AH=A\\ e&=(I-H)\varepsilon=\sum_{j\gt p}q_j\,c_j &&e=(I-H)\varepsilon\text{ from }14.2\\ e^{\mathsf T}e&=\sum_{j\gt p}c_j^2 &&q_j\text{ orthonormal} \end{aligned} \]
 <p>Here \(A=(X^{\mathsf T}X)^{-1}X^{\mathsf T}\), and \(AH=A\) because \(X^{\mathsf T}H=X^{\mathsf T}\).</p>
@@ -272,7 +272,7 @@ ans =
 <ol><li>\(E[\hat\beta]=\beta\).</li><li>\(\operatorname{Var}(\hat\beta)=(X^{\mathsf T}X)^{-1}\,\bigl(X^{\mathsf T}\Omega X\bigr)\,(X^{\mathsf T}X)^{-1}\).</li><li>If \(\Omega=\sigma^2I\), then \(\operatorname{Var}(\hat\beta)=\sigma^2(X^{\mathsf T}X)^{-1}\).</li></ol>
 <p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s2.html">Lecture Notes on Generalized Linear Models</a>, 2.2.2, equations 2.8 and 2.9.)</p>
 </div>
-<details><summary>Proof: Theorem 14.7 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 14.7 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the mean vector and the covariance matrix of \(\hat\beta\). Let \(A=(X^{\mathsf T}X)^{-1}X^{\mathsf T}\), a constant matrix with \(AX=I\). By Theorem <a class="xr" href="#L14-2a">14.2a</a>, \(\hat\beta=Ay=\beta+A\varepsilon\). Apply Theorem <a class="xr" href="01-prob.html#L1-7">1.7</a> on linear maps.</p>
 <p><b>1.</b> \(E[\hat\beta]=\beta+A\cdot0=\beta\). This proves part 1.</p>
 <p><b>2.</b> \(\operatorname{Var}(\hat\beta)=A\Omega A^{\mathsf T}\). The matrix \((X^{\mathsf T}X)^{-1}\) is symmetric, so \(A^{\mathsf T}=X(X^{\mathsf T}X)^{-1}\). This proves part 2.</p>
@@ -295,7 +295,7 @@ ans =
 <ol><li>The HC2 variance of \(\hat\beta_1\) is \(\dfrac{s_1^2}{n_1}+\dfrac{s_2^2}{n_2}\).</li><li>If this is not 0, the t statistic \(\hat\beta_1\) divided by its HC2 standard error equals Welch's statistic \(T_W\) of 5.3.</li><li>The HC0 variance of \(\hat\beta_1\) is \(\dfrac{n_1-1}{n_1}\,\dfrac{s_1^2}{n_1}+\dfrac{n_2-1}{n_2}\,\dfrac{s_2^2}{n_2}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 14.9 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 14.9 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the two variance estimates of \(\hat\beta_1\), the difference of the two group means. Let \(n=n_1+n_2\).</p>
 <p>Row 2 of \(A=(X^{\mathsf T}X)^{-1}X^{\mathsf T}\) holds the weights of \(\hat\beta_1\). Use the inverse of <a class="xr" href="#s14-2">14.2</a> and the row \(x_i^{\mathsf T}=(1,d_i)\):</p>
 \[ \begin{aligned} a_{2i} &= \frac1{n_1n_2}\begin{pmatrix}-n_1&n\end{pmatrix}\begin{pmatrix}1\\d_i\end{pmatrix} \\ &= \frac{-n_1+n\,d_i}{n_1n_2} \\ d_i=1:\quad a_{2i} &= \frac{n-n_1}{n_1n_2}=\frac1{n_1} \\ d_i=0:\quad a_{2i} &= \frac{-n_1}{n_1n_2}=-\frac1{n_2} \end{aligned} \]
@@ -395,7 +395,7 @@ residual: -0.20 -0.10  1.00 -0.90  0.20</code></pre><p>The slope weights are \((
 <ol><li>\(\hat\beta_1\) is the difference of the group means of the \(Z_c\).</li><li>The CR2 variance of \(\hat\beta_1\) is \((s_{Z1}^2+s_{Z2}^2)/n\), the squared SE of Student's t-test on the cluster means. The CR0 variance is \((n-1)/n\) times this value.</li><li>Let the values follow the model of Theorem <a class="xr" href="07-mice.html#L7-4">7.4</a> in each group, with the same \(\sigma^2\) and \(\rho\). Then \(\operatorname{Var}(\hat\beta_1)=\dfrac{2\sigma^2}{nm}\,\big[1+(m-1)\rho\big]\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 14.12 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 14.12 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must show the three claims.</p>
 <p><b>1.</b> All clusters have \(m\) observations, so the group mean of the \(y\) values is the mean of the \(n\) cluster means. By <a class="xr" href="#s14-2">14.2</a>, \(\hat\beta_1\) is the difference of the group means.</p>
 <p>This proves part 1.</p>
@@ -499,7 +499,7 @@ mice = reshape(accumarray(c, y)/m, n, G);                    % 6 mouse means, on
 <ol><li>\(E[\mathrm{Err}_{\mathrm{train}}]=\sigma^2\,\dfrac{n-p}{n}\).</li><li>\(E[\mathrm{Err}_{\mathrm{pred}}]=\sigma^2\,\dfrac{n+p}{n}\).</li><li>\(E[\mathrm{Err}_{\mathrm{pred}}-\mathrm{Err}_{\mathrm{train}}]=\dfrac{2\sigma^2p}{n}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 14.15 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 14.15 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the two expected errors. Let \(H\) be the hat matrix of \(X\). By Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>, \(H\) is symmetric, \(H^2=H\), \(HX=X\) and \(\operatorname{tr}H=p\). So \(\hat y=X\beta+H\varepsilon\). For a constant \(n\times n\) matrix \(B\), \(E[\varepsilon^{\mathsf T}B\varepsilon]=\sum_{ij}B_{ij}E[\varepsilon_i\varepsilon_j]=\sigma^2\operatorname{tr}B\). Call this equation (∗).</p>
 <p><b>1.</b> \(y-\hat y=(I-H)\varepsilon\), and \((I-H)^{\mathsf T}(I-H)=I-H\). By (∗), \(E\|y-\hat y\|^2=\sigma^2\operatorname{tr}(I-H)=\sigma^2(n-p)\). Divide by \(n\). This proves part 1.</p>
 <p><b>2.</b> \(y^*-\hat y=\varepsilon^*-H\varepsilon\). The cross term \(E[\varepsilon^{*\mathsf T}H\varepsilon]\) is 0, because \(\varepsilon^*\) and \(\varepsilon\) are independent with the mean 0. By (∗),</p>
@@ -516,7 +516,7 @@ mice = reshape(accumarray(c, y)/m, n, G);                    % 6 mouse means, on
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>The three terms are the noise, the squared bias, and the variance of the fit. The vector \(\mu\) need not lie in the column space of \(X\).</li></ul>
-<details><summary>Proof: Theorem 14.16 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 14.16 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must split the expected squared prediction error into three terms.</p>
 <p><b>1.</b> By definition, \(y_i^*-\hat y_i=\varepsilon_i^*+(\mu_i-\hat y_i)\). The new noise \(\varepsilon_i^*\) has mean 0 and is independent of \(\hat y_i\). So the cross term has mean 0:</p>
 \[ \begin{aligned} E\big[(y_i^*-\hat y_i)^2\big]&=E[\varepsilon_i^{*2}]+2E[\varepsilon_i^*]\,E[\mu_i-\hat y_i]+E\big[(\hat y_i-\mu_i)^2\big]\\ &=\sigma^2+0+\operatorname{MSE}(\hat y_i)\\ &=\sigma^2+\operatorname{Bias}(\hat y_i)^2+\operatorname{Var}(\hat y_i) \end{aligned} \]
@@ -548,7 +548,7 @@ mice = reshape(accumarray(c, y)/m, n, G);                    % 6 mouse means, on
 \[ y_i-\hat y_{(i)}=\frac{e_i}{1-h_{ii}} \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 14.18 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 14.18 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the error of the prediction from the other rows. The matrix of the other rows has the Gram matrix \(X^{\mathsf T}X-x_ix_i^{\mathsf T}\). It still has the rank \(p\): if \(x_j^{\mathsf T}b=0\) for all \(j\ne i\) and \(x_i^{\mathsf T}b\ne0\), then \(Xb\) is a multiple of the unit vector \(e^{(i)}\). So \(He^{(i)}=e^{(i)}\) and \(h_{ii}=1\), which the hypothesis excludes. So the fit without row \(i\) exists and is unique.</p>
 <p>Let \(\tilde y\) be the data vector \(y\) with entry \(i\) replaced by \(\hat y_{(i)}\). Let \(\hat\beta_{(i)}\) be the coefficients of the fit without row \(i\), so \(\hat y_{(i)}=x_i^{\mathsf T}\hat\beta_{(i)}\). Write \(Q(b)\) for the residual energy of the other \(n-1\) rows at the coefficients \(b\). For every \(b\), the residual energy on \(\tilde y\) is at least its value at \(\hat\beta_{(i)}\):</p>
 \[ \begin{aligned} \|\tilde y-Xb\|^2&=Q(b)+\big(\hat y_{(i)}-x_i^{\mathsf T}b\big)^2\\ &\ge Q(b) &&\text{a square is at least 0}\\ &\ge Q(\hat\beta_{(i)}) &&\hat\beta_{(i)}\text{ minimizes }Q\\ &=\|\tilde y-X\hat\beta_{(i)}\|^2 &&\text{the residual at row }i\text{ is 0} \end{aligned} \]
@@ -691,7 +691,7 @@ mouseCV =
 <div class="key"><p><span class="lab" id="L14-19a">Lemma 14.19a</span> (closed form of the ridge estimate). Let \(y\in\mathbb R^n\), let \(X\) be an \(n\times p\) matrix, and let \(\lambda\gt0\). Then there is exactly one ridge estimate, \(\hat\beta_\lambda=(X^{\mathsf T}X+\lambda I)^{-1}X^{\mathsf T}y\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 14.19a <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma 14.19a <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that the penalized sum of squares has exactly one minimum, at this vector. Let \(M=X^{\mathsf T}X+\lambda I\). For \(v\ne0\), \(v^{\mathsf T}Mv=\|Xv\|^2+\lambda\|v\|^2\gt0\), so \(M\) is positive definite and invertible. Let \(b=M^{-1}X^{\mathsf T}y\). Expand the function, and use \(X^{\mathsf T}y=Mb\):</p>
 \[ \begin{aligned} \|y-X\beta\|^2+\lambda\|\beta\|^2&=y^{\mathsf T}y-2\beta^{\mathsf T}X^{\mathsf T}y+\beta^{\mathsf T}M\beta\\ &=y^{\mathsf T}y-2\beta^{\mathsf T}Mb+\beta^{\mathsf T}M\beta\\ &=(\beta-b)^{\mathsf T}M(\beta-b)+y^{\mathsf T}y-b^{\mathsf T}Mb \end{aligned} \]
 <p>The first term is 0 for \(\beta=b\) and greater than 0 for every other \(\beta\). The other terms do not depend on \(\beta\). So \(b\) is the only minimum. ∎</p>
@@ -728,7 +728,7 @@ mouseCV =
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>Least squares projects the data on the space of the predictors. The usual standard errors need independent errors with equal variance. If this fails, use robust or clustered ones.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>A robust SE</b></td><td><b>A robust fit</b></td><td>Whether \(\hat\beta\) changes. The first keeps \(\hat\beta\) and changes only its SE. The second, such as <code>'RobustOpts'</code> of <code>fitlm</code>, down-weights outliers and so changes \(\hat\beta\) itself. (<a class="xr" href="#s14-3">14.3</a>)</td></tr><tr><td><b>Bias of the fit</b></td><td><b>Noise</b></td><td>Whether a richer model helps. It reduces the bias, but no model reduces \(\sigma^2\). Both make the fit miss new data. (<a class="xr" href="#s14-5">14.5</a>)</td></tr><tr><td><b>Residual \(e\)</b></td><td><b>error \(\varepsilon\)</b></td><td>Observability: the fit computes \(e\), but \(\varepsilon\) stays unknown. The residuals are smaller on average, with \(E[e_i^2]=\sigma^2(1-h_{ii})\), by <a class="xr" href="#s14-3">14.3</a>.</td></tr><tr><td><b>HC0</b></td><td><b>HC2</b></td><td>The division of each \(e_i^2\) by \(1-h_{ii}\). For the data of <a class="xr" href="05-ttests.html#s5-7">5.7</a>, HC2 gives the Welch SE 2.220, and HC0 gives 2.040 (<a class="xr" href="#s14-3">14.3</a>).</td></tr><tr><td><b>Training error</b></td><td><b>prediction error</b></td><td>The noise: the same noise as the fit, or fresh independent noise. On average the gap is \(2\sigma^2p/n\), by <a class="xr" href="#s14-5">14.5</a>.</td></tr><tr><td><b>Leverage \(h_{ii}\)</b></td><td><b>residual \(e_i\)</b></td><td>The dependence on \(y\): \(h_{ii}\) depends on \(X\) only. In the five points, the middle point has the smallest leverage 0.2 but the largest residual 1.0 (<a class="xr" href="#s14-5">14.5</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="13-corr.html">Previous: Section 13. Correlation</a><a class="up" href="index.html">Contents</a><a href="15-regp.html">Next: Section 15. Regression in practice</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="13-corr.html">← Section 13. Correlation</a><a class=up href="index.html">Contents</a><a class=nx href="15-regp.html">Section 15. Regression in practice →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

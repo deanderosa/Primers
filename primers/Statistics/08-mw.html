@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="07-mice.html">Previous: Section 7. Nested data</a><a class="up" href="index.html">Contents</a><a href="09-bh.html">Next: Section 9. Benjamini–Hochberg</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="07-mice.html">← Section 7. Nested data</a><a class=up href="index.html">Contents</a><a class=nx href="09-bh.html">Section 9. Benjamini–Hochberg →</a></nav>
 
 <h2 id="mw">Section 8. Mann–Whitney <a class="hl" href="#mw" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Tests without a normal model: ranks</p>
 <p class="meta"><span class="r b">■ medium</span><span>3–4 hours</span></p>
-<nav class="subs"><ul><li><a href="#s8-1">8.1 The rank-sum statistic</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li><li><a href="#s8-2">8.2 Its distribution when the groups do not differ</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">10–15 min</small></li><li><a href="#s8-3">8.3 What Mann–Whitney tests, and what it does not</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">5–10 min</small></li><li><a href="#s8-4">8.4 Methods without a distribution model</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">15–20 min</small></li><li><a href="#s8-5">8.5 Q-Q plots, Shapiro–Wilk, and Kolmogorov–Smirnov</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">35–50 min</small></li><li><a href="#s8-6">8.6 Paired data: the paired t-test and the Wilcoxon signed-rank test</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">40–60 min</small></li><li><a href="#s8-7">8.7 Histograms and kernel density estimates</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">60–80 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s8-1">8.1 The rank-sum statistic</a> <span class="r g" title="easy">●</span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li><li><a href="#s8-2">8.2 Its distribution when the groups do not differ</a> <span class="r b" title="medium">■</span> <small class="time">10–15 min</small></li><li><a href="#s8-3">8.3 What Mann–Whitney tests, and what it does not</a> <span class="r g" title="easy">●</span> <span class="imp" title="important">!</span> <small class="time">5–10 min</small></li><li><a href="#s8-4">8.4 Methods without a distribution model</a> <span class="r b" title="medium">■</span> <small class="time">15–20 min</small></li><li><a href="#s8-5">8.5 Q-Q plots, Shapiro–Wilk, and Kolmogorov–Smirnov</a> <span class="r b" title="medium">■</span> <small class="time">35–50 min</small></li><li><a href="#s8-6">8.6 Paired data: the paired t-test and the Wilcoxon signed-rank test</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">40–60 min</small></li><li><a href="#s8-7">8.7 Histograms and kernel density estimates</a> <span class="r k" title="hard">◆</span> <small class="time">60–80 min</small></li></ul></nav>
 <p>Every earlier test uses the values themselves. This section uses only their order, which gives a test that holds for every continuous distribution. It then states the general idea of <span id="fm-nonparametric-method"></span>nonparametric methods, tests the shape of a distribution, and ends with tests for paired data.</p>
 <h3 id="s8-1">8.1 The rank-sum statistic <a class="hl" href="#s8-1" aria-label="Link to this section">#</a></h3>
 <p class="meta"><span class="r g">● easy</span><span>! important</span><span>10–15 min</span></p>
@@ -89,7 +89,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L8-1a">Lemma 8.1a</span> (Mann–Whitney statistic and rank sum). Let \(U\) be as in Definition <a class="xr" href="#L8-1">8.1</a>. Rank all \(N\) values together from 1 (smallest) to \(N\), and let \(W\) be the sum of the ranks of group A. Then \(U=W-n_A(n_A+1)/2\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 8.1a <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma 8.1a <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that the rank sum counts the wins of A plus a constant. The rank of \(a_i\) is 1 plus the number of values below it. Those are the B values below it (the wins of \(a_i\)) and the A values below it. Add over \(i\). The wins add to \(U\). The counts of A values below each \(a_i\) add to \(0+1+\dots+(n_A-1)\). The smallest A value has no A value below it, the next one has one, and so on:</p>
 \[ \begin{aligned} W &= \sum_{i\in A}\big(1+\#\{j\in B:b_j&lt;a_i\}+\#\{l\in A:a_l&lt;a_i\}\big) \\ &= n_A+U+\big(0+1+\dots+(n_A-1)\big) \\ &= n_A+U+\frac{n_A(n_A-1)}2 \\ &= U+\frac{n_A\big(2+(n_A-1)\big)}2 \\ &= U+\frac{n_A(n_A+1)}2 \end{aligned} \]
 <p>This proves Lemma 8.1a. ∎</p>
@@ -129,7 +129,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>\(E[U]=\dfrac{n_An_B}2\).</li><li>\(\operatorname{Var}(U)=\dfrac{n_An_B(N+1)}{12}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 8.1b <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 8.1b <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the mean and the variance of \(U\). The values are iid and continuous, so ties have the probability 0, and every order of the \(N\) values has the same probability. Let \(R_i\) be the rank of value \(i\).</p>
 <p><b>1.</b> Each of the \(n_An_B\) pairs is a win with probability \(1/2\). By linearity of expectation:</p>
 \[ \begin{aligned} E[U] &= \sum_{i\in A}\sum_{j\in B}P(a_i&gt;b_j) \\ &= n_An_B\cdot\frac12 \end{aligned} \]
@@ -143,7 +143,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 
 <p>This proves part 2. ∎</p>
 </details>
-<details><summary>Second proof: Theorem 8.1b by sampling without replacement <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Second proof: Theorem 8.1b by sampling without replacement <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the mean and the variance of \(W\) from the law of the set of ranks of A. Every one of the \(\binom{N}{n_A}\) rank sets of A has the same probability. So the \(n_A\) ranks of A are a simple random sample, drawn without replacement, from the population \(\{1,\dots,N\}\). This population has the mean \(\mu=(N+1)/2\) and the variance \(\sigma^2=(N^2-1)/12\), by the sums in the first proof.</p>
 <p>The sample sum has the mean \(n_A\mu\). For a sample of size \(n_A\) without replacement from a population of size \(N\), the variance of the sample sum is \(n_A\sigma^2(N-n_A)/(N-1)\). The factor \((N-n_A)/(N-1)\) is the finite population correction. It comes from the covariance \(-\sigma^2/(N-1)\) of two sampled values, which is \(-(N+1)/12\) here, as in the first proof: \(n_A\sigma^2\big(1-\frac{n_A-1}{N-1}\big)=n_A\sigma^2\frac{N-n_A}{N-1}\). So:</p>
 \[ \begin{aligned} E[U]&=E[W]-\frac{n_A(n_A+1)}2 \\ &=\frac{n_A(N+1)}2-\frac{n_A(n_A+1)}2 \\ &=\frac{n_A(N-n_A)}2=\frac{n_An_B}2 \\ \operatorname{Var}(U)&=\operatorname{Var}(W) \\ &=n_A\,\frac{N^2-1}{12}\,\frac{N-n_A}{N-1} \\ &=\frac{n_An_B(N+1)}{12} \end{aligned} \]
@@ -260,7 +260,7 @@ W = 27, U = W - 10 = 17, one-sided p = 0.0556, two-sided p = 0.1111</pre>
 \[ P\big(X_{(k)}\le\eta\le X_{(n-k+1)}\big)=1-2\,P(C\le k-1) \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 8.2a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 8.2a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the probability that the interval contains the median.</p>
 <p>Let \(C\) be the number of values below \(\eta\). Each value is below \(\eta\) with probability \(\frac12\), independently, so \(C\sim\mathrm{Bin}(n,\frac12)\) for every continuous distribution. The interval misses low when \(X_{(k)}&gt;\eta\), which happens exactly when \(C\le k-1\). The interval misses high when \(X_{(n-k+1)}&lt;\eta\), which happens exactly when \(C\ge n-k+1\). By the symmetry of \(\mathrm{Bin}(n,\frac12)\), both events have the probability \(P(C\le k-1)\). Here the symmetry means that \(n-C\) has the same distribution as \(C\):</p>
 \[ \begin{aligned} P(C\ge n-k+1) &= P(n-C\le k-1) \\ &= P(C\le k-1) \end{aligned} \]
@@ -407,7 +407,7 @@ u = sort(rand(R, n), 2);                    % uniform data, true median 0.5
 <div class="key"><p><span class="lab" id="L8-9">Theorem 8.9</span> (the KS statistic is distribution-free). Let \(X_1,\dots,X_n\) be iid with a continuous CDF \(F\), and let \(D_n\) be the KS statistic against this \(F\). Then the distribution of \(D_n\) is the same for every continuous \(F\). It is the distribution of \(D_n\) for data that are uniform on \([0,1]\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 8.9 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 8.9 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that \(D_n\) is a function of uniform variables that does not contain \(F\).</p>
 <p>Let \(U_i=F(X_i)\). The \(U_i\) are independent. Each \(U_i\) is uniform on \([0,1]\), by the probability integral transform. Here is the direct argument. Fix \(u\in(0,1)\). The CDF \(F\) is continuous and goes from 0 to 1, so \(\{x:F(x)\le u\}\) is a closed half-line \((-\infty,x_u]\) with \(F(x_u)=u\). Then \(P(U_i\le u)=P(X_i\le x_u)=F(x_u)=u\) (Source: Casella and Berger, Statistical Inference, Theorem 2.1.10). \(F\) does not decrease, so \(X_i\le x\) implies \(U_i\le F(x)\). The reverse also holds with probability 1.</p>
 <p>If \(U_i\le F(x)\) but \(X_i\gt x\), then \(F\) is flat on \([x,X_i]\), and a flat part of \(F\) holds no probability. The flat parts are countable, because each one contains a different rational number. So with probability 1, no \(X_i\) falls in any flat part. Then the two indicators agree for all \(x\) at once, and so do the two counts:</p>
@@ -493,7 +493,7 @@ powerShift =
 <div class="key"><p><span class="lab" id="L8-13a">Lemma 8.13a</span> (the Shapiro–Francia form is a squared correlation). In Definition <a class="xr" href="#L8-13">8.13</a>, replace \(a\) by \(m/\|m\|\). Then \(W\) equals the squared correlation of the pairs \((m_i,X_{(i)})\), \(i=1,\dots,n\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 8.13a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 8.13a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that the changed statistic is the squared correlation of the points in the Q-Q plot.</p>
 <p> The \(m_i\) are symmetric about 0, so \(\sum_i m_i=0\). So subtracting \(\bar X\) does not change the cross sum:</p>
 \[ \begin{aligned} \sum_i m_i\big(X_{(i)}-\bar X\big)&=\sum_i m_iX_{(i)}-\bar X\sum_i m_i\\ &=\sum_i m_iX_{(i)} \end{aligned} \]
@@ -611,7 +611,7 @@ tLevel =
 <div class="key"><p><span class="lab" id="L8-15">Theorem 8.15.</span> <span id="fm-paired-t-test"></span>(Paired t-test.) Let \(n\ge2\), and let \(D_1,\dots,D_n\) be iid \(N(\delta,\sigma_D^2)\) with \(\sigma_D\gt0\). Let \(\bar D\) be their mean, and \(S_D\) their sample standard deviation. If \(\delta=0\), then \(T=\dfrac{\bar D}{S_D/\sqrt n}\sim t_{n-1}\).</p>
 <p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/intro.html">Statistical Inference</a>, Theorem 2.3.)</p>
 </div>
-<details><summary>Proof: Theorem 8.15 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 8.15 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that \(T\) has the t distribution with \(n-1\) df. Let \(Z=\bar D/(\sigma_D/\sqrt n)\) and \(V=(n-1)S_D^2/\sigma_D^2\). With \(\delta=0\), \(Z\sim N(0,1)\). By Theorem <a class="xr" href="03-normal.html#L3-2">3.2</a>, \(V\sim\chi^2_{n-1}\), and \(V\) is independent of \(\bar D\), so of \(Z\). Now</p>
 \[ \frac{Z}{\sqrt{V/(n-1)}}=\frac{\bar D}{\sigma_D/\sqrt n}\cdot\frac{\sigma_D}{S_D}=T \]
 <p>By Definition <a class="xr" href="03-normal.html#L3-3">3.3</a>, \(T\sim t_{n-1}\). ∎</p>
@@ -634,7 +634,7 @@ tLevel =
 <div class="key"><p><span class="lab" id="L8-17">Theorem 8.17</span> (null distribution of the signs). Let \(D_1,\dots,D_n\) be iid with a continuous distribution that is symmetric about 0. Let \(s_k\) be the sign of the difference \(D_i\) whose absolute value has the rank \(k\). Then each of the \(2^n\) sign patterns \((s_1,\dots,s_n)\) has the probability \(2^{-n}\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 8.17 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 8.17 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that the \(n\) signs, listed by rank, are independent fair coins.</p>
 <p>The \(D_i\) are continuous and independent. So with probability 1, no \(D_i\) is 0 and no two \(|D_i|\) are equal, because \(P(D_i=0)=0\) and, given \(D_j\), \(P(D_i=\pm D_j)=0\). Hence the ranks are defined with probability 1.</p>
 <p>Fix \(a\gt0\). By symmetry, \(P(0\lt D\le a)=P(-a\le D\lt0)\). The two events together are \(\{|D|\le a\}\), except for \(D=0\), which has probability 0:</p>
@@ -650,7 +650,7 @@ tLevel =
 <ol><li>\(E[W^+]=\dfrac{n(n+1)}4\).</li><li>\(\operatorname{Var}(W^+)=\dfrac{n(n+1)(2n+1)}{24}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 8.18 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 8.18 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the mean and the variance of \(W^+\).</p>
 <p>Write \(W^+\) as a sum over the ranks \(k=1,\dots,n\), not over the units. Let \(I_k\) be the indicator that the difference with rank \(k\) is positive. By Theorem <a class="xr" href="#L8-17">8.17</a>, the \(I_k\) are independent with \(P(I_k=1)=\tfrac12\). So \(E[I_k]=\tfrac12\) and \(\operatorname{Var}(I_k)=\tfrac14\), by <a class="xr" href="01-prob.html#s1-5">1.5</a>. <b>1.</b> Linearity gives the mean:</p>
 \[ \begin{aligned} E[W^+]&=E\Big[\sum_{k=1}^n k\,I_k\Big]\\ &=\frac12\sum_{k=1}^n k\\ &=\frac12\cdot\frac{n(n+1)}2\\ &=\frac{n(n+1)}4 \end{aligned} \]
@@ -673,7 +673,7 @@ tLevel =
 <div class="key"><p><span class="lab" id="L8-20">Theorem 8.20</span> (the signed-rank statistic counts Walsh averages). Let \(D_1,\dots,D_n\) be numbers that are not 0, with \(|D_i|\ne|D_j|\) for \(i\ne j\). Then \(W^+\) is the number of positive Walsh averages of \(D_1,\dots,D_n\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 8.20 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 8.20 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that the count of the positive Walsh averages is \(W^+\).</p>
 <p> Take one Walsh average \((D_l+D_m)/2\), and let \(D_m\) be the member with the larger absolute value. A self-pair has \(l=m\).</p>
 <p>The sum \(D_l+D_m\) has the sign of \(D_m\). Let \(D_m\gt0\). For \(l\ne m\), the sum is at least \(|D_m|-|D_l|\), which is positive. For \(l=m\), the sum is \(2D_m\gt0\). For \(D_m\lt0\), the same argument applied to \(-D_l-D_m\) shows a negative sum. So a Walsh average is positive exactly when its larger member is positive.</p>
@@ -796,7 +796,7 @@ hl =
 <p>This theorem is stated with a sketch, not with a full proof. The sketch is a heuristic.</p>
 <p class="src">(Sources: <a href="https://doi.org/10.1214/aoms/1177728261">Hodges and Lehmann 1956</a>, the first proof. van der Vaart, Asymptotic Statistics, chapter 14, the general method.)</p>
 </div>
-<details><summary>Proof: Theorem 8.22 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 8.22 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>For an approximately normal statistic, the power depends on one number: the mean shift of the statistic over its standard deviation. For the t-test, \(\bar D\) shifts by \(\theta\) with the standard deviation \(\sigma/\sqrt n\). So the number is \(\sqrt n\,\theta/\sigma\).</p>
 <p>For \(W^+\), use that it counts positive Walsh averages. So \(E[W^+]=n\,P(D\gt0)+\frac{n(n-1)}2\,P(D_1+D_2\gt0)\). Let \(g\) be the density of \(e_1+e_2\), the convolution of \(f\) with itself. Then \(P(D_1+D_2\gt0)=P(e_1+e_2\gt-2\theta)\). Its slope in \(\theta\) at 0 is \(2g(0)\). By symmetry, \(f(-x)=f(x)\), so:</p>
 \[ \begin{aligned} g(0)&=\int f(x)\,f(0-x)\,dx\\ &=\int f(x)^2\,dx \end{aligned} \]
@@ -935,7 +935,7 @@ pPlus =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>The integral is the convolution \((K_h*f)(x)\). Read \(*\) as "smeared by".</li></ul>
-<details><summary>Proof: Theorem 8.25 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 8.25 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the average of the estimate at the point \(x\).</p>
 <p>The mean of a sum is the sum of the means. Each \(X_i\) has the density \(f\), so all \(n\) terms have the same mean:</p>
 \[ \begin{aligned} E[\hat f_h(x)]&=\frac1n\sum_{i=1}^nE[K_h(x-X_i)]\\ &=E[K_h(x-X_1)]\\ &=\int K_h(x-y)\,f(y)\,dy \end{aligned} \]
@@ -951,7 +951,7 @@ pPlus =
 <p class="src">(Sources: Wasserman, All of Statistics, section 20.3, Wand and Jones, Kernel Smoothing, chapter 2, <a href="https://en.wikipedia.org/wiki/Kernel_density_estimation">Wikipedia</a>)</p>
 </div>
 <ul class="vars"><li>\(f''(x)\): the curvature of the density at \(x\).</li><li>\(R(K)=\int K(u)^2\,du\): the roughness of the kernel. For \(\varphi\), \(R(\varphi)=1/(2\sqrt\pi)=0.2821\).</li></ul>
-<details><summary>Proof: Theorem 8.26 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 8.26 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must find the limits of the scaled bias and of the scaled variance.</p>
 <p><b>1.</b> Start from the integral of Theorem <a class="xr" href="#L8-25">8.25</a>, and substitute \(y=x-hu\). Then \(dy=-h\,du\), and the limits swap, which cancels the sign. The factor \(h\) cancels the \(1/h\) in \(K_h\):</p>
 \[ \begin{aligned} E[\hat f_h(x)]&=\int\frac1hK\Big(\frac{x-y}h\Big)f(y)\,dy\\ &=\int K(u)\,f(x-hu)\,du \end{aligned} \]
@@ -987,7 +987,7 @@ pPlus =
 \[ R(f'')=\int_{-\infty}^\infty f''(x)^2\,dx=\frac3{8\sqrt\pi\,\sigma^5} \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 8.27 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 8.27 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must compute the integral of the squared second derivative.</p>
 <p>First take \(\mu=0\) and \(\sigma=1\). Differentiate \(\varphi(z)=e^{-z^2/2}/\sqrt{2\pi}\) twice: \(\varphi''(z)=(z^2-1)\varphi(z)\). Next, \(\varphi(z)^2=e^{-z^2}/(2\pi)\). This is \(1/(2\sqrt\pi)\) times the density of \(W\sim N(0,1/2)\). So</p>
 \[ \begin{aligned} R(\varphi'')&=\int(z^2-1)^2\varphi(z)^2\,dz\\ &=\frac1{2\sqrt\pi}E\big[(W^2-1)^2\big]\\ &=\frac1{2\sqrt\pi}\big(E[W^4]-2E[W^2]+1\big)\\ &=\frac1{2\sqrt\pi}\Big(\frac34-1+1\Big)=\frac3{8\sqrt\pi} \end{aligned} \]
@@ -1002,7 +1002,7 @@ pPlus =
 <ol><li>This function has exactly one minimum, at \(h^*=\Big(\dfrac{R(K)}{\sigma_K^4R(f'')\,n}\Big)^{1/5}\).</li><li>\(\operatorname{AMISE}(h^*)=\dfrac54\,\dfrac{R(K)}{nh^*}\), which is proportional to \(n^{-4/5}\).</li><li>For \(K=\varphi\) and the density \(f\) of \(N(\mu,\sigma^2)\), \(h^*=(4/3)^{1/5}\,\sigma\,n^{-1/5}\approx1.06\,\sigma\,n^{-1/5}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 8.28 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 8.28 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the minimum of AMISE and its value.</p>
 <p><b>1.</b> Let \(A=\sigma_K^4R(f'')/4\) and \(B=R(K)/n\), so \(\operatorname{AMISE}(h)=Ah^4+B/h\). This function is strictly convex for \(h\gt0\), and it grows without bound as \(h\to0\) and as \(h\to\infty\). So it has exactly one minimum. Set its derivative to 0:</p>
 \[ \begin{aligned} 4Ah^3-\frac B{h^2}&=0\\ h^5&=\frac B{4A}=\frac{R(K)}{\sigma_K^4R(f'')\,n} \end{aligned} \]
@@ -1118,7 +1118,7 @@ spurious =
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>Ranks need no model for the data. The Mann–Whitney test asks how often a value from one group exceeds one from the other. It is a test of medians only under more assumptions.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Two-sample KS</b></td><td><b>Mann–Whitney</b></td><td>The alternative that each detects: any gap between the two CDFs, or \(P(A\gt B)\ne1/2\) (<a class="xr" href="#s8-3">8.3</a>). With 50 values per group and a standard deviation of 3 instead of 1, KS has the power 0.8765 and Mann–Whitney 0.0615. For a shift of 0.5 standard deviations, Mann–Whitney wins, 0.6745 against 0.5310. (<a class="xr" href="#s8-5">8.5</a>)</td></tr><tr><td><b>“The data are normal”</b></td><td><b>“The method is valid”</b></td><td>The size of the departure that matters. A test detects any departure that \(n\) makes visible. Validity depends on whether the departure changes the error rate of the method. (<a class="xr" href="#s8-5">8.5</a>)</td></tr><tr><td><b>The signed-rank test</b></td><td><b>Mann–Whitney</b></td><td>Whether the two values come from the same unit. The first tests \(P(D_1+D_2\gt0)=\tfrac12\) for differences. The second tests \(P(A\gt B)=\tfrac12\) for independent groups (<a class="xr" href="#s8-3">8.3</a>). (<a class="xr" href="#s8-6">8.6</a>)</td></tr><tr><td><b>A KDE</b></td><td><b>A fitted parametric density</b></td><td>Whether a family of shapes is assumed before the data are seen. A KDE finds any smooth shape, at the slow rate \(n^{-4/5}\). A fitted normal always has one peak. Its error falls like \(1/n\) if the family is right, but its bias stays if the family is wrong. (<a class="xr" href="#s8-7">8.7</a>)</td></tr><tr><td><b>Permutation test</b></td><td><b>bootstrap</b></td><td>Exactness. A permutation test reassigns the group labels and gives an exact test. The bootstrap draws with replacement and is only approximate (<a class="xr" href="#s8-4">8.4</a>).</td></tr><tr><td><b>Rank sum \(W\)</b></td><td><b>signed-rank \(W^+\)</b></td><td>What gets ranked. \(W\) ranks the pooled values of two groups, and \(W^+\) ranks the absolute differences of pairs (<a class="xr" href="#s8-6">8.6</a>).</td></tr><tr><td><b>Kolmogorov–Smirnov test</b></td><td><b>Lilliefors test</b></td><td>Whether the normal parameters are known or estimated. At \(n=20\), the 95% points are 0.2941 and 0.1910 (<a class="xr" href="#s8-5">8.5</a>).</td></tr><tr><td><b>Sign test</b></td><td><b>signed-rank test</b></td><td>The use of the sizes of the differences. For normal differences, the efficiency against the paired t-test is \(2/\pi\approx0.637\) for the sign test and \(3/\pi\approx0.955\) for the signed-rank test (<a class="xr" href="#s8-6">8.6</a>).</td></tr><tr><td><b>Median</b></td><td><b>pseudomedian</b></td><td>The variable that is split in half: one difference or one Walsh average. For \(D=E-\ln2\), the median is 0, but \(P(D_1+D_2>0)=0.5966\), by <a class="xr" href="#s8-6">8.6</a>.</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="07-mice.html">Previous: Section 7. Nested data</a><a class="up" href="index.html">Contents</a><a href="09-bh.html">Next: Section 9. Benjamini–Hochberg</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="07-mice.html">← Section 7. Nested data</a><a class=up href="index.html">Contents</a><a class=nx href="09-bh.html">Section 9. Benjamini–Hochberg →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

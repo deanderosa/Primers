@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="12-diag.html">Previous: Section 12. Diagnostic tests</a><a class="up" href="index.html">Contents</a><a href="14-reg.html">Next: Section 14. Linear regression</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="12-diag.html">← Section 12. Diagnostic tests</a><a class=up href="index.html">Contents</a><a class=nx href="14-reg.html">Section 14. Linear regression →</a></nav>
 
 <h2 id="corr">Section 13. Correlation <a class="hl" href="#corr" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">How strongly two variables go together: tables and effect sizes</p>
 <p class="meta"><span class="r b">■ medium</span><span>! important</span><span>3.5–5 hours</span></p>
-<nav class="subs"><ul><li><a href="#s13-1">13.1 Covariance and the Pearson correlation</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">40–50 min</small></li><li><a href="#s13-2">13.2 Spearman and Kendall rank correlations</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">15–25 min</small></li><li><a href="#s13-3">13.3 The chi-square goodness-of-fit test</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">80–110 min</small></li><li><a href="#s13-4">13.4 The chi-square test of independence for r×c tables</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">25–30 min</small></li><li><a href="#s13-5">13.5 Effect sizes</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">25–30 min</small></li><li><a href="#s13-6">13.6 Regression to the mean</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">30–40 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s13-1">13.1 Covariance and the Pearson correlation</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">40–50 min</small></li><li><a href="#s13-2">13.2 Spearman and Kendall rank correlations</a> <span class="r b" title="medium">■</span> <small class="time">15–25 min</small></li><li><a href="#s13-3">13.3 The chi-square goodness-of-fit test</a> <span class="r k" title="hard">◆</span> <small class="time">80–110 min</small></li><li><a href="#s13-4">13.4 The chi-square test of independence for r×c tables</a> <span class="r b" title="medium">■</span> <small class="time">25–30 min</small></li><li><a href="#s13-5">13.5 Effect sizes</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">25–30 min</small></li><li><a href="#s13-6">13.6 Regression to the mean</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">30–40 min</small></li></ul></nav>
 <p>The goal of this section is to measure how strongly two variables go together, and test a model for counts. Correlations come from the angle between vectors. The section proves the chi-square limit of Pearson's statistic, and gives effect sizes that do not grow with the sample size.</p>
 <p>Sections <a class="xr" href="05-ttests.html">5</a>, <a class="xr" href="06-anova.html">6</a>, and <a class="xr" href="08-mw.html">8</a> compare groups. This section measures how strongly two variables go together. For two numeric variables, the measure is a correlation. For categorical data, the chi-square test compares counts with a model, first for one list of cells, then for a table. Section <a class="xr" href="#s13-5">13.5</a> gives effect sizes, and 13.6 explains regression to the mean.</p>
 
@@ -112,7 +112,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>\(-1\le r\le1\).</li><li>\(|r|=1\) if and only if there are numbers \(c\) and \(b\ne0\) with \(y_i=c+bx_i\) for every \(i\). Then \(r=1\) for \(b\gt0\), and \(r=-1\) for \(b\lt0\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 13.2 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 13.2 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show the bound, and find when it is reached. Let \(u\) and \(v\) be the vectors with the entries \(x_i-\bar x\) and \(y_i-\bar y\). Neither is 0. Then \(r=u^{\mathsf T}v/(\|u\|\,\|v\|)\).</p>
 <p><b>1.</b> Let \(w=v-\dfrac{u^{\mathsf T}v}{\|u\|^2}\,u\). Then</p>
 \[ 0\le\|w\|^2=\|v\|^2-\frac{(u^{\mathsf T}v)^2}{\|u\|^2}=\|v\|^2(1-r^2) \]
@@ -133,7 +133,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 \[ t=\frac{r\sqrt{n-2}}{\sqrt{1-r^2}}\ \sim\ t_{n-2} \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 13.3 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 13.3 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that \(t\) is a standard normal over the root of an independent chi-square divided by its df. Let \(u\) be the vector with the entries \(x_i-\bar x\), and \(\mathbf 1\) the vector of ones. They are orthogonal, because the deviations sum to 0. Let \(q_1=\mathbf 1/\sqrt n\) and \(q_2=u/\|u\|\), and extend them to an orthonormal basis \(q_1,\dots,q_n\) of \(\mathbb R^n\) by Gram–Schmidt.</p>
 <p>Let \(y=\mu\mathbf 1+e\) be the vector of the \(y_i\), and \(c_j=q_j^{\mathsf T}y\). For \(j\ge2\), \(q_j\) is orthogonal to \(\mathbf 1\), so \(c_j=q_j^{\mathsf T}e\). By Lemma <a class="xr" href="03-normal.html#L3-6a">3.6a</a> (normal noise in new coordinates), \(c_2,\dots,c_n\) are iid \(N(0,\sigma^2)\).</p>
 <p>The centered vector is \(v=y-\bar y\mathbf 1=\sum_{j=2}^nc_jq_j\). So \(\|v\|^2=\sum_{j=2}^nc_j^2\), and</p>
@@ -160,7 +160,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>In practice, the approximation \(\operatorname{artanh}r\approx N\big(\operatorname{artanh}\rho,\ 1/(n-3)\big)\) is used, which is better for small \(n\). The interval for \(\rho\) is \(\tanh\big(\operatorname{artanh}r\pm z_{1-\alpha/2}/\sqrt{n-3}\big)\).</li></ul>
-<details><summary>Why \(n-3\) and not \(n\): a heuristic at \(\rho=0\) <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Why \(n-3\) and not \(n\): a heuristic at \(\rho=0\) <span class="r b" title="Proof: medium">■</span></summary>
 <p>The delta method gives only the first term \(1/n\). At \(\rho=0\), the exact density of \(r\) gives the correction. Theorem <a class="xr" href="#L13-3">13.3</a> says \(t=\sqrt\nu\,r/\sqrt{1-r^2}\) has the \(t_\nu\) density of <a class="xr" href="03-normal.html#s3-3">3.3</a>, with \(\nu=n-2\). Change the variable from \(t\) to \(r\). Two pieces are needed:</p>
 \[ \begin{aligned} 1+\frac{t^2}{\nu}&=1+\frac{r^2}{1-r^2}=\frac1{1-r^2}\\ \frac{dt}{dr}&=\sqrt\nu\,(1-r^2)^{-3/2} \end{aligned} \]
 <p>Multiply the \(t_\nu\) density by \(dt/dr\), and collect the powers of \(1-r^2\). The sign \(\propto\) reads "is proportional to", equal up to a constant factor that does not depend on \(r\).</p>
@@ -265,7 +265,7 @@ ci =
 <ol><li>\(E[r]=0\).</li><li>\(\operatorname{Var}(r)=1/(n-1)\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 13.9 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 13.9 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the mean and the variance of \(r\).</p>
 <p>Write \(T=\sum_ia_iB_i\) and \(\beta=\sum_jb_j^2\). Each \(B_i\) is equally likely to be any \(b_j\), so \(E[B_i]=0\) and \(\operatorname{Var}(B_i)=\beta/n\). The \(B_i\) add to the constant 0. So their sum has the variance 0. By symmetry, all covariances of two different \(B_i\) are equal. This gives:</p>
 \[ \begin{aligned} 0&=\operatorname{Var}\Big(\sum_iB_i\Big)=n\,\frac\beta n+n(n-1)\operatorname{Cov}(B_i,B_j)\\ \operatorname{Cov}(B_i,B_j)&=-\frac{\beta}{n(n-1)} \end{aligned} \]
@@ -356,7 +356,7 @@ ans =
 <ol><li>\(E[O_i]=np_i\).</li><li>\(\operatorname{Var}(O_i)=np_i(1-p_i)\).</li><li>\(\operatorname{Cov}(O_i,O_j)=-np_ip_j\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 13.11 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 13.11 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the means, the variances and the covariances of the counts.</p>
 <p>Let \(I_{ti}\) be the indicator of <a class="xr" href="01-prob.html#s1-5">1.5</a> for the event that draw \(t\) falls into cell \(i\). Each draw falls into exactly one cell. So \(I_{ti}I_{tj}=0\) for \(i\ne j\), and \(I_{ti}^2=I_{ti}\). The mean of an indicator is its probability, so \(E[I_{ti}]=p_i\). Use the forms \(\operatorname{Var}(Y)=E[Y^2]-E[Y]^2\) and \(\operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y]\) of <a class="xr" href="01-prob.html#s1-2">1.2</a>:</p>
 \[ \begin{aligned} \operatorname{Var}(I_{ti})&=E[I_{ti}^2]-p_i^2=p_i-p_i^2=p_i(1-p_i)\\ \operatorname{Cov}(I_{ti},I_{tj})&=E[I_{ti}I_{tj}]-p_ip_j=0-p_ip_j=-p_ip_j \end{aligned} \]
@@ -406,7 +406,7 @@ ans =
 <ol><li>\(PW\sim N(0,P)\).</li><li>Every \(V\sim N(0,P)\) has the same distribution as \(PW\), and \(PV=V\) with the probability 1.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 13.14 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 13.14 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show the two claims. The matrix \(P\) is symmetric and idempotent.</p>
 <p><b>1.</b> \(PW\) has the form \(BZ\) of Definition <a class="xr" href="01-prob.html#L1-20">1.20</a> with \(B=P\) and \(Z=W\). Its covariance matrix is \(PP^{\mathsf T}=P^2=P\). This proves part 1.</p>
 <p><b>2.</b> By Theorem <a class="xr" href="01-prob.html#L1-22a">1.22a</a> (the covariance matrix fixes the normal distribution), \(V\) has the distribution of \(PW\). So \(PV-V\) has the distribution of \(P(PW)-PW=P^2W-PW=0\). This proves part 2. ∎</p>
@@ -417,7 +417,7 @@ ans =
 <div class="key"><p><span class="lab" id="L13-15">Theorem 13.15</span> (Pearson 1900). Let \(n\) independent draws fall into \(k\ge2\) categories with the probabilities \(p_1,\dots,p_k\), all greater than 0. Let \(X^2\) be Pearson's statistic of Definition <a class="xr" href="#L13-10">13.10</a> for these probabilities. Then \(X^2\) converges in distribution to \(\chi^2_{k-1}\) as \(n\to\infty\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 13.15 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 13.15 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must find the limit of \(X^2\). Let \(p\) be the vector of the \(p_i\), \(O\) the vector of the counts, and \(D\) the diagonal matrix with the entries \(\sqrt{p_i}\). Let \(u\) be the vector with the entries \(\sqrt{p_i}\). It has the length 1, because the \(p_i\) sum to 1. Let \(Z=D^{-1}(O-np)/\sqrt n\). Its entries are \((O_i-np_i)/\sqrt{np_i}\), so \(X^2=Z^{\mathsf T}Z\).</p>
 <p><b>Step 1. The limit of \(Z\).</b> Let \(e_t\) be the vector with 1 at the category of draw \(t\) and 0 elsewhere. Then \(Z=\frac1{\sqrt n}\sum_{t=1}^nY_t\) with \(Y_t=D^{-1}(e_t-p)\). The \(Y_t\) are iid with the mean 0. By Theorem <a class="xr" href="#L13-11">13.11</a> with \(n=1\), entry \((i,j)\) of the covariance matrix of \(e_t\) is \(p_i-p_i^2\) for \(i=j\) and \(-p_ip_j\) for \(i\ne j\). Divide by \(\sqrt{p_i}\sqrt{p_j}\) to get that of \(Y_t\):</p>
 \[ P=I-uu^{\mathsf T} \]
@@ -438,7 +438,7 @@ ans =
 <div class="key"><p><span class="lab" id="L13-17">Theorem 13.17</span> (the G statistic and Pearson's statistic agree for large samples). Let \(n\) independent draws fall into \(k\) categories with the probabilities \(p_1,\dots,p_k\), all greater than 0. Let \(X^2\) and \(G\) be the two statistics for these probabilities. Then \(G-X^2\) converges in probability to 0 as \(n\to\infty\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 13.17 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 13.17 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must show that the difference goes to 0. Let \(E_i=np_i\), and let \(Z_i=(O_i-E_i)/\sqrt{E_i}\), so \(X^2=\sum_iZ_i^2\).</p>
 <p>For one cell, let \(\delta=O-E\) and \(x=\delta/E\). The counts and the expected counts both sum to \(n\), so the gaps sum to 0. Then \(O=E(1+x)\), and the term of the cell is:</p>
 \[ O\ln\frac OE=E\,(1+x)\ln(1+x) \]
@@ -464,7 +464,7 @@ ans =
 <p>This theorem is stated with a sketch, not with a full proof. The sketch after the theorem shows why \(m\) more directions are lost.</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Sketch: Theorem 13.18 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Sketch: Theorem 13.18 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>Let \(\theta_0\) be the true value, and let \(Z\) be the vector of gaps at \(\theta_0\), as above. Define the \(k\times m\) matrix \(A\) by \(A_{ij}=(\partial p_i/\partial\theta_j)/\sqrt{p_i}\). Its columns are perpendicular to \(u\), because the \(p_i\) add to 1 for every \(\theta\):</p>
 \[ \begin{aligned} (u^\top A)_j&=\sum_i\sqrt{p_i}\,\frac{\partial p_i/\partial\theta_j}{\sqrt{p_i}}\\ &=\frac{\partial}{\partial\theta_j}\sum_ip_i=0 \end{aligned} \]
 <p>The log-likelihood is \(\sum_iO_i\ln p_i(\theta)\) plus a constant. Its gradient at \(\theta_0\) is the score of <a class="xr" href="02-est.html#s2-7">2.7</a>. Subtract \(n\sum_i\partial p_i/\partial\theta_j=0\), then write it with \(Z\) and \(A\):</p>
@@ -576,7 +576,7 @@ y = x.^1.2;
 <div class="key"><p><span class="lab" id="L13-19">Corollary 13.19</span> (degrees of freedom of the test of independence). Let \(N\) independent units fall into the cells of a table with \(r\ge2\) rows and \(c\ge2\) columns. Let the row and the column of a unit be independent, with the row probabilities \(a_i\gt0\) and the column probabilities \(b_j\gt0\). Let \(R_i\) and \(C_j\) be the row and the column totals, and \(\hat E_{ij}=R_iC_j/N\). Then \(\sum_{ij}(O_{ij}-\hat E_{ij})^2/\hat E_{ij}\) converges in distribution to \(\chi^2_{(r-1)(c-1)}\) as \(N\to\infty\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Corollary 13.19 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Corollary 13.19 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the number of cells and of free parameters in Theorem <a class="xr" href="#L13-18">13.18</a>. There are \(k=rc\) cells with the probabilities \(a_ib_j\). The \(a_i\) sum to 1 and the \(b_j\) sum to 1, so there are \(m=(r-1)+(c-1)\) free parameters.</p>
 <p>Write \(a_r=1-\sum_{l\lt r}a_l\) and \(b_c=1-\sum_{l\lt c}b_l\). Then \(p_{ij}=a_ib_j\) is a polynomial in the \(m\) free parameters, so it has continuous second derivatives. The Jacobian has the rank \(m\). To see this, take numbers \(\alpha_l\) for \(l\lt r\) and \(\beta_l\) for \(l\lt c\) such that the combination of the \(m\) columns is zero. Set \(\alpha_r=-\sum_{l\lt r}\alpha_l\) and \(\beta_c=-\sum_{l\lt c}\beta_l\). The entry of the combination at the cell \((i,j)\) is</p>
 \[ \alpha_ib_j+a_i\beta_j=0 \]
@@ -608,7 +608,7 @@ y = x.^1.2;
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(V\): Cramér's V. It is 0 for an independent table, and 1 when each row puts all its units in one column, or each column in one row.</li></ul>
-<details><summary>Proof: Theorem 13.21 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 13.21 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show the upper bound of \(X^2\). The lower bound holds because \(X^2\) is a sum of squares.</p>
 <p>Expand the square in \(X^2\). Use \(\sum O_{ij}=\sum E_{ij}=N\), then insert \(E_{ij}=R_iC_j/N\):</p>
 \[ \begin{aligned} X^2&=\sum_{ij}\frac{O_{ij}^2-2O_{ij}E_{ij}+E_{ij}^2}{E_{ij}}\\ &=\sum_{ij}\frac{O_{ij}^2}{E_{ij}}-2N+N\\ &=N\sum_{ij}\frac{O_{ij}^2}{R_iC_j}-N \end{aligned} \]
@@ -620,7 +620,7 @@ y = x.^1.2;
 
 <p>For the Hodgkin table, \(V=\sqrt{75.89/(538\cdot2)}=0.266\). The p-value is tiny, but the association is moderate.</p>
 <p>For a two-by-two table, \(V\) links the table to the correlation of <a class="xr" href="#s13-1">13.1</a>. There, \(V\) is the absolute value of the phi coefficient (Source: <a href="https://en.wikipedia.org/wiki/Phi_coefficient">Wikipedia</a>). Code the row as \(x\in\{0,1\}\) and the column as \(y\in\{0,1\}\), with the cells \(a,b,c,d\) and the margins of <a class="xr" href="11-tab2.html#s11-1">11.1</a>. Then the Pearson \(r\) of the \(N\) coded pairs is \(\phi=(ad-bc)/\sqrt{n_1n_2m_1m_2}\). By Theorem <a class="xr" href="11-tab2.html#L11-5">11.5</a>, \(X^2=N\phi^2=Nr^2\). The table of <a class="xr" href="11-tab2.html#s11-3">11.3</a> has \(\phi=(700-2700)/\sqrt{100\cdot100\cdot40\cdot160}=-0.25\), and \(200\cdot0.0625=12.5\).</p>
-<details><summary>Why the Pearson r of 0/1 codes is \(\phi\) <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Why the Pearson r of 0/1 codes is \(\phi\) <span class="r g" title="Proof: easy">●</span></summary>
 <p>Here \(x_i=1\) for the \(n_1=a+b\) units of row 1, and \(y_i=1\) for the \(m_1=a+c\) units of column 1. The product \(x_iy_i\) is 1 only for the \(a\) units of the first cell. So the centered cross sum is:</p>
 \[ \begin{aligned} \sum(x_i-\bar x)(y_i-\bar y)&=\sum x_iy_i-N\bar x\bar y\\ &=a-\frac{n_1m_1}N\\ &=\frac{a(a+b+c+d)-(a+b)(a+c)}N\\ &=\frac{ad-bc}N \end{aligned} \]
 <p>The same steps with \(y=x\) give \(\sum(x_i-\bar x)^2=n_1-n_1^2/N=n_1n_2/N\), and likewise \(m_1m_2/N\) for \(y\). Divide:</p>
@@ -696,7 +696,7 @@ ans =
 \[ \hat d=\frac{\bar x_A-\bar x_B}{s_p},\qquad \nu=n_A+n_B-2 \]
 <ul class="vars"><li>\(\hat d\): the estimate of \(d\). The hat marks the estimate from the data. \(\nu\) (nu): the df of \(s_p^2\). By <a class="xr" href="03-normal.html#s3-2">3.2</a>, \(\nu s_p^2/\sigma^2\sim\chi^2_\nu\), and it is independent of the means.</li></ul>
 <p>Is \(\hat d\) correct on average? No, it is biased upward, and the reason is the average of \(1/s_p\). The derivation below finds the size of the bias by an approximation, and Lemma <a class="xr" href="#L13-22a">13.22a</a> gives it exactly.</p>
-<details><summary>Derivation: the approximate bias of \(\hat d\) <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Derivation: the approximate bias of \(\hat d\) <span class="r b" title="Proof: medium">■</span></summary>
 <p>Write \(W=s_p^2/\sigma^2\), so that \(1/s_p=1/(\sigma\sqrt W)\). By <a class="xr" href="03-normal.html#s3-1">3.1</a>, \(W\) is \(\chi^2_\nu/\nu\), with \(E[W]=1\) and \(\operatorname{Var}(W)=2\nu/\nu^2=2/\nu\). The function \(f(w)=w^{-1/2}\) is convex, so the noise in \(W\) raises the mean of \(f(W)\). A second-order Taylor expansion around 1 shows how much. The remainder is dropped, so the result is an approximation:</p>
 \[ \begin{aligned} f(w)&\approx f(1)+f'(1)(w-1)+\tfrac12f''(1)(w-1)^2\\ &=1-\tfrac12(w-1)+\tfrac38(w-1)^2\\ E[f(W)]&\approx1-0+\tfrac38\operatorname{Var}(W)\\ &=1+\tfrac38\cdot\tfrac2\nu=1+\frac3{4\nu} \end{aligned} \]
 <p>The derivatives are \(f'(w)=-\frac12w^{-3/2}\) and \(f''(w)=\frac34w^{-5/2}\). By <a class="xr" href="03-normal.html#s3-2">3.2</a>, the numerator of \(\hat d\) is independent of \(s_p\), so the means multiply:</p>
@@ -710,7 +710,7 @@ ans =
 <div class="key"><p><span class="lab" id="L13-22a">Lemma 13.22a</span> (exact mean of \(1/s_p\)). Let \(\nu\ge2\), and let \(V\sim\chi^2_\nu\). Then \(E[V^{-1/2}]=\Gamma((\nu-1)/2)\big/\big(\sqrt2\,\Gamma(\nu/2)\big)\). Let \(W=V/\nu\). Then \(E[W^{-1/2}]=1/J\), with \(J\) of Definition <a class="xr" href="#L13-22">13.22</a>.</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 13.22a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 13.22a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must integrate \(v^{-1/2}\) against the density of \(\chi^2_\nu\). The density is \(v^{\nu/2-1}e^{-v/2}\big/\big(2^{\nu/2}\Gamma(\nu/2)\big)\) for \(v\gt0\). Use \(\int_0^\infty v^{a-1}e^{-v/2}\,dv=2^a\Gamma(a)\) with \(a=(\nu-1)/2\gt0\):</p>
 \[ \begin{aligned} E[V^{-1/2}]&=\frac1{2^{\nu/2}\Gamma(\nu/2)}\int_0^\infty v^{(\nu-1)/2-1}e^{-v/2}\,dv\\ &=\frac{2^{(\nu-1)/2}\,\Gamma((\nu-1)/2)}{2^{\nu/2}\,\Gamma(\nu/2)}\\ &=\frac{\Gamma((\nu-1)/2)}{\sqrt2\,\Gamma(\nu/2)} \end{aligned} \]
 <p>Now \(W^{-1/2}=\sqrt\nu\,V^{-1/2}\). So</p>
@@ -731,7 +731,7 @@ ans =
 <div class="key"><p><span class="lab" id="L13-23a">Lemma 13.23a</span> (a ratio of chi-squares is Beta). Let \(A\sim\chi^2_a\) and \(B\sim\chi^2_b\) be independent. Then \(A/(A+B)\) has the Beta distribution \(\mathrm{Beta}(a/2,b/2)\) of <a class="xr" href="01-prob.html#s1-8">1.8</a>, and its mean is \(a/(a+b)\).</p>
 <p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Beta_distribution">Wikipedia</a>, section "Derived from other distributions".)</p>
 </div>
-<details><summary>Proof: Lemma 13.23a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 13.23a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the density of \(A/(A+B)\). A \(\chi^2_a\) variable is twice a Gamma variable with the shape \(\alpha=a/2\) and the rate 1. So \(A/(A+B)=G_1/(G_1+G_2)\), with independent \(G_1\sim\mathrm{Gamma}(\alpha)\) and \(G_2\sim\mathrm{Gamma}(\beta)\), \(\beta=b/2\). Change the variables to \(u=g_1/(g_1+g_2)\) and \(t=g_1+g_2\). Then \(g_1=ut\) and \(g_2=(1-u)t\), and the Jacobian of this map is \(t\):</p>
 \[ \begin{aligned} f_{U,T}(u,t)&=\frac{(ut)^{\alpha-1}e^{-ut}\,((1-u)t)^{\beta-1}e^{-(1-u)t}}{\Gamma(\alpha)\Gamma(\beta)}\cdot t\\ &=\frac{u^{\alpha-1}(1-u)^{\beta-1}}{\Gamma(\alpha)\Gamma(\beta)}\;t^{\alpha+\beta-1}e^{-t} \end{aligned} \]
 <p>The density splits into a factor of \(u\) and a factor of \(t\). So \(U\) has a density proportional to \(u^{\alpha-1}(1-u)^{\beta-1}\) on \((0,1)\), which is \(\mathrm{Beta}(\alpha,\beta)\). For the mean, use \(\mathrm{B}(\alpha,\beta)=\Gamma(\alpha)\Gamma(\beta)/\Gamma(\alpha+\beta)\) and \(\Gamma(\alpha+1)=\alpha\Gamma(\alpha)\):</p>
@@ -744,7 +744,7 @@ ans =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>It estimates \(\sigma_{\mathrm{eff}}^2/(\sigma_{\mathrm{eff}}^2+\sigma^2)\), where \(\sigma_{\mathrm{eff}}^2=\sum_gn_g(\mu_g-\bar\mu)^2/N\) is the variance of the true group means.</li></ul>
-<details><summary>Derivation: Estimate of \(\omega^2\) from the expected mean squares <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Derivation: Estimate of \(\omega^2\) from the expected mean squares <span class="r g" title="Proof: easy">●</span></summary>
 <p>By <a class="xr" href="06-anova.html#s6-3">6.3</a>, \(E[SS_B]=(k-1)\sigma^2+\sum_gn_g(\mu_g-\bar\mu)^2\) and \(E[MS_W]=\sigma^2\). So \(SS_B-(k-1)MS_W\) is unbiased for \(N\sigma_{\mathrm{eff}}^2\). Estimate \(\sigma^2\) by \(MS_W\), and multiply the numerator and the denominator of the target by \(N\):</p>
 \[ \begin{aligned} \frac{\sigma_{\mathrm{eff}}^2}{\sigma_{\mathrm{eff}}^2+\sigma^2}&=\frac{N\sigma_{\mathrm{eff}}^2}{N\sigma_{\mathrm{eff}}^2+N\sigma^2}\\ &\approx\frac{SS_B-(k-1)MS_W}{SS_B-(k-1)MS_W+N\,MS_W}\\ &=\frac{SS_B-(k-1)MS_W}{SS_B+(N-k)MS_W+MS_W}\\ &=\frac{SS_B-(k-1)MS_W}{SS_B+SS_W+MS_W}\\ &=\frac{SS_B-(k-1)MS_W}{SS_{\mathrm{total}}+MS_W} \end{aligned} \]
 <p>The fourth line uses \(SS_W=(N-k)MS_W\), and the last line uses \(SS_B+SS_W=SS_{\mathrm{total}}\), by <a class="xr" href="06-anova.html#s6-2">6.2</a>. ∎</p>
@@ -824,7 +824,7 @@ nCorr =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(x\): a fixed value of the first variable, in standard deviations from its mean. \(\rho x\): the predicted second value, in the same units. \(1-\rho^2\): the spread of \(Y\) around that prediction.</li></ul>
-<details><summary>Proof: Corollary 13.26 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Corollary 13.26 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the mean and the variance of \(Y\) for a known \(X=x\). Apply Theorem <a class="xr" href="01-prob.html#L1-23">1.23</a> (the conditional normal distribution), with \(Y\) as the unknown part and \(X\) as the known part. The covariance matrices are the numbers \(\operatorname{Var}(Y)=1\), \(\operatorname{Cov}(Y,X)=\rho\) and \(\operatorname{Var}(X)=1\).</p>
 <p><b>1.</b> \(E[Y\mid X=x]=0+\rho\cdot1^{-1}\cdot(x-0)=\rho x\).</p>
 <p><b>2.</b> \(\operatorname{Var}(Y\mid X=x)=1-\rho\cdot1^{-1}\cdot\rho=1-\rho^2\). ∎</p>
@@ -942,7 +942,7 @@ meanShigh =
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>Correlation measures how close the points are to a line. It does not measure causes. An extreme first measurement is usually followed by a less extreme one.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>\(r\)</b></td><td><b>The slope \(b=r\,s_y/s_x\)</b></td><td>The units: \(r\) has none, and \(b\) has the units of \(y\) per unit of \(x\). (<a class="xr" href="#s13-1">13.1</a>)</td></tr><tr><td><b>The goodness-of-fit test</b></td><td><b>The test of independence</b></td><td>Where the expected counts come from: known or fitted probabilities, or the products of the table's own margins. (<a class="xr" href="#s13-3">13.3</a>)</td></tr><tr><td><b>The test of independence</b></td><td><b>The test of homogeneity</b></td><td>Whether the design fixes the row totals. Independence samples \(N\) units and classifies each by two variables. Homogeneity fixes, for example, 100 patients per treatment. Both use the same \(X^2\) and the same df (Source: Rice, <i>Mathematical Statistics</i>, 13.3 and 13.4). (<a class="xr" href="#s13-4">13.4</a>)</td></tr><tr><td><b>\(\eta^2\)</b></td><td><b>\(\omega^2\)</b></td><td>The correction for noise: \(\omega^2\) subtracts the part of \(SS_B\) that the noise alone produces, and \(\eta^2\) does not. (<a class="xr" href="#s13-5">13.5</a>)</td></tr><tr><td><b>Regression to the mean</b></td><td><b>A real treatment effect</b></td><td>A control group selected by the same rule. It shows the same change under regression, but not under a real effect. (<a class="xr" href="#s13-6">13.6</a>)</td></tr><tr><td><b>Regression to the mean</b></td><td><b>Shrinkage (<a class="xr" href="22-multi.html#s22-1">22.1</a>)</b></td><td>A fact or a tool: the first describes what new data do, and the second is an estimator that predicts it. (<a class="xr" href="#s13-6">13.6</a>)</td></tr><tr><td><b>Pearson \(r\)</b></td><td><b>Spearman \(r_s\)</b></td><td>The input: the values, or their ranks. A change of one \(y\) value from 13 to 100 moves \(r\) from 0.40 to 0.731, but \(r_s\) stays 0.30 (<a class="xr" href="#s13-2">13.2</a>).</td></tr><tr><td><b>Pearson \(X^2\)</b></td><td><b>the G statistic</b></td><td>The derivation: \(G\) is the likelihood ratio statistic, and \(X^2\) is its quadratic approximation. In the Hodgkin table, they differ by <a class="xr" href="07-mice.html#s7-6">7.6</a> (<a class="xr" href="#s13-4">13.4</a>).</td></tr><tr><td><b>Pearson residual \(e_{ij}\)</b></td><td><b>\(X^2\)</b></td><td>The scope: one cell, or the whole table. The sum of all squared Pearson residuals is \(X^2\), by <a class="xr" href="#s13-4">13.4</a>.</td></tr><tr><td><b>Phi coefficient</b></td><td><b>Cramér's V</b></td><td>The sign: \(\phi\) keeps the sign of \(ad-bc\), and \(V\) is never negative. The table of <a class="xr" href="11-tab2.html#s11-3">11.3</a> has \(\phi=-0.25\) and \(V=0.25\), by <a class="xr" href="#s13-4">13.4</a>.</td></tr><tr><td><b>Cohen's \(\hat d\)</b></td><td><b>Hedges' g</b></td><td>The bias factor \(J\), which \(g\) applies. For \(d=0.5\) and two groups of 10, the simulated means are 0.519 and 0.497 (<a class="xr" href="#s13-5">13.5</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="12-diag.html">Previous: Section 12. Diagnostic tests</a><a class="up" href="index.html">Contents</a><a href="14-reg.html">Next: Section 14. Linear regression</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="12-diag.html">← Section 12. Diagnostic tests</a><a class=up href="index.html">Contents</a><a class=nx href="14-reg.html">Section 14. Linear regression →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

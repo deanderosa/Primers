@@ -68,21 +68,21 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="00-linalg.html">Previous: Section A. Linear algebra</a><a class="up" href="index.html">Contents</a><a href="01-prob.html">Next: Section 1. Probability</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="00-linalg.html">← Section A. Linear algebra</a><a class=up href="index.html">Contents</a><a class=nx href="01-prob.html">Section 1. Probability →</a></nav>
 
 <h2 id="calc">Section B. Calculus and analysis <a class="hl" href="#calc" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Which results from calculus does statistics use again and again?</p>
 <p class="meta"><span class="r b">■ medium</span><span>! important</span><span>3–4 hours</span></p>
 <nav class="subs"><ul>
-<li><a href="#s40-1">B.1 Sums, series, and limits</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li>
-<li><a href="#s40-2">B.2 Taylor approximation and the size of an error</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">20–25 min</small></li>
-<li><a href="#s40-3">B.3 Integrals that return often</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">25–35 min</small></li>
-<li><a href="#s40-4">B.4 Convex functions and Jensen's inequality</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li>
-<li><a href="#s40-5">B.5 Gradients, Hessians, and maxima</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">25–30 min</small></li>
-<li><a href="#s40-6">B.6 Matrix calculus and change of variables</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">20–25 min</small></li>
-<li><a href="#s40-7">B.7 Lagrange multipliers: maxima under a condition</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">20–25 min</small></li>
-<li><a href="#s40-8">B.8 Fourier transforms and characteristic functions</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">20–25 min</small></li>
-<li><a href="#s40-9">B.9 Arithmetic on a computer</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li>
+<li><a href="#s40-1">B.1 Sums, series, and limits</a> <span class="r g" title="easy">●</span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li>
+<li><a href="#s40-2">B.2 Taylor approximation and the size of an error</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">20–25 min</small></li>
+<li><a href="#s40-3">B.3 Integrals that return often</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">25–35 min</small></li>
+<li><a href="#s40-4">B.4 Convex functions and Jensen's inequality</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li>
+<li><a href="#s40-5">B.5 Gradients, Hessians, and maxima</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">25–30 min</small></li>
+<li><a href="#s40-6">B.6 Matrix calculus and change of variables</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">20–25 min</small></li>
+<li><a href="#s40-7">B.7 Lagrange multipliers: maxima under a condition</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">20–25 min</small></li>
+<li><a href="#s40-8">B.8 Fourier transforms and characteristic functions</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">20–25 min</small></li>
+<li><a href="#s40-9">B.9 Arithmetic on a computer</a> <span class="r g" title="easy">●</span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li>
 </ul></nav>
 <p>You saw most of these results in a calculus course. This section states them in the form that statistics needs, and it proves nearly all of them. Read it before section <a class="xr" href="01-prob.html">1</a>, or open one subsection when a later proof uses it.</p>
 <p>The section uses real numbers, except in <a class="xr" href="#s40-8">B.8</a>. The symbol \(\ln\) is the natural logarithm.</p>
@@ -102,7 +102,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L40-2">Theorem B.2</span> (geometric series). Let \(r\) be a real number with \(|r|\lt1\). Then \(\sum_{k=0}^{\infty}r^k\) converges, and its value is \(\dfrac1{1-r}\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem B.2 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem B.2 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that the partial sums \(s_n=\sum_{k=0}^nr^k\) have the limit \(1/(1-r)\).</p>
 \[ \begin{aligned} s_n&=1+r+\cdots+r^n\\ r\,s_n&=r+r^2+\cdots+r^{n+1}\\ s_n-r\,s_n&=1-r^{n+1} &&\text{all other terms cancel}\\ s_n&=\frac{1-r^{n+1}}{1-r} &&r\ne1\text{, so the division is allowed} \end{aligned} \]
 <p>By the hypothesis \(|r|\lt1\), the power \(r^{n+1}\) has the limit 0. So \(s_n\) has the limit \(1/(1-r)\). ∎</p>
@@ -114,7 +114,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L40-3">Theorem B.3</span> (exponential limit). Let \(c\) be a real number, and let \(c_1,c_2,\dots\) be real numbers with the limit \(c\). Then \(\displaystyle\lim_{n\to\infty}\Big(1+\frac{c_n}{n}\Big)^n=e^c\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem B.3 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem B.3 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that \((1+c_n/n)^n\) has the limit \(e^c\). The proof first bounds the error of \(\ln(1+u)\approx u\), and then uses \(u=c_n/n\).</p>
 <b>Step 1.</b> We show \(|\ln(1+u)-u|\le u^2\) for each real \(u\) with \(|u|\le\frac12\). By the fundamental theorem of calculus,
 \[ \ln(1+u)-u=\int_0^u\Big(\frac1{1+s}-1\Big)ds=-\int_0^u\frac{s}{1+s}\,ds \]
@@ -153,7 +153,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(f^{(k)}\) is the \(k\)-th derivative, and \(f^{(0)}=f\). The symbol \(\xi\) reads "ksi". The number \(\xi\) depends on \(x\).</li></ul>
-<details><summary>Proof: Theorem B.5 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem B.5 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find a \(\xi\) between \(a\) and \(x\) for which the last term is exactly the error. The tool is Rolle's theorem: between two zeros of a differentiable function, its derivative has a zero.</p>
 <p>Fix \(x\in I\) with \(x\ne a\). Let \(p\) be the polynomial \(p(t)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(t-a)^k\). Let \(m\) be the number with \(f(x)=p(x)+m\,(x-a)^{n+1}\). It exists because \(x\ne a\). It remains to show that \(m=f^{(n+1)}(\xi)/(n+1)!\) for some \(\xi\).</p>
 <p>Define the function \(g:I\to\mathbb R\) by \(g(t)=f(t)-p(t)-m\,(t-a)^{n+1}\). It has two properties.</p>
@@ -187,7 +187,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li><b>Integration by parts.</b> \(\displaystyle\int_a^bu(x)\,v'(x)\,dx=u(b)v(b)-u(a)v(a)-\int_a^bu'(x)\,v(x)\,dx\).</li><li><b>Substitution.</b> If \(f\) is continuous on an interval that contains all values of \(u\), then \(\displaystyle\int_a^bf\big(u(t)\big)\,u'(t)\,dt=\int_{u(a)}^{u(b)}f(x)\,dx\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem B.6 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem B.6 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We prove the two parts in this order. Both use the fundamental theorem of calculus: the integral of a derivative is the difference of the end values.</p>
 <b>Part 1.</b> The product rule gives \((uv)'=u'v+uv'\). Integrate both sides from \(a\) to \(b\). The left side is \(u(b)v(b)-u(a)v(a)\). Subtract \(\int_a^bu'v\,dx\) from both sides. This is part 1.
 <b>Part 2.</b> Let \(F\) be a function with \(F'=f\). It exists because \(f\) is continuous. The chain rule gives \(\big(F(u(t))\big)'=f(u(t))\,u'(t)\). So the left integral is \(F(u(b))-F(u(a))\). The right integral has the same value. This is part 2. ∎
@@ -196,7 +196,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L40-7">Theorem B.7</span> (Gaussian integral). \(\displaystyle\int_{-\infty}^{\infty}e^{-x^2/2}\,dx=\sqrt{2\pi}\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem B.7 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem B.7 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the positive number \(J=\int_{-\infty}^\infty e^{-x^2/2}dx\). It is finite, because \(e^{-x^2/2}\le e^{1/2-|x|}\) for all \(x\). We compute \(J^2\).</p>
 \[ \begin{aligned} J^2&=\int_{-\infty}^\infty\int_{-\infty}^\infty e^{-(x^2+y^2)/2}\,dx\,dy &&\text{a product of two integrals}\\ &=\int_0^{2\pi}\int_0^\infty e^{-\rho^2/2}\,\rho\,d\rho\,d\theta &&\text{polar coordinates, with the area }\rho\,d\rho\,d\theta\\ &=2\pi\,\Big[-e^{-\rho^2/2}\Big]_0^\infty=2\pi &&\text{the derivative of }-e^{-\rho^2/2}\text{ is }\rho e^{-\rho^2/2} \end{aligned} \]
 <p>Since \(J\gt0\), it follows that \(J=\sqrt{2\pi}\). ∎</p>
@@ -209,7 +209,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>\(\Gamma(a+1)=a\,\Gamma(a)\).</li><li>\(\Gamma(n)=(n-1)!\).</li><li>\(\Gamma(\tfrac12)=\sqrt\pi\).</li><li>\(\displaystyle\int_0^1s^{a-1}(1-s)^{b-1}\,ds=\frac{\Gamma(a)\,\Gamma(b)}{\Gamma(a+b)}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem B.9 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem B.9 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We prove the four parts in order.</p>
 <b>Part 1.</b> Integrate by parts on \([\varepsilon,c]\), with \(u(t)=t^a\) and \(v(t)=-e^{-t}\). This gives \(\int_\varepsilon^ct^ae^{-t}dt=\varepsilon^ae^{-\varepsilon}-c^ae^{-c}+a\int_\varepsilon^ct^{a-1}e^{-t}dt\). Let \(\varepsilon\to0\) and \(c\to\infty\). Both end terms have the limit 0, because \(a\gt0\). Both integrals converge. Near 0, \(t^{a-1}e^{-t}\le t^{a-1}\), which has a finite integral because \(a\gt0\). For large \(t\), \(t^{a-1}e^{-t/2}\) is bounded, so \(t^{a-1}e^{-t}\) is at most a constant times \(e^{-t/2}\), which has a finite integral. The same holds for \(a+1\). This is part 1.
 <b>Part 2.</b> \(\Gamma(1)=\int_0^\infty e^{-t}dt=1=0!\). Part 1 then gives \(\Gamma(n)=(n-1)\,\Gamma(n-1)=\cdots=(n-1)!\). This is part 2.
@@ -247,7 +247,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>For all \(x,m\in I\), \(f(x)\ge f(m)+f'(m)(x-m)\).</li><li>If \(f''(x)\gt0\) for all \(x\in I\), equality in part 1 holds only for \(x=m\).</li><li>\(f\) is convex.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma B.11 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma B.11 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We prove the three parts in order.</p>
 <b>Parts 1 and 2.</b> For \(x=m\), both sides are equal. Let \(x\ne m\). By Taylor's theorem <a class="xr" href="#L40-5">B.5</a> with \(n=1\), there exists a \(\xi\) between \(m\) and \(x\) with \(f(x)=f(m)+f'(m)(x-m)+\frac12f''(\xi)(x-m)^2\). The last term is at least 0 if \(f''\ge0\). It is positive if \(f''\gt0\). This proves parts 1 and 2.
 <b>Part 3.</b> Let \(x,y\in I\), \(\lambda\in[0,1]\), and \(m=\lambda x+(1-\lambda)y\). Use part 1 at \(x\) and at \(y\). Multiply the first inequality by \(\lambda\) and the second by \(1-\lambda\), and add them. The slope terms add up to \(f'(m)\big(\lambda x+(1-\lambda)y-m\big)=0\). So \(\lambda f(x)+(1-\lambda)f(y)\ge f(m)\). This is part 3. ∎
@@ -256,7 +256,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>\(f(E[X])\le E[f(X)]\).</li><li>If \(f''\gt0\) on \(I\), equality holds only if \(X\) is constant with probability 1.</li></ol>
 <p class="src">(Source: Nguyen, <a href="https://bookdown.org/mike/data_analysis/">A Guide on Data Analysis</a>, Prerequisites, "Jensen's Inequality".)</p>
 </div>
-<details><summary>Proof: Theorem B.12 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem B.12 <span class="r b" title="Proof: medium">■</span></summary>
 <p>Let \(m=E[X]\). It lies in \(I\), because all values of \(X\) do and \(I\) is an interval. We prove the two parts in order.</p>
 <b>Part 1.</b> By Lemma <a class="xr" href="#L40-11">B.11</a>, part 1, the variable \(D=f(X)-f(m)-f'(m)(X-m)\) is never negative. So \(E[D]\ge0\). Expectation is linear, and \(E[X-m]=0\). So \(E[f(X)]-f(m)\ge0\). This is part 1.
 <b>Part 2.</b> Let \(f''\gt0\), and let equality hold in part 1. Then \(E[D]=0\). A variable that is never negative and has the mean 0 is 0 with probability 1. By Lemma <a class="xr" href="#L40-11">B.11</a>, part 2, \(D=0\) happens only for \(X=m\). So \(X=m\) with probability 1. This is part 2. ∎
@@ -287,7 +287,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L40-14">Lemma B.14</span> (second-order Taylor formula). Let \(U\), \(f\), and \(H\) be as in Definition <a class="xr" href="#L40-13">B.13</a>. Let \(x\in U\) and \(h\in\mathbb R^n\), and let \(U\) contain the whole segment from \(x\) to \(x+h\). Then there exists an \(s\in(0,1)\) with \(f(x+h)=f(x)+\nabla f(x)^{\mathsf T}h+\tfrac12\,h^{\mathsf T}H(x+sh)\,h\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma B.14 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma B.14 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We reduce the claim to one variable. Define \(q(t)=f(x+th)\) for \(t\) in an open interval that contains \([0,1]\). It exists because \(U\) is open and contains the segment.</p>
 <p>The chain rule gives \(q'(t)=\nabla f(x+th)^{\mathsf T}h\) and \(q''(t)=h^{\mathsf T}H(x+th)\,h\). Both are continuous. By Taylor's theorem <a class="xr" href="#L40-5">B.5</a> with \(n=1\), there exists an \(s\in(0,1)\) with \(q(1)=q(0)+q'(0)+\frac12q''(s)\). Insert the three expressions. This is the claim. ∎</p>
 </details>
@@ -297,7 +297,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>If \(f\) has a local maximum at \(x^*\), then \(\nabla f(x^*)=0\), and \(H(x^*)\) is negative semidefinite.</li><li>If \(\nabla f(x^*)=0\) and \(H(x^*)\) is negative definite, then \(f\) has a strict local maximum at \(x^*\).</li><li>Let \(U\) contain the segment between any two of its points. If \(\nabla f(x^*)=0\) and \(H(x)\) is negative semidefinite for all \(x\in U\), then \(f(x)\le f(x^*)\) for all \(x\in U\).</li></ol>
 <p class="src">(Source: Nguyen, <a href="https://bookdown.org/mike/data_analysis/">A Guide on Data Analysis</a>, Prerequisites, "Optimization in Scalar and Vector Spaces".)</p>
 </div>
-<details><summary>Proof: Theorem B.15 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem B.15 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We prove the three parts in order.</p>
 <b>Part 1.</b> Let \(v\in\mathbb R^n\), and let \(q(t)=f(x^*+tv)\) for small \(|t|\). By the hypothesis, \(q\) has a local maximum at 0. So \(0=q'(0)=\nabla f(x^*)^{\mathsf T}v\) and \(0\ge q''(0)=v^{\mathsf T}H(x^*)v\), by calculus in one variable. The vector \(v\) was arbitrary. For \(v=\nabla f(x^*)\), the first equation gives \(\|\nabla f(x^*)\|^2=0\). This proves part 1.
 <b>Part 2.</b> The matrix \(-H(x^*)\) is symmetric, and all its eigenvalues are positive. Let \(\lambda\gt0\) be the smallest one. By the spectral theorem of <a class="xr" href="00-linalg.html#s0-6">A.6</a>, \(h^{\mathsf T}H(x^*)h\le-\lambda\|h\|^2\) for all \(h\in\mathbb R^n\).
@@ -338,7 +338,7 @@ minimum [ 1.71428571 -0.42857143]  eigenvalues of H [1.586 4.414]</pre></details
 <ol><li>The gradient of \(a^{\mathsf T}b\) is \(a\).</li><li>The gradient of \(b^{\mathsf T}Ab\) is \((A+A^{\mathsf T})b\). For a symmetric \(A\), it is \(2Ab\).</li><li>The gradient of \(\|y-Xb\|^2\) is \(-2X^{\mathsf T}(y-Xb)\), and its Hessian is \(2X^{\mathsf T}X\).</li></ol>
 <p class="src">(Source: Nguyen, <a href="https://bookdown.org/mike/data_analysis/">A Guide on Data Analysis</a>, Prerequisites, "Common Matrix Derivatives".)</p>
 </div>
-<details><summary>Proof: Lemma B.16 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma B.16 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We prove the three parts in order. Each part expands the function at \(b+h\) for a vector \(h\in\mathbb R^n\). The gradient is the vector \(g\) for which the linear part in \(h\) is \(g^{\mathsf T}h\). For a function with continuous partial derivatives, the entries of \(g\) are the partial derivatives, by the total differential.</p>
 <b>Part 1.</b> \(a^{\mathsf T}(b+h)=a^{\mathsf T}b+a^{\mathsf T}h\). The linear part is \(a^{\mathsf T}h\). This is part 1.
 <b>Part 2.</b> \((b+h)^{\mathsf T}A(b+h)=b^{\mathsf T}Ab+h^{\mathsf T}Ab+b^{\mathsf T}Ah+h^{\mathsf T}Ah\). The two middle terms are \(\big((A+A^{\mathsf T})b\big)^{\mathsf T}h\), because \(h^{\mathsf T}Ab=(Ab)^{\mathsf T}h\). The last term is quadratic. This is part 2.
@@ -375,7 +375,7 @@ minimum [ 1.71428571 -0.42857143]  eigenvalues of H [1.586 4.414]</pre></details
 <div class="key"><p><span class="lab" id="L40-19">Theorem B.19</span> (lagrange multiplier). Let \(n\ge2\), let \(U\subseteq\mathbb R^n\) be open, and let \(f,g:U\to\mathbb R\) have continuous first partial derivatives. Let \(x^*\in U\) with \(g(x^*)=0\) and \(\nabla g(x^*)\ne0\). Let \(f(x)\le f(x^*)\) for all \(x\in U\) near \(x^*\) with \(g(x)=0\). Then there exists exactly one real number \(\lambda\) with \(\nabla f(x^*)=\lambda\,\nabla g(x^*)\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem B.19 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem B.19 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must show that \(\nabla f(x^*)\) is a multiple of \(\nabla g(x^*)\). Write \(p=\nabla f(x^*)\) and \(d=\nabla g(x^*)\ne0\).</p>
 <b>Step 1.</b> We show \(p^{\mathsf T}v=0\) for each \(v\in\mathbb R^n\) with \(d^{\mathsf T}v=0\). The implicit function theorem applies, because \(d\ne0\). It gives an \(\varepsilon\gt0\) and a curve \(c:(-\varepsilon,\varepsilon)\to U\) with a continuous derivative, \(c(0)=x^*\), \(c'(0)=v\), and \(g(c(t))=0\) for all \(t\).
 <p>By the hypothesis, the function \(t\mapsto f(c(t))\) has a local maximum at \(t=0\). So its derivative there is 0. By the chain rule, this derivative is \(p^{\mathsf T}c'(0)=p^{\mathsf T}v\). This proves step 1.</p>
@@ -411,7 +411,7 @@ minimum [ 1.71428571 -0.42857143]  eigenvalues of H [1.586 4.414]</pre></details
 <ol><li>For all real \(t\), \(\phi_X(t)\) exists, \(|\phi_X(t)|\le1\), and \(\phi_X(0)=1\).</li><li>If \(X\) and \(Y\) are independent, then \(\phi_{X+Y}(t)=\phi_X(t)\,\phi_Y(t)\) for all real \(t\).</li><li>If \(X\sim N(0,1)\), then \(\phi_X(t)=e^{-t^2/2}\) for all real \(t\).</li><li>For real \(a\) and \(b\), \(\phi_{aX+b}(t)=e^{itb}\,\phi_X(at)\). So if \(X\sim N(0,1)\), then \(\sigma X\sim N(0,\sigma^2)\) has \(\phi(t)=e^{-\sigma^2t^2/2}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem B.21 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem B.21 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We prove the four parts in order. Let \(f\) be the density of \(X\), and let \(t\) be real.</p>
 <b>Part 1.</b> \(|f(x)e^{itx}|=f(x)\), and \(f\) has the integral 1. So the integral exists, and its size is at most 1. For \(t=0\), the integral is \(\int f\,dx=1\). This is part 1.
 <b>Part 2.</b> \(e^{it(X+Y)}=e^{itX}e^{itY}\). The two factors are functions of independent variables, so the mean of the product is the product of the means: \[ E\big[e^{itX}e^{itY}\big]=\iint e^{itx}e^{ity}f_X(x)f_Y(y)\,dx\,dy=\int e^{itx}f_X(x)\,dx\cdot\int e^{ity}f_Y(y)\,dy=\phi_X(t)\,\phi_Y(t) \] This is part 2.
@@ -447,7 +447,7 @@ minimum [ 1.71428571 -0.42857143]  eigenvalues of H [1.586 4.414]</pre></details
 \[ \frac{|(\hat a-\hat b)-(a-b)|}{|a-b|}\le\mathsf u\cdot\frac{|a|+|b|}{|a-b|} \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma B.23 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma B.23 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must bound the difference \((\hat a-\hat b)-(a-b)\). It equals \(a\delta_1-b\delta_2\). By the triangle inequality and the hypothesis, \(|a\delta_1-b\delta_2|\le\mathsf u(|a|+|b|)\). Divide by \(|a-b|\gt0\). This is the claim. ∎</p>
 </details>
 <b>Example.</b> The sample variance has the short formula \(\big(\sum x_i^2-n\bar x^2\big)/(n-1)\). For values near \(10^8\), both terms are near \(10^{16}\), and their difference is near 1. The factor in the lemma is about \(10^{16}\), so no digit is safe. The code shows the result.
@@ -484,7 +484,7 @@ offset  1e+08:  shortcut   0.00   two passes 1.00   Welford 1.00</pre></details>
 <div class="key"><p><span class="lab" id="L40-24">Lemma B.24</span> (log-sum-exp). Let \(n\ge1\), let \(a_1,\dots,a_n\) be real numbers, and let \(m=\max_ia_i\). Then \(\ln\sum_{i=1}^ne^{a_i}=m+\ln\sum_{i=1}^ne^{a_i-m}\), and the last sum lies in \([1,n]\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma B.24 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma B.24 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show the identity and the range. Since \(e^{a_i}=e^me^{a_i-m}\), the sum \(\sum e^{a_i}\) is \(e^m\sum e^{a_i-m}\). The logarithm of this product is the identity. Each \(a_i-m\le0\), so each term is at most 1, and the sum is at most \(n\). One term has \(a_i=m\) and is 1, so the sum is at least 1. ∎</p>
 </details>
 <details class="code"><summary>Python: A likelihood that underflows, and a posterior from logarithms</summary>
@@ -516,7 +516,7 @@ posterior of 0.5 1.0</pre></details>
 <details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>With \(m=-1000\), the weights are \(1\) and \(e^{-3}=0.0498\). The equal priors cancel.</p><p>Answer: \(1/1.0498=0.953\). The direct way computes \(e^{-1000}=0\) and then \(0/0\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
 </div>
 <div class="keep"><p class="box-t">What to carry forward</p><p>Taylor's theorem turns a curve into a line or a parabola, with a known error. A convex function of an average is at most the average of the function. A change of variables needs a Jacobian factor.</p></div>
-<nav class="pager" aria-label="Sections"><a href="00-linalg.html">Previous: Section A. Linear algebra</a><a class="up" href="index.html">Contents</a><a href="01-prob.html">Next: Section 1. Probability</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="00-linalg.html">← Section A. Linear algebra</a><a class=up href="index.html">Contents</a><a class=nx href="01-prob.html">Section 1. Probability →</a></nav>
 
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })

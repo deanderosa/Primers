@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="04-tests.html">Previous: Section 4. Tests and intervals</a><a class="up" href="index.html">Contents</a><a href="06-anova.html">Next: Section 6. One-way ANOVA</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="04-tests.html">← Section 4. Tests and intervals</a><a class=up href="index.html">Contents</a><a class=nx href="06-anova.html">Section 6. One-way ANOVA →</a></nav>
 
 <h2 id="ttests">Section 5. Two-sample t-tests <a class="hl" href="#ttests" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Do two groups differ? Student's and Welch's tests</p>
 <p class="meta"><span class="r g">● easy</span><span>! important</span><span>70–90 min</span></p>
-<nav class="subs"><ul><li><a href="#s5-1">5.1 The question: do two means differ?</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">5–10 min</small></li><li><a href="#s5-2">5.2 Student's pooled t-test</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li><li><a href="#s5-3">5.3 Unequal variances: Welch's statistic and the Behrens–Fisher problem</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="very important">!!</span> <small class="time">5–10 min</small></li><li><a href="#s5-4">5.4 Approximate degrees of freedom: Welch–Satterthwaite</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">20–25 min</small></li><li><a href="#s5-5">5.5 How good is the approximation?</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">15–20 min</small></li><li><a href="#s5-6">5.6 What goes wrong with Student's test</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li><li><a href="#s5-7">5.7 A worked example</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s5-1">5.1 The question: do two means differ?</a> <span class="r g" title="easy">●</span> <span class="imp" title="important">!</span> <small class="time">5–10 min</small></li><li><a href="#s5-2">5.2 Student's pooled t-test</a> <span class="r g" title="easy">●</span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li><li><a href="#s5-3">5.3 Unequal variances: Welch's statistic and the Behrens–Fisher problem</a> <span class="r g" title="easy">●</span> <span class="imp" title="very important">!!</span> <small class="time">5–10 min</small></li><li><a href="#s5-4">5.4 Approximate degrees of freedom: Welch–Satterthwaite</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">20–25 min</small></li><li><a href="#s5-5">5.5 How good is the approximation?</a> <span class="r b" title="medium">■</span> <small class="time">15–20 min</small></li><li><a href="#s5-6">5.6 What goes wrong with Student's test</a> <span class="r g" title="easy">●</span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li><li><a href="#s5-7">5.7 A worked example</a> <span class="r g" title="easy">●</span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li></ul></nav>
 <p>This section applies sections 3 and 4 to the most common question: do two groups have the same mean? The answer depends on one assumption, equal variances, and Welch's test removes it.</p>
 <h3 id="s5-1">5.1 The question: do two means differ? <a class="hl" href="#s5-1" aria-label="Link to this section">#</a></h3>
 <p class="meta"><span class="r g">● easy</span><span>! important</span><span>5–10 min</span></p>
@@ -107,7 +107,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 \[ T=\frac{\bar X_1-\bar X_2}{s_p\sqrt{\frac1{n_1}+\frac1{n_2}}}\sim t_{n_1+n_2-2} \]
 <p class="src">(Source: Nguyen, <a href="https://bookdown.org/mike/data_analysis/">A Guide on Data Analysis</a>, Basic Statistical Inference, "Equal Variances".)</p>
 </div>
-<details><summary>Proof: Theorem 5.1a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 5.1a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that \(T\) has the form of Definition <a class="xr" href="03-normal.html#L3-3">3.3</a>: a standard normal over the root of an independent chi-square divided by its df.</p>
 <p>The difference \(\bar X_1-\bar X_2\) is normal with the mean \(\mu_1-\mu_2=0\) and the variance \(\sigma^2/n_1+\sigma^2/n_2\). So \(Z=\dfrac{\bar X_1-\bar X_2}{\sigma\sqrt{1/n_1+1/n_2}}\sim N(0,1)\).</p>
 <p>By <a class="xr" href="03-normal.html#s3-2">3.2</a>(b), \((n_1-1)s_1^2/\sigma^2\sim\chi^2_{n_1-1}\) and \((n_2-1)s_2^2/\sigma^2\sim\chi^2_{n_2-1}\). Let \(V\) be the sum of the two terms. Put them over the common denominator \(\sigma^2\), then use the definition of \(s_p^2\):</p>
@@ -145,7 +145,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L5-3a">Lemma 5.3a</span> (a sum with two scales is not a scaled chi-square). Let \(Q_1\sim\chi^2_a\) and \(Q_2\sim\chi^2_b\) be independent, with whole numbers \(a,b\ge1\). Let \(c_1\gt0\), \(c_2\gt0\) and \(c_1\ne c_2\). Then \(c_1Q_1+c_2Q_2\) has no distribution of the form \(c\,\chi^2_m\) with \(c\gt0\) and \(m\gt0\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 5.3a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 5.3a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that the moment generating function (MGF) of the sum differs from that of every scaled chi-square. The MGF of \(cQ\) with \(Q\sim\chi^2_m\) is \(E[e^{tcQ}]=(1-2ct)^{-m/2}\) for \(t\lt1/(2c)\). For independent variables, the MGF of a sum is the product of the MGFs.</p>
 <p>Suppose that \(c_1Q_1+c_2Q_2\) has the law of \(c\,\chi^2_m\). Then the two MGFs agree for all \(t\) below the smallest of \(1/(2c_1)\), \(1/(2c_2)\) and \(1/(2c)\). Raise both sides to the power \(-2\):</p>
 \[ (1-2c_1t)^a\,(1-2c_2t)^b=(1-2ct)^m \]
@@ -184,7 +184,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>For a number \(m\) that is not whole, \(\chi^2_m\) is the Gamma distribution with the mean \(m\) and the variance \(2m\).</li></ul>
-<details><summary>Proof: Lemma 5.2a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 5.2a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must compare the mean and the variance of \(D\) and \(D'\).</p>
 <p><b>1.</b> The sample variance is unbiased (Lemma <a class="xr" href="02-est.html#L2-6a">2.6a</a>), so \(E[\hat w_i]=w_i\) and \(E[D]=w_1+w_2\). Also \(E[Q]=m\), so \(E[D']=w_1+w_2\). This proves part 1.</p>
 <p><b>2.</b> By Theorem <a class="xr" href="03-normal.html#L3-2">3.2</a>, \(\nu_is_i^2/\sigma_i^2\sim\chi^2_{\nu_i}\), so \(\hat w_i\) is \(w_i/\nu_i\) times a \(\chi^2_{\nu_i}\) variable. A chi-square variable has the variance of twice its df (Lemma <a class="xr" href="03-normal.html#L3-1a">3.1a</a>). So</p>
@@ -202,7 +202,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L5-2b">Lemma 5.2b</span> (bounds of the Welch–Satterthwaite df). Let \(\nu_1,\nu_2\) and \(\nu\) be as in Definition <a class="xr" href="#L5-2">5.2</a>. Then \(\min(\nu_1,\nu_2)\le\nu\le\nu_1+\nu_2\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 5.2b <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 5.2b <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show both bounds. Let \(f_i=w_i/(w_1+w_2)\gt0\), so \(f_1+f_2=1\). Divide the numerator and the denominator of \(\nu\) by \((w_1+w_2)^2\) to get \(\frac1\nu=\frac{f_1^2}{\nu_1}+\frac{f_2^2}{\nu_2}\).</p>
 <p>Upper bound: write each \(f_i\) as the product \(\sqrt{\nu_i}\cdot f_i/\sqrt{\nu_i}\). The Cauchy–Schwarz inequality \((a_1b_1+a_2b_2)^2\le(a_1^2+a_2^2)(b_1^2+b_2^2)\) then gives:</p>
 \[ \begin{aligned} 1=(f_1+f_2)^2&=\Big(\sqrt{\nu_1}\,\frac{f_1}{\sqrt{\nu_1}}+\sqrt{\nu_2}\,\frac{f_2}{\sqrt{\nu_2}}\Big)^2\\ &\le(\nu_1+\nu_2)\Big(\frac{f_1^2}{\nu_1}+\frac{f_2^2}{\nu_2}\Big)\\ &=\frac{\nu_1+\nu_2}{\nu} \end{aligned} \]
@@ -255,7 +255,7 @@ formula: t = -3.6267, df = 16.4651, p = 0.0022</code></pre>
 <tr><td>moderate \(n\), any variances</td><td>the error in the Type I rate is of order \(1/n^2\)</td><td></td></tr>
 <tr><td>non-normal data, large \(n\)</td><td>\(T_W\to N(0,1)\), so the test is right in the limit</td><td></td></tr>
 </table>
-<details><summary>Sketch: why the error is of order \(1/n^2\) <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Sketch: why the error is of order \(1/n^2\) <span class="r k" title="Proof: hard">◆</span></summary>
 <p>Moment matching fits the first two moments of \(D\) exactly. The first difference between \(D\) and the fitted \(\chi^2\) is in the third central moment. For this purpose, the third cumulant \(\kappa_3\) is the third central moment \(E[(Y-E[Y])^3]\). Like the variance, it adds over independent terms.</p>
 <p>The fourth central moment does not, and the fourth cumulant corrects it. The third cumulant of \(\chi^2_k\) is \(8k\). A constant factor \(c\) comes out of \(\kappa_3\) as \(c^3\). So \(\hat w_i=(w_i/\nu_i)\chi^2_{\nu_i}\) and the fit \(((w_1+w_2)/\nu)\chi^2_\nu\) have these third cumulants:</p>
 \[ \begin{aligned} \kappa_3(\hat w_i)&=\Big(\frac{w_i}{\nu_i}\Big)^3\cdot8\nu_i=\frac{8w_i^3}{\nu_i^2}\\ \kappa_3(\text{fit})&=\Big(\frac{w_1+w_2}{\nu}\Big)^3\cdot8\nu=\frac{8(w_1+w_2)^3}{\nu^2} \end{aligned} \]
@@ -269,7 +269,7 @@ formula: t = -3.6267, df = 16.4651, p = 0.0022</code></pre>
 <p>A computer algebra check (sympy) confirms the identity for all \(f_1\), \(\nu_1\), \(\nu_2\).</p>
 <p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Cumulant">Wikipedia</a>)</p>
 </details>
-<details><summary>Sketch: the limit of \(T_W\) for non-normal data <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Sketch: the limit of \(T_W\) for non-normal data <span class="r b" title="Proof: medium">■</span></summary>
 <p>By the CLT (Theorem <a class="xr" href="02-est.html#L2-11">2.11</a>), \((\bar X_1-\bar X_2)/\sqrt{w_1+w_2}\to N(0,1)\). By the law of large numbers (Theorem <a class="xr" href="02-est.html#L2-9">2.9</a>, applied to the squared deviations), \(s_i^2\to\sigma_i^2\), so \(D/(w_1+w_2)\to1\). Slutsky's theorem (<a class="xr" href="02-est.html#s2-6">2.6</a>) lets you replace the true noise by its estimate in the limit. So \(T_W\to N(0,1)\). This limit does not need equal variances. Student's \(T\) does not have this property, as 5.6 shows.</p>
 </details>
 
@@ -381,7 +381,7 @@ Student t = 2.444  df = 11     p = 0.0326</pre>
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>Welch's test does not need equal variances, so it is the safe default for two means. Student's test fails if the smaller group has the larger variance.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Student's pooled test</b></td><td><b>Welch's test</b></td><td>The noise estimate: one pooled \(s_p^2\), or a separate \(s_i^2/n_i\) for each group. In the worked example, the two noise estimates are 6.027 and 4.929 (<a class="xr" href="#s5-7">5.7</a>).</td></tr><tr><td><b>Student's df \(n_1+n_2-2\)</b></td><td><b>Welch–Satterthwaite df \(\hat\nu\)</b></td><td>The origin: a count of free values, or a moment match of the noise estimate. The worked example of <a class="xr" href="#s5-7">5.7</a> gives 11 and 10.92 (<a class="xr" href="#s5-4">5.4</a>).</td></tr><tr><td><b>False-positive direction</b></td><td><b>low-power direction</b> of Student's test</td><td>The group with the large variance: the small group or the large group. With \(n=(10,40)\), the Type I rates are 0.258 and 0.002 (<a class="xr" href="#s5-6">5.6</a>).</td></tr><tr><td><b>Student's expected noise</b></td><td><b>the true signal variance</b></td><td>The size that divides each \(\sigma_i^2\): about \(\sigma_1^2/n_2+\sigma_2^2/n_1\) against \(\sigma_1^2/n_1+\sigma_2^2/n_2\). For \(n=(5,20)\) and \(\sigma^2=(16,1)\), the values are about 1.0 and 3.25 (<a class="xr" href="#s5-6">5.6</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="04-tests.html">Previous: Section 4. Tests and intervals</a><a class="up" href="index.html">Contents</a><a href="06-anova.html">Next: Section 6. One-way ANOVA</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="04-tests.html">← Section 4. Tests and intervals</a><a class=up href="index.html">Contents</a><a class=nx href="06-anova.html">Section 6. One-way ANOVA →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

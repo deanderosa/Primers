@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="05-ttests.html">Previous: Section 5. Two-sample t-tests</a><a class="up" href="index.html">Contents</a><a href="07-mice.html">Next: Section 7. Nested data</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="05-ttests.html">← Section 5. Two-sample t-tests</a><a class=up href="index.html">Contents</a><a class=nx href="07-mice.html">Section 7. Nested data →</a></nav>
 
 <h2 id="anova">Section 6. One-way ANOVA <a class="hl" href="#anova" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Do several groups differ? The F test</p>
 <p class="meta"><span class="r g">● easy</span><span>40–50 min</span></p>
-<nav class="subs"><ul><li><a href="#s6-1">6.1 The F distribution</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <small class="time">5–10 min</small></li><li><a href="#s6-2">6.2 Splitting the variation into between and within groups</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li><li><a href="#s6-3">6.3 The F test and expected mean squares</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">10–15 min</small></li><li><a href="#s6-4">6.4 Two groups: F equals t squared</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="optional">?</span> <small class="time">10–15 min</small></li><li><a href="#s6-5">6.5 A general rule for degrees of freedom</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <small class="time">5–10 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s6-1">6.1 The F distribution</a> <span class="r g" title="easy">●</span> <small class="time">5–10 min</small></li><li><a href="#s6-2">6.2 Splitting the variation into between and within groups</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li><li><a href="#s6-3">6.3 The F test and expected mean squares</a> <span class="r b" title="medium">■</span> <small class="time">10–15 min</small></li><li><a href="#s6-4">6.4 Two groups: F equals t squared</a> <span class="r g" title="easy">●</span> <span class="imp" title="optional">?</span> <small class="time">10–15 min</small></li><li><a href="#s6-5">6.5 A general rule for degrees of freedom</a> <span class="r g" title="easy">●</span> <small class="time">5–10 min</small></li></ul></nav>
 <p>With more than two groups, one t statistic is not enough. This section splits the variation into parts and compares them with an F ratio. It ends with the general rule for df.</p>
 <h3 id="s6-1">6.1 The F distribution <a class="hl" href="#s6-1" aria-label="Link to this section">#</a></h3>
 <p class="meta"><span class="r g">● easy</span><span>5–10 min</span></p>
@@ -110,7 +110,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 \[ \sum_{g=1}^k\sum_{j=1}^{n_g}(X_{gj}-\bar X)^2=\sum_{g=1}^kn_g(\bar X_g-\bar X)^2+\sum_{g=1}^k\sum_{j=1}^{n_g}(X_{gj}-\bar X_g)^2 \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 6.1a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 6.1a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show \(SS_{\mathrm{total}}=SS_B+SS_W\): the total sum of squares is the part between the groups plus the part within the groups.</p>
 <p>Write \(X_{gj}-\bar X=(X_{gj}-\bar X_g)+(\bar X_g-\bar X)\) and square:</p>
 \[ (X_{gj}-\bar X)^2=(X_{gj}-\bar X_g)^2+2(X_{gj}-\bar X_g)(\bar X_g-\bar X)+(\bar X_g-\bar X)^2 \]
@@ -151,7 +151,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>\(E[MS_W]=\sigma^2\).</li><li>\(E[MS_B]=\sigma^2+\dfrac{\sum_gn_g(\mu_g-\bar\mu)^2}{k-1}\).</li><li>If the errors are normal and all \(\mu_g\) are equal, then \(MS_B/MS_W\sim F_{k-1,\,N-k}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 6.2a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 6.2a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the two expectations, and the distribution of the ratio.</p>
 <p><b>1.</b> By the proof of Lemma <a class="xr" href="02-est.html#L2-6a">2.6a</a>, a sample of the size \(n_g\) has \(E[\sum_j(X_{gj}-\bar X_g)^2]=(n_g-1)\sigma^2\). This also holds for \(n_g=1\), when both sides are 0. Add over the groups: \(E[SS_W]=(N-k)\sigma^2\). Divide by \(N-k\). This proves part 1.</p>
 <p><b>2.</b> Let \(\bar e\) be the mean of all \(N\) errors. Then \(\bar X=\bar\mu+\bar e\), and \(X_{gj}-\bar X=(\mu_g-\bar\mu)+(e_{gj}-\bar e)\). Square, sum, and take the expectation. The cross term has the expectation 0, because \(E[e_{gj}-\bar e]=0\). The last term is the sum of squares of \(N\) iid errors, with the expectation \((N-1)\sigma^2\):</p>
@@ -191,7 +191,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L6-2b">Theorem 6.2b</span> (with two groups, F is the square of t). Let \(k=2\) in Theorem <a class="xr" href="#L6-2a">6.2a</a>, with \(n_1,n_2\ge2\) and \(MS_W\gt0\). Let \(T\) be Student's statistic of Theorem <a class="xr" href="05-ttests.html#L5-1a">5.1a</a> for the two groups. Then \(MS_B/MS_W=T^2\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 6.2b <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 6.2b <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that the two statistics agree for every data set.</p>
 <p>Let \(d=\bar X_1-\bar X_2\). The grand mean is \(\bar X=(n_1\bar X_1+n_2\bar X_2)/N\). Use \(N=n_1+n_2\):</p>
 \[ \begin{aligned} \bar X_1-\bar X&=\frac{(n_1+n_2)\bar X_1-n_1\bar X_1-n_2\bar X_2}{N}\\ &=\frac{n_2(\bar X_1-\bar X_2)}{N}\\ &=\frac{n_2}{N}d \end{aligned} \]
@@ -277,7 +277,7 @@ df: t 14, F (1, 14)</code></pre><p>The script shows \(t^2 = F\) and two equal p-
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>Compare the variation between groups with the variation within them. The ratio has an F distribution if all means are equal. For two groups, F is the square of t.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Sum of squares</b></td><td><b>mean square</b></td><td>The division by the df. \(SS_B=26\) with 2 df gives \(MS_B=13\), by <a class="xr" href="#s6-3">6.3</a>.</td></tr><tr><td><b>\(SS_B\)</b></td><td><b>\(SS_W\)</b></td><td>The reference point of each deviation. \(SS_B\) measures group means around the grand mean, and \(SS_W\) measures values around their group mean (<a class="xr" href="#s6-2">6.2</a>).</td></tr><tr><td><b>Numerator df</b></td><td><b>denominator df</b></td><td>The mean square that each df belongs to. With \(k=4\) groups and \(N=16\) values, the df are 3 for \(MS_B\) and 12 for \(MS_W\), by <a class="xr" href="#s6-3">6.3</a>.</td></tr><tr><td><b>The t distribution</b></td><td><b>the F distribution</b></td><td>The number of df parameters. \(t_9\) has one, and its square is \(F_{1,9}\), with \(2.2622^2=5.1174\), by <a class="xr" href="#s6-1">6.1</a>.</td></tr><tr><td><b>One-way ANOVA</b></td><td><b>Welch's ANOVA</b></td><td>The assumption of equal group variances. One-way ANOVA pools the variances in \(MS_W\), and Welch's ANOVA does not (<a class="xr" href="#s6-4">6.4</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="05-ttests.html">Previous: Section 5. Two-sample t-tests</a><a class="up" href="index.html">Contents</a><a href="07-mice.html">Next: Section 7. Nested data</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="05-ttests.html">← Section 5. Two-sample t-tests</a><a class=up href="index.html">Contents</a><a class=nx href="07-mice.html">Section 7. Nested data →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

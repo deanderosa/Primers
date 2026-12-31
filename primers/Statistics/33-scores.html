@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="29-taildec.html">Previous: Section 29. Decisions under fat tails</a><a class="up" href="index.html">Contents</a><a href="34-ability.html">Next: Section 31. Models of ability</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="29-taildec.html">← Section 29. Decisions under fat tails</a><a class=up href="index.html">Contents</a><a class=nx href="34-ability.html">Section 31. Models of ability →</a></nav>
 
 <h2 id="scores">Section 30. Test scores <a class="hl" href="#scores" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">What does an IQ say about one person? Norms, error bands, and validity</p>
 <p class="meta"><span class="r b">■ medium</span><span>! important</span><span>1.5–2 hours</span></p>
-<nav class="subs"><ul><li><a href="#s33-1">30.1 From a raw score to an IQ</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s33-2">30.2 The error band around one score</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">35–45 min</small></li><li><a href="#s33-3">30.3 Validity, and the trap of selected groups</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">35–45 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s33-1">30.1 From a raw score to an IQ</a> <span class="r g" title="easy">●</span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s33-2">30.2 The error band around one score</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">35–45 min</small></li><li><a href="#s33-3">30.3 Validity, and the trap of selected groups</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">35–45 min</small></li></ul></nav>
 <p>The goal of this section is to read one test score correctly. It builds the IQ scale, puts an error band around a score, and asks what a score predicts. It is the first of two sections on intelligence testing. Read them after Section <a class="xr" href="21-meas.html">21</a>. They need the reliability of <a class="xr" href="21-meas.html#s21-1">21.1</a>, the normal distribution of <a class="xr" href="01-prob.html#s1-9">1.9</a>, and the regression to the mean of <a class="xr" href="13-corr.html#s13-6">13.6</a>.</p>
 <p class="src">The outputs of the snippets in Sections 30 and 31 come from GNU Octave 8.4, with <code>normcdf</code> and <code>norminv</code> defined by the error function of <a class="xr" href="01-prob.html#s1-10">1.10</a>. MATLAB draws other random numbers, so its last digits can differ.</p>
 <h3 id="s33-1">30.1 From a raw score to an IQ <a class="hl" href="#s33-1" aria-label="Link to this section">#</a></h3>
@@ -99,7 +99,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L33-3">Theorem 30.3</span> (the normal shape is built in). Let the raw score \(X\) have a CDF \(F\) that is continuous. Then \(100+15\,\Phi^{-1}(F(X))\sim N(100,15^2)\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 30.3 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 30.3 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the distribution of \(\Phi^{-1}(F(X))\). First we show that \(F(X)\) is uniform on \((0,1)\) (Source: <a href="https://en.wikipedia.org/wiki/Probability_integral_transform">Wikipedia, Probability integral transform</a>).</p>
 <p>Take \(u\) in \((0,1)\). The function \(F\) is continuous and nondecreasing, with limits 0 and 1. So the set \(\{x:F(x)\le u\}\) is an interval \((-\infty,x_u]\), where \(F(x_u)=u\). If \(X\le x_u\), then \(F(X)\le F(x_u)=u\). If \(X\gt x_u\), then \(F(X)\gt u\). So the two events are equal:</p>
 \[ \begin{aligned} P\big(F(X)\le u\big)&=P(X\le x_u)\\ &=F(x_u)\\ &=u \end{aligned} \]
@@ -180,7 +180,7 @@ raw 38: percentile  94.6, linear 121.6, normalized 124.1</pre>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(\mu\) is the mean of the group of the person. The standard deviation in part 2 is the <b>standard error of estimation</b>.</li></ul>
-<details><summary>Proof: Theorem 30.5 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 30.5 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find a conditional distribution.</p>
 <p>The pair \((T,X)\) is jointly normal, because both are linear in the independent normal values \(T\) and \(E\). Its covariance is</p>
 \[ \begin{aligned} \operatorname{Cov}(T,X)&=\operatorname{Cov}(T,T+E)\\ &=\operatorname{Var}(T)\\ &=\rho\,\sigma^2 \end{aligned} \]
@@ -270,7 +270,7 @@ near 130: mean of the second score     127.0</pre>
 \[ \rho=\frac{u\,r}{\sqrt{1-r^2+u^2r^2}} \]
 <p class="src">(Source: Harrer and others, <a href="https://doing-meta.guide/effects">Doing Meta-Analysis in R</a>, 3.4.3, the formula.)</p>
 </div>
-<details><summary>Proof: Theorem 30.7 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 30.7 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find \(\rho\) from \(r\) and \(u\). The idea is that a selection on \(X\) does not change the line or the scatter around it.</p>
 <p>Because \(P(S=1\mid X,Y)=P(S=1\mid X)\), the law of \(Y\) given \(X\) and \(S=1\) is the law of \(Y\) given \(X\). So \(E[\varepsilon\mid X,S=1]=0\) and \(\operatorname{Var}(\varepsilon\mid X,S=1)=\sigma_\varepsilon^2\). So \(\beta\) and \(\sigma_\varepsilon^2\) are the same in both groups.</p>
 <p>Only the variance of \(X\) changes. The squared correlation is the explained share of the variance. In the selected group:</p>
@@ -324,7 +324,7 @@ top 30% on W: SD of X 0.756, r 0.048, corrected 0.064</pre>
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>An IQ score is a rank on a normal scale. Every score has an error band. A selected group hides the correlation that was used to select it.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Percentile rank</b></td><td><b>percent correct</b></td><td>The comparison. The first compares a person with other persons, and the second compares a person with the items. 32 of 40 correct is 80% correct, but the percentile rank 73 (<a class="xr" href="#s33-1">30.1</a>).</td></tr><tr><td><b>Standard error of measurement</b></td><td><b>standard error of estimation</b></td><td>What is held fixed. The first is the spread of observed scores for one true score, and the second is the spread of true scores for one observed score. For \(\rho=0.9\), they are 4.7 and 4.5 (<a class="xr" href="#s33-2">30.2</a>).</td></tr><tr><td><b>Reliability</b></td><td><b>validity</b></td><td>The partner of the correlation, a parallel form of the test or an outside criterion (<a class="xr" href="#s33-3">30.3</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="29-taildec.html">Previous: Section 29. Decisions under fat tails</a><a class="up" href="index.html">Contents</a><a href="34-ability.html">Next: Section 31. Models of ability</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="29-taildec.html">← Section 29. Decisions under fat tails</a><a class=up href="index.html">Contents</a><a class=nx href="34-ability.html">Section 31. Models of ability →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

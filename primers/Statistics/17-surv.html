@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="16-glm.html">Previous: Section 16. Generalized linear models</a><a class="up" href="index.html">Contents</a><a href="18-cox.html">Next: Section 18. The Cox model</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="16-glm.html">← Section 16. Generalized linear models</a><a class=up href="index.html">Contents</a><a class=nx href="18-cox.html">Section 18. The Cox model →</a></nav>
 
 <h2 id="surv">Section 17. Survival analysis <a class="hl" href="#surv" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Time until an event: Kaplan–Meier and the log-rank test</p>
 <p class="meta"><span class="r b">■ medium</span><span>70–90 min</span></p>
-<nav class="subs"><ul><li><a href="#s17-1">17.1 Time to event and censoring</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">25–35 min</small></li><li><a href="#s17-2">17.2 The Kaplan–Meier estimator</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">25–35 min</small></li><li><a href="#s17-3">17.3 The log-rank test</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">15–25 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s17-1">17.1 Time to event and censoring</a> <span class="r b" title="medium">■</span> <small class="time">25–35 min</small></li><li><a href="#s17-2">17.2 The Kaplan–Meier estimator</a> <span class="r b" title="medium">■</span> <small class="time">25–35 min</small></li><li><a href="#s17-3">17.3 The log-rank test</a> <span class="r b" title="medium">■</span> <small class="time">15–25 min</small></li></ul></nav>
 <p>The goal of this section is to estimate a survival curve and to compare two such curves. In the data, some times are only known to be larger than a value. The section builds the Kaplan–Meier estimator, its variance, and the <span id="fm-log-rank-test"></span>log-rank test.</p>
 <h3 id="s17-1">17.1 Time to event and censoring <a class="hl" href="#s17-1" aria-label="Link to this section">#</a></h3>
 <p class="meta"><span class="r b">■ medium</span><span>25–35 min</span></p>
@@ -100,7 +100,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>\(h(t)=f(t)/S(t)\).</li><li>\(S(t)=e^{-H(t)}\) with the <b>cumulative hazard</b> \(H(t)=\int_0^th(u)\,du\).</li></ol>
 <p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c7s1.html">Lecture Notes on Generalized Linear Models</a>, 7.1.2, equation 7.4.)</p>
 </div>
-<details><summary>Proof: Lemma 17.2a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 17.2a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must express the hazard by \(f\) and \(S\), and \(S\) by the hazard.</p>
 <p><b>1.</b> The event \(t\le T\lt t+\Delta\) lies inside \(T\ge t\), so the intersection is the first event. For a continuous \(T\), \(P(T=t)=0\), so \(P(T\ge t)=S(t)\). The probability of the first event is a difference of values of \(F\):</p>
 \[ \begin{aligned} \frac{P(t\le T\lt t+\Delta\mid T\ge t)}{\Delta}&=\frac{P(t\le T\lt t+\Delta)}{\Delta\,P(T\ge t)}\\ &=\frac{F(t+\Delta)-F(t)}{\Delta}\cdot\frac1{S(t)}\\ &\to\frac{F'(t)}{S(t)}=\frac{f(t)}{S(t)}\quad\text{as }\Delta\to0 \end{aligned} \]
@@ -201,7 +201,7 @@ ans =
 <div class="key"><p><span class="lab" id="L17-5a">Lemma 17.5a</span> (errors with conditional mean 0 are uncorrelated). Let \(e_1,e_2,\dots\) be random variables with finite variance, in the order of the event times. Let \(e_i\) be known from the past just before \(t_j\) for every \(i\lt j\), and let \(E[e_j\mid\text{past before }t_j]=0\). Then \(E[e_ie_j]=0\) for \(i\lt j\), and \(E[e_j]=0\).</p>
 <p class="src">(Source: Wikipedia, <a href="https://en.wikipedia.org/wiki/Martingale_(probability_theory)">Martingale (probability theory)</a>.)</p>
 </div>
-<details><summary>Proof: Lemma 17.5a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 17.5a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that the product of two errors at different times has the mean 0. Take \(i\lt j\):</p>
 \[ \begin{aligned} E[e_ie_j]&amp;=E\big[E[e_ie_j\mid\text{past before }t_j]\big] &amp;&amp;\text{Adam's law}\\ &amp;=E\big[e_i\,E[e_j\mid\text{past before }t_j]\big] &amp;&amp;\text{taking out what is known}\\ &amp;=E[e_i\cdot0]=0 &amp;&amp;\text{the conditional mean of }e_j\text{ is 0} \end{aligned} \]
 <p>Likewise \(E[e_j]=E\big[E[e_j\mid\text{past before }t_j]\big]=0\), so the covariance is \(E[e_ie_j]-E[e_i]E[e_j]=0\).</p>
@@ -213,7 +213,7 @@ ans =
 <p>The formula is derived here to first order. The normal limit is stated, not proved.</p>
 <p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/survival/NonParametricSurvival.pdf#page=4">Non-Parametric Estimation in Survival Models</a>, 1.3 (pp. 4–5).)</p>
 </div>
-<details><summary>Proof: Theorem 17.6 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 17.6 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the variance of \(\hat S(t)\) to first order.</p>
 <p>Take the log, so the product becomes a sum. Write \(\hat h_i=d_i/n_i\):</p>
 \[ \ln\hat S(t)=\sum_{t_i\le t}\ln\big(1-\hat h_i\big) \]
@@ -369,7 +369,7 @@ X = 1.7691, p = 0.1835</code></pre><p>Without the tie, \(X=1.77\) and \(p=0.18\)
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>A censored time is information and not a missing value. Kaplan–Meier multiplies the chances of surviving each event time. The log-rank test compares whole curves.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Survival function \(S(t)\)</b></td><td><b>hazard \(h(t)\)</b></td><td>The reference group: all subjects, or only the subjects still at risk at \(t\). With \(\lambda=0.1\) per month, \(S(t)\) falls, but \(h(t)\) stays 0.1 (<a class="xr" href="#s17-1">17.1</a>).</td></tr><tr><td><b>Hazard \(h(t)\)</b></td><td><b>step chance \(h_i\)</b></td><td>The unit: \(h(t)\) is a rate per unit of time, and \(h_i\) is a probability of an event at \(t_i\). The MLE of \(h_i\) is \(d_i/n_i\), by <a class="xr" href="#s17-2">17.2</a>.</td></tr><tr><td><b>Noninformative censoring</b></td><td><b>informative censoring</b></td><td>Whether \(C_i\) is independent of \(T_i\). A fixed end of the study is noninformative, but patients who leave because they feel worse are informative (<a class="xr" href="#s17-1">17.1</a>).</td></tr><tr><td><b>MTBF</b></td><td><b>median lifetime</b></td><td>The summary of the lifetime: the mean, or the time with \(S=1/2\). With \(\lambda=0.1\) per month, the MTBF is 10 months and the median is 6.93 months (<a class="xr" href="#s17-1">17.1</a>).</td></tr><tr><td><b>Kaplan–Meier estimate</b></td><td><b>empirical survival function</b></td><td>The use of censored subjects: Kaplan–Meier keeps them in the risk sets until they leave. With no censoring, the two are equal (<a class="xr" href="#s17-2">17.2</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="16-glm.html">Previous: Section 16. Generalized linear models</a><a class="up" href="index.html">Contents</a><a href="18-cox.html">Next: Section 18. The Cox model</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="16-glm.html">← Section 16. Generalized linear models</a><a class=up href="index.html">Contents</a><a class=nx href="18-cox.html">Section 18. The Cox model →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

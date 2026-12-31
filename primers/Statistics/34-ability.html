@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="33-scores.html">Previous: Section 30. Test scores</a><a class="up" href="index.html">Contents</a><a href="35-map.html">Next: Section 32. Which method? A decision map</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="33-scores.html">← Section 30. Test scores</a><a class=up href="index.html">Contents</a><a class=nx href="35-map.html">Section 32. Which method? A decision map →</a></nav>
 
 <h2 id="ability">Section 31. Models of ability <a class="hl" href="#ability" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">What lies behind the answers? Item response theory, the general factor, and fair comparisons</p>
 <p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>2.5–3.5 hours</span></p>
-<nav class="subs"><ul><li><a href="#s34-1">31.1 Item response theory: regression on a hidden ability</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">45–60 min</small></li><li><a href="#s34-2">31.2 Estimating ability, and tests that adapt</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">30–40 min</small></li><li><a href="#s34-3">31.3 The general factor, and what it does not show</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="very important">!!</span> <small class="time">50–65 min</small></li><li><a href="#s34-4">31.4 Does the test measure the same thing in two groups?</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">35–45 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s34-1">31.1 Item response theory: regression on a hidden ability</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">45–60 min</small></li><li><a href="#s34-2">31.2 Estimating ability, and tests that adapt</a> <span class="r b" title="medium">■</span> <small class="time">30–40 min</small></li><li><a href="#s34-3">31.3 The general factor, and what it does not show</a> <span class="r k" title="hard">◆</span> <span class="imp" title="very important">!!</span> <small class="time">50–65 min</small></li><li><a href="#s34-4">31.4 Does the test measure the same thing in two groups?</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">35–45 min</small></li></ul></nav>
 <p>The goal of this section is to model the hidden ability behind the answers. It treats each answer as a logistic regression on the ability. It builds tests that adapt to the person. It also asks what a general factor and a group comparison can show. Read it after <a class="xr" href="21-meas.html#s21-5">21.5</a>, <a class="xr" href="16-glm.html#s16-1">16.1</a>, and Section <a class="xr" href="33-scores.html">30</a>.</p>
 <h3 id="s34-1">31.1 Item response theory: regression on a hidden ability <a class="hl" href="#s34-1" aria-label="Link to this section">#</a></h3>
 <p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>45–60 min</span></p>
@@ -100,7 +100,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>\(\sum_ja_jx_j\) is a sufficient statistic for \(\theta\).</li><li>In the Rasch model, the number \(\sum_jx_j\) of correct answers is a sufficient statistic for \(\theta\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 31.2 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 31.2 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must write the likelihood in the form of the factorization theorem.</p>
 <p><b>1.</b> For one item, write both cases in one formula. For \(x_j=1\), it gives \(P_j\), and for \(x_j=0\), it gives \(1-P_j\):</p>
 \[ P(x_j\mid\theta)=\frac{e^{a_jx_j(\theta-b_j)}}{1+e^{a_j(\theta-b_j)}} \]
@@ -118,7 +118,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>The answer to item \(j\) has the Fisher information \(I_j(\theta)=a_j^2\,P_j(\theta)\big(1-P_j(\theta)\big)\) about \(\theta\).</li><li>\(I_j\) has its only maximum at \(\theta=b_j\), with the value \(a_j^2/4\).</li><li>All \(k\) answers together have the information \(\sum_{j=1}^kI_j(\theta)\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 31.3 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 31.3 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the variance of the score of one answer, and then of all answers.</p>
 <p><b>1.</b> Take the logarithm of the formula for one answer, and then the slope in \(\theta\):</p>
 \[ \begin{aligned} \ln P(x_j\mid\theta)&=a_jx_j(\theta-b_j)-\ln\big(1+e^{a_j(\theta-b_j)}\big)\\ \frac{d}{d\theta}\ln P(x_j\mid\theta)&=a_jx_j-a_j\frac{e^{a_j(\theta-b_j)}}{1+e^{a_j(\theta-b_j)}}\\ &=a_j\big(x_j-P_j(\theta)\big) \end{aligned} \]
@@ -246,7 +246,7 @@ theta 2: RMSE in IQ points, fixed 7.0, adaptive 5.3</pre>
 <ol><li>\(r_{jk}=\ell_j\ell_k\) for all \(j\ne k\).</li><li>\(r_{12}r_{34}=r_{13}r_{24}=r_{14}r_{23}\), if \(p\ge4\).</li><li>\(\ell_1=\sqrt{r_{12}r_{13}/r_{23}}\), if \(p\ge3\) and \(\ell_1,\ell_2,\ell_3\gt0\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 31.4 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 31.4 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must compute the correlations from the loadings.</p>
 <p><b>1.</b> The rests are uncorrelated with everything else, so only \(g\) is shared:</p>
 \[ \begin{aligned} r_{jk}&=\operatorname{Cov}(\ell_jg+e_j,\ \ell_kg+e_k)\\ &=\ell_j\ell_k\operatorname{Var}(g)\\ &=\ell_j\ell_k \end{aligned} \]
@@ -273,7 +273,7 @@ theta 2: RMSE in IQ points, fixed 7.0, adaptive 5.3</pre>
 <ol><li>All entries of \(v\) are positive, or all are negative.</li><li>\(\lambda_1\) is larger than every other eigenvalue of \(R\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 31.5 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 31.5 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that \(v\) has entries of one sign, and that its direction is the only one. Take \(|v|=1\), and let \(w\) be the vector with the entries \(w_j=|v_j|\). So \(w\) is a unit vector too. By Theorem <a class="xr" href="21-meas.html#L21-12">21.12</a>, \(\lambda_1\) is the largest value of \(z'Rz\) over all unit vectors \(z\). It is reached exactly by the unit eigenvectors of \(\lambda_1\).</p>
 <p><b>1.</b> Every \(r_{jk}\) is positive, and \(v_jv_k\le w_jw_k\):</p>
 \[ \lambda_1=v'Rv=\sum_{j,k}r_{jk}v_jv_k\le\sum_{j,k}r_{jk}w_jw_k=w'Rw\le\lambda_1 \]
@@ -292,7 +292,7 @@ theta 2: RMSE in IQ points, fixed 7.0, adaptive 5.3</pre>
 <p>Let the subsets of different tests be independent of each other and of the abilities. Let the score \(X_j\) be the sum of the abilities in the subset of test \(j\). For given subsets, let \(r_{jk}\) be the correlation of \(X_j\) and \(X_k\) over the persons. Then for \(j\ne k\), \(r_{jk}\to\sqrt{p_jp_k}\) in probability as \(N\to\infty\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 31.6 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 31.6 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the correlation for given subsets, and then its limit.</p>
 <p>The correlation does not change with the unit, so let \(\sigma^2=1\). Let \(n_j\) be the number of abilities in test \(j\), and let \(n_{jk}\) be the number in both tests. For given subsets, only shared abilities add covariance. So</p>
 \[ \begin{aligned} \operatorname{Corr}(X_j,X_k)&=\frac{n_{jk}}{\sqrt{n_jn_k}}\\ &=\frac{n_{jk}/N}{\sqrt{(n_j/N)(n_k/N)}} \end{aligned} \]
@@ -376,7 +376,7 @@ v =
 <p>Here 1 and 2 are group labels, not powers.</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 31.8 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 31.8 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the difference of two means. By the model, \(E[X_j\mid G]=\nu_j+\ell_j\kappa^G\) for each group. Subtract. The equal intercepts cancel, and the equal loadings give a common factor:</p>
 \[ \begin{aligned} E[X_j\mid2]-E[X_j\mid1]&=(\nu_j+\ell_j\kappa^2)-(\nu_j+\ell_j\kappa^1)\\ &=\ell_j(\kappa^2-\kappa^1) \end{aligned} \]
 <p>This is the claim. ∎</p>
@@ -426,7 +426,7 @@ test 4 at equal ability: 0.20 and 0.49</pre>
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>Item response theory puts people and items on one scale. An adaptive test chooses the items that tell the most. A difference between groups is not proof of a biased test.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Difficulty</b></td><td><b>discrimination</b></td><td>The place or the slope of the curve. The difficulty \(b\) says for whom an item is informative, and the discrimination \(a\) says how informative it is (<a class="xr" href="#s34-1">31.1</a>).</td></tr><tr><td><b>\(\omega\)</b></td><td><b>\(\omega_h\)</b></td><td>The numerator. \(\omega\) counts all common factors, and \(\omega_h\) counts only \(g\). In the example, they are 0.88 and 0.65 (<a class="xr" href="#s34-3">31.3</a>).</td></tr><tr><td><b>Impact</b></td><td><b>DIF</b></td><td>The condition "at the same ability" (<a class="xr" href="#s34-4">31.4</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="33-scores.html">Previous: Section 30. Test scores</a><a class="up" href="index.html">Contents</a><a href="35-map.html">Next: Section 32. Which method? A decision map</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="33-scores.html">← Section 30. Test scores</a><a class=up href="index.html">Contents</a><a class=nx href="35-map.html">Section 32. Which method? A decision map →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

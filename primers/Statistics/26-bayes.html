@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="25-gmm.html">Previous: Section 25. GMM and the bootstrap</a><a class="up" href="index.html">Contents</a><a href="27-tails.html">Next: Section 27. Fat tails</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="25-gmm.html">← Section 25. GMM and the bootstrap</a><a class=up href="index.html">Contents</a><a class=nx href="27-tails.html">Section 27. Fat tails →</a></nav>
 
 <h2 id="bayes">Section 26. Bayesian inference <a class="hl" href="#bayes" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Updating beliefs with data</p>
 <p class="meta"><span class="r b">■ medium</span><span>5.5–7 hours</span></p>
-<nav class="subs"><ul><li><a href="#s26-1">26.1 Prior, posterior, and the Beta-binomial model</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">30–40 min</small></li><li><a href="#s26-2">26.2 Credible intervals and confidence intervals</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s26-3">26.3 Precision weighting and the large-sample limit</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">20–25 min</small></li><li><a href="#s26-4">26.4 Empirical Bayes</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">25–35 min</small></li><li><a href="#s26-5">26.5 Markov chains</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">35–45 min</small></li><li><a href="#s26-6">26.6 Markov chain Monte Carlo</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">35–50 min</small></li><li><a href="#s26-7">26.7 State-space models and the Kalman filter</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">60–80 min</small></li><li><a href="#s26-8">26.8 Bayes factors</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">40–60 min</small></li><li><a href="#s26-9">26.9 Loss functions and Bayes decisions</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">50–60 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s26-1">26.1 Prior, posterior, and the Beta-binomial model</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">30–40 min</small></li><li><a href="#s26-2">26.2 Credible intervals and confidence intervals</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s26-3">26.3 Precision weighting and the large-sample limit</a> <span class="r b" title="medium">■</span> <small class="time">20–25 min</small></li><li><a href="#s26-4">26.4 Empirical Bayes</a> <span class="r k" title="hard">◆</span> <small class="time">25–35 min</small></li><li><a href="#s26-5">26.5 Markov chains</a> <span class="r b" title="medium">■</span> <small class="time">35–45 min</small></li><li><a href="#s26-6">26.6 Markov chain Monte Carlo</a> <span class="r k" title="hard">◆</span> <small class="time">35–50 min</small></li><li><a href="#s26-7">26.7 State-space models and the Kalman filter</a> <span class="r k" title="hard">◆</span> <small class="time">60–80 min</small></li><li><a href="#s26-8">26.8 Bayes factors</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">40–60 min</small></li><li><a href="#s26-9">26.9 Loss functions and Bayes decisions</a> <span class="r b" title="medium">■</span> <small class="time">50–60 min</small></li></ul></nav>
 <p>The goal of this section is to treat a parameter as uncertain and to update a prior belief about it with data by Bayes' rule. The goal of this section is also to compare <span id="fm-credible-interval"></span>credible intervals with confidence intervals, and to let many units estimate the prior.</p>
 <p>How can data update a belief about a parameter? The earlier sections treat a parameter as a fixed unknown number, as 2.4 says. The confidence interval of <a class="xr" href="04-tests.html#s4-3">4.3</a> is then a statement about the method over repeated samples. Bayesian inference describes the uncertainty about the parameter itself by a probability distribution. Before the data, this distribution is the prior. Bayes' rule of <a class="xr" href="11-tab2.html#s11-5">11.5</a> turns it into the posterior, the distribution after the data.</p>
 <p>Section <a class="xr" href="#s26-1">26.1</a> does this for a rate with the Beta distribution of <a class="xr" href="01-prob.html#s1-7">1.7</a>. Section <a class="xr" href="#s26-2">26.2</a> compares the resulting intervals with the Clopper–Pearson interval of Section 10. Section <a class="xr" href="#s26-3">26.3</a> treats normal data and shows that the posterior mean is the inverse-variance average of <a class="xr" href="20-meta.html#s20-1">20.1</a>. Section <a class="xr" href="#s26-4">26.4</a> lets many units estimate the prior. It connects the shrinkage of <a class="xr" href="22-multi.html#s22-1">22.1</a>, the random effects of <a class="xr" href="20-meta.html#s20-2">20.2</a>, and the estimate of <a class="xr" href="09-bh.html#s9-4">9.4</a>. Section <a class="xr" href="#s26-6">26.6</a> draws from a posterior that has no formula, and 26.7 follows a belief about a quantity that moves.</p>
@@ -111,7 +111,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L26-2b">Lemma 26.2b</span> (Beta function and gamma function). For \(a,b\gt0\), \(\displaystyle\int_0^1\theta^{a-1}(1-\theta)^{b-1}\,d\theta=\dfrac{\Gamma(a)\,\Gamma(b)}{\Gamma(a+b)}\).</p>
 <p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Beta_function">Wikipedia, Beta function</a>.)</p>
 </div>
-<details><summary>Proof: Lemma 26.2b <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 26.2b <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must turn a product of two gamma integrals into one gamma integral times the Beta integral.</p>
 <p>Write the product as a double integral over \(s\gt0\) and \(t\gt0\):</p>
 \[ \Gamma(a)\,\Gamma(b)=\int_0^\infty\!\!\int_0^\infty s^{a-1}t^{b-1}e^{-(s+t)}\,ds\,dt \]
@@ -126,7 +126,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>\(E[\theta]=\dfrac a{a+b}\).</li><li>\(\operatorname{Var}(\theta)=\dfrac{ab}{(a+b)^2(a+b+1)}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 26.2a <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 26.2a <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must compute \(E[\theta]\) and \(E[\theta^2]\).</p>
 <p><b>1.</b> Multiply the density by \(\theta\). The integral of \(\theta^{a}(1-\theta)^{b-1}\) is \(B(a+1,b)\) by the definition of \(B\). Then use \(\Gamma(a+1)=a\,\Gamma(a)\) twice:</p>
 \[ \begin{aligned} E[\theta]&=\frac{B(a+1,b)}{B(a,b)}\\ &=\frac{\Gamma(a+1)\,\Gamma(b)}{\Gamma(a+b+1)}\cdot\frac{\Gamma(a+b)}{\Gamma(a)\,\Gamma(b)}\\ &=\frac{a\,\Gamma(a)}{(a+b)\,\Gamma(a+b)}\cdot\frac{\Gamma(a+b)}{\Gamma(a)}\\ &=\frac a{a+b} \end{aligned} \]
@@ -142,7 +142,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L26-3">Theorem 26.3</span> (Beta-binomial update). Let the prior of \(\theta\) be \(\mathrm{Beta}(a,b)\) with \(a,b\gt0\). Given \(\theta\), let \(X\sim\mathrm{Binomial}(n,\theta)\). Then the posterior of \(\theta\) given \(X=x\) is \(\mathrm{Beta}(a+x,\;b+n-x)\), for every \(x=0,1,\dots,n\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 26.3 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 26.3 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the posterior density. The sign \(\propto\) reads "is a constant times", where the constant does not contain \(\theta\).</p>
 <p>Multiply the binomial likelihood of <a class="xr" href="01-prob.html#s1-6">1.6</a> by the prior density. Drop each factor that does not depend on \(\theta\), and collect the powers:</p>
 \[ \begin{aligned} \pi(\theta\mid x)&\propto\binom nx\theta^x(1-\theta)^{n-x}\cdot\frac{\theta^{a-1}(1-\theta)^{b-1}}{B(a,b)}\\ &\propto\theta^{x}(1-\theta)^{n-x}\,\theta^{a-1}(1-\theta)^{b-1}\\ &=\theta^{a+x-1}(1-\theta)^{b+n-x-1} \end{aligned} \]
@@ -273,7 +273,7 @@ rhs =
 <div class="key"><p><span class="lab" id="L26-7a">Theorem 26.7a</span> (the Jeffreys prior does not depend on the scale). Let a regular model have the parameter \(\theta\) and the Fisher information \(I_\theta(\theta)\). Let \(\phi=h(\theta)\) be a new parameter, with a differentiable \(h\) and \(h'(\theta)\ne0\) everywhere on the interval of values of \(\theta\). Then \(h\) is strictly monotone, so it is one-to-one and has an inverse. Let \(I_\phi\) be the Fisher information of \(\phi\). If \(\theta\) has a density proportional to \(\sqrt{I_\theta(\theta)}\), then \(\phi\) has a density proportional to \(\sqrt{I_\phi(\phi)}\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 26.7a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 26.7a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must compare two routes to a prior for \(\phi\): a change of variables, and the Jeffreys rule on the new scale.</p>
 <p>The score of <a class="xr" href="02-est.html#s2-7">2.7</a> on the new scale follows from the chain rule, \(\partial/\partial\phi=(d\theta/d\phi)\,\partial/\partial\theta\). In a regular model the score has mean 0, so its mean square is its variance, and this is the information. So the information is the mean square of the score:</p>
 \[ \begin{aligned} I_\phi(\phi)&=E\Big[\Big(\frac{\partial\ln f}{\partial\theta}\cdot\frac{d\theta}{d\phi}\Big)^2\Big]\\ &=I_\theta(\theta)\Big(\frac{d\theta}{d\phi}\Big)^2\\ \sqrt{I_\phi(\phi)}&=\sqrt{I_\theta(\theta)}\,\Big|\frac{d\theta}{d\phi}\Big| \end{aligned} \]
@@ -293,7 +293,7 @@ rhs =
 <div class="key"><p><span class="lab" id="L26-7b">Lemma 26.7b</span> (Beta quantiles move right). Let \(a'\ge a\gt0\) and \(0\lt b'\le b\). Let \(F\) and \(F'\) be the distribution functions of \(\mathrm{Beta}(a,b)\) and \(\mathrm{Beta}(a',b')\). Then \(F'(t)\le F(t)\) for every \(t\) in \((0,1)\). So every quantile of \(\mathrm{Beta}(a',b')\) is at least the same quantile of \(\mathrm{Beta}(a,b)\).</p>
 <p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Monotone_likelihood_ratio">Wikipedia, Monotone likelihood ratio</a>.)</p>
 </div>
-<details><summary>Proof: Lemma 26.7b <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 26.7b <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must compare the two distribution functions. The idea is that the density ratio rises, so the second density puts more weight on large \(\theta\).</p>
 <p>Let \(g\) and \(g'\) be the two densities. Their ratio is</p>
 \[ r(\theta)=\frac{g'(\theta)}{g(\theta)}=c\,\theta^{a'-a}(1-\theta)^{b-b'} \]
@@ -319,7 +319,7 @@ rhs =
 <div class="key"><p><span class="lab" id="L26-7c">Theorem 26.7c</span> (average coverage of a credible interval). Let the prior of \(\theta\) be a density, and let the data \(X\) take countably many values. For each \(x\) with \(m(x)\gt0\), let \(C(x)\) be a set with \(P(\theta\in C(x)\mid X=x)=1-\alpha\). Then \(P\big(\theta\in C(X)\big)=1-\alpha\), where \(\theta\) and \(X\) are both random.</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 26.7c <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 26.7c <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must average the conditional coverage over the law of \(X\). Split the event by the value of \(X\):</p>
 \[ \begin{aligned} P\big(\theta\in C(X)\big)&=\sum_xP\big(\theta\in C(x)\mid X=x\big)\,m(x)\\ &=\sum_x(1-\alpha)\,m(x)\\ &=(1-\alpha)\sum_xm(x)\\ &=1-\alpha \end{aligned} \]
 <ul class="vars"><li>\(C(x)\): the credible interval for the data \(x\). \(m(x)\): the evidence of <a class="xr" href="#s26-1">26.1</a>, here the chance of the count \(x\) when \(\theta\) comes from the prior. Values with \(m(x)=0\) add nothing. The last line holds because \(m\) is the probability function of \(X\).</li></ul>
@@ -406,7 +406,7 @@ infCov =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>So the precisions add. The posterior mean is the precision-weighted mean of \(m_0\) and \(\bar x\).</li></ul>
-<details><summary>Proof: Theorem 26.9 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 26.9 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the posterior density of \(\mu\), up to a factor without \(\mu\).</p>
 <p>The likelihood of <a class="xr" href="02-est.html#s2-4">2.4</a> for normal data depends on \(\mu\) only through \(\bar x\). The sum of squares splits as \(\sum_i(x_i-\mu)^2=\sum_i(x_i-\bar x)^2+n(\bar x-\mu)^2\), and the first part does not contain \(\mu\). So</p>
 \[ \begin{aligned} \pi(\mu\mid x)&\propto\exp\Big(-\frac{n(\bar x-\mu)^2}{2\sigma^2}\Big)\exp\Big(-\frac{(\mu-m_0)^2}{2\tau_0^2}\Big)\\ &=\exp\Big(-\frac12\Big[\Big(\frac n{\sigma^2}+\frac1{\tau_0^2}\Big)\mu^2-2\Big(\frac{n\bar x}{\sigma^2}+\frac{m_0}{\tau_0^2}\Big)\mu+c\Big]\Big)\\ &=\exp\Big(-\frac12\Big[\frac{\mu^2}{\tau_n^2}-\frac{2m_n\mu}{\tau_n^2}+c\Big]\Big)\\ &\propto\exp\Big(-\frac{(\mu-m_n)^2}{2\tau_n^2}\Big) \end{aligned} \]
@@ -434,7 +434,7 @@ infCov =
 <p class="src">(Sources: van der Vaart, <a href="https://doi.org/10.1017/CBO9780511802256">Asymptotic Statistics</a>, Theorem 10.1. Gelman and coauthors, Bayesian Data Analysis, 3rd ed., chapter 4.)</p>
 </div>
 <ul class="vars"><li>The total variation distance of two distributions is the largest difference between the probabilities that they give to one event. It is 0 if the two distributions are equal, and 1 if they have no overlap.</li></ul>
-<details><summary>Derivation: sketch for Theorem 26.10 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Derivation: sketch for Theorem 26.10 <span class="r b" title="Proof: medium">■</span></summary>
 <p>Take logarithms in Bayes' rule. The log-likelihood is a sum of \(n\) terms, so it grows like \(n\). The log prior does not grow. Expand the log-likelihood around the MLE by Taylor's theorem. Its slope is 0 there, and its second derivative is close to \(-nI(\hat\theta)\) by the law of large numbers of <a class="xr" href="02-est.html#s2-5">2.5</a>:</p>
 \[ \begin{aligned} \ln\pi(\theta\mid x)&=\ln L(\theta)+\ln\pi(\theta)+\text{const}\\ &\approx\ln L(\hat\theta)-\frac{nI(\hat\theta)}2(\theta-\hat\theta)^2+\ln\pi(\hat\theta)+\text{const} \end{aligned} \]
 <p>The prior is nearly constant over the width \(1/\sqrt{nI}\) of the peak. So the posterior has the shape \(\exp\big(-nI(\hat\theta)(\theta-\hat\theta)^2/2\big)\), a normal density with the variance \(1/(nI(\hat\theta))\). This is the normal approximation of the MLE in <a class="xr" href="02-est.html#s2-7">2.7</a>, now read as a statement about \(\theta\).</p>
@@ -488,7 +488,7 @@ infCov =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>The posterior mean of \(\theta_j\) for known \(\mu\) and \(\tau^2\) is \(\mu+(1-B)(y_j-\mu)\).</li></ul>
-<details><summary>Proof: Theorem 26.12 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 26.12 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the mean of \(1/S\).</p>
 <p>The readings are iid normal with the variance \(\sigma^2+\tau^2\). By <a class="xr" href="03-normal.html#s3-2">3.2</a>, \(S/(\sigma^2+\tau^2)\) is \(\chi^2_{k}\) with \(k=J-1\). The \(\chi^2_k\) density is \(x^{k/2-1}e^{-x/2}/\big(2^{k/2}\Gamma(k/2)\big)\). Multiply it by \(1/x\). The integral is a gamma integral. Substitute \(x=2t\) in it, with \(z=k/2-1\):</p>
 \[ \begin{aligned} \int_0^\infty x^{k/2-2}e^{-x/2}\,dx&=\int_0^\infty(2t)^{z-1}e^{-t}\,2\,dt\\ &=2^{z}\,\Gamma(z)\\ &=2^{k/2-1}\,\Gamma(k/2-1) \end{aligned} \]
@@ -615,7 +615,7 @@ ebWins =
 <p class="src">(Source: Levin and Peres, <a href="https://darkwing.uoregon.edu/~dlevin/MARKOV/mcmt2e.pdf">Markov Chains and Mixing Times, 2nd ed.</a>, Example 1.1 (p. 3), for the limit.)</p>
 </div>
 <ul class="vars"><li>\(a\) is the probability to leave state 1, and \(b\) is the probability to leave state 2.</li></ul>
-<details><summary>Proof: Theorem 26.14 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 26.14 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show the formula for every power. First we show it for \(n=1\), and then we use induction.</p>
 <p>First, \(P=\Pi+\lambda(I-\Pi)\). Write \(I-P\) and \(I-\Pi\). Both have the same pattern of entries, and they differ by the factor \(a+b\):</p>
 \[ \begin{aligned} I-P&=\begin{pmatrix}a&-a\\-b&b\end{pmatrix}\\ I-\Pi&=\frac1{a+b}\begin{pmatrix}a&-a\\-b&b\end{pmatrix}=\frac{I-P}{a+b} \end{aligned} \]
@@ -646,7 +646,7 @@ ebWins =
 <div class="key"><p><span class="lab" id="L26-17">Theorem 26.17</span> (detailed balance gives a stationary distribution). Let the transition matrix \(P\) satisfy detailed balance with respect to the distribution \(\pi\). Then \(\pi\) is stationary for \(P\).</p>
 <p class="src">(Source: Levin and Peres, <a href="https://darkwing.uoregon.edu/~dlevin/MARKOV/mcmt2e.pdf">Markov Chains and Mixing Times, 2nd ed.</a>, Proposition 1.20 (p. 13).)</p>
 </div>
-<details><summary>Proof: Theorem 26.17 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 26.17 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show \(\pi P=\pi\), entry by entry.</p>
 <p>Sum both sides of detailed balance over \(i\). On the right, \(\pi_j\) does not depend on \(i\), and row \(j\) of \(P\) sums to 1:</p>
 \[ \begin{aligned} (\pi P)_j&=\sum_i\pi_iP_{ij}\\ &=\sum_i\pi_jP_{ji}\\ &=\pi_j\sum_iP_{ji}\\ &=\pi_j \end{aligned} \]
@@ -762,7 +762,7 @@ miss =
 <div class="key"><p><span class="lab" id="L26-23">Theorem 26.23</span> (Metropolis–Hastings has the right stationary density). Let the Metropolis–Hastings algorithm have the target density \(\pi\). Then for all \(\theta\ne\theta'\) with \(\pi(\theta),\pi(\theta')\gt0\), the density of a move satisfies detailed balance with respect to \(\pi\). So \(\pi\) is stationary for the chain.</p>
 <p class="src">(Source: Levin and Peres, <a href="https://darkwing.uoregon.edu/~dlevin/MARKOV/mcmt2e.pdf">Markov Chains and Mixing Times, 2nd ed.</a>, Section 3.2.2 (pp. 40–41), for finite chains.)</p>
 </div>
-<details><summary>Proof: Theorem 26.23 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 26.23 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show detailed balance for a move, and then stationarity. Let \(M(\theta'\mid\theta)=q(\theta'\mid\theta)\,\alpha(\theta,\theta')\) be the density of a move from \(\theta\) to an accepted candidate \(\theta'\).</p>
 <p><b>Detailed balance.</b> Move the factor \(\pi(\theta)\,q(\theta'\mid\theta)\) inside the minimum:</p>
 \[ \begin{aligned} \pi(\theta)\,M(\theta'\mid\theta)&=\pi(\theta)\,q(\theta'\mid\theta)\,\min\Big(1,\frac{\pi(\theta')\,q(\theta\mid\theta')}{\pi(\theta)\,q(\theta'\mid\theta)}\Big)\\ &=\min\big(\pi(\theta)\,q(\theta'\mid\theta),\ \pi(\theta')\,q(\theta\mid\theta')\big) \end{aligned} \]
@@ -1061,7 +1061,7 @@ step 1.000  mean 0.2016  95% [0.091 0.343]  accepted 0.08</pre></details>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(\lambda\) is the signal-to-noise ratio, without a unit. A bar marks a limit.</li></ul>
-<details><summary>Proof: Theorem 26.26 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 26.26 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the limits of three sequences. By the update, \(P_t=(1-K_t)p_t=\dfrac{p_tr}{p_t+r}\). So \(p_{t+1}=f(p_t)\) with \(f(p)=\dfrac{pr}{p+r}+q\).</p>
 <p><b>1.</b> A fixed point \(\bar p\gt0\) of \(f\) satisfies \(\bar p=f(\bar p)\):</p>
 \[ \begin{aligned} \bar p(\bar p+r)&=\bar pr+q(\bar p+r)\\ \bar p^2-q\bar p-qr&=0\\ \bar p&=\frac{q+\sqrt{q^2+4qr}}2 \end{aligned} \]
@@ -1168,7 +1168,7 @@ llGain =
 <p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Theorem 11.2 (p. 109).)</p>
 </div>
 <ul class="vars"><li>\(S_t\) is the covariance matrix of the predicted reading. It is invertible, because \(R\) is positive definite. \(K_t\) is the gain matrix.</li></ul>
-<details><summary>Proof: Corollary 26.28 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Corollary 26.28 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find a conditional distribution. The idea is to use the conditional normal distribution of Theorem <a class="xr" href="01-prob.html#L1-23">1.23</a>.</p>
 <p>Given the past readings, \((x_t,y_t)\) is a normal vector, because \(y_t=Cx_t+v_t\) is linear. The noise \(v_t\) is independent of \(x_t\) and of \(y_1,\dots,y_{t-1}\), so given the past it is still \(N(0,R)\). Its blocks follow from 1.2:</p>
 \[ \begin{aligned} \operatorname{Cov}(x_t,y_t)&=\operatorname{Cov}(x_t,Cx_t+v_t)=P_{t|t-1}C'\\ \operatorname{Cov}(y_t)&=CP_{t|t-1}C'+R=S_t \end{aligned} \]
@@ -1192,7 +1192,7 @@ llGain =
 <ol><li>\(E[e_t]=0\) for every \(t\).</li><li>\(E[e_{t+h}\,e_t']=0\) for every \(t\) and every \(h\ge1\).</li><li>For scalar readings, \(\operatorname{Var}(z_t)=1\). So the \(z_t\) are white noise with the variance 1. For normal noise, the \(z_t\) are even independent \(N(0,1)\) values.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 26.30 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 26.30 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the means and the covariances of the innovations. By the filter, \(Cm_{t|t-1}=E[y_t\mid y_1,\dots,y_{t-1}]\). This step uses the true matrices.</p>
 <p><b>1.</b> So \(E[e_t\mid y_1,\dots,y_{t-1}]=0\). The law of total expectation gives \(E[e_t]=0\). This proves part 1.</p>
 <p><b>2.</b> The earlier innovation \(e_t\) is a function of \(y_1,\dots,y_t\), so it is known given \(y_1,\dots,y_{t+h-1}\):</p>
@@ -1314,7 +1314,7 @@ rawRMSE =
 \[ \frac{P(M_1\mid x)}{P(M_0\mid x)}=B_{10}\cdot\frac{P(M_1)}{P(M_0)} \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 26.32 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 26.32 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the ratio of two posterior probabilities.</p>
 <p>Apply Bayes' rule of <a class="xr" href="11-tab2.html#s11-5">11.5</a> to each model. The probability of the data given model \(k\) is the evidence \(m_k(x)\). The total probability \(P(x)\) is the same for both models, so it cancels in the ratio:</p>
 \[ \begin{aligned} \frac{P(M_1\mid x)}{P(M_0\mid x)}&=\frac{m_1(x)\,P(M_1)/P(x)}{m_0(x)\,P(M_0)/P(x)}\\ &=\frac{m_1(x)}{m_0(x)}\cdot\frac{P(M_1)}{P(M_0)}\\ &=B_{10}\cdot\frac{P(M_1)}{P(M_0)} \end{aligned} \]
@@ -1330,7 +1330,7 @@ rawRMSE =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(B(\cdot,\cdot)\) with two arguments is the Beta function, and \(B_{10}\) is the Bayes factor.</li></ul>
-<details><summary>Proof: Theorem 26.33 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 26.33 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must compute the two evidences and their ratio.</p>
 <p><b>1.</b> Model \(M_0\) has no free parameter, so its evidence is the binomial probability of <a class="xr" href="01-prob.html#s1-6">1.6</a>. This proves part 1.</p>
 <p><b>2.</b> For \(M_1\), multiply the likelihood by the prior and collect the powers of \(\theta\). The integral is a Beta function by its definition in <a class="xr" href="#s26-1">26.1</a>:</p>
@@ -1350,7 +1350,7 @@ rawRMSE =
 <div class="key"><p><span class="lab" id="L26-34">Theorem 26.34.</span> <span id="fm-savage-dickey-ratio"></span>(Savage–Dickey density ratio.) Let the model \(M_1\) have the likelihood \(f(x\mid\theta)\), and a prior density \(\pi_1\) that is continuous and positive at \(\theta_0\). Let \(f(x\mid\theta)\) be continuous in \(\theta\) at \(\theta_0\). Let \(M_0\) be the same model with \(\theta=\theta_0\) fixed. Let \(\pi_1(\theta\mid x)\) be the posterior under \(M_1\). Then \(B_{01}=\dfrac{\pi_1(\theta_0\mid x)}{\pi_1(\theta_0)}\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 26.34 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 26.34 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that a ratio of densities is a ratio of evidences.</p>
 <p>Bayes' rule of <a class="xr" href="#s26-1">26.1</a> under \(M_1\), at the point \(\theta_0\), reads \(\pi_1(\theta_0\mid x)=f(x\mid\theta_0)\,\pi_1(\theta_0)/m_1(x)\). The evidence of \(M_0\) is \(m_0(x)=f(x\mid\theta_0)\). Divide by \(\pi_1(\theta_0)\):</p>
 \[ \begin{aligned} \frac{\pi_1(\theta_0\mid x)}{\pi_1(\theta_0)}&=\frac{f(x\mid\theta_0)}{m_1(x)}\\ &=\frac{m_0(x)}{m_1(x)}\\ &=B_{01} \end{aligned} \]
@@ -1367,7 +1367,7 @@ rawRMSE =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(r\) is the prior variance of \(\theta\) divided by the variance \(\sigma^2/n\) of the mean. It grows with \(n\).</li></ul>
-<details><summary>Proof: Theorem 26.35 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 26.35 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the density of \(\bar x\) under each model.</p>
 <p>Under \(M_0\), \(\bar x\sim N(0,\sigma^2/n)\). Under \(M_1\), \(\bar x=\theta+(\bar x-\theta)\) is a sum of two independent normal parts. So \(\bar x\sim N(0,\tau^2+\sigma^2/n)\) by <a class="xr" href="01-prob.html#s1-9">1.9</a>. The sample mean \(\bar x\) is sufficient for \(\theta\) (<a class="xr" href="02-est.html#s2-8">2.8</a>), so the likelihood of the whole sample is \(g(\bar x\mid\theta)\,h(x)\), where \(h\) does not contain \(\theta\). The factor \(h(x)\) is the same in \(m_0\) and \(m_1\) and cancels in the ratio. So the Bayes factor from \(\bar x\) equals the Bayes factor from the whole sample. The evidence of each model is then the density of \(\bar x\) at the observed value. Write \(v=\sigma^2/n\), so that \(\tau^2+v=v(1+r)\) and \(\bar x^2/v=z^2\):</p>
 \[ \begin{aligned} B_{01}&=\frac{(2\pi v)^{-1/2}\exp\big(-\bar x^2/(2v)\big)}{\big(2\pi v(1+r)\big)^{-1/2}\exp\big(-\bar x^2/(2v(1+r))\big)}\\ &=\sqrt{1+r}\;\exp\Big(-\frac{z^2}2\Big(1-\frac1{1+r}\Big)\Big)\\ &=\sqrt{1+r}\;\exp\Big(-\frac{z^2}2\cdot\frac r{1+r}\Big) \end{aligned} \]
@@ -1389,7 +1389,7 @@ rawRMSE =
 <p>Let model \(k\) have \(d_k\) free parameters and the maximized log likelihood \(\ell_k(\hat\theta_k)\) of <a class="xr" href="02-est.html#s2-4">2.4</a>. Its Bayesian information criterion is \(\mathrm{BIC}_k=-2\,\ell_k(\hat\theta_k)+d_k\ln n\) (Source: <a href="https://en.wikipedia.org/wiki/Bayesian_information_criterion">Wikipedia</a>). The approximation reads</p>
 \[ 2\ln B_{10}\approx\mathrm{BIC}_0-\mathrm{BIC}_1 \]
 <ul class="vars"><li>\(\mathrm{BIC}_k\): a score that is lower for a better model. \(d_k\): the number of free parameters of model \(k\). \(n\): the number of observations. The error of the approximation stays bounded as \(n\) grows, but it does not tend to 0.</li></ul>
-<details><summary>Derivation: BIC approximation <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Derivation: BIC approximation <span class="r k" title="Proof: hard">◆</span></summary>
 <p>Laplace's method approximates an integral of a sharp peak by the integral of a normal density with the same peak. Expand the log likelihood around the MLE by Taylor's theorem, as in the sketch after Theorem <a class="xr" href="#L26-10">26.10</a>. The slope is 0 at the MLE. With \(d\) parameters, the matrix of second derivatives is close to \(-nI\), where \(I\) is the \(d\times d\) information matrix of one value. The observed second derivative is close to \(-nI\) by the law of large numbers:</p>
 \[ \ln L(\theta)\approx\ell(\hat\theta)-\frac n2(\theta-\hat\theta)^\top I\,(\theta-\hat\theta) \]
 <p>The prior is nearly constant over the peak, so it leaves the integral as the factor \(\pi(\hat\theta)\):</p>
@@ -1523,7 +1523,7 @@ postH0 =
 <div class="key"><p><span class="lab" id="L26-38">Theorem 26.38</span> (Bayes actions minimize the Bayes risk). Let \(\pi\) be a prior density, and let a Bayes action exist for every data set \(x\) with \(m(x)\gt0\). Let the rule \(\delta_\pi\) take a Bayes action for every such \(x\), and let \(\delta_\pi\) be a measurable function of \(x\). Then \(r(\pi,\delta_\pi)\le r(\pi,\delta)\) for every decision rule \(\delta\). Both Bayes risks can be infinite.</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 26.38 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 26.38 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must compare the Bayes risks of two rules.</p>
 <p>Write the Bayes risk as a double integral over \(\theta\) and \(x\). The joint density \(f(x\mid\theta)\pi(\theta)\) equals \(\pi(\theta\mid x)\,m(x)\) by Bayes' rule of <a class="xr" href="#s26-1">26.1</a>. The loss is not negative, so we can exchange the integrals (Tonelli's theorem):</p>
 \[ \begin{aligned} r(\pi,\delta)&=\int\!\!\int L(\theta,\delta(x))\,f(x\mid\theta)\,\pi(\theta)\,dx\,d\theta\\ &=\int\Big(\int L(\theta,\delta(x))\,\pi(\theta\mid x)\,d\theta\Big)m(x)\,dx\\ &=\int\rho\big(\delta(x)\mid x\big)\,m(x)\,dx \end{aligned} \]
@@ -1538,7 +1538,7 @@ postH0 =
 <div class="key"><p><span class="lab" id="L26-39">Theorem 26.39</span> (Bayes action under squared loss). Let the posterior of \(\theta\in\mathbb R\) have a finite variance, and let \(L(\theta,a)=(\theta-a)^2\). Then exactly one action minimizes the posterior expected loss, the posterior mean \(E[\theta\mid x]\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 26.39 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 26.39 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must minimize \(\rho(a\mid x)\) over \(a\).</p>
 <p>Write \(m=E[\theta\mid x]\). Add and subtract \(m\) inside the square. The cross term has the posterior average \(E[\theta-m\mid x]=0\):</p>
 \[ \begin{aligned} \rho(a\mid x)&=E\big[(\theta-m+m-a)^2\mid x\big]\\ &=E\big[(\theta-m)^2\mid x\big]+2(m-a)\,E[\theta-m\mid x]+(m-a)^2\\ &=\operatorname{Var}(\theta\mid x)+(m-a)^2 \end{aligned} \]
@@ -1550,14 +1550,14 @@ postH0 =
 <div class="key"><p><span class="lab" id="L26-40">Theorem 26.40</span> (Bayes action under absolute loss). Let the posterior of \(\theta\in\mathbb R\) have a density and a finite \(E[|\theta|\mid x]\), and let \(L(\theta,a)=|\theta-a|\). Then an action \(a\) minimizes the posterior expected loss if and only if it is a posterior median, that is, \(P(\theta\le a\mid x)=\frac12\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 26.40 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 26.40 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must minimize \(\rho(a\mid x)\) over \(a\).</p>
 <p>Split the loss at \(a\). Let \(F\) be the posterior CDF, with density \(\pi(\theta\mid x)\). Differentiate under the integral sign, which is allowed because \(E[|\theta|\mid x]\) is finite. At \(\theta=a\), the integrand is 0, so the moving limits add nothing:</p>
 \[ \begin{aligned} \rho(a\mid x)&=\int_{-\infty}^a(a-\theta)\,\pi(\theta\mid x)\,d\theta+\int_a^\infty(\theta-a)\,\pi(\theta\mid x)\,d\theta\\ \frac{d\rho}{da}&=\int_{-\infty}^a\pi(\theta\mid x)\,d\theta-\int_a^\infty\pi(\theta\mid x)\,d\theta\\ &=F(a)-\big(1-F(a)\big)=2F(a)-1 \end{aligned} \]
 <p>The slope is negative for \(F(a)\lt1/2\) and positive for \(F(a)\gt1/2\). For \(F(a)=1/2\), the slope is 0. So \(\rho\) falls before the medians, is constant on them, and rises after them.</p>
 <p>This proves Theorem 26.40. ∎</p>
 </details>
-<details><summary>Proof: Theorem 26.40, without derivatives <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 26.40, without derivatives <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must compare \(\rho(b\mid x)\) and \(\rho(a\mid x)\) directly for two actions \(a\) and \(b\). All probabilities are given \(x\). Let \(c=b-a\gt0\). The difference of the two losses at one \(\theta\) is</p>
 \[ |\theta-b|-|\theta-a|=\begin{cases}c&\theta\le a\\ a+b-2\theta&a\lt\theta\lt b\\ -c&\theta\ge b\end{cases} \]
 <p>The middle value lies between \(-c\) and \(c\). So the difference is at least \(c\) on \(\theta\le a\) and at least \(-c\) elsewhere. It is at most \(c\) on \(\theta\lt b\) and equal to \(-c\) on \(\theta\ge b\). Take the posterior average of both bounds. Because the posterior has a density, \(P(\theta=a)=P(\theta=b)=0\):</p>
@@ -1569,7 +1569,7 @@ postH0 =
 <div class="key"><p><span class="lab" id="L26-41">Theorem 26.41</span> (Bayes action under zero-one loss). Let the posterior density be continuous, with exactly one highest point \(a^*\) (the posterior mode), and let it tend to 0 in both tails. For \(\varepsilon\gt0\), let \(L_\varepsilon(\theta,a)=0\) if \(|\theta-a|\le\varepsilon\), and 1 otherwise. For each \(\varepsilon\), let \(a_\varepsilon\) be a Bayes action. Then \(a_\varepsilon\to a^*\) as \(\varepsilon\to0\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 26.41 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 26.41 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must show that the Bayes action is near the mode for a small \(\varepsilon\). The posterior expected loss is the probability of a miss, \(\rho(a\mid x)=1-\int_{a-\varepsilon}^{a+\varepsilon}\pi(\theta\mid x)\,d\theta\). So a Bayes action is the center of a window with the largest probability. Let \(p^*=\pi(a^*\mid x)\) be the highest density.</p>
 <p>Let \(\delta\gt0\) be any distance. Far out in the tails, the density is below \(p^*/2\). On the bounded rest of the set \(|\theta-a^*|\ge\delta\), the continuous density has a largest value. This value is below \(p^*\), because the highest point is the only one. So there is a number \(\eta\gt0\) with</p>
 \[ \pi(\theta\mid x)\le p^*-\eta\qquad\text{for every }\theta\text{ with }|\theta-a^*|\ge\delta \]
@@ -1587,7 +1587,7 @@ postH0 =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>The first index is the truth, and the second index is the decision.</li></ul>
-<details><summary>Proof: Theorem 26.42 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 26.42 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must compare two expected losses.</p>
 <p>A rejection costs \(c_{01}\) when \(H_0\) is true, so its expected loss is \(c_{01}P(H_0\mid x)\). An acceptance has the expected loss \(c_{10}P(H_1\mid x)\). Reject when the second is larger, and use \(P(H_0\mid x)=1-P(H_1\mid x)\):</p>
 \[ \begin{aligned} c_{10}\,P(H_1\mid x)&\gt c_{01}\big(1-P(H_1\mid x)\big)\\ (c_{01}+c_{10})\,P(H_1\mid x)&\gt c_{01}\\ P(H_1\mid x)&\gt\frac{c_{01}}{c_{01}+c_{10}} \end{aligned} \]
@@ -1607,7 +1607,7 @@ postH0 =
 <div class="key"><p><span class="lab" id="L26-44">Theorem 26.44</span> (unique Bayes rules are admissible). Let \(\pi\) be a prior density, and let \(\delta_\pi\) minimize the Bayes risk with a finite \(r(\pi,\delta_\pi)\). Let it be unique: every rule with the same Bayes risk has the same risk \(R(\theta,\cdot)\) for every \(\theta\). Then \(\delta_\pi\) is admissible.</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 26.44 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 26.44 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that no rule is at least as good everywhere and better somewhere. Suppose that there is such a rule \(\delta'\). Then \(R(\theta,\delta')\le R(\theta,\delta_\pi)\) for every \(\theta\). Integrate both sides with the prior: \(r(\pi,\delta')\le r(\pi,\delta_\pi)\). The rule \(\delta_\pi\) has the smallest Bayes risk, so the two Bayes risks are equal.</p>
 <p>By uniqueness, \(R(\theta,\delta')=R(\theta,\delta_\pi)\) for every \(\theta\). This contradicts \(R(\theta,\delta')\lt R(\theta,\delta_\pi)\) for at least one \(\theta\). So \(\delta_\pi\) is admissible. ∎</p>
 </details>
@@ -1615,7 +1615,7 @@ postH0 =
 <div class="key"><p><span class="lab" id="L26-44a">Lemma 26.44a</span> (a Bayes rule with constant risk is minimax). Let \(\delta_\pi\) minimize the Bayes risk for the prior \(\pi\), and let \(R(\theta,\delta_\pi)=c\) for every \(\theta\). Then \(\delta_\pi\) is minimax.</p>
 <p class="src">(Source: Lehmann and Casella, Theory of Point Estimation, 2nd ed., chapter 5, section 1.)</p>
 </div>
-<details><summary>Proof: Lemma 26.44a <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma 26.44a <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that no rule has a smaller largest risk. Let \(\delta'\) be any rule. The largest value of a function is at least its average over a prior, and \(\delta_\pi\) has the smallest Bayes risk:</p>
 \[ \begin{aligned} \sup_\theta R(\theta,\delta')&\ge\int R(\theta,\delta')\,\pi(\theta)\,d\theta\\ &=r(\pi,\delta')\\ &\ge r(\pi,\delta_\pi)\\ &=\int c\,\pi(\theta)\,d\theta=c=\sup_\theta R(\theta,\delta_\pi) \end{aligned} \]
 <p>This proves Lemma 26.44a. ∎</p>
@@ -1712,7 +1712,7 @@ riskXJS =
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>Posterior is proportional to prior times likelihood. With much data, the prior matters little. If no formula exists, a Markov chain can draw samples from the posterior.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>The likelihood</b></td><td><b>The posterior</b></td><td>The prior. The posterior includes it, and integrates to 1 over \(\theta\). The likelihood has none, and its integral is arbitrary (<a class="xr" href="02-est.html#s2-4">2.4</a>). Both are functions of \(\theta\) for fixed data. (<a class="xr" href="#s26-1">26.1</a>)</td></tr><tr><td><b>Credible interval</b></td><td><b>Confidence interval (<a class="xr" href="04-tests.html#s4-3">4.3</a>)</b></td><td>What the probability is over: \(\theta\), given the observed data and the prior, or repeated samples with \(\theta\) fixed. (<a class="xr" href="#s26-2">26.2</a>)</td></tr><tr><td><b>Posterior variance \(\tau_n^2\)</b></td><td><b>Predictive variance \(\tau_n^2+\sigma^2\)</b></td><td>The target: the parameter \(\mu\), or a new value, which adds its own noise. The prediction interval of <a class="xr" href="20-meta.html#s20-3">20.3</a> makes the same distinction. (<a class="xr" href="#s26-3">26.3</a>)</td></tr><tr><td><b>Empirical Bayes</b></td><td><b>Full Bayes</b></td><td>The treatment of \(\mu\) and \(\tau^2\): point estimates are plugged in, or they get a prior too, and the analysis averages over their uncertainty. Section <a class="xr" href="22-multi.html#s22-1">22.1</a> shows the cost of the plug-in. (<a class="xr" href="#s26-4">26.4</a>)</td></tr><tr><td><b>Convergence of \(p_t\)</b></td><td><b>Convergence of a path average</b></td><td>The object that converges: the probabilities at one time (Theorem 26.19), or the average along one path (Theorem 26.21). The path itself never settles. (<a class="xr" href="#s26-5">26.5</a>)</td></tr><tr><td><b>Independent Monte Carlo draws</b></td><td><b>MCMC draws</b></td><td>Whether each draw depends on the draw before. The errors are \(\sigma_g/\sqrt N\) and \(\sigma_g/\sqrt{N_{\mathrm{eff}}}\), and MCMC needs a burn-in. In return, MCMC needs only prior times likelihood, not the evidence. (<a class="xr" href="#s26-6">26.6</a>)</td></tr><tr><td><b>The prediction variance \(p_t\)</b></td><td><b>The innovation variance \(S_t=p_t+r\)</b></td><td>The target: the state, or the next reading. (<a class="xr" href="#s26-7">26.7</a>)</td></tr><tr><td><b>Filtering</b></td><td><b>Smoothing</b></td><td>The set of readings: up to time \(t\), or all of them. (<a class="xr" href="#s26-7">26.7</a>)</td></tr><tr><td><b>A proper prior</b></td><td><b>an improper prior</b></td><td>Whether the integral of \(\pi(\theta)\) is finite. \(\mathrm{Beta}(1/2,1/2)\) is proper, but \(\mathrm{Beta}(0,1)\propto\theta^{-1}\) is improper (<a class="xr" href="#s26-2">26.2</a>).</td></tr><tr><td><b>The equal-tailed interval</b></td><td><b>the highest posterior density interval</b></td><td>The rule for the ends: equal tail probabilities or the values of highest density. For a symmetric posterior, the two agree (<a class="xr" href="#s26-2">26.2</a>).</td></tr><tr><td><b>Detailed balance</b></td><td><b>a stationary distribution</b></td><td>Whether the flow balances for each pair of states or only in total. The cycle A to B to C has a stationary distribution without detailed balance (<a class="xr" href="#s26-6">26.6</a>).</td></tr><tr><td><b>The within-chain variance \(W\)</b></td><td><b>the between-chain variance \(B\)</b></td><td>The spread that they measure: the draws inside each chain or the chain means. Four chains near \(+2\) gave \(\hat R=1.0008\), and starts near \(-2\) gave 29.1987 (<a class="xr" href="#s26-6">26.6</a>).</td></tr><tr><td><b>The predict step</b></td><td><b>the update step</b> of a Kalman filter</td><td>Whether a new reading enters. The predict step widens the variance to \(P_{t-1}+q\), and the update step multiplies it by \(1-K_t\), by <a class="xr" href="#s26-7">26.7</a>.</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="25-gmm.html">Previous: Section 25. GMM and the bootstrap</a><a class="up" href="index.html">Contents</a><a href="27-tails.html">Next: Section 27. Fat tails</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="25-gmm.html">← Section 25. GMM and the bootstrap</a><a class=up href="index.html">Contents</a><a class=nx href="27-tails.html">Section 27. Fat tails →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

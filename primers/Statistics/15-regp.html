@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="14-reg.html">Previous: Section 14. Linear regression</a><a class="up" href="index.html">Contents</a><a href="16-glm.html">Next: Section 16. Generalized linear models</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="14-reg.html">← Section 14. Linear regression</a><a class=up href="index.html">Contents</a><a class=nx href="16-glm.html">Section 16. Generalized linear models →</a></nav>
 
 <h2 id="regp">Section 15. Regression in practice <a class="hl" href="#regp" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">How to read, extend, and check a fitted model</p>
 <p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>4–5.5 hours</span></p>
-<nav class="subs"><ul><li><a href="#s15-1">15.1 Dummy coding and partial effects</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">40–50 min</small></li><li><a href="#s15-2">15.2 Interactions</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">30–40 min</small></li><li><a href="#s15-3">15.3 Multicollinearity and the variance inflation factor</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">40–50 min</small></li><li><a href="#s15-4">15.4 Residuals, leverage, and Cook's distance</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="very important">!!</span> <small class="time">35–50 min</small></li><li><a href="#s15-5">15.5 Two-way ANOVA and interaction</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">50–70 min</small></li><li><a href="#s15-6">15.6 Blocking and factorial designs</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">40–60 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s15-1">15.1 Dummy coding and partial effects</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">40–50 min</small></li><li><a href="#s15-2">15.2 Interactions</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">30–40 min</small></li><li><a href="#s15-3">15.3 Multicollinearity and the variance inflation factor</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">40–50 min</small></li><li><a href="#s15-4">15.4 Residuals, leverage, and Cook's distance</a> <span class="r k" title="hard">◆</span> <span class="imp" title="very important">!!</span> <small class="time">35–50 min</small></li><li><a href="#s15-5">15.5 Two-way ANOVA and interaction</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">50–70 min</small></li><li><a href="#s15-6">15.6 Blocking and factorial designs</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">40–60 min</small></li></ul></nav>
 <p>The goal of this section is to fit and read regression models with several predictors, factors, and <span id="fm-interaction"></span>interactions. The section also finds the data that distort them.</p>
 
 <h3 id="s15-1">15.1 Dummy coding and partial effects <a class="hl" href="#s15-1" aria-label="Link to this section">#</a></h3>
@@ -99,7 +99,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>The columns of \(X\) are linearly dependent.</li><li>\(X^{\mathsf T}X\) is not invertible.</li><li>The normal equations \(X^{\mathsf T}X\hat\beta=X^{\mathsf T}y\) have infinitely many solutions.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.2 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 15.2 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must show the three claims.</p>
 <p><b>1 and 2.</b> Each observation is at exactly one level. So at each row, exactly one dummy is 1, and the dummies sum to the column of ones:</p>
 \[ d_1+d_2+\cdots+d_K-\mathbf 1=0 \]
@@ -117,7 +117,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>The fitted value of each observation is the mean of its group.</li><li>\(\hat\beta_0=\bar y_1\), and \(\hat\gamma_k=\bar y_k-\bar y_1\) for \(k=2,\dots,K\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.3 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 15.3 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the fitted values and the coefficients.</p>
 <p>The columns \(\mathbf 1,d_2,\ldots,d_K\) span the same space as the \(K\) indicators \(d_1,\ldots,d_K\), because \(d_1=\mathbf 1-d_2-\cdots-d_K\). So both sets give the same projection of \(y\). The indicators are orthogonal, since no row has two ones. The projection onto orthogonal columns adds the projections onto each column:</p>
 \[ \begin{aligned} \hat y&=\sum_{k=1}^K\frac{d_k^{\mathsf T}y}{d_k^{\mathsf T}d_k}\,d_k\\ &=\sum_{k=1}^K\bar y_k\,d_k \end{aligned} \]
@@ -136,7 +136,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>The product \(M_2v\) is the part of a vector \(v\) that the columns of \(X_2\) do not explain.</li></ul>
-<details><summary>Proof: Theorem 15.4 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 15.4 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show the formula for \(\hat\beta_1\), and that the two regressions have the same residuals.</p>
 <p>The hat matrix \(H_2=X_2(X_2^{\mathsf T}X_2)^{-1}X_2^{\mathsf T}\) of the block \(X_2\) is as in Definition <a class="xr" href="14-reg.html#L14-3">14.3</a>. It is symmetric and idempotent (Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>), so \(M_2=I-H_2\) is too, as in <a class="xr" href="14-reg.html#s14-1">14.1</a>. Also \(M_2X_2=X_2-X_2=0\).</p>
 <p>Write the full fit as \(y=X_1\hat\beta_1+X_2\hat\beta_2+e\). The normal equations of Section <a class="xr" href="14-reg.html#s14-1">14.1</a> say that \(e\) is orthogonal to every column of \(X\), so \(X_1^{\mathsf T}e=0\) and \(X_2^{\mathsf T}e=0\). The second equation gives \(H_2e=X_2(X_2^{\mathsf T}X_2)^{-1}X_2^{\mathsf T}e=0\), so \(M_2e=e\). Also \(M_2X_2=0\). Multiply the fit by \(M_2\):</p>
@@ -153,7 +153,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 \[ \hat\beta_1=\frac{\sum_{k=1}^KS_kb_k}{\sum_{k=1}^KS_k} \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Corollary 15.5 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Corollary 15.5 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that the common slope is a weighted mean of the slopes \(b_k\).</p>
 <p>By Theorem <a class="xr" href="#L15-3">15.3</a>, the hat matrix of the intercept and the dummies replaces each value by the mean of its group. So \(M_2x\) has the entries \(x_i-\bar x_k\), and \(M_2y\) has the entries \(y_i-\bar y_k\). By Theorem <a class="xr" href="#L15-4">15.4</a> and the slope formula of Section <a class="xr" href="14-reg.html#s14-1">14.1</a>,</p>
 \[ \begin{aligned} \hat\beta_1&=\frac{\sum_k\sum_{i\in k}(x_i-\bar x_k)(y_i-\bar y_k)}{\sum_k\sum_{i\in k}(x_i-\bar x_k)^2}\\ &=\frac{\sum_kS_kb_k}{\sum_kS_k} \end{aligned} \]
@@ -169,7 +169,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>Column \(j\) of \(D\) holds the coefficients of the regression of column \(j\) of \(X_2\) on \(X_1\). The term \(D\beta_2\) is the omitted variable bias.</li></ul>
-<details><summary>Proof: Theorem 15.6 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 15.6 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must compare the short with the long regression.</p>
 <p><b>1.</b> Let \(A_1=(X_1^{\mathsf T}X_1)^{-1}X_1^{\mathsf T}\), so \(\tilde\beta_1=A_1y\) and \(A_1X_1=I\). Insert the long fit \(y=X_1\hat\beta_1+X_2\hat\beta_2+e\), and use \(X_1^{\mathsf T}e=0\):</p>
 \[ \begin{aligned} \tilde\beta_1&=A_1X_1\hat\beta_1+A_1X_2\hat\beta_2+A_1e\\ &=\hat\beta_1+D\hat\beta_2 \end{aligned} \]
@@ -279,7 +279,7 @@ r =
 <ol><li>The slope of the mean response in \(x\) is \(\beta_1+\theta_k\) at level \(k\). At the reference level, it is \(\beta_1\).</li><li>At the value \(x\), the mean response at level \(k\) minus that at level 1 is \(\gamma_k+\theta_kx\). At \(x=0\), it is \(\gamma_k\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.8 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 15.8 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the slope of each line and the gap between two lines.</p>
 <p>At level \(k\), the dummy \(d_k\) is 1 and the other dummies are 0. So the mean response is</p>
 \[ \begin{aligned} E[y\mid x,k]&=\beta_0+\beta_1x+\gamma_k+\theta_kx\\ &=(\beta_0+\gamma_k)+(\beta_1+\theta_k)\,x \end{aligned} \]
@@ -292,7 +292,7 @@ r =
 <ol><li>The fitted values are those of the separate lines.</li><li>\(\hat\beta_0=a_1\) and \(\hat\beta_1=c_1\). For \(k=2,\dots,K\), \(\hat\gamma_k=a_k-a_1\) and \(\hat\theta_k=c_k-c_1\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.9 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 15.9 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that the model has the same fit as the \(K\) separate lines, and find its coefficients.</p>
 <p>Let level 1 be the reference, with the indicator \(d_1\). The model columns \(\mathbf 1\), \(x\), \(d_k\), and \(x\,d_k\) for \(k\ne1\) span the same space as the \(2K\) columns \(d_k\) and \(x\,d_k\) for \(k=1,\ldots,K\). Each row is at exactly one level, so each set is a combination of the other:</p>
 \[ \mathbf 1=\sum_{k=1}^Kd_k,\qquad x=\sum_{k=1}^Kx\,d_k,\qquad d_1=\mathbf 1-\sum_{k\ne1}d_k,\qquad x\,d_1=x-\sum_{k\ne1}x\,d_k \]
@@ -315,7 +315,7 @@ r =
 <ol><li>The fitted values and the residuals stay the same.</li><li>\(\hat\beta_1'=\hat\beta_1\), and \(\hat\theta_k'=\hat\theta_k\) for \(k=2,\dots,K\).</li><li>\(\hat\gamma_k'=\hat\gamma_k+\hat\theta_kc\), the gap between the lines of level \(k\) and level 1 at \(x=c\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.10 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 15.10 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must compare the old with the new fit.</p>
 <p>The new columns are \(\mathbf 1\), \(x-c\mathbf 1\), \(d_k\), and \(x\,d_k-c\,d_k\). Each new column is a combination of the old columns. Each old column is a combination of the new ones:</p>
 \[ x=(x-c\mathbf 1)+c\,\mathbf 1,\qquad x\,d_k=(x\,d_k-c\,d_k)+c\,d_k \]
@@ -341,7 +341,7 @@ r =
 <div class="key"><p><span class="lab" id="L15-11a">Theorem 15.11a</span> (null distribution of the extra sum of squares F). Let \(y=X\beta+\varepsilon\), where the \(n\times p\) matrix \(X\) has the rank \(p\lt n\), and the entries of \(\varepsilon\) are iid \(N(0,\sigma^2)\) with \(\sigma\gt0\). Let the \(q\) coefficients of the omitted columns be 0. Then the statistic \(F\) of Definition <a class="xr" href="#L15-11">15.11</a> has the distribution \(F_{q,\,n-p}\).</p>
 <p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s3.html">Lecture Notes on Generalized Linear Models</a>, 2.3.3, equation 2.13.)</p>
 </div>
-<details><summary>Proof: Theorem 15.11a <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 15.11a <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must show that \(F\) is a ratio of two independent chi-square variables, each divided by its df. Let \(H_1\) and \(H_0\) be the hat matrices of the full and the reduced model. They are orthogonal projections with the traces \(p\) and \(p-q\) (Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>). The column space of the reduced model lies in that of the full model, so \(H_1H_0=H_0H_1=H_0\).</p>
 <p>The omitted coefficients are 0, so \(X\beta\) lies in both column spaces. So the residuals are \((I-H_1)\varepsilon\) and \((I-H_0)\varepsilon\). By Pythagoras, because \((I-H_1)(H_1-H_0)=0\),</p>
 \[ \mathrm{RSS}_1=\|(I-H_1)\varepsilon\|^2,\qquad\mathrm{RSS}_0-\mathrm{RSS}_1=\|(H_1-H_0)\varepsilon\|^2 \]
@@ -356,7 +356,7 @@ r =
 <ol><li>For the response \(v\) and the predictor \(u\), \(\hat\theta=a(c-1)\).</li><li>For the response \(\log v\) and the predictor \(\log u\), \(\hat\theta=0\) and \(\hat\gamma=\log c\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.12 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 15.12 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the coefficients on both scales.</p>
 <p>Each group has two distinct loads, so Theorem <a class="xr" href="#L15-9">15.9</a> applies to both models. The least squares fit equals the separate lines of the two groups. The data have no noise, so each separate line passes through all points of its group.</p>
 <p><b>1.</b> On the raw scale, the interaction model is \(v=\beta_0+\beta_1u+\gamma d+\theta\,u\,d\). Match the two lines with the coefficients:</p>
@@ -487,7 +487,7 @@ ans =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\((I-H_Z)x\) is the residual vector of the regression of \(x\) on \(Z\).</li></ul>
-<details><summary>Proof: Lemma 15.14 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 15.14 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the last column of the inverse.</p>
 <p>Put \(c=x^{\mathsf T}(I-H_Z)x\). The matrix \(I-H_Z\) is symmetric and idempotent, so it is an orthogonal projection by Definition <a class="xr" href="00-linalg.html#L0-17">A.17</a>. So \(c=x^{\mathsf T}(I-H_Z)^{\mathsf T}(I-H_Z)x=\|(I-H_Z)x\|^2\). Full column rank keeps \(x\) out of the column space of \(Z\), so \((I-H_Z)x\ne0\) and \(c\gt0\).</p>
 <p>Write the Gram matrix in blocks and try the vector \(v\) below:</p>
@@ -511,7 +511,7 @@ ans =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>The first factor is the variance of the slope in the regression of \(y\) on the constant and predictor \(j\) alone.</li></ul>
-<details><summary>Proof: Theorem 15.16 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 15.16 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the diagonal entry \(j\) of the covariance matrix of \(\hat\beta\).</p>
 <p>By Section <a class="xr" href="14-reg.html#s14-2">14.2</a>, \(\operatorname{Var}(\hat\beta_j)=\sigma^2\big[(X^{\mathsf T}X)^{-1}\big]_{jj}\). Let \(Z\) hold the other columns, with the constant among them. Lemma <a class="xr" href="#L15-14">15.14</a> gives \(\big[(X^{\mathsf T}X)^{-1}\big]_{jj}=1/\|(I-H_Z)x_j\|^2\). The squared length is the residual energy of \(x_j\) on \(Z\). By Definition <a class="xr" href="#L15-15">15.15</a>, it is a share of the total variation:</p>
 \[ \begin{aligned} \|(I-H_Z)x_j\|^2&=(1-R_j^2)\sum_i(x_{ij}-\bar x_j)^2\\ &=(1-R_j^2)(n-1)S_j^2 \end{aligned} \]
@@ -533,7 +533,7 @@ ans =
 <ol><li>\(\operatorname{Var}(\hat\beta_s)=\sigma^2(X_c^{\mathsf T}X_c)^{-1}=\sigma^2V\Lambda^{-1}V^{\mathsf T}\).</li><li>\(\operatorname{Var}(v_i^{\mathsf T}\hat\beta_s)=\sigma^2/\lambda_i\) for \(i=1,\dots,k\).</li><li>\(v_i^{\mathsf T}\hat\beta_s\) and \(v_j^{\mathsf T}\hat\beta_s\) are uncorrelated for \(i\ne j\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.18 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 15.18 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the covariance matrix of the slopes, and that of their combinations.</p>
 <p><b>1.</b> Centering leaves the slopes unchanged. For any intercept \(\gamma_0\) and slopes \(\gamma_s\),</p>
 \[ \begin{aligned} \mathbf 1\gamma_0+X_c\gamma_s&=\mathbf 1\gamma_0+(X_s-\mathbf 1\bar x^{\mathsf T})\gamma_s\\ &=\mathbf 1(\gamma_0-\bar x^{\mathsf T}\gamma_s)+X_s\gamma_s \end{aligned} \]
@@ -555,7 +555,7 @@ ans =
 <ol><li>\(\operatorname{Var}(\hat y)=\sigma^2H\).</li><li>\(\frac1n\sum_{i=1}^n\operatorname{Var}(\hat y_i)=\sigma^2p/n\), whatever the correlations of the predictors are.</li><li>For a constant vector \(x_0\in\mathbb R^p\), \(\operatorname{Var}(x_0^{\mathsf T}\hat\beta)=\sigma^2x_0^{\mathsf T}(X^{\mathsf T}X)^{-1}x_0\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.19 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 15.19 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find three variances.</p>
 <p><b>1.</b> The fit is \(\hat y=Hy\), with \(H\) symmetric and idempotent by Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>. The rule of Section <a class="xr" href="14-reg.html#s14-2">14.2</a> gives</p>
 \[ \begin{aligned} \operatorname{Var}(\hat y)&=H\,\sigma^2I\,H^{\mathsf T}\\ &=\sigma^2H^2=\sigma^2H \end{aligned} \]
@@ -675,7 +675,7 @@ rqc =
 <ol><li>\(0\le h_{ii}\le1\) for every \(i\).</li><li>\(\sum_{i=1}^nh_{ii}=p\).</li><li>If \(X\) contains the constant column, then \(h_{ii}\ge1/n\) for every \(i\).</li><li>For the columns \(\mathbf 1\) and \(x\) of a straight line, \(h_{ii}=\dfrac1n+\dfrac{(x_i-\bar x)^2}{\sum_k(x_k-\bar x)^2}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 15.20 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 15.20 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show the four claims.</p>
 <p><b>1.</b> \(H\) is symmetric and idempotent by Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>. Entry \((i,i)\) of \(H=H^2=HH^{\mathsf T}\) is a sum of squares:</p>
 \[ \begin{aligned} h_{ii}&=\sum_jh_{ij}^2\\ &=h_{ii}^2+\sum_{j\ne i}h_{ij}^2\\ &\ge h_{ii}^2 \end{aligned} \]
@@ -705,7 +705,7 @@ rqc =
 \[ (A-uu^{\mathsf T})^{-1}=A^{-1}+\frac{A^{-1}uu^{\mathsf T}A^{-1}}{1-q} \]
 <p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Sherman%E2%80%93Morrison_formula">Wikipedia, Sherman–Morrison formula</a>.)</p>
 </div>
-<details><summary>Proof: Lemma 15.22 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma 15.22 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that the product of \(A-uu^{\mathsf T}\) and the right side is \(I\). For square matrices, this is enough (Theorem <a class="xr" href="00-linalg.html#L0-8">A.8</a>).</p>
 <p>Multiply \(A-uu^{\mathsf T}\) by the claimed inverse. The term \(u(u^{\mathsf T}A^{-1}u)u^{\mathsf T}A^{-1}\) equals \(q\,uu^{\mathsf T}A^{-1}\), because \(q\) is a number:</p>
 \[ \begin{aligned} (A-uu^{\mathsf T})\Big(A^{-1}+\frac{A^{-1}uu^{\mathsf T}A^{-1}}{1-q}\Big)&=I+\frac{uu^{\mathsf T}A^{-1}}{1-q}-uu^{\mathsf T}A^{-1}-\frac{q\,uu^{\mathsf T}A^{-1}}{1-q}\\ &=I+uu^{\mathsf T}A^{-1}\Big(\frac{1}{1-q}-1-\frac{q}{1-q}\Big)\\ &=I+uu^{\mathsf T}A^{-1}\cdot\frac{1-(1-q)-q}{1-q}\\ &=I \end{aligned} \]
@@ -717,7 +717,7 @@ rqc =
 <ol><li>\(\hat\beta-\hat\beta_{(i)}=\dfrac{(X^{\mathsf T}X)^{-1}x_i\,e_i}{1-h_{ii}}\).</li><li>\(y_i-x_i^{\mathsf T}\hat\beta_{(i)}=\dfrac{e_i}{1-h_{ii}}\).</li><li>\((n-p-1)\,s_{(i)}^2=(n-p)\,s^2-\dfrac{e_i^2}{1-h_{ii}}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.23 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 15.23 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show how the fit changes when row \(i\) is removed.</p>
 <p><b>1.</b> Let \(A=X^{\mathsf T}X\) and \(h=h_{ii}=x_i^{\mathsf T}A^{-1}x_i\). Without row \(i\), the Gram matrix is \(A-x_ix_i^{\mathsf T}\), and the right side is \(X^{\mathsf T}y-x_iy_i\). Lemma <a class="xr" href="#L15-22">15.22</a> with \(u=x_i\) and \(q=h\) gives the inverse. Use \(x_i^{\mathsf T}\hat\beta=\hat y_i\) and \(x_i^{\mathsf T}A^{-1}x_i=h\) to expand:</p>
 \[ \begin{aligned} \hat\beta_{(i)}&=\Big(A^{-1}+\frac{A^{-1}x_ix_i^{\mathsf T}A^{-1}}{1-h}\Big)\big(X^{\mathsf T}y-x_iy_i\big)\\ &=\hat\beta+\frac{A^{-1}x_i\,\hat y_i}{1-h}-A^{-1}x_iy_i-\frac{A^{-1}x_i\,h\,y_i}{1-h}\\ &=\hat\beta+A^{-1}x_i\,\frac{\hat y_i-(1-h)y_i-hy_i}{1-h}\\ &=\hat\beta-\frac{A^{-1}x_i\,e_i}{1-h} \end{aligned} \]
@@ -731,7 +731,7 @@ rqc =
 <p>This proves part 3. ∎</p>
 </details>
 
-<details><summary>Proof that \(t_i\sim t_{n-p-1}\) under the normal model <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof that \(t_i\sim t_{n-p-1}\) under the normal model <span class="r b" title="Proof: medium">■</span></summary>
 <p>Let \(y=X\beta+\varepsilon\) with \(\varepsilon\sim N(0,\sigma^2I)\) and \(h=h_{ii}\lt1\), as in Definition <a class="xr" href="#L15-21">15.21</a>. We must show that \(t_i\) is a standard normal variable divided by the root of an independent chi-square variable over its df. Let \(X_{(i)}\) be \(X\) without row \(i\), and \(A=X^{\mathsf T}X\). \(X_{(i)}\) has the rank \(p\), because \(h\lt1\) (proof of Theorem <a class="xr" href="14-reg.html#L14-18">14.18</a>). Let \(d=y_i-x_i^{\mathsf T}\hat\beta_{(i)}\).</p>
 <p>The estimates \(\hat\beta_{(i)}\) and \(s_{(i)}^2\) use only the \(n-1\) other rows. The noise of row \(i\) is independent of them. So \(y_i\) is independent of \((\hat\beta_{(i)},s_{(i)}^2)\). By Theorem <a class="xr" href="14-reg.html#L14-5a">14.5a</a> for the \(n-1\) other rows, \((n-p-1)s_{(i)}^2/\sigma^2\sim\chi^2_{n-p-1}\), and \(s_{(i)}^2\) is independent of \(\hat\beta_{(i)}\). So \(s_{(i)}^2\) is independent of \(d\).</p>
 <p>The variable \(d\) is normal with the mean \(x_i^{\mathsf T}\beta-x_i^{\mathsf T}\beta=0\). Its variance follows from Lemma <a class="xr" href="#L15-22">15.22</a> with \(u=x_i\):</p>
@@ -744,7 +744,7 @@ rqc =
 <div class="key"><p><span class="lab" id="L15-24">Corollary 15.24</span> (bound on the internally studentized residual). Let \(r_i\) be as in Definition <a class="xr" href="#L15-21">15.21</a>, with \(h_{ii}\lt1\). Then \(r_i^2\le n-p\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Corollary 15.24 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Corollary 15.24 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show the upper bound of \(r_i^2\).</p>
 <p>The left side of the identity in part 3 of Theorem <a class="xr" href="#L15-23">15.23</a> is at least 0. Divide by \((n-p)s^2\):</p>
 \[ \begin{aligned} 0&\le1-\frac{e_i^2}{(n-p)\,s^2(1-h_{ii})}\\ &=1-\frac{r_i^2}{n-p} \end{aligned} \]
@@ -761,7 +761,7 @@ rqc =
 <div class="key"><p><span class="lab" id="L15-26">Theorem 15.26</span> (Cook's distance from leverage and residual). Let \(D_i\) be the Cook's distance, \(r_i\) the internally studentized residual, and \(h_{ii}\lt1\) the leverage of observation \(i\) in a fit with \(p\) coefficients. Then \(D_i=\dfrac{r_i^2}{p}\cdot\dfrac{h_{ii}}{1-h_{ii}}\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.26 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 15.26 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must express the change of the fit by \(r_i\) and \(h_{ii}\).</p>
 <p>By Theorem <a class="xr" href="#L15-23">15.23</a>, \(X(\hat\beta-\hat\beta_{(i)})=X(X^{\mathsf T}X)^{-1}x_i\,e_i/(1-h_{ii})\). The vector \(X(X^{\mathsf T}X)^{-1}x_i\) is column \(i\) of \(H\). Its squared length is entry \((i,i)\) of \(H^{\mathsf T}H=H\), that is, \(h_{ii}\). So</p>
 \[ \begin{aligned} D_i&=\frac{e_i^2\,h_{ii}}{(1-h_{ii})^2\,p\,s^2}\\ &=\frac1p\cdot\frac{e_i^2}{s^2(1-h_{ii})}\cdot\frac{h_{ii}}{1-h_{ii}}\\ &=\frac{r_i^2}{p}\cdot\frac{h_{ii}}{1-h_{ii}} \end{aligned} \]
@@ -900,7 +900,7 @@ seSlope =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>\(d_{ij}\) is the estimate of \(\gamma_{ij}\).</li></ul>
-<details><summary>Proof: Lemma 15.28 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma 15.28 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that the rows and the columns of the table \(d_{ij}\) sum to 0.</p>
 <p>With \(n\) values in every cell, the row mean is the plain average of the \(b\) cell means of its row:</p>
 \[ \begin{aligned} \bar y_{i\cdot\cdot}&=\frac1{bn}\sum_j\sum_ky_{ijk}\\ &=\frac1b\sum_j\Big(\frac1n\sum_ky_{ijk}\Big)\\ &=\frac1b\sum_j\bar y_{ij\cdot} \end{aligned} \]
@@ -914,7 +914,7 @@ seSlope =
 \[ \underbrace{\sum_{i,j,k}(y_{ijk}-\bar y)^2}_{SS_T,\ N-1}=\underbrace{bn\sum_i(\bar y_{i\cdot\cdot}-\bar y)^2}_{SS_A,\ a-1}+\underbrace{an\sum_j(\bar y_{\cdot j\cdot}-\bar y)^2}_{SS_B,\ b-1}+\underbrace{n\sum_{i,j}d_{ij}^2}_{SS_{AB},\ (a-1)(b-1)}+\underbrace{\sum_{i,j,k}(y_{ijk}-\bar y_{ij\cdot})^2}_{SS_E,\ ab(n-1)} \]
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.29 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 15.29 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show the split of the sum of squares, and count the free entries of each part.</p>
 <p>Write each deviation from the grand mean as a sum of four pieces:</p>
 \[ y_{ijk}-\bar y=\underbrace{(\bar y_{i\cdot\cdot}-\bar y)}_{u_i}+\underbrace{(\bar y_{\cdot j\cdot}-\bar y)}_{v_j}+d_{ij}+\underbrace{(y_{ijk}-\bar y_{ij\cdot})}_{e_{ijk}} \]
@@ -937,7 +937,7 @@ seSlope =
 <div class="key"><p><span class="lab" id="L15-30">Lemma 15.30</span> (mean squared length of a projection). Let \(y\) be a random vector in \(\mathbb R^N\) with the mean \(\mu\) and the covariance matrix \(\sigma^2I\). Let \(P\) be an orthogonal projection matrix with the rank \(r\). Then \(E\|Py\|^2=\|P\mu\|^2+\sigma^2r\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 15.30 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 15.30 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the average of \(\|Py\|^2\).</p>
 <p>Write \(y=\mu+\varepsilon\). Then \(\|Py\|^2=y^{\mathsf T}P^{\mathsf T}Py=y^{\mathsf T}Py\). Expand, and use \(E[\varepsilon]=0\) for the cross term:</p>
 \[ \begin{aligned} E\big[y^{\mathsf T}Py\big]&=\mu^{\mathsf T}P\mu+2\mu^{\mathsf T}P\,E[\varepsilon]+E\big[\varepsilon^{\mathsf T}P\varepsilon\big]\\ &=\|P\mu\|^2+0+\operatorname{tr}(P\,\sigma^2I)\\ &=\|P\mu\|^2+\sigma^2r \end{aligned} \]
@@ -949,7 +949,7 @@ seSlope =
 <ol><li>\(E[MS_E]=\sigma^2\).</li><li>\(E[MS_{AB}]=\sigma^2+\dfrac{n\sum_{i,j}\gamma_{ij}^2}{(a-1)(b-1)}\).</li><li>\(E[MS_A]=\sigma^2+\dfrac{bn\sum_i\alpha_i^2}{a-1}\), and \(E[MS_B]=\sigma^2+\dfrac{an\sum_j\beta_j^2}{b-1}\).</li><li>If the errors are normal and all \(\gamma_{ij}=0\), then \(MS_{AB}/MS_E\sim F_{(a-1)(b-1),\,ab(n-1)}\).</li><li>If the errors are normal and all \(\alpha_i=0\), then \(MS_A/MS_E\sim F_{a-1,\,ab(n-1)}\). The same holds for B with \(\beta_j\) and \(F_{b-1,\,ab(n-1)}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.31 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 15.31 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must find the expected mean squares and the null distributions. The proof writes each sum of squares as the squared length of a projection.</p>
 <p>Stack the \(N\) values in a vector \(y\). Each piece of the proof of Theorem <a class="xr" href="#L15-29">15.29</a> is then a vector of length \(N\), and \(y=\bar y\mathbf 1+u+v+d+e\). Each piece lies in one of five subspaces of vectors of length \(N\):</p>
 <ul><li>\(S_0\): the constant vectors. It holds \(\bar y\mathbf 1\).</li><li>\(S_A\): the vectors whose entry depends only on \(i\) and adds to zero over \(i\). It holds \(u\).</li><li>\(S_B\): the vectors whose entry depends only on \(j\) and adds to zero over \(j\). It holds \(v\).</li><li>\(S_{AB}\): the vectors that are constant in each cell, with zero row and column sums. It holds \(d\), by Lemma <a class="xr" href="#L15-28">15.28</a>.</li><li>\(S_E\): the vectors that add to zero in each cell. It holds \(e\).</li></ul>
@@ -989,7 +989,7 @@ seSlope =
 <div class="key"><p><span class="lab" id="L15-33">Theorem 15.33</span> (in a balanced design, the order does not matter). In a balanced two-way design, \(SS(A\mid1)=SS(A\mid B)=SS_A\), with \(SS_A\) of Theorem <a class="xr" href="#L15-29">15.29</a>.</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.33 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 15.33 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that A gets the same sum of squares with and without B in the model.</p>
 <p>The column of ones and the dummies of A span the vectors whose entry depends only on \(i\). Each such vector is its average times \(\mathbf 1\) plus a member of \(S_A\). So the model with the mean and A projects \(y\) onto the constants plus \(S_A\). By the proof of Theorem <a class="xr" href="#L15-31">15.31</a>, these subspaces are orthogonal. The RSS of a fit is \(\|y\|^2\) minus the squared length of the projection. So \(SS(A\mid1)=(\|y\|^2-\|P_1y\|^2)-(\|y\|^2-\|P_1y\|^2-\|P_Ay\|^2)=\|P_Ay\|^2=SS_A\).</p>
 <p>The model with the mean, A, and B projects onto the orthogonal sum of the constants, \(S_A\), and \(S_B\). The squared length of a projection onto an orthogonal sum is the sum of the squared lengths of the separate projections. So</p>
@@ -1110,7 +1110,7 @@ balancedA =
 <ol><li>\(\sum_{i,j}(y_{ij}-\bar y)^2=SS_{\mathrm{trt}}+SS_{\mathrm{blk}}+SS_E\), with the df \(t-1\), \(b-1\) and \((t-1)(b-1)\) of the three parts.</li><li>Under the additive model, \(MS_E=SS_E/((t-1)(b-1))\) has \(E[MS_E]=\sigma^2\).</li><li>Under the additive model with normal errors and all \(\tau_i=0\), \(F=\dfrac{SS_{\mathrm{trt}}/(t-1)}{MS_E}\sim F_{t-1,\,(t-1)(b-1)}\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.35 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 15.35 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show the split, the expected mean square, and the null distribution.</p>
 <p><b>1.</b> Theorem <a class="xr" href="#L15-29">15.29</a> with \(n=1\) has no \(SS_E\) term, because each cell holds one value. Its \(SS_{AB}\) is the \(SS_E\) of this theorem. The df \((a-1)(b-1)\) become \((t-1)(b-1)\).</p>
 <p>This proves part 1.</p>
@@ -1135,7 +1135,7 @@ balancedA =
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>The factor \(1+\sigma_B^2/\sigma^2\) is the relative efficiency of the block design: the CRD needs this many times more units for the same variance.</li></ul>
-<details><summary>Proof: Theorem 15.36 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 15.36 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the variance of the difference in both designs.</p>
 <p><b>1.</b> In the RCBD, treatment \(i\) appears once in each block. So its mean contains the average of all \(b\) block effects, and the difference of two treatment means cancels it:</p>
 \[ \begin{aligned} \bar y_{i\cdot}-\bar y_{k\cdot}&=(\mu+\tau_i+\bar\beta+\bar\varepsilon_{i\cdot})-(\mu+\tau_k+\bar\beta+\bar\varepsilon_{k\cdot})\\ &=\tau_i-\tau_k+\bar\varepsilon_{i\cdot}-\bar\varepsilon_{k\cdot} \end{aligned} \]
@@ -1155,7 +1155,7 @@ balancedA =
 <div class="key"><p><span class="lab" id="L15-37">Theorem 15.37</span> (with two treatments, the block F is the square of the paired t). Let an RCBD have \(t=2\) treatments and \(b\ge2\) blocks. Let \(D_j=y_{2j}-y_{1j}\), with the mean \(\bar D\) and the sample standard deviation \(s_D\gt0\), and \(T=\bar D/(s_D/\sqrt b)\). Then the statistic \(F\) of Theorem <a class="xr" href="#L15-35">15.35</a> equals \(T^2\), and its df are 1 and \(b-1\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.37 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 15.37 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must express both mean squares by the differences \(D_j\).</p>
 <p>The treatment means are \(\bar y\mp\bar D/2\), so each squared deviation from \(\bar y\) is \(\bar D^2/4\):</p>
 \[ \begin{aligned} SS_{\mathrm{trt}}&=b\Big(\frac{\bar D^2}{4}+\frac{\bar D^2}{4}\Big)\\ &=\frac{b\bar D^2}{2} \end{aligned} \]
@@ -1186,7 +1186,7 @@ balancedA =
 <ol><li>The \(2^k-1\) sign columns of the main effects and the interactions are orthogonal to each other and to the column of ones.</li><li>Each effect estimate has the variance \(4\sigma^2/N\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.39 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 15.39 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show that the columns are orthogonal, and find the variance of an estimate.</p>
 <p><b>1.</b> Each effect is a nonempty set of factors, and its column is the product of the columns of its factors. Take two different effects, for example AB and AC. The product of their columns is \(x_Ax_Bx_Ax_C=x_Bx_C\), because \(x_A^2=1\) in every run.</p>
 <p>In general, a factor in both effects appears twice and cancels. The factors in exactly one of the two effects remain. The two effects differ, so at least one factor remains. So the product of two different effect columns is a third effect column, never the constant column.</p>
@@ -1206,7 +1206,7 @@ balancedA =
 <ol><li>Its variance is \(2\sigma^2(k+1)/N\).</li><li>This is \((k+1)/2\) times the variance \(4\sigma^2/N\) of a factorial design with \(N\) runs.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Corollary 15.40 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Corollary 15.40 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must compare the two variances.</p>
 <p>Each of the \(k+1\) conditions has \(m=N/(k+1)\) runs. The OFAT estimate of A is the mean of the A condition minus the mean of the base condition. So its variance is \(2\sigma^2/m=2\sigma^2(k+1)/N\). Divide by \(4\sigma^2/N\) of Theorem <a class="xr" href="#L15-39">15.39</a>:</p>
 \[ \begin{aligned} \frac{2\sigma^2(k+1)/N}{4\sigma^2/N}&=\frac{k+1}{2} \end{aligned} \]
@@ -1227,7 +1227,7 @@ balancedA =
 <ol><li>The estimate \(\frac24\sum_{\text{fraction}}x_C\,y\) of C from the fraction equals \(\widehat{\mathrm{eff}}_C+\widehat{\mathrm{eff}}_{AB}\), the sum of the two estimates from all 8 runs.</li><li>Its expectation is the sum of the true effects of C and AB.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 15.42 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 15.42 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show an identity for the data, and take its expectation.</p>
 <p>On the 4 runs of the fraction, \(x_C=x_{AB}\). So the two estimates from the fraction are the same number, \(\frac24\sum_{\text{fraction}}x_C\,y\).</p>
 <p><b>1.</b> Each run of the full design has \(x_Cx_{AB}=\pm1\). On the runs of the fraction, \(x_C=x_{AB}\), so \(x_C+x_{AB}=2x_C\). On the other runs, \(x_C=-x_{AB}\), so \(x_C+x_{AB}=0\). Add the full factorial estimates:</p>
@@ -1325,7 +1325,7 @@ vo =
 <details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>On the fraction, \(x_C=x_Ax_B\). So \(x_Bx_C=x_B\cdot x_Ax_B=x_Ax_B^2=x_A\). The column of A equals the column of BC, and A is aliased with BC. By the argument of Theorem <a class="xr" href="#L15-42">15.42</a>, the fraction estimate equals \(A+BC\) of the full design. So \(A=6-1.5=4.5\).</p><p>Answer: A is aliased with BC, and the full factorial estimate of A is 4.5.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
 </div>
 <div class="keep"><p class="box-t">What to carry forward</p><p>A coefficient compares cases that are equal in all other predictors. Read an interaction before the main effects. Look at the residuals before you trust a fit.</p></div>
-<nav class="pager" aria-label="Sections"><a href="14-reg.html">Previous: Section 14. Linear regression</a><a class="up" href="index.html">Contents</a><a href="16-glm.html">Next: Section 16. Generalized linear models</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="14-reg.html">← Section 14. Linear regression</a><a class=up href="index.html">Contents</a><a class=nx href="16-glm.html">Section 16. Generalized linear models →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="19-trials.html">Previous: Section 19. Clinical trials</a><a class="up" href="index.html">Contents</a><a href="21-meas.html">Next: Section 21. Measurement</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="19-trials.html">← Section 19. Clinical trials</a><a class=up href="index.html">Contents</a><a class=nx href="21-meas.html">Section 21. Measurement →</a></nav>
 
 <h2 id="meta">Section 20. Meta-analysis <a class="hl" href="#meta" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Combining many studies</p>
 <p class="meta"><span class="r b">■ medium</span><span>1.5–2.5 hours</span></p>
-<nav class="subs"><ul><li><a href="#s20-1">20.1 Combining estimates</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">30–40 min</small></li><li><a href="#s20-2">20.2 Heterogeneity and random effects</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">40–60 min</small></li><li><a href="#s20-3">20.3 The forest plot and the prediction interval</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="optional">?</span> <small class="time">10–15 min</small></li><li><a href="#s20-4">20.4 Publication bias</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <small class="time">20–25 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s20-1">20.1 Combining estimates</a> <span class="r b" title="medium">■</span> <small class="time">30–40 min</small></li><li><a href="#s20-2">20.2 Heterogeneity and random effects</a> <span class="r k" title="hard">◆</span> <small class="time">40–60 min</small></li><li><a href="#s20-3">20.3 The forest plot and the prediction interval</a> <span class="r g" title="easy">●</span> <span class="imp" title="optional">?</span> <small class="time">10–15 min</small></li><li><a href="#s20-4">20.4 Publication bias</a> <span class="r g" title="easy">●</span> <small class="time">20–25 min</small></li></ul></nav>
 <p>The goal of this section is to combine the estimates of several studies of one question into one estimate with an honest standard error. The section derives <span id="fm-inverse-variance-weights"></span>inverse-variance weights, tests and measures <span id="fm-heterogeneity"></span>heterogeneity, builds the <span id="fm-random-effects-model"></span>random-effects model with its <span id="fm-prediction-interval"></span>prediction interval, and checks for publication bias.</p>
 <h3 id="s20-1">20.1 Combining estimates <a class="hl" href="#s20-1" aria-label="Link to this section">#</a></h3>
 <p class="meta"><span class="r b">■ medium</span><span>30–40 min</span></p>
@@ -113,14 +113,14 @@ ans =
 <ol><li>\(\operatorname{Var}(\hat\theta)\ge\dfrac1{\sum_j1/v_j}\) for all such weights.</li><li>Equality holds if and only if \(w_i=\dfrac{1/v_i}{\sum_j1/v_j}\) for every \(i\).</li></ol>
 <p class="src">(Source: Harrer and others, <a href="https://doing-meta.guide/pooling-es">Doing Meta-Analysis in R</a>, 4.1.1, the weights only.)</p>
 </div>
-<details><summary>Proof: Theorem 20.1 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 20.1 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the smallest variance of a weighted mean, and all weights that reach it. The estimates are independent, so \(\operatorname{Var}(\hat\theta)=\sum_iw_i^2v_i\). Let \(P=\sum_j1/v_j\) and \(w_i^*=\dfrac{1/v_i}P\), so \(\sum_iw_i^*=1\). Let \(w_i\) be any weights with \(\sum_iw_i=1\), and let \(\delta_i=w_i-w_i^*\). Then \(\sum_i\delta_i=0\), and</p>
 \[ \begin{aligned} \sum_iw_i^2v_i&=\sum_iw_i^{*2}v_i+2\sum_iw_i^*v_i\delta_i+\sum_i\delta_i^2v_i\\ &=\frac1{P^2}\sum_i\frac1{v_i}+\frac2P\sum_i\delta_i+\sum_i\delta_i^2v_i &&w_i^*v_i=\frac1P\\ &=\frac1{P^2}\cdot P+\frac2P\cdot0+\sum_i\delta_i^2v_i &&\sum_i\frac1{v_i}=P,\ \sum_i\delta_i=0\\ &=\frac1P+\sum_i\delta_i^2v_i \end{aligned} \]
 <p><b>1.</b> The last sum is at least 0. This proves part 1.</p>
 <p><b>2.</b> The last sum is 0 if and only if every \(\delta_i=0\), because every \(v_i\gt0\). This proves part 2. ∎</p>
 </details>
 <p><b>Remark.</b> A Lagrange multiplier finds these weights without a guess: the condition \(2w_iv_i=\lambda\) makes each weight proportional to \(1/v_i\), and the constraint \(\sum_iw_i=1\) fixes \(\lambda\).</p>
-<details><summary>Second proof: Theorem 20.1 by the Cauchy–Schwarz inequality <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Second proof: Theorem 20.1 by the Cauchy–Schwarz inequality <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show part 1 and the equality case. The Cauchy–Schwarz inequality says \((\sum_ia_ib_i)^2\le\sum_ia_i^2\sum_ib_i^2\), with equality if and only if the vector \(a\) is proportional to \(b\) (Source: <a href="https://en.wikipedia.org/wiki/Cauchy%E2%80%93Schwarz_inequality">Wikipedia</a>). Take \(a_i=w_i\sqrt{v_i}\) and \(b_i=1/\sqrt{v_i}\), so \(a_ib_i=w_i\):</p>
 \[ \begin{aligned} 1&=\Big(\sum_iw_i\Big)^2\\ &=\Big(\sum_iw_i\sqrt{v_i}\cdot\frac1{\sqrt{v_i}}\Big)^2\\ &\le\sum_iw_i^2v_i\cdot\sum_i\frac1{v_i} \end{aligned} \]
 <p>Divide by \(\sum_i1/v_i\). Then \(\operatorname{Var}(\hat\theta)=\sum_iw_i^2v_i\ge1/\sum_i(1/v_i)\). This proves part 1.</p>
@@ -208,7 +208,7 @@ ans =
 <ol><li>\(Q\sim\chi^2_{k-1}\).</li><li>\(Q\) and \(\bar y_w\) are independent.</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 20.5 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 20.5 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must show that \(Q\) is a sum of \(k-1\) squares of standard normals that are independent of \(\bar y_w\).</p>
 <p>Standardize each estimate: \(z_i=\sqrt{w_i}\,(y_i-\theta)\). The \(z_i\) are iid \(N(0,1)\), that is, independent and identically distributed. Let \(u=(\sqrt{w_1},\dots,\sqrt{w_k})/\sqrt W\). The vector \(u\) is a unit vector, because \(|u|^2=\sum w_i/W=1\).</p>
 <p>The proof splits \(z\) into a part along \(u\) and a rest. The projection of \(z\) on the unit vector \(u\) is \((u\cdot z)\,u\). The rest \(r=z-(u\cdot z)\,u\) is perpendicular to \(u\). So \(|z|^2=(u\cdot z)^2+|r|^2\), by Pythagoras. The inner product is:</p>
@@ -248,7 +248,7 @@ ans =
 <div class="key"><p><span class="lab" id="L20-8">Theorem 20.8</span> (expectation of Cochran's Q). In the random-effects model, let \(Q\), \(w_i=1/v_i\) and \(W=\sum_iw_i\) be as in Definition <a class="xr" href="#L20-4">20.4</a>. Then \(E[Q]=(k-1)+\tau^2\Big(W-\dfrac{\sum_iw_i^2}{W}\Big)\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Theorem 20.8 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 20.8 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the average of \(Q\) when the true effects vary.</p>
 <p>First split the sum of squares about \(\mu\), as in <a class="xr" href="06-anova.html#s6-2">6.2</a>. Add and subtract \(\bar y_w\), and expand the square:</p>
 \[ \begin{aligned} \sum_iw_i(y_i-\mu)^2&=\sum_iw_i\big((y_i-\bar y_w)+(\bar y_w-\mu)\big)^2\\ &=Q+2(\bar y_w-\mu)\sum_iw_i(y_i-\bar y_w)+W(\bar y_w-\mu)^2 \end{aligned} \]
@@ -533,7 +533,7 @@ k = 1000: mean estimate 0.027, coverage 0.00, Egger rejects 0.90</pre>
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>Weight each study by its precision. If the studies differ more than chance allows, report the spread as well as the average. Missing small studies can create an effect.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>The heterogeneity \(Q\)</b></td><td><b><a href="https://en.wikipedia.org/wiki/Cochran%27s_Q_test">Cochran's Q test</a></b></td><td>The data: \(k\) estimates with standard errors, or matched binary data. Both are by the same author. (<a class="xr" href="#s20-2">20.2</a>)</td></tr><tr><td><b>Precision</b></td><td><b>weight</b></td><td>The normalization. The precision \(1/v_i\) is a raw inverse variance, and the weight divides it by the total precision. Meters with the variances 1 and 4 have the precisions 1 and 0.25 and the weights 0.8 and 0.2 (<a class="xr" href="#s20-1">20.1</a>).</td></tr><tr><td><b>Common-effect model</b></td><td><b>random-effects model</b></td><td>The number of true effects. The common-effect model has one \(\theta\), and the random-effects model draws each \(\theta_i\) around \(\mu\) with the variance \(\tau^2\). For BCG, \(\hat\tau^2=0.3088\), by <a class="xr" href="#s20-2">20.2</a>.</td></tr><tr><td><b>Cochran's Q</b></td><td><b>\(I^2\)</b></td><td>The question that each one answers. \(Q\) tests whether heterogeneity exists, and \(I^2\) gives the share of the variation that it causes. For BCG, \(Q=152.23\) and \(I^2=0.921\), by <a class="xr" href="#s20-2">20.2</a>.</td></tr><tr><td><b>Heterogeneity</b></td><td><b>publication bias</b></td><td>The cause, true differences between the studies or a selection of the published results. Six BCG points lie outside the funnel because of heterogeneity, and Egger's test gives \(p=0.189\), by <a class="xr" href="#s20-4">20.4</a>.</td></tr><tr><td><b>Egger intercept</b></td><td><b>Egger slope</b></td><td>The estimated quantity. The intercept \(\beta_0\) measures the asymmetry of the funnel, and the slope \(\beta_1\) estimates the effect \(\theta\). For BCG, \(\hat\beta_0=-2.11\) with the SE 1.51 (<a class="xr" href="#s20-4">20.4</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="19-trials.html">Previous: Section 19. Clinical trials</a><a class="up" href="index.html">Contents</a><a href="21-meas.html">Next: Section 21. Measurement</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="19-trials.html">← Section 19. Clinical trials</a><a class=up href="index.html">Contents</a><a class=nx href="21-meas.html">Section 21. Measurement →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

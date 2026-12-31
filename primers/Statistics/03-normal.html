@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="02-est.html">Previous: Section 2. Estimators</a><a class="up" href="index.html">Contents</a><a href="04-tests.html">Next: Section 4. Tests and intervals</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="02-est.html">← Section 2. Estimators</a><a class=up href="index.html">Contents</a><a class=nx href="04-tests.html">Section 4. Tests and intervals →</a></nav>
 
 <h2 id="normal">Section 3. Normal theory <a class="hl" href="#normal" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Where χ², t, and degrees of freedom come from</p>
 <p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>2–2.5 hours</span></p>
-<nav class="subs"><ul><li><a href="#s3-1">3.1 The chi-square distribution</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">5–10 min</small></li><li><a href="#s3-2">3.2 For normal data, the sample mean and variance are independent</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">30–35 min</small></li><li><a href="#s3-3">3.3 The t distribution</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">10–15 min</small></li><li><a href="#s3-4">3.4 Degrees of freedom: one idea, seen three ways</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">60–80 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s3-1">3.1 The chi-square distribution</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">5–10 min</small></li><li><a href="#s3-2">3.2 For normal data, the sample mean and variance are independent</a> <span class="r k" title="hard">◆</span> <small class="time">30–35 min</small></li><li><a href="#s3-3">3.3 The t distribution</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">10–15 min</small></li><li><a href="#s3-4">3.4 Degrees of freedom: one idea, seen three ways</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">60–80 min</small></li></ul></nav>
 <p>Every test in sections 5 to 7 has the form "signal divided by estimated noise". The noise is estimated from the same data, so a question arises: how much can you trust that estimate? With few df, \(s^2\) can be far too small by chance, and then the ratio is too large by chance. This section makes that idea exact, for normal data \(X_i\sim N(\mu,\sigma^2)\). Read this as "each \(X_i\) is normal with mean \(\mu\) and variance \(\sigma^2\)".</p>
 
 <h3 id="s3-1">3.1 The chi-square distribution <a class="hl" href="#s3-1" aria-label="Link to this section">#</a></h3>
@@ -92,7 +92,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>\(E[Q]=k\).</li><li>\(\operatorname{Var}(Q)=2k\).</li></ol>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 3.1a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 3.1a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show the mean and the variance of \(Q=\sum_{i=1}^kZ_i^2\), with independent \(Z_i\sim N(0,1)\).</p>
 <p>For one standard normal, \(E[Z^2]=\operatorname{Var}(Z)=1\). For the fourth moment, use \(\varphi'(z)=-z\,\varphi(z)\) for the normal density \(\varphi\), and integrate by parts: \(E[Z^4]=\int z^3\cdot z\,\varphi(z)\,dz=3\int z^2\varphi(z)\,dz=3\,E[Z^2]=3\). The boundary term is 0, because \(\varphi\) falls faster than any power grows. The shortcut formula of <a class="xr" href="01-prob.html#s1-1">1.1</a>, applied to \(Z^2\), gives:</p>
 \[ \begin{aligned} \operatorname{Var}(Z^2)&=E[Z^4]-E[Z^2]^2\\ &=3-1^2\\ &=2 \end{aligned} \]
@@ -105,7 +105,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L3-1b">Lemma 3.1b</span> (sum of independent chi-square variables). Let \(Q_1\sim\chi^2_k\) and \(Q_2\sim\chi^2_l\) be independent, with \(k,l\ge1\). Then \(Q_1+Q_2\sim\chi^2_{k+l}\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 3.1b <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma 3.1b <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that \(Q_1+Q_2\) has the law of a sum of \(k+l\) squared independent standard normals. The definition of \(\chi^2_k\) fixes only the law of \(Q_1\), not the variables that build it. So we can choose the variables.</p>
 <p>Let \(Z_1,\dots,Z_{k+l}\) be independent \(N(0,1)\) variables. Let \(A=\sum_{i=1}^kZ_i^2\) and \(B=\sum_{i=k+1}^{k+l}Z_i^2\). Then \(A\sim\chi^2_k\) and \(B\sim\chi^2_l\), by Definition <a class="xr" href="#L3-1">3.1</a>. They use disjoint blocks of independent variables, so \(A\) and \(B\) are independent.</p>
 <p>The pairs \((Q_1,Q_2)\) and \((A,B)\) both have independent entries with the same two laws. So they have the same joint law. Then \(Q_1+Q_2\) has the law of \(A+B\):</p>
@@ -133,7 +133,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <ol><li>\(\bar X\) and \(S^2\) are independent.</li><li>\((n-1)S^2/\sigma^2\sim\chi^2_{n-1}\).</li></ol>
 <p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/intro.html">Statistical Inference</a>, Theorem 2.2.)</p>
 </div>
-<details><summary>Proof: Theorem 3.2 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Proof: Theorem 3.2 <span class="r k" title="Proof: hard">◆</span></summary>
 <p>We must show that \(\bar X\) and \(S^2\) are independent, and that \((n-1)S^2/\sigma^2\) has the chi-square distribution.</p>
 <p>Let \(U_i=(X_i-\mu)/\sigma\), and let \(U\) be the vector of the \(U_i\), with the mean \(\bar U\). The \(U_i\) are iid \(N(0,1)\).</p>
 <p>Take an orthogonal matrix \(Q\) of Definition <a class="xr" href="00-linalg.html#L0-15">A.15</a> whose first row is \((1,\dots,1)/\sqrt n\). Such a \(Q\) exists. This row has length 1, and the Gram–Schmidt process extends it to an orthonormal basis. The other basis vectors form the other rows. Define \(Y=QU\).</p>
@@ -148,7 +148,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p>Intuition: put the \(n\) standardized values in one vector. A standard normal vector looks the same in every direction, so you can rotate the axes freely. Point one new axis along \((1,\dots,1)\). That axis carries the mean.</p>
 <p>The other \(n-1\) axes carry the deviations, and they are independent of the first axis. This picture explains every integer df on this page: a df is one axis that the noise can move along. The <span id="fm-precision"></span>precision part of Section <a class="xr" href="#s3-4">3.4</a> extends df to non-integer values.</p>
 
-<details><summary>Second proof of (a): Basu's theorem <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<details><summary>Second proof of (a): Basu's theorem <span class="r k" title="Proof: hard">◆</span></summary>
 <p>This proof needs three properties of a statistic for a family of distributions with a parameter \(\theta\):</p>
 <ul>
 <li>A statistic \(T\) is sufficient if the distribution of the data given \(T\) does not depend on \(\theta\). So all the information about \(\theta\) is in \(T\).</li>
@@ -254,7 +254,7 @@ exponential: corr(xbar, S^2) = 0.6885</code></pre>
 <div class="key"><p><span class="lab" id="L3-3b">Theorem 3.3b</span> (Student's theorem). Let \(n\ge2\), and let \(X_1,\dots,X_n\) be iid \(N(\mu,\sigma^2)\) with \(\sigma\gt0\). Let \(\bar X\) be the sample mean, and \(S\) the square root of the sample variance. Then \(\dfrac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}\).</p>
 <p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/intro.html">Statistical Inference</a>, Definition 2.4 and Theorem 2.3.)</p>
 </div>
-<details><summary>Proof: Theorem 3.3b <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 3.3b <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must write the statistic as \(Z/\sqrt{V/(n-1)}\) with \(Z\sim N(0,1)\) and \(V\sim\chi^2_{n-1}\) independent. Then Definition <a class="xr" href="#L3-3">3.3</a> gives the claim.</p>
 <p>Let \(Z=\frac{\bar X-\mu}{\sigma/\sqrt n}\) and \(V=(n-1)S^2/\sigma^2\). A linear function of normal data is normal, so \(\bar X\sim N(\mu,\sigma^2/n)\) by <a class="xr" href="01-prob.html#s1-9">1.9</a>. So \(Z\sim N(0,1)\). By Theorem <a class="xr" href="#L3-2">3.2</a>, \(V\sim\chi^2_{n-1}\), and \(V\) is independent of \(\bar X\), so of \(Z\).</p>
 <p>Divide the numerator and the denominator by \(\sigma/\sqrt n\). Then the unknown \(\sigma\) cancels:</p>
@@ -274,7 +274,7 @@ exponential: corr(xbar, S^2) = 0.6885</code></pre>
 <div class="key"><p><span class="lab" id="L3-3a">Lemma 3.3a</span> (density of the t distribution). Let \(k\ge1\), and let \(T\sim t_k\). Then \(T\) has the density \(f_T(t)=c_k\Big(1+\dfrac{t^2}{k}\Big)^{-\frac{k+1}{2}}\) for every real \(t\). Here \(c_k\gt0\) is the number that makes the total area 1.</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<details><summary>Proof: Lemma 3.3a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Lemma 3.3a <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must find the shape of the density of \(T=Z/\sqrt{V/k}\). The sign \(\propto\) reads "is proportional to": equal up to a factor that does not depend on \(t\).</p>
 <p>Condition on \(V=v\). Then \(T=Z\sqrt{k/v}\) is normal with variance \(k/v\). Average this normal density over the \(\chi^2_k\) density \(f_V(v)\propto v^{k/2-1}e^{-v/2}\). Drop the constant factors, then collect the powers of \(v\) and the exponents:</p>
 \[ \begin{aligned} f_T(t)&=\int_0^\infty\sqrt{\tfrac{v}{2\pi k}}\,e^{-t^2v/(2k)}f_V(v)\,dv\\ &\propto\int_0^\infty v^{\frac12}\,e^{-\frac{t^2v}{2k}}\,v^{\frac k2-1}e^{-\frac v2}\,dv\\ &=\int_0^\infty v^{\frac{k+1}{2}-1}e^{-\frac v2\left(1+\frac{t^2}{k}\right)}dv \end{aligned} \]
@@ -354,7 +354,7 @@ exponential: corr(xbar, S^2) = 0.6885</code></pre>
 <div class="key"><p><span class="lab" id="L3-6a">Lemma 3.6a</span> (normal noise in new coordinates). Let \(e_1,\dots,e_n\) be iid \(N(0,\sigma^2)\) with \(\sigma\gt0\), and let \(e\) be the vector of the \(e_i\). Let \(q_1,\dots,q_n\) be an orthonormal basis of \(\mathbb R^n\). Then the coordinates \(c_j=q_j^{\mathsf T}e\), \(j=1,\dots,n\), are iid \(N(0,\sigma^2)\).</p>
 <p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/intro.html">Statistical Inference</a>, Theorem 2.6.)</p>
 </div>
-<details><summary>Proof: Lemma 3.6a <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma 3.6a <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that the \(c_j\) are independent, each with the distribution \(N(0,\sigma^2)\). Let \(Q\) be the matrix with the rows \(q_1^{\mathsf T},\dots,q_n^{\mathsf T}\). Its rows are orthonormal, so \(Q\) is orthogonal. Let \(U=e/\sigma\), a vector of independent \(N(0,1)\) variables.</p>
 <p>The vector of the \(c_j\) is \(Qe=\sigma\,QU\). By rotation invariance (Theorem <a class="xr" href="01-prob.html#L1-22">1.22</a>), \(QU\) is again a vector of independent \(N(0,1)\) variables. Multiplication by \(\sigma\) keeps the independence and gives \(N(0,\sigma^2)\) for each entry. This is the claim. ∎</p>
 </details>
@@ -373,7 +373,7 @@ exponential: corr(xbar, S^2) = 0.6885</code></pre>
 <ol><li>\(\|(I-P)x\|^2/\sigma^2\sim\chi^2_{n-p}\).</li><li>\(Px\) and \((I-P)x\) are independent.</li></ol>
 <p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Cochran%27s_theorem">Wikipedia, Cochran's theorem</a>)</p>
 </div>
-<details><summary>Proof: Lemma 3.6b <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Lemma 3.6b <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show that the residual energy is a sum of \(n-p\) independent squared noise coordinates. Choose an orthonormal basis \(q_1,\dots,q_n\) of \(\mathbb R^n\) whose first \(p\) vectors span \(W\). Such a basis exists, because the Gram–Schmidt process extends an orthonormal basis of \(W\) to one of \(\mathbb R^n\).</p>
 <p>For \(j\gt p\), \(q_j\) is perpendicular to \(W\), so \(q_j\cdot m=0\). So the coordinate of \(x\) along \(q_j\) is the coordinate of the noise:</p>
 \[ q_j\cdot x=q_j\cdot m+q_j\cdot e=q_j\cdot e \]
@@ -509,7 +509,7 @@ ans =
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>Squares of normal variables give the chi-square distribution. For normal data, the mean and the variance are independent, and their ratio gives \(t\). Degrees of freedom count the free directions.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Z statistic</b></td><td><b>t statistic</b></td><td>The denominator: Z uses the known \(\sigma\), and t uses the random \(S\). Z has no df, and t has \(n-1\) df (<a class="xr" href="#s3-3">3.3</a>).</td></tr><tr><td><b>Pivot</b></td><td><b>statistic</b></td><td>The parameter: a pivot can contain \(\mu\), but its distribution has no unknown parameter. \((\bar X-\mu)/(S/\sqrt n)\) is a pivot with the distribution \(t_{n-1}\), but not a statistic (<a class="xr" href="#s3-3">3.3</a>).</td></tr><tr><td><b>Sufficient statistic</b></td><td><b>ancillary statistic</b></td><td>The information about the parameter: a sufficient statistic holds all of it, and an ancillary one holds none. For \(\mu\) with \(\sigma\) fixed, \(\bar X\) is sufficient and \(S^2\) is ancillary (<a class="xr" href="#s3-2">3.2</a>).</td></tr><tr><td><b>Count of df</b></td><td><b>effective df</b></td><td>The source: the count is a dimension, and the effective df is \(2E[\hat\sigma^2]^2/\operatorname{Var}(\hat\sigma^2)\). For 10 exponential values, the count is 9 and the effective df is about 2.46 (<a class="xr" href="#s3-4">3.4</a>).</td></tr><tr><td><b>Fit</b></td><td><b>residual</b></td><td>The direction: the fit lies along \((1,\dots,1)\), and the residual is perpendicular to it. For 7, 15, 8, the energy 338 splits into 300 for the fit and 38 for the residual (<a class="xr" href="#s3-4">3.4</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="02-est.html">Previous: Section 2. Estimators</a><a class="up" href="index.html">Contents</a><a href="04-tests.html">Next: Section 4. Tests and intervals</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="02-est.html">← Section 2. Estimators</a><a class=up href="index.html">Contents</a><a class=nx href="04-tests.html">Section 4. Tests and intervals →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })

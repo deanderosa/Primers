@@ -68,12 +68,12 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <body>
 <p class="crumb"><a href="../../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
 
-<nav class="pager" aria-label="Sections"><a href="17-surv.html">Previous: Section 17. Survival analysis</a><a class="up" href="index.html">Contents</a><a href="19-trials.html">Next: Section 19. Clinical trials</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="17-surv.html">← Section 17. Survival analysis</a><a class=up href="index.html">Contents</a><a class=nx href="19-trials.html">Section 19. Clinical trials →</a></nav>
 
 <h2 id="cox">Section 18. The Cox model <a class="hl" href="#cox" aria-label="Link to this section">#</a></h2>
 <p class="subtitle">Which factors change the risk over time</p>
 <p class="meta"><span class="r k">◆ hard</span><span>? optional</span><span>80–110 min</span></p>
-<nav class="subs"><ul><li><a href="#s18-1">18.1 Hazards that are proportional</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">15–25 min</small></li><li><a href="#s18-2">18.2 Estimating the effects without the baseline hazard: the partial likelihood</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="optional">?</span> <small class="time">15–25 min</small></li><li><a href="#s18-3">18.3 Fitting and testing</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="optional">?</span> <small class="time">25–35 min</small></li><li><a href="#s18-4">18.4 Checking the model</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="optional">?</span> <small class="time">20–30 min</small></li></ul></nav>
+<nav class="subs"><ul><li><a href="#s18-1">18.1 Hazards that are proportional</a> <span class="r b" title="medium">■</span> <small class="time">15–25 min</small></li><li><a href="#s18-2">18.2 Estimating the effects without the baseline hazard: the partial likelihood</a> <span class="r k" title="hard">◆</span> <span class="imp" title="optional">?</span> <small class="time">15–25 min</small></li><li><a href="#s18-3">18.3 Fitting and testing</a> <span class="r k" title="hard">◆</span> <span class="imp" title="optional">?</span> <small class="time">25–35 min</small></li><li><a href="#s18-4">18.4 Checking the model</a> <span class="r b" title="medium">■</span> <span class="imp" title="optional">?</span> <small class="time">20–30 min</small></li></ul></nav>
 <p>The goal of this section is to estimate how covariates change the hazard of an event. The estimate needs no model for the shape of the hazard over time. The section builds the Cox model, its partial likelihood, its score tests, and a check of the proportional hazards assumption.</p>
 <h3 id="s18-1">18.1 Hazards that are proportional <a class="hl" href="#s18-1" aria-label="Link to this section">#</a></h3>
 <p class="meta"><span class="r b">■ medium</span><span>15–25 min</span></p>
@@ -99,7 +99,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L18-2">Theorem 18.2</span> (survival under proportional hazards). In the Cox model, let \(H_0(t)=\int_0^th_0(u)\,du\) be finite, and let \(S_0(t)=e^{-H_0(t)}\) be the baseline survival function. Then the survival function for the covariates \(x\) is \(S(t\mid x)=S_0(t)^{\,e^{x'\beta}}\) for every \(t\ge0\).</p>
 <p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c7s3.html">Lecture Notes on Generalized Linear Models</a>, 7.3.2, equation 7.11.)</p>
 </div>
-<details><summary>Proof: Theorem 18.2 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<details><summary>Proof: Theorem 18.2 <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must find the survival function from the hazard. By Lemma <a class="xr" href="17-surv.html#L17-2a">17.2a</a>, \(S(t\mid x)=e^{-H(t\mid x)}\) with the cumulative hazard \(H(t\mid x)\). The lemma needs \(S(t\mid x)\gt0\). This holds, because \(H(t\mid x)=e^{x'\beta}H_0(t)\) is finite, so \(S(t\mid x)=e^{-H(t\mid x)}\gt0\).</p>
 <p>The factor \(e^{x'\beta}\) does not depend on time, so it moves out of the integral. Then use \(e^{-ab}=(e^{-a})^b\):</p>
 \[ \begin{aligned} H(t\mid x)&=\int_0^t h_0(u)\,e^{x'\beta}\,du\\ &=e^{x'\beta}\,H_0(t)\\ S(t\mid x)&=\exp\big(-e^{x'\beta}H_0(t)\big)\\ &=\big(e^{-H_0(t)}\big)^{e^{x'\beta}}\\ &=S_0(t)^{\,e^{x'\beta}} \end{aligned} \]
@@ -250,7 +250,7 @@ ans =
 <ol><li>\(U(\beta)=\ell'(\beta)=\sum_{j=1}^k\big(x_{i_j}-\bar x_j(\beta)\big)\).</li><li>\(I(\beta)=-\ell''(\beta)=\sum_{j=1}^kV_j(\beta)\).</li></ol>
 <p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/survival/NonParametricSurvival.pdf#page=9">Non-Parametric Estimation in Survival Models</a>, 3.2 (pp. 9–10).)</p>
 </div>
-<details><summary>Proof: Theorem 18.4 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 18.4 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must differentiate \(\ell\) twice.</p>
 <p><b>1.</b> Let \(w_l=e^{x_l\beta}\), so \(dw_l/d\beta=x_lw_l\). One term of \(\ell\) is \(x_{i_j}\beta-\ln\sum_lw_l\). Differentiate it:</p>
 \[ \begin{aligned} \frac{d}{d\beta}\Big[x_{i_j}\beta-\ln\sum_{l\in R_j}w_l\Big]&=x_{i_j}-\frac{\sum_lx_lw_l}{\sum_lw_l}\\ &=x_{i_j}-\sum_l\pi_{jl}x_l\\ &=x_{i_j}-\bar x_j \end{aligned} \]
@@ -300,7 +300,7 @@ ans =
     0.3390    0.3287    0.3360</pre>
 </details>
 <p>With \(p\) covariates, each statistic is a quadratic form, for example \(S=U(0)'I(0)^{-1}U(0)\) (Source: <a href="https://en.wikipedia.org/wiki/Quadratic_form">Wikipedia</a>). Under \(H_0\), it is approximately \(\chi^2_p\).</p>
-<details><summary>Why a quadratic form gives \(\chi^2_p\) <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Why a quadratic form gives \(\chi^2_p\) <span class="r b" title="Proof: medium">■</span></summary>
 <p>Read \(Z\sim N(0,\Sigma)\) as "\(Z\) is distributed as a normal vector with the mean 0 and the covariance matrix \(\Sigma\)". Let \(Z\) have \(p\) dimensions, with an invertible covariance \(\Sigma\). Factor \(\Sigma=AA'\), for example by the Cholesky decomposition. The covariance of \(BZ\) is \(B\Sigma B'\) for any matrix \(B\). Take \(B=A^{-1}\):</p>
 \[ \begin{aligned} \operatorname{Cov}(A^{-1}Z)&=A^{-1}\,AA'\,(A')^{-1}\\ &=\mathrm{Id}_p\quad(\text{the }p\times p\text{ identity matrix})\\ (A^{-1}Z)'(A^{-1}Z)&=Z'(A')^{-1}A^{-1}Z\\ &=Z'(AA')^{-1}Z\\ &=Z'\Sigma^{-1}Z \end{aligned} \]
 <p>The vector \(A^{-1}Z\) is normal with the identity covariance, so its \(p\) components are independent \(N(0,1)\). So \(Z'\Sigma^{-1}Z\) is a sum of \(p\) independent squares of \(N(0,1)\). By <a class="xr" href="03-normal.html#s3-1">3.1</a>, it is \(\chi^2_p\). Apply this with \(Z=U(0)\) and \(\Sigma=I(0)\).</p>
@@ -311,7 +311,7 @@ ans =
 <div class="key"><p><span class="lab" id="L18-5">Theorem 18.5</span> (log-rank as a score test). Let two groups have right-censored data, with \(x=1\) for group A and \(x=0\) for group B, and no two events at the same time. Let \(U\) and \(I\) be as in Theorem <a class="xr" href="#L18-4">18.4</a>, with \(I(0)\gt0\). Then the score statistic \(U(0)^2/I(0)\) of the Cox model equals the log-rank statistic \(X\) of Definition <a class="xr" href="17-surv.html#L17-7">17.7</a>.</p>
 <p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/survival/NonParametricSurvival.pdf#page=13">Non-Parametric Estimation in Survival Models</a>, 3.4 (p. 13), an outline of the proof.)</p>
 </div>
-<details><summary>Proof: Theorem 18.5 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<details><summary>Proof: Theorem 18.5 <span class="r b" title="Proof: medium">■</span></summary>
 <p>We must show \(U(0)=O-E\) and \(I(0)=V\).</p>
 <p>At \(\beta=0\), every weight \(e^{x_l\cdot0}\) is 1. So \(\pi_{jl}=1/n_j\) for each of the \(n_j\) subjects at risk. The weighted mean of a 0/1 covariate is the share of group A in the risk set:</p>
 \[ \begin{aligned} \bar x_j(0)&=\frac1{n_j}\sum_{l\in R_j}x_l\\ &=\frac{n_{Aj}}{n_j}\\ &=E_j\quad(\text{since }d_j=1) \end{aligned} \]
@@ -433,7 +433,7 @@ ans =
 
 <div class="keep"><p class="box-t">What to carry forward</p><p>The Cox model compares hazards and leaves the baseline free. The hazard ratio is constant in time only if the model is right, so check it.</p></div>
 <div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Baseline hazard \(h_0(t)\)</b></td><td><b>Hazard ratio \(e^{x'\beta}\)</b></td><td>The dependence on time. The first holds all of it, and the second holds none. A coefficient of \(-0.5\) multiplies the hazard by 0.607 at every time. (<a class="xr" href="#s18-1">18.1</a>)</td></tr><tr><td><b>Partial likelihood</b></td><td><b>full likelihood</b></td><td>The use of the gap lengths between events. The times 1, 2, 3+, 4 and 5, 20, 21+, 900 give the same \(\hat\beta=0.3466\), by <a class="xr" href="#s18-2">18.2</a>.</td></tr><tr><td><b>Breslow ties</b></td><td><b>exact ties</b></td><td>Whether a failed subject leaves the risk set before the next tied failure. For two failures out of three subjects at \(\beta=0\), Breslow gives 1/9, and the exact factor gives 1/3 (<a class="xr" href="#s18-2">18.2</a>).</td></tr><tr><td><b>Schoenfeld residual</b></td><td><b>scaled Schoenfeld residual</b></td><td>The scale. The raw \(r_j\) is on the scale of the covariate, and \(\hat\beta+r_j/V_j\) estimates \(\beta(t_j)\). Under crossing hazards, the mean scaled residual is 1.24 early and \(-2.06\) late (<a class="xr" href="#s18-4">18.4</a>).</td></tr></tbody></table></div>
-<nav class="pager" aria-label="Sections"><a href="17-surv.html">Previous: Section 17. Survival analysis</a><a class="up" href="index.html">Contents</a><a href="19-trials.html">Next: Section 19. Clinical trials</a></nav>
+<nav class="pager" aria-label="Sections"><a class=pv href="17-surv.html">← Section 17. Survival analysis</a><a class=up href="index.html">Contents</a><a class=nx href="19-trials.html">Section 19. Clinical trials →</a></nav>
 <script>
 document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
 document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
