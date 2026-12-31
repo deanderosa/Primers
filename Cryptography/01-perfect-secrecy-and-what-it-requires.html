@@ -19,9 +19,7 @@
 <div class="box thm def" id=D-1-1><p><b>Definition 1.1</b> (cipher). A <b>cipher</b> consists of a finite set of keys, a finite set of messages, a set of ciphertexts, and two algorithms:</p>
 <p>(1) $E$ takes a key $k$ and a message <span class=nw>$m$,</span> and returns a ciphertext <span class=nw>$c=E(k,m)$.</span> It may use new random bits.</p>
 <p>(2) $D$ is deterministic. It takes a key $k$ and a ciphertext <span class=nw>$c$,</span> and returns a message $D(k,c)$ or "reject".</p>
-<p>It must be <b>correct</b>: $D(k,E(k,m))=m$ for every key $k$ and every message <span class=nw>$m$.</span></p></div>
-
-<p class=src>Source: <a href="https://toc.cryptobook.us/">BS</a> 2.1, <a class=xr href="10-reference.html#books">HPS</a> 1.7, p. 37.</p>
+<p>It must be <b>correct</b>: $D(k,E(k,m))=m$ for every key $k$ and every message <span class=nw>$m$.</span></p><p class=src>Source: <a href="https://toc.cryptobook.us/">BS</a> 2.1, <a class=xr href="10-reference.html#books">HPS</a> 1.7, p. 37.</p></div>
 <p>The message is also called the <b>plaintext</b>. Since $E$ may be random, the same $m$ and $k$ can give different ciphertexts.</p>
 <p><b>What Eve knows.</b> Assume that she knows both algorithms completely. Only the key is secret. This is <b>Kerckhoffs's principle</b>, from 1883. An algorithm is in thousands of devices, and somebody will reverse engineer it. You can replace a leaked key in a second. You cannot replace a leaked algorithm.</p>
 <p><b>What Eve can do.</b> We distinguish attackers by what they can do. One only reads ciphertexts. A stronger one can get encryptions of messages of her choice. The strongest one can also change ciphertexts, and watch how the receiver reacts. Each step of this course defends against a stronger one.</p>
@@ -39,9 +37,7 @@
 <p>Eve may know something in advance. Perhaps she is 90% sure that the message is "attack at dawn". A perfect cipher is one for which the ciphertext does not change her mind, in either direction.</p>
 <p>Let the message be a random variable, with a distribution that describes Eve's prior knowledge.</p>
 <div class="box thm def" id=D-1-2><p><b>Definition 1.2</b> (perfect secrecy). Let $(E,D)$ be a cipher, and let $K$ be a uniform key. The cipher has <b>perfect secrecy</b> if the following holds for every random message $M$ that is independent of <span class=nw>$K$.</span> Let <span class=nw>$C=E(K,M)$.</span> For every message <span class=nw>$m$,</span> and every ciphertext $c$ with <span class=nw>$\Pr(C=c)&gt;0$,</span></p>
-<div class=eq>$$\Pr(M=m\,|\,C=c)=\Pr(M=m)$$</div></div>
-
-<p class=src>Source: <a class=xr href="10-reference.html#books">HPS</a> 4.6, p. 244.</p>
+<div class=eq>$$\Pr(M=m\,|\,C=c)=\Pr(M=m)$$</div><p class=src>Source: <a class=xr href="10-reference.html#books">HPS</a> 4.6, p. 244.</p></div>
 <p>In words, the belief after seeing $c$ equals the belief before. In the language of your information theory primer, the mutual information $I(M;C)$ is zero (<a href="../Information_theory/02-measuring-information.html#s23">section 2.3</a>).</p>
 <p>This definition mentions Eve's beliefs, which makes it awkward to check. There is an equivalent form that mentions only the cipher.</p>
 <p><b>Intuition.</b> Bayes' rule exchanges the roles of message and ciphertext. If the ciphertext is equally likely for all messages, then seeing it cannot change what Eve believes, and the other way round.</p>
@@ -60,15 +56,11 @@
 <p><b>(1) implies (2).</b> Perfect secrecy holds for every distribution of <span class=nw>$M$.</span> So we may choose one. Let $M$ be $m_0$ or <span class=nw>$m_1$,</span> with probability $\frac12$ each.</p>
 <ul><li>If <span class=nw>$\Pr(C=c)=0$,</span> then $c$ occurs for neither message. Both probabilities are 0, so they are equal.</li><li>Otherwise, use Bayes' rule in the other direction, for <span class=nw>$i=0,1$:</span></li></ul>
 <div class=eq>$$\begin{aligned}\Pr(C=c\,|\,M=m_i)&amp;=\frac{\Pr(M=m_i\,|\,C=c)\,\Pr(C=c)}{\Pr(M=m_i)}\\&amp;=\Pr(C=c)\end{aligned}$$</div>
-<p>The second line holds because perfect secrecy makes the two factors with $m_i$ equal, and they cancel. The result does not depend on <span class=nw>$i$.</span> So $c$ has the same probability for both messages. ∎</p></div></details>
-
-<p class=src>Source: <a href="https://toc.cryptobook.us/">BS</a> 2.1, 2.4.</p>
+<p>The second line holds because perfect secrecy makes the two factors with $m_i$ equal, and they cancel. The result does not depend on <span class=nw>$i$.</span> So $c$ has the same probability for both messages. ∎</p></div><p class=src>Source: <a href="https://toc.cryptobook.us/">BS</a> 2.1, 2.4.</p></details>
 <p><b>Remark.</b> The first form is about beliefs, and nobody can check beliefs. The second form is about the cipher alone. For a concrete cipher, it is a matter of counting keys.</p>
 <div class="box thm def" id=D-1-3><p><b>Definition 1.3</b> (the one-time pad). Let <span class=nw>$n\ge1$.</span> The <b>one-time pad</b> is the cipher with the keys, messages and ciphertexts <span class=nw>$\{0,1\}^n$,</span> a uniform key <span class=nw>$k$,</span> and</p>
 <div class=eq>$$E(k,m)=m\oplus k,\qquad D(k,c)=c\oplus k$$</div>
-<p>for all <span class=nw>$k,m,c\in\{0,1\}^n$.</span></p></div>
-
-<p class=src>Source: <a class=xr href="10-reference.html#books">HPS</a> 4.6, <a href="https://toc.cryptobook.us/">BS</a> 2.1.</p>
+<p>for all <span class=nw>$k,m,c\in\{0,1\}^n$.</span></p><p class=src>Source: <a class=xr href="10-reference.html#books">HPS</a> 4.6, <a href="https://toc.cryptobook.us/">BS</a> 2.1.</p></div>
 <p><b>Intuition.</b> For each message and each ciphertext, exactly one key leads from one to the other.</p>
 <div class="box thm" id=T-1-2><p><b>Theorem 1.2</b> (the one-time pad is perfect). Let <span class=nw>$n\ge1$.</span> The one-time pad on $\{0,1\}^n$ (<a class=xr href="#D-1-3">Definition 1.3</a>) has perfect secrecy.</p></div>
 <details class="box proof"><summary>Proof: Theorem 1.2 <span class="r g">● easy</span></summary><div><p><b>Goal.</b> We must show that each ciphertext has the same probability for all messages.</p>
@@ -77,9 +69,7 @@
 <p>Fix a message $m$ and a ciphertext $c$ of $n$ bits.</p>
 <p><b>How many keys turn $m$ into <span class=nw>$c$?</span></b> The equation $m\oplus K=c$ means <span class=nw>$K=m\oplus c$.</span> So there is exactly one such key.</p>
 <p><b>The probability.</b> All $2^n$ keys are equally likely. So <span class=nw>$\Pr(E(K,m)=c)=2^{-n}$.</span></p>
-<p><b>Compare messages.</b> This number does not depend on <span class=nw>$m$.</span> That is the condition for perfect secrecy. ∎</p></div></details>
-
-<p class=src>Source: <a href="https://toc.cryptobook.us/">BS</a> 2.2, <a class=xr href="10-reference.html#books">HPS</a> 4.55.</p>
+<p><b>Compare messages.</b> This number does not depend on <span class=nw>$m$.</span> That is the condition for perfect secrecy. ∎</p></div><p class=src>Source: <a href="https://toc.cryptobook.us/">BS</a> 2.2, <a class=xr href="10-reference.html#books">HPS</a> 4.55.</p></details>
 <p><b>Remark.</b> It is unconditional. The proof needs no assumption about Eve's computers. So no future discovery can break the cipher. The rest of the course tries to get something similar with short keys.</p>
 <p>We used no assumption about Eve's computer. She may try all $2^n$ keys, and she will find every message of length $n$ exactly once, with no hint which one is right.</p>
 <div class="box ex"><h4>Example</h4><p>The ciphertext 1011 decrypts to 0000 under the key 1011, and to 1111 under the key 0100. Every plaintext is still possible, and none is more likely than before.</p></div>
@@ -106,8 +96,7 @@
 <p><b>Fix one ciphertext.</b> Take any message <span class=nw>$m_0$,</span> and a ciphertext $c$ that occurs for it with positive probability.</p>
 <p><b>It can come from every message.</b> By perfect secrecy, $c$ has the same probability for all messages. So for each message $m$ there is at least one key that can encrypt $m$ to <span class=nw>$c$.</span> Choose one, and call it <span class=nw>$k_m$.</span></p>
 <p><b>Different messages need different keys.</b> Decryption is correct, so <span class=nw>$D(k_m,c)=m$.</span> Let <span class=nw>$m\ne m'$.</span> Then $D(k_m,c)=m$ and $D(k_{m'},c)=m'$ are different. If $k_m$ and $k_{m'}$ were the same key, these two results would be the same. So <span class=nw>$k_m\ne k_{m'}$.</span></p>
-<p><b>Count.</b> So every message has its own key. So there are at least as many keys as messages. ∎</p></div></details>
-<p class=src>Source: <a class=xr href="10-reference.html#books">HPS</a> 4.54, <a href="https://toc.cryptobook.us/">BS</a> 2.5.</p>
+<p><b>Count.</b> So every message has its own key. So there are at least as many keys as messages. ∎</p></div><p class=src>Source: <a class=xr href="10-reference.html#books">HPS</a> 4.54, <a href="https://toc.cryptobook.us/">BS</a> 2.5.</p></details>
 <p><b>Remark.</b> It shows that the long key of the one-time pad is no weakness of the design. This is true for <em>every</em> cipher with perfect secrecy. So a cipher with a short key can only be secure against attackers with limited time.</p>
 <p>So with a 128-bit key, you can protect 128 bits perfectly, and no more. To send a gigabyte with perfect secrecy, you must first share a gigabyte in secret.</p>
 <p><b>What happens if you reuse a pad?</b> Suppose $c_1=m_1\oplus k$ and <span class=nw>$c_2=m_2\oplus k$.</span> Then</p>
@@ -123,8 +112,7 @@ c1, c2 = xor(m1, key), xor(m2, key)          # the same key twice
 print(xor(c1, c2) == xor(m1, m2))            # the key is gone
 print(xor(xor(c1, c2), b"attack"))           # guess one start, read the other</pre><p class=outl>Output</p><pre class=out tabindex=0>True
 b'retrea'</pre></figure>
-<div class="box mis"><h4>Common misconception</h4><p>To repeat a short key for a long message. That is a two-time pad with itself: positions that are one key length apart use the same key bits.</p></div>
-<p class=src>Sources: <a href="https://toc.cryptobook.us/">BS</a> chapter 2 · <a class=xr href="10-reference.html#books">HPS</a> 4.6, pp. 243–248.</p>
+<div class="box mis"><h4>Common misconception</h4><p>To repeat a short key for a long message. That is a two-time pad with itself: positions that are one key length apart use the same key bits.</p><p class=src>Sources: <a href="https://toc.cryptobook.us/">BS</a> chapter 2 · <a class=xr href="10-reference.html#books">HPS</a> 4.6, pp. 243–248.</p></div>
 <h4 class=st>Self-test 1.3 <span class="r b">■ medium</span><span class=rt> to </span><span class="r k">◆ hard</span></h4>
 <div class="q" id=ex-1-3-1><p class=ql><a class=qn href="#ex-1-3-1">Exercise 1.3.1</a> <span class="r b">■ medium</span></p><div>Eve sees $c_1=m_1\oplus k$ and <span class=nw>$c_2=m_2\oplus k$,</span> and she knows $m_1$ completely. What can she do?</div><details><summary>Hint</summary><div>Compute <span class=nw>$c_1\oplus m_1$.</span></div></details><details class=sol><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=veil-body><span class=nw>$k=c_1\oplus m_1$,</span> so she reads $m_2=c_2\oplus k$ and every later message under the same pad. She can also encrypt messages of her own.</div><span class=veil-cue>Click to reveal</span></div></details></div>
 <div class="q" id=ex-1-3-2><p class=ql><a class=qn href="#ex-1-3-2">Exercise 1.3.2</a> <span class="r k">◆ hard</span></p><div>Suppose that we allow a small error in decryption: $D(k,E(k,m))=m$ holds only with probability $1-\varepsilon$ for a random key, for every message. This relaxes Definition 1.1. Show that a perfectly secret cipher still needs at least $(1-\varepsilon)|\mathcal M|$ keys, where $|\mathcal M|$ is the number of messages.</div><details><summary>Hint</summary><div>Encrypt a random message, and let someone guess it from $c$ by trying a random key.</div></details><details class=sol><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=veil-body><p>Let $M$ and $K$ be uniform and independent, and <span class=nw>$C=E(K,M)$.</span> Guess $M$ by decrypting $C$ with a new uniform key <span class=nw>$K'$,</span> so the guess is <span class=nw>$D(K',C)$.</span> The key $K'$ is independent of <span class=nw>$(M,K)$.</span> So the event $K'=K$ is independent of the event <span class=nw>$D(K,C)=M$,</span> which depends on $(M,K)$ only. Hence </p><div class=eq>$$\Pr(K'=K\text{ and }D(K,C)=M)=\frac1{|\mathcal K|}\Pr(D(K,C)=M)\ge\frac{1-\varepsilon}{|\mathcal K|}$$</div><p>The last step holds because the error is at most $\varepsilon$ for every message, so it is at most $\varepsilon$ on average over $M$ and $K$. On this event the guess equals <span class=nw>$D(K,C)=M$,</span> so it is right. So the guess succeeds with probability at least <span class=nw>$(1-\varepsilon)/|\mathcal K|$.</span> By perfect secrecy, $C$ is independent of <span class=nw>$M$,</span> so any guess made from $C$ succeeds with probability exactly <span class=nw>$1/|\mathcal M|$.</span> Hence $(1-\varepsilon)/|\mathcal K|\le1/|\mathcal M|$.</p></div><span class=veil-cue>Click to reveal</span></div></details></div>
