@@ -99,3 +99,5 @@ a{color:#000;text-decoration:underline}
 .box,details,figure,table,pre,.katex-display,mjx-container[display]{break-inside:avoid}
 h2,h3,h4{break-after:avoid}
 }
+
+.top .all{font-weight:400}.up{margin:0 0 8px;font-size:15px}.up a{text-decoration:none}
