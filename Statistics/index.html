@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistics primer</title>
+<meta name="claude:search" content="A textbook-style statistics primer with proofs, from linear algebra and probability to regression, Bayesian inference, fat tails and intelligence testing. Readers follow a section map, search the book, run MATLAB examples and work exercises with hidden hints and solutions. Pale or dark green pages with serif text and a light and dark mode switch. Statistics course, notes, book.">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555} div.ex{border-color:#3b6ea5;background:#f1f5fa} div.ex span.pat-t{color:#2b5a8a}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<header class="hero"><div><p class=up><a href="../index.html">All primers</a></p>
+<h1>Statistics primer</h1>
+<div class="two"><div><p class="subtitle">You flip a coin 100 times and get 60 heads. Is the coin unfair, or were you lucky?</p>
+<p>You can never be certain, but you can say exactly how surprising the result is. That one idea grows into the whole subject: estimators, tests, and models that turn noisy data into careful conclusions.</p>
+<p>This book proves its results from the rules of probability. It starts with linear algebra, calculus and probability, and it continues with regression, cause and effect, Bayesian inference, and data with fat tails. Along the way, it shows where the familiar methods fail.</p>
+</div><div><div class="facts"><p><b>74–101 hours</b>of work, at your pace</p><p class=rating><b><span class="r b">■ medium</span></b>on average over its 31 sections</p><p><b>34 sections</b>2 of them, A and B, are background, with 178 subsections in all</p><p><b>651 problems</b>all with full solutions</p><p><b>76 drills</b>and 321 proofs, each folded under its statement</p></div><dl class="lgd"><dt>Difficulty</dt><dd><span class="r g">● easy</span> 36 subsections, <span class="r b">■ medium</span> 91 subsections, <span class="r k">◆ hard</span> 48 subsections, <span class="r k">◆◆ very hard</span> 3 subsections<details class=scale><summary>What the ratings mean</summary>All primers use one scale, so a mark means the same in each of them. It assumes a first degree in engineering, and that you know the earlier subsections. <b>For a subsection,</b> it says how much is new at once. Easy: review, or one light idea. Medium: one or two new ideas, with calculation. Hard: several new ideas, or an abstract one, with proofs. Very hard: a long chain of ideas, or graduate-level material. <b>For a proof,</b> it says how hard it is to follow each step. Easy: a few direct lines. Medium: a standard method in several steps. Hard: an idea that is not obvious, or several results joined. Very hard: a long chain of ideas or lemmas. <b>For a problem,</b> it assumes that you have not opened the hint. Easy: one idea, a few lines. Medium: a method you were shown. Hard: you must find the method, join two ideas, or write a short proof. Very hard: it needs an idea that nobody handed you, and then real work. <b>A section</b> has the rounded average of its subsections, and <b>a primer</b> has the rounded average of its sections. <b>An exam or a hard set</b> has the rounded average of its problems.</details></dd><dt>Importance</dt><dd><b>!!</b> very important, <b>!</b> important, no mark average, <b>?</b> optional</dd><dt>Time</dt><dd>Shown for each subsection: a range for the text, the proofs, and the exercises. The marks of a section are the rounded means of its subsections</dd></dl></div></div>
+<h3>Luck, in one picture</h3>
+<p>The bars show how often a fair coin gives each number of heads. The orange bars are the results at least as far from half as yours. Their total is the p-value. Keep the share of heads at 60%, and change only the number of flips.</p>
+<canvas id="luck" role="img" aria-label="Bar chart of the chance of each number of heads for a fair coin, with the results at least as extreme as the observed one in orange"></canvas>
+<div class="bend"><div><label>Number of flips<input id="luck-n" type="range" min="10" max="400" step="10" value="100"></label><label>Share of heads that you saw<input id="luck-s" type="range" min="50" max="80" value="60"></label></div><p id="luck-o" aria-live="polite"></p></div>
+<h3 id="guide">Before you start</h3>
+<div class="guide"><div><h4>How to use this primer</h4><ul><li>Look at sections A and B, the mathematical background. Read what you forgot. Then work through sections 1 to 4, because almost everything else rests on them.</li><li>Do you have data waiting? Start at the <a href="35-map.html">decision map</a>, and read back from there.</li><li>Write a full attempt before you open a hint. On a second pass, cover each proof and redo it.</li><li>Test yourself at the end with the <a href="37-exam.html">exams</a>.</li></ul></div>
+<div><h4>Tips that pay off</h4><ul><li>Plot the data before you compute anything.</li><li>Ask what the independent unit is: the patient, or each of her ten readings?</li><li>Report an estimate with an interval, not only a p-value.</li><li>If a formula feels strange, simulate it. Ten thousand fake samples will show you what it means.</li></ul></div>
+<div><h4>Traps to avoid</h4><ul><li>Reading a p-value as the chance that the null hypothesis is true.</li><li>Reading “not significant” as “no effect”. The study may be too small to tell.</li><li>Picking the test, or the sample size, after a look at the results.</li><li>Trusting an average when one value can outweigh all the others.</li></ul></div>
+<div><h4>Keep these open</h4><ul><li><a href="core.html">The core path</a>, 7–10 hours</li><li><a href="30-summary.html">Summary of all methods</a></li><li><a href="31-glossary.html">Notation and glossary</a></li><li><a href="31-glossary.html#books">The best books, ranked</a></li><li><a href="https://github.com/wzchen/probability_cheatsheet">Probability cheat sheet</a>, ten pages, from the Harvard course</li></ul></div></div>
+</div></header>
+<style>
+/* The guide on the cover, the same in every primer */
+.guide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}.guide>div{background:var(--soft);border-radius:6px;padding:16px 18px 10px}.guide h4{margin:0 0 8px;font-size:18px}.guide ul{margin:0;padding-left:18px;font-size:16px;line-height:1.45}.guide li{margin:0 0 8px}
+@media(max-width:1080px){.guide{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.guide{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<nav class="row" aria-label="Parts"><a href="#start">How to use this</a><a href="00-linalg.html">Mathematical background</a><a href="01-prob.html">Part 1. Foundations</a><a href="05-ttests.html">Part 2. Comparing groups</a><a href="10-cp.html">Part 3. Counts, rates and agreement</a><a href="14-reg.html">Part 4. Models</a><a href="19-trials.html">Part 5. Studies and evidence</a><a href="24-ts.html">Part 6. Further methods</a><a href="27-tails.html">Part 7. Fat tails</a><a href="33-scores.html">Part 8. Measuring people, and choosing a method</a><a href="37-exam.html">Part 9. Exams</a><a href="30-summary.html">Part 10. Reference: summary, notation and glossary</a></nav>
+<div class="cov"><nav class="side" aria-label="Contents"><ol><li><a href="#start">How to use this</a></li><li><a href="00-linalg.html">Mathematical background</a><ol><li><a href="00-linalg.html">A. Linear algebra</a></li><li><a href="40-calc.html">B. Calculus and analysis</a></li></ol></li><li><a href="01-prob.html">Part 1. Foundations</a><ol><li><a href="01-prob.html">1. Probability</a></li><li><a href="02-est.html">2. Estimators</a></li><li><a href="03-normal.html">3. Normal theory</a></li><li><a href="04-tests.html">4. Tests and intervals</a></li></ol></li><li><a href="05-ttests.html">Part 2. Comparing groups</a><ol><li><a href="05-ttests.html">5. Two-sample t-tests</a></li><li><a href="06-anova.html">6. One-way ANOVA</a></li><li><a href="07-mice.html">7. Nested data</a></li><li><a href="08-mw.html">8. Mann–Whitney</a></li><li><a href="09-bh.html">9. Benjamini–Hochberg</a></li></ol></li><li><a href="10-cp.html">Part 3. Counts, rates and agreement</a><ol><li><a href="10-cp.html">10. Clopper–Pearson</a></li><li><a href="11-tab2.html">11. Two-by-two tables</a></li><li><a href="12-diag.html">12. Diagnostic tests</a></li><li><a href="13-corr.html">13. Correlation</a></li></ol></li><li><a href="14-reg.html">Part 4. Models</a><ol><li><a href="14-reg.html">14. Linear regression</a></li><li><a href="15-regp.html">15. Regression in practice</a></li><li><a href="16-glm.html">16. Generalized linear models</a></li><li><a href="17-surv.html">17. Survival analysis</a></li><li><a href="18-cox.html">18. The Cox model</a></li></ol></li><li><a href="19-trials.html">Part 5. Studies and evidence</a><ol><li><a href="19-trials.html">19. Clinical trials</a></li><li><a href="20-meta.html">20. Meta-analysis</a></li><li><a href="21-meas.html">21. Measurement</a></li><li><a href="22-multi.html">22. Multilevel models</a></li><li><a href="23-causal.html">23. Causal inference</a></li></ol></li><li><a href="24-ts.html">Part 6. Further methods</a><ol><li><a href="24-ts.html">24. Time series</a></li><li><a href="25-gmm.html">25. GMM and the bootstrap</a></li><li><a href="26-bayes.html">26. Bayesian inference</a></li></ol></li><li><a href="27-tails.html">Part 7. Fat tails</a><ol><li><a href="27-tails.html">27. Fat tails</a></li><li><a href="28-tailstat.html">28. Statistics under fat tails</a></li><li><a href="29-taildec.html">29. Decisions under fat tails</a></li></ol></li><li><a href="33-scores.html">Part 8. Measuring people, and choosing a method</a><ol><li><a href="33-scores.html">30. Test scores</a></li><li><a href="34-ability.html">31. Models of ability</a></li><li><a href="35-map.html">32. Which method? A decision map</a></li></ol></li><li><a href="37-exam.html">Part 9. Exams</a><ol><li><a href="37-exam.html">33. Exams 1 and 2: midterm and final</a></li><li><a href="32-final.html">34. Exam 3: mixed problems</a></li><li><a href="36-hard.html">35. Exam 4: hard problems</a></li></ol></li><li><a href="30-summary.html">Part 10. Reference: summary, notation and glossary</a><ol><li><a href="30-summary.html">36. Reference: summary of all methods</a></li><li><a href="31-glossary.html">37. Reference: notation and glossary</a></li></ol></li><li><a href="#background">Mathematical background</a></li><li><a href="#sources">Books and sources</a></li></ol></nav><main>
+<form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+<section id="start"><header class="ph"><h2>How to use this</h2></header><p class="meta"><span class="r g">● easy</span><span>!! very important</span><span>10–15 min</span></p><p>The cards above are the short version. Here is the longer one, with the reasons.</p>
+<h3 id="use">How to study</h3>
+<p><b>You work first, and check later.</b> The book has ten parts. Each one is a run of sections with proofs, drills and problems, and all solutions stay blurred until you click them. The exams wait at the end. </p><ol><li><b>Read the question under the title.</b> If you can answer it, do the drill, and continue with the next subsection.</li><li><b>Try the drill first,</b> if there is one, by hand. Then open the answers.</li><li><b>Read with a pencil.</b> At each line of algebra, find the reason why it follows from the line before.</li><li><b>Leave the proofs folded on the first pass.</b> Read the statement and the example. On the second pass, open the proof, then close it and write it yourself.</li><li><b>Attempt every problem in writing.</b> Make one full attempt before the hint, and a second one before the solution. Solutions stay blurred until you click them.</li><li><b>Tick the subsection</b> only when you have worked it on paper. Only you can see the ticks.</li></ol><p>If you are stuck for more than twenty minutes, follow the links back to the subsection that you need, or read the same topic in another book. Return to one old problem the next day.</p><p>You ticked <span class="prog" id="total">0</span> sections so far, and the ticks stay in this browser.</p>
+<h3 id="habits">Tips that pay off</h3>
+<ul><li><b>Plot the data before you compute anything.</b> Outliers, groups and curves show at once.</li><li><b>Ask what the independent unit is:</b> the patient, or each of her ten readings? <a class="xr" href="07-mice.html#s7-3">7.3</a></li><li><b>Report an estimate with an interval,</b> and not only a p-value. <a class="xr" href="04-tests.html#s4-3">4.3</a></li><li><b>Plan the sample size before you collect data.</b> <a class="xr" href="04-tests.html#s4-5">4.5</a></li><li><b>If a formula feels strange, simulate it.</b> Ten thousand fake samples show what it means. <a class="xr" href="25-gmm.html#s25-3">25.3</a></li><li><b>Ask how large the largest value could be.</b> If one value can outweigh the others, an average is a poor summary. <a class="xr" href="27-tails.html#s27-1">27.1</a></li></ul>
+<h3 id="traps">Traps to avoid</h3>
+<ul><li><b>Do not read a p-value as the chance that the null hypothesis is true.</b> <a class="xr" href="04-tests.html#s4-2">4.2</a></li><li><b>Do not read "not significant" as "no effect".</b> The study may be too small to tell. <a class="xr" href="04-tests.html#s4-5">4.5</a></li><li><b>Do not choose the test after a look at the results.</b> With enough choices, something is always significant. <a class="xr" href="09-bh.html#s9-5">9.5</a></li><li><b>Do not count repeated measurements as independent data.</b> <a class="xr" href="07-mice.html#s7-1">7.1</a></li><li><b>Do not read a regression coefficient as a cause.</b> That needs a design or a strong assumption. <a class="xr" href="23-causal.html#s23-1">23.1</a></li></ul>
+<h3 id="sheets">Keep these open</h3>
+<p><b>In this course:</b></p><ul><li><a href="core.html">The core path</a>: the 25 sections to read first</li><li><a href="30-summary.html">The methods on one page</a></li><li><a href="31-glossary.html">Notation and glossary</a></li><li><a href="35-map.html">The decision map</a>: from your question to a method</li><li><a href="31-glossary.html#books">The best books, ranked</a></li></ul><p><b>Elsewhere, all free:</b></p><ul><li><a href="https://github.com/wzchen/probability_cheatsheet">Probability cheat sheet</a>, ten pages, from the Harvard course</li></ul>
+<h3 id="background">What you need</h3>
+<p>You need first-year calculus and a little programming. Section A reviews the linear algebra, section B the calculus, and section 1 the probability. If you have data and a question right now, start at <a href="35-map.html">the decision map</a>.</p><p>Sections <a href="00-linalg.html">A</a> and <a href="40-calc.html">B</a> collect the mathematics for all parts. Letters mark the background, and numbers mark the statistics. Read both sections first, or open one subsection when you need it.</p>
+<ul class="bg"><li><a href="00-linalg.html#s0-1">A.1</a> Lengths and angles: inner products and orthogonality</li><li><a href="00-linalg.html#s0-2">A.2</a> Matrices as maps: column space, null space, and rank</li><li><a href="00-linalg.html#s0-3">A.3</a> Inverses, determinants, and the invertible matrix theorem</li><li><a href="00-linalg.html#s0-4">A.4</a> Eigenvalues, eigenvectors, and diagonalization</li><li><a href="00-linalg.html#s0-5">A.5</a> Maps that keep lengths, and maps that drop a part: orthogonal matrices and projections</li><li><a href="00-linalg.html#s0-6">A.6</a> The spectral theorem and quadratic forms</li><li><a href="00-linalg.html#s0-7">A.7</a> Positive semidefinite matrices, Gram matrices, and the Cholesky factor</li><li><a href="00-linalg.html#s0-8">A.8</a> The singular value decomposition and principal components</li><li><a href="40-calc.html#s40-1">B.1</a> Sums, series, and limits</li><li><a href="40-calc.html#s40-2">B.2</a> Taylor approximation and the size of an error</li><li><a href="40-calc.html#s40-3">B.3</a> Integrals that return often</li><li><a href="40-calc.html#s40-4">B.4</a> Convex functions and Jensen's inequality</li><li><a href="40-calc.html#s40-5">B.5</a> Gradients, Hessians, and maxima</li><li><a href="40-calc.html#s40-6">B.6</a> Matrix calculus and change of variables</li><li><a href="40-calc.html#s40-7">B.7</a> Lagrange multipliers: maxima under a condition</li><li><a href="40-calc.html#s40-8">B.8</a> Fourier transforms and characteristic functions</li><li><a href="40-calc.html#s40-9">B.9</a> Arithmetic on a computer</li></ul>
+<h3 id="stages">The parts</h3>
+<ol class="stages"><li><h4>Mathematical background<span>6–8 hours, <span data-files="00-linalg 40-calc"></span></span></h4><ul><li><a href="00-linalg.html">Section A. Linear algebra<small>Which directions does a matrix keep, stretch, or drop?</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important" aria-label="very important">!!</span><span>2.5–3.5 hours</span></li><li><a href="40-calc.html">Section B. Calculus and analysis<small>Which results from calculus does statistics use again and again?</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="important" aria-label="important">!</span><span>3–4 hours</span></li></ul></li><li><h4>Part 1. Foundations<span>15–20 hours, <span data-files="01-prob 02-est 03-normal 04-tests"></span></span></h4><ul><li><a href="01-prob.html">Section 1. Probability<small>The rules of chance</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="important" aria-label="important">!</span><span>4–5.5 hours</span></li><li><a href="02-est.html">Section 2. Estimators<small>Guessing a number from data</small></a><span class="r k" title="hard" aria-label="hard">◆</span><span title="important" aria-label="important">!</span><span>6.5–8.5 hours</span></li><li><a href="03-normal.html">Section 3. Normal theory<small>Where χ², t, and degrees of freedom come from</small></a><span class="r k" title="hard" aria-label="hard">◆</span><span title="important" aria-label="important">!</span><span>2–2.5 hours</span></li><li><a href="04-tests.html">Section 4. Tests and intervals<small>Is it chance? Tests, p-values, and confidence intervals</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important" aria-label="very important">!!</span><span>2–2.5 hours</span></li></ul></li><li><h4>Part 2. Comparing groups<span>7–9 hours, <span data-files="05-ttests 06-anova 07-mice 08-mw 09-bh"></span></span></h4><ul><li><a href="05-ttests.html">Section 5. Two-sample t-tests<small>Do two groups differ? Student's and Welch's tests</small></a><span class="r g" title="easy" aria-label="easy">●</span><span title="important" aria-label="important">!</span><span>70–90 min</span></li><li><a href="06-anova.html">Section 6. One-way ANOVA<small>Do several groups differ? The F test</small></a><span class="r g" title="easy" aria-label="easy">●</span><span title="average" aria-label="average"></span><span>40–50 min</span></li><li><a href="07-mice.html">Section 7. Nested data<small>Many measurements per subject, and pseudoreplication</small></a><span class="r g" title="easy" aria-label="easy">●</span><span title="important" aria-label="important">!</span><span>60–80 min</span></li><li><a href="08-mw.html">Section 8. Mann–Whitney<small>Tests without a normal model: ranks</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="average" aria-label="average"></span><span>3–4 hours</span></li><li><a href="09-bh.html">Section 9. Benjamini–Hochberg<small>Many tests at once: false discoveries</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="important" aria-label="important">!</span><span>60–80 min</span></li></ul></li><li><h4>Part 3. Counts, rates and agreement<span>7–10 hours, <span data-files="10-cp 11-tab2 12-diag 13-corr"></span></span></h4><ul><li><a href="10-cp.html">Section 10. Clopper–Pearson<small>An exact interval for a proportion</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="average" aria-label="average"></span><span>30–40 min</span></li><li><a href="11-tab2.html">Section 11. Two-by-two tables<small>Yes-or-no outcomes in two groups</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="average" aria-label="average"></span><span>1.5–2 hours</span></li><li><a href="12-diag.html">Section 12. Diagnostic tests<small>How good is a test or a rater? ROC curves and agreement</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="average" aria-label="average"></span><span>1.5–2 hours</span></li><li><a href="13-corr.html">Section 13. Correlation<small>How strongly two variables go together: tables and effect sizes</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="important" aria-label="important">!</span><span>3.5–5 hours</span></li></ul></li><li><h4>Part 4. Models<span>12–17 hours, <span data-files="14-reg 15-regp 16-glm 17-surv 18-cox"></span></span></h4><ul><li><a href="14-reg.html">Section 14. Linear regression<small>Fitting a line, and robust standard errors</small></a><span class="r k" title="hard" aria-label="hard">◆</span><span title="important" aria-label="important">!</span><span>3.5–4.5 hours</span></li><li><a href="15-regp.html">Section 15. Regression in practice<small>How to read, extend, and check a fitted model</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important" aria-label="very important">!!</span><span>4–5.5 hours</span></li><li><a href="16-glm.html">Section 16. Generalized linear models<small>Models for yes-or-no outcomes and counts</small></a><span class="r k" title="hard" aria-label="hard">◆</span><span title="important" aria-label="important">!</span><span>2.5–3.5 hours</span></li><li><a href="17-surv.html">Section 17. Survival analysis<small>Time until an event: Kaplan–Meier and the log-rank test</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="average" aria-label="average"></span><span>70–90 min</span></li><li><a href="18-cox.html">Section 18. The Cox model<small>Which factors change the risk over time</small></a><span class="r k" title="hard" aria-label="hard">◆</span><span title="optional" aria-label="optional">?</span><span>80–110 min</span></li></ul></li><li><h4>Part 5. Studies and evidence<span>8–12 hours, <span data-files="19-trials 20-meta 21-meas 22-multi 23-causal"></span></span></h4><ul><li><a href="19-trials.html">Section 19. Clinical trials<small>Fair groups, "not worse" claims, and early looks at the data</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="average" aria-label="average"></span><span>2–2.5 hours</span></li><li><a href="20-meta.html">Section 20. Meta-analysis<small>Combining many studies</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="average" aria-label="average"></span><span>1.5–2.5 hours</span></li><li><a href="21-meas.html">Section 21. Measurement<small>Does a questionnaire measure well? Reliability, principal components, and factor analysis</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="average" aria-label="average"></span><span>1.5–2 hours</span></li><li><a href="22-multi.html">Section 22. Multilevel models<small>Groups, unequal samples, and gaps: survey weights and missing data</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="average" aria-label="average"></span><span>1.5–2.5 hours</span></li><li><a href="23-causal.html">Section 23. Causal inference<small>Cause and effect without an experiment</small></a><span class="r k" title="hard" aria-label="hard">◆</span><span title="average" aria-label="average"></span><span>2–3 hours</span></li></ul></li><li><h4>Part 6. Further methods<span>10–14 hours, <span data-files="24-ts 25-gmm 26-bayes"></span></span></h4><ul><li><a href="24-ts.html">Section 24. Time series<small>Data in time order</small></a><span class="r k" title="hard" aria-label="hard">◆</span><span title="average" aria-label="average"></span><span>2–2.5 hours</span></li><li><a href="25-gmm.html">Section 25. GMM and the bootstrap<small>More ways to estimate: GMM, quantile regression, and the bootstrap</small></a><span class="r k" title="hard" aria-label="hard">◆</span><span title="important" aria-label="important">!</span><span>3–4 hours</span></li><li><a href="26-bayes.html">Section 26. Bayesian inference<small>Updating beliefs with data</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="average" aria-label="average"></span><span>5.5–7 hours</span></li></ul></li><li><h4>Part 7. Fat tails<span>6–8 hours, <span data-files="27-tails 28-tailstat 29-taildec"></span></span></h4><ul><li><a href="27-tails.html">Section 27. Fat tails<small>When one value can outweigh all the others</small></a><span class="r k" title="hard" aria-label="hard">◆</span><span title="important" aria-label="important">!</span><span>2–2.5 hours</span></li><li><a href="28-tailstat.html">Section 28. Statistics under fat tails<small>Which familiar statistics break when one value dominates?</small></a><span class="r k" title="hard" aria-label="hard">◆</span><span title="average" aria-label="average"></span><span>2.5–3.5 hours</span></li><li><a href="29-taildec.html">Section 29. Decisions under fat tails<small>How to know and act when the worst case has no bound</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="important" aria-label="important">!</span><span>1.5–2 hours</span></li></ul></li><li><h4>Part 8. Measuring people, and choosing a method<span>4–6 hours, <span data-files="33-scores 34-ability 35-map"></span></span></h4><ul><li><a href="33-scores.html">Section 30. Test scores<small>What does an IQ say about one person? Norms, error bands, and validity. Read it after section 21.</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="important" aria-label="important">!</span><span>1.5–2 hours</span></li><li><a href="34-ability.html">Section 31. Models of ability<small>Item response theory, the general factor, and fair comparisons. Read it after section 30.</small></a><span class="r k" title="hard" aria-label="hard">◆</span><span title="important" aria-label="important">!</span><span>2.5–3.5 hours</span></li><li><a href="35-map.html">Section 32. Which method? A decision map<small>From a question to a test, in a few yes-or-no steps</small></a><span class="r g" title="easy" aria-label="easy">●</span><span title="very important" aria-label="very important">!!</span><span>10–15 min</span></li></ul></li><li><h4>Part 9. Exams<span>timed and untimed papers</span></h4><ul><li><a href="37-exam.html">Section 33. Exams 1 and 2: midterm and final<small>Two timed papers with points and full solutions</small></a><span class="r k" title="hard" aria-label="hard">◆</span><span title="important" aria-label="important">!</span><span>1.5 h and 3 h</span></li><li><a href="32-final.html">Section 34. Exam 3: mixed problems<small>27 problems with hints, open book</small></a><span class="r b" title="medium" aria-label="medium">■</span><span title="important" aria-label="important">!</span><span>5–8 hours</span></li><li><a href="36-hard.html">Section 35. Exam 4: hard problems<small>Six long problems without hints</small></a><span class="r k" title="hard" aria-label="hard">◆</span><span title="important" aria-label="important">!</span><span>4–8 hours</span></li></ul></li><li><h4>Part 10. Reference: summary, notation and glossary<span>to look things up</span></h4><ul><li><a href="30-summary.html">Section 36. Reference: summary of all methods<small>What each method does, and what is proved here</small></a><span class="r g" title="easy" aria-label="easy">●</span><span title="very important" aria-label="very important">!!</span><span></span></li><li><a href="31-glossary.html">Section 37. Reference: notation and glossary<small>Every symbol, every term, and the 40 best textbooks</small></a><span class="r g" title="easy" aria-label="easy">●</span><span title="important" aria-label="important">!</span><span></span></li></ul></li></ol>
+<h3 id="map">What builds on what</h3>
+<figure class="dep"><svg width="818pt" height="654pt" role="img" aria-label="Map of the sections: an arrow goes from a section to a section that needs it"
+ viewBox="0.00 0.00 818.45 654.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 650)">
+<polygon fill="none" stroke="none" points="-4,4 -4,-650 814.45,-650 814.45,4 -4,4"/>
+<g id="node1" class="node">
+<g id="a_node1"><a xlink:href="00-linalg.html" xlink:title="Linear algebra">
+<path d="M140.45,-646C140.45,-646 40.45,-646 40.45,-646 34.45,-646 28.45,-640 28.45,-634 28.45,-634 28.45,-622 28.45,-622 28.45,-616 34.45,-610 40.45,-610 40.45,-610 140.45,-610 140.45,-610 146.45,-610 152.45,-616 152.45,-622 152.45,-622 152.45,-634 152.45,-634 152.45,-640 146.45,-646 140.45,-646" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="90.45" y="-624.6" font-family="inherit" font-size="13.00">A. Linear algebra</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<g id="a_node2"><a xlink:href="02-est.html" xlink:title="Estimators">
+<path d="M294.95,-585C294.95,-585 221.95,-585 221.95,-585 215.95,-585 209.95,-579 209.95,-573 209.95,-573 209.95,-561 209.95,-561 209.95,-555 215.95,-549 221.95,-549 221.95,-549 294.95,-549 294.95,-549 300.95,-549 306.95,-555 306.95,-561 306.95,-561 306.95,-573 306.95,-573 306.95,-579 300.95,-585 294.95,-585" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="258.45" y="-563.6" font-family="inherit" font-size="13.00">2. Estimators</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" d="M139.05,-609.93C159.16,-602.87 182.59,-594.64 203.34,-587.36" style="stroke:var(--sup)"/>
+<polygon points="204.18,-589.66 209.97,-585.03 202.55,-585.03 204.18,-589.66" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node3" class="node">
+<g id="a_node3"><a xlink:href="21-meas.html" xlink:title="Measurement">
+<path d="M141.95,-585C141.95,-585 38.95,-585 38.95,-585 32.95,-585 26.95,-579 26.95,-573 26.95,-573 26.95,-561 26.95,-561 26.95,-555 32.95,-549 38.95,-549 38.95,-549 141.95,-549 141.95,-549 147.95,-549 153.95,-555 153.95,-561 153.95,-561 153.95,-573 153.95,-573 153.95,-579 147.95,-585 141.95,-585" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="90.45" y="-563.6" font-family="inherit" font-size="13.00">21. Measurement</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" d="M90.45,-609.93C90.45,-604.48 90.45,-598.33 90.45,-592.45" style="stroke:var(--sup)"/>
+<polygon points="92.9,-592.23 90.45,-585.23 88,-592.23 92.9,-592.23" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node6" class="node">
+<g id="a_node6"><a xlink:href="03-normal.html" xlink:title="Normal theory">
+<path d="M346.45,-524C346.45,-524 248.45,-524 248.45,-524 242.45,-524 236.45,-518 236.45,-512 236.45,-512 236.45,-500 236.45,-500 236.45,-494 242.45,-488 248.45,-488 248.45,-488 346.45,-488 346.45,-488 352.45,-488 358.45,-494 358.45,-500 358.45,-500 358.45,-512 358.45,-512 358.45,-518 352.45,-524 346.45,-524" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="297.45" y="-502.6" font-family="inherit" font-size="13.00">3. Normal theory</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" d="M269.74,-548.93C273.58,-543.12 277.95,-536.51 282.06,-530.28" style="stroke:var(--sup)"/>
+<polygon points="284.25,-531.42 286.06,-524.23 280.16,-528.72 284.25,-531.42" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node7" class="node">
+<g id="a_node7"><a xlink:href="20-meta.html" xlink:title="Meta&#45;analysis">
+<path d="M205.95,-524C205.95,-524 104.95,-524 104.95,-524 98.95,-524 92.95,-518 92.95,-512 92.95,-512 92.95,-500 92.95,-500 92.95,-494 98.95,-488 104.95,-488 104.95,-488 205.95,-488 205.95,-488 211.95,-488 217.95,-494 217.95,-500 217.95,-500 217.95,-512 217.95,-512 217.95,-518 211.95,-524 205.95,-524" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="155.45" y="-502.6" font-family="inherit" font-size="13.00">20. Meta&#45;analysis</text>
+</a>
+</g>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" d="M228.66,-548.93C217.03,-542.27 203.58,-534.57 191.41,-527.6" style="stroke:var(--sup)"/>
+<polygon points="192.47,-525.38 185.18,-524.03 190.04,-529.63 192.47,-525.38" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node8" class="node">
+<g id="a_node8"><a xlink:href="24-ts.html" xlink:title="Time series">
+<path d="M484.45,-463C484.45,-463 398.45,-463 398.45,-463 392.45,-463 386.45,-457 386.45,-451 386.45,-451 386.45,-439 386.45,-439 386.45,-433 392.45,-427 398.45,-427 398.45,-427 484.45,-427 484.45,-427 490.45,-427 496.45,-433 496.45,-439 496.45,-439 496.45,-451 496.45,-451 496.45,-457 490.45,-463 484.45,-463" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="441.45" y="-441.6" font-family="inherit" font-size="13.00">24. Time series</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" d="M307.1,-552.43C326.8,-545.65 349.17,-536.24 367.45,-524 390.03,-508.89 410.86,-485.75 424.62,-468.59" style="stroke:var(--sup)"/>
+<polygon points="426.61,-470.04 429.02,-463.02 422.76,-467 426.61,-470.04" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node9" class="node">
+<g id="a_node9"><a xlink:href="27-tails.html" xlink:title="Fat tails">
+<path d="M698.45,-524C698.45,-524 634.45,-524 634.45,-524 628.45,-524 622.45,-518 622.45,-512 622.45,-512 622.45,-500 622.45,-500 622.45,-494 628.45,-488 634.45,-488 634.45,-488 698.45,-488 698.45,-488 704.45,-488 710.45,-494 710.45,-500 710.45,-500 710.45,-512 710.45,-512 710.45,-518 704.45,-524 698.45,-524" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="666.45" y="-502.6" font-family="inherit" font-size="13.00">27. Fat tails</text>
+</a>
+</g>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" d="M307.26,-558.94C384.98,-547.7 536.12,-525.85 615.29,-514.4" style="stroke:var(--sup)"/>
+<polygon points="615.68,-516.82 622.26,-513.39 614.98,-511.97 615.68,-516.82" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node31" class="node">
+<g id="a_node31"><a xlink:href="34-ability.html" xlink:title="Models of ability">
+<path d="M118.95,-97C118.95,-97 41.95,-97 41.95,-97 35.95,-97 29.95,-91 29.95,-85 29.95,-85 29.95,-73 29.95,-73 29.95,-67 35.95,-61 41.95,-61 41.95,-61 118.95,-61 118.95,-61 124.95,-61 130.95,-67 130.95,-73 130.95,-73 130.95,-85 130.95,-85 130.95,-91 124.95,-97 118.95,-97" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="80.45" y="-82.6" font-family="inherit" font-size="13.00">31. Models of</text>
+<text fill="currentColor" text-anchor="middle" x="80.45" y="-68.6" font-family="inherit" font-size="13.00">ability</text>
+</a>
+</g>
+</g>
+<g id="edge37" class="edge">
+<path fill="none" d="M77.85,-548.69C62.75,-526.2 39.45,-485.16 39.45,-446 39.45,-446 39.45,-446 39.45,-200 39.45,-164.32 45.86,-155.38 58.45,-122 60.8,-115.78 63.86,-109.3 66.94,-103.35" style="stroke:var(--sup)"/>
+<polygon points="69.13,-104.46 70.27,-97.13 64.81,-102.15 69.13,-104.46" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node32" class="node">
+<g id="a_node32"><a xlink:href="33-scores.html" xlink:title="Test scores">
+<path d="M212.95,-36C212.95,-36 129.95,-36 129.95,-36 123.95,-36 117.95,-30 117.95,-24 117.95,-24 117.95,-12 117.95,-12 117.95,-6 123.95,0 129.95,0 129.95,0 212.95,0 212.95,0 218.95,0 224.95,-6 224.95,-12 224.95,-12 224.95,-24 224.95,-24 224.95,-30 218.95,-36 212.95,-36" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="171.45" y="-14.6" font-family="inherit" font-size="13.00">30. Test scores</text>
+</a>
+</g>
+</g>
+<g id="edge36" class="edge">
+<path fill="none" d="M66.13,-548.66C39.78,-527.64 1.45,-489.58 1.45,-446 1.45,-446 1.45,-446 1.45,-139 1.45,-103.32 -4.36,-86.63 20.45,-61 43.76,-36.93 79.58,-26.3 110.48,-21.74" style="stroke:var(--sup)"/>
+<polygon points="111.2,-24.12 117.81,-20.76 110.55,-19.26 111.2,-24.12" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node4" class="node">
+<g id="a_node4"><a xlink:href="40-calc.html" xlink:title="Calculus and analysis">
+<path d="M386.45,-646C386.45,-646 298.45,-646 298.45,-646 292.45,-646 286.45,-640 286.45,-634 286.45,-634 286.45,-622 286.45,-622 286.45,-616 292.45,-610 298.45,-610 298.45,-610 386.45,-610 386.45,-610 392.45,-610 398.45,-616 398.45,-622 398.45,-622 398.45,-634 398.45,-634 398.45,-640 392.45,-646 386.45,-646" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="342.45" y="-631.6" font-family="inherit" font-size="13.00">B. Calculus and</text>
+<text fill="currentColor" text-anchor="middle" x="342.45" y="-617.6" font-family="inherit" font-size="13.00">analysis</text>
+</a>
+</g>
+</g>
+<g id="node5" class="node">
+<g id="a_node5"><a xlink:href="01-prob.html" xlink:title="Probability">
+<path d="M256.45,-646C256.45,-646 182.45,-646 182.45,-646 176.45,-646 170.45,-640 170.45,-634 170.45,-634 170.45,-622 170.45,-622 170.45,-616 176.45,-610 182.45,-610 182.45,-610 256.45,-610 256.45,-610 262.45,-610 268.45,-616 268.45,-622 268.45,-622 268.45,-634 268.45,-634 268.45,-640 262.45,-646 256.45,-646" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="219.45" y="-624.6" font-family="inherit" font-size="13.00">1. Probability</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" d="M230.74,-609.93C234.58,-604.12 238.95,-597.51 243.06,-591.28" style="stroke:var(--sup)"/>
+<polygon points="245.25,-592.42 247.06,-585.23 241.16,-589.72 245.25,-592.42" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" d="M182.14,-609.93C167.17,-603.09 149.8,-595.14 134.23,-588.02" style="stroke:var(--sup)"/>
+<polygon points="135.07,-585.71 127.68,-585.03 133.03,-590.17 135.07,-585.71" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node10" class="node">
+<g id="a_node10"><a xlink:href="04-tests.html" xlink:title="Tests and intervals">
+<path d="M342.95,-463C342.95,-463 275.95,-463 275.95,-463 269.95,-463 263.95,-457 263.95,-451 263.95,-451 263.95,-439 263.95,-439 263.95,-433 269.95,-427 275.95,-427 275.95,-427 342.95,-427 342.95,-427 348.95,-427 354.95,-433 354.95,-439 354.95,-439 354.95,-451 354.95,-451 354.95,-457 348.95,-463 342.95,-463" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="309.45" y="-448.6" font-family="inherit" font-size="13.00">4. Tests and</text>
+<text fill="currentColor" text-anchor="middle" x="309.45" y="-434.6" font-family="inherit" font-size="13.00">intervals</text>
+</a>
+</g>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" d="M300.93,-487.93C302.04,-482.48 303.29,-476.33 304.48,-470.45" style="stroke:var(--sup)"/>
+<polygon points="306.96,-470.58 305.95,-463.23 302.15,-469.6 306.96,-470.58" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node11" class="node">
+<g id="a_node11"><a xlink:href="11-tab2.html" xlink:title="Two&#45;by&#45;two tables">
+<path d="M432.45,-341C432.45,-341 344.45,-341 344.45,-341 338.45,-341 332.45,-335 332.45,-329 332.45,-329 332.45,-317 332.45,-317 332.45,-311 338.45,-305 344.45,-305 344.45,-305 432.45,-305 432.45,-305 438.45,-305 444.45,-311 444.45,-317 444.45,-317 444.45,-329 444.45,-329 444.45,-335 438.45,-341 432.45,-341" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="388.45" y="-326.6" font-family="inherit" font-size="13.00">11. Two&#45;by&#45;two</text>
+<text fill="currentColor" text-anchor="middle" x="388.45" y="-312.6" font-family="inherit" font-size="13.00">tables</text>
+</a>
+</g>
+</g>
+<g id="edge10" class="edge">
+<path fill="none" d="M265.24,-487.79C219.99,-461.43 146.99,-409.55 183.45,-366 203.74,-341.77 292.59,-347.78 323.45,-341 323.99,-340.88 324.52,-340.76 325.06,-340.64" style="stroke:var(--sup)"/>
+<polygon points="325.88,-342.97 332.15,-339.02 324.78,-338.2 325.88,-342.97" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node16" class="node">
+<g id="a_node16"><a xlink:href="26-bayes.html" xlink:title="Bayesian inference">
+<path d="M692.45,-402C692.45,-402 620.45,-402 620.45,-402 614.45,-402 608.45,-396 608.45,-390 608.45,-390 608.45,-378 608.45,-378 608.45,-372 614.45,-366 620.45,-366 620.45,-366 692.45,-366 692.45,-366 698.45,-366 704.45,-372 704.45,-378 704.45,-378 704.45,-390 704.45,-390 704.45,-396 698.45,-402 692.45,-402" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="656.45" y="-387.6" font-family="inherit" font-size="13.00">26. Bayesian</text>
+<text fill="currentColor" text-anchor="middle" x="656.45" y="-373.6" font-family="inherit" font-size="13.00">inference</text>
+</a>
+</g>
+</g>
+<g id="edge39" class="edge">
+<path fill="none" d="M496.54,-428.88C528.7,-420.06 569.14,-408.96 601.31,-400.13" style="stroke:var(--sup)"/>
+<polygon points="602.35,-402.39 608.45,-398.17 601.06,-397.66 602.35,-402.39" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node26" class="node">
+<g id="a_node26"><a xlink:href="28-tailstat.html" xlink:title="Statistics under fat tails">
+<path d="M798.45,-219C798.45,-219 718.45,-219 718.45,-219 712.45,-219 706.45,-213 706.45,-207 706.45,-207 706.45,-195 706.45,-195 706.45,-189 712.45,-183 718.45,-183 718.45,-183 798.45,-183 798.45,-183 804.45,-183 810.45,-189 810.45,-195 810.45,-195 810.45,-207 810.45,-207 810.45,-213 804.45,-219 798.45,-219" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="758.45" y="-204.6" font-family="inherit" font-size="13.00">28. Statistics</text>
+<text fill="currentColor" text-anchor="middle" x="758.45" y="-190.6" font-family="inherit" font-size="13.00">under fat tails</text>
+</a>
+</g>
+</g>
+<g id="edge41" class="edge">
+<path fill="none" d="M707.23,-487.94C745.36,-468.95 796.45,-434.3 796.45,-385 796.45,-385 796.45,-385 796.45,-322 796.45,-287.39 781.91,-249.68 770.82,-225.95" style="stroke:var(--sup)"/>
+<polygon points="772.89,-224.6 767.65,-219.34 768.47,-226.72 772.89,-224.6" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node33" class="node">
+<g id="a_node33"><a xlink:href="29-taildec.html" xlink:title="Decisions under fat tails">
+<path d="M706.45,-463C706.45,-463 626.45,-463 626.45,-463 620.45,-463 614.45,-457 614.45,-451 614.45,-451 614.45,-439 614.45,-439 614.45,-433 620.45,-427 626.45,-427 626.45,-427 706.45,-427 706.45,-427 712.45,-427 718.45,-433 718.45,-439 718.45,-439 718.45,-451 718.45,-451 718.45,-457 712.45,-463 706.45,-463" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="666.45" y="-448.6" font-family="inherit" font-size="13.00">29. Decisions</text>
+<text fill="currentColor" text-anchor="middle" x="666.45" y="-434.6" font-family="inherit" font-size="13.00">under fat tails</text>
+</a>
+</g>
+</g>
+<g id="edge42" class="edge">
+<path fill="none" d="M666.45,-487.93C666.45,-482.48 666.45,-476.33 666.45,-470.45" style="stroke:var(--sup)"/>
+<polygon points="668.9,-470.23 666.45,-463.23 664,-470.23 668.9,-470.23" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node12" class="node">
+<g id="a_node12"><a xlink:href="05-ttests.html" xlink:title="Two&#45;sample t&#45;tests">
+<path d="M287.95,-402C287.95,-402 204.95,-402 204.95,-402 198.95,-402 192.95,-396 192.95,-390 192.95,-390 192.95,-378 192.95,-378 192.95,-372 198.95,-366 204.95,-366 204.95,-366 287.95,-366 287.95,-366 293.95,-366 299.95,-372 299.95,-378 299.95,-378 299.95,-390 299.95,-390 299.95,-396 293.95,-402 287.95,-402" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="246.45" y="-387.6" font-family="inherit" font-size="13.00">5. Two&#45;sample</text>
+<text fill="currentColor" text-anchor="middle" x="246.45" y="-373.6" font-family="inherit" font-size="13.00">t&#45;tests</text>
+</a>
+</g>
+</g>
+<g id="edge11" class="edge">
+<path fill="none" d="M291.23,-426.93C284.63,-420.75 277.07,-413.68 270.07,-407.12" style="stroke:var(--sup)"/>
+<polygon points="271.64,-405.23 264.85,-402.23 268.29,-408.8 271.64,-405.23" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node13" class="node">
+<g id="a_node13"><a xlink:href="09-bh.html" xlink:title="Benjamini–Hochberg">
+<path d="M452.95,-402C452.95,-402 329.95,-402 329.95,-402 323.95,-402 317.95,-396 317.95,-390 317.95,-390 317.95,-378 317.95,-378 317.95,-372 323.95,-366 329.95,-366 329.95,-366 452.95,-366 452.95,-366 458.95,-366 464.95,-372 464.95,-378 464.95,-378 464.95,-390 464.95,-390 464.95,-396 458.95,-402 452.95,-402" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="391.45" y="-387.6" font-family="inherit" font-size="13.00">9.</text>
+<text fill="currentColor" text-anchor="middle" x="391.45" y="-373.6" font-family="inherit" font-size="13.00">Benjamini–Hochberg</text>
+</a>
+</g>
+</g>
+<g id="edge12" class="edge">
+<path fill="none" d="M333.17,-426.93C342.18,-420.45 352.55,-412.99 362.03,-406.17" style="stroke:var(--sup)"/>
+<polygon points="363.54,-408.1 367.79,-402.03 360.68,-404.13 363.54,-408.1" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node14" class="node">
+<g id="a_node14"><a xlink:href="10-cp.html" xlink:title="Clopper–Pearson">
+<path d="M717.95,-341C717.95,-341 618.95,-341 618.95,-341 612.95,-341 606.95,-335 606.95,-329 606.95,-329 606.95,-317 606.95,-317 606.95,-311 612.95,-305 618.95,-305 618.95,-305 717.95,-305 717.95,-305 723.95,-305 729.95,-311 729.95,-317 729.95,-317 729.95,-329 729.95,-329 729.95,-335 723.95,-341 717.95,-341" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="668.45" y="-326.6" font-family="inherit" font-size="13.00">10.</text>
+<text fill="currentColor" text-anchor="middle" x="668.45" y="-312.6" font-family="inherit" font-size="13.00">Clopper–Pearson</text>
+</a>
+</g>
+</g>
+<g id="edge13" class="edge">
+<path fill="none" d="M355.13,-432.46C401.63,-420.68 467.71,-403.88 473.45,-402 525.88,-384.88 584.43,-360.76 623.56,-343.89" style="stroke:var(--sup)"/>
+<polygon points="624.7,-346.07 630.15,-341.04 622.75,-341.57 624.7,-346.07" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node15" class="node">
+<g id="a_node15"><a xlink:href="17-surv.html" xlink:title="Survival analysis">
+<path d="M144.95,-158C144.95,-158 79.95,-158 79.95,-158 73.95,-158 67.95,-152 67.95,-146 67.95,-146 67.95,-134 67.95,-134 67.95,-128 73.95,-122 79.95,-122 79.95,-122 144.95,-122 144.95,-122 150.95,-122 156.95,-128 156.95,-134 156.95,-134 156.95,-146 156.95,-146 156.95,-152 150.95,-158 144.95,-158" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="112.45" y="-143.6" font-family="inherit" font-size="13.00">17. Survival</text>
+<text fill="currentColor" text-anchor="middle" x="112.45" y="-129.6" font-family="inherit" font-size="13.00">analysis</text>
+</a>
+</g>
+</g>
+<g id="edge14" class="edge">
+<path fill="none" d="M263.85,-437.97C237.67,-432.45 205.68,-421.94 183.45,-402 114.15,-339.84 109.61,-217.43 111.08,-165.36" style="stroke:var(--sup)"/>
+<polygon points="113.54,-165.29 111.34,-158.21 108.64,-165.12 113.54,-165.29" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge15" class="edge">
+<path fill="none" d="M355,-431.75C362.47,-429.99 370.15,-428.33 377.45,-427 472.97,-409.63 499.14,-420.45 594.45,-402 596.7,-401.57 598.99,-401.09 601.29,-400.59" style="stroke:var(--sup)"/>
+<polygon points="601.95,-402.95 608.22,-398.99 600.85,-398.17 601.95,-402.95" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node23" class="node">
+<g id="a_node23"><a xlink:href="12-diag.html" xlink:title="Diagnostic tests">
+<path d="M627.95,-280C627.95,-280 546.95,-280 546.95,-280 540.95,-280 534.95,-274 534.95,-268 534.95,-268 534.95,-256 534.95,-256 534.95,-250 540.95,-244 546.95,-244 546.95,-244 627.95,-244 627.95,-244 633.95,-244 639.95,-250 639.95,-256 639.95,-256 639.95,-268 639.95,-268 639.95,-274 633.95,-280 627.95,-280" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="587.45" y="-265.6" font-family="inherit" font-size="13.00">12. Diagnostic</text>
+<text fill="currentColor" text-anchor="middle" x="587.45" y="-251.6" font-family="inherit" font-size="13.00">tests</text>
+</a>
+</g>
+</g>
+<g id="edge24" class="edge">
+<path fill="none" d="M444.68,-305.33C470.64,-297.63 501.47,-288.49 527.83,-280.68" style="stroke:var(--sup)"/>
+<polygon points="528.77,-282.96 534.78,-278.62 527.37,-278.26 528.77,-282.96" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node24" class="node">
+<g id="a_node24"><a xlink:href="13-corr.html" xlink:title="Correlation">
+<path d="M504.95,-280C504.95,-280 419.95,-280 419.95,-280 413.95,-280 407.95,-274 407.95,-268 407.95,-268 407.95,-256 407.95,-256 407.95,-250 413.95,-244 419.95,-244 419.95,-244 504.95,-244 504.95,-244 510.95,-244 516.95,-250 516.95,-256 516.95,-256 516.95,-268 516.95,-268 516.95,-274 510.95,-280 504.95,-280" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="462.45" y="-258.6" font-family="inherit" font-size="13.00">13. Correlation</text>
+</a>
+</g>
+</g>
+<g id="edge25" class="edge">
+<path fill="none" d="M409.86,-304.93C417.84,-298.57 427,-291.27 435.41,-284.56" style="stroke:var(--sup)"/>
+<polygon points="437.15,-286.31 441.1,-280.03 434.1,-282.48 437.15,-286.31" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node25" class="node">
+<g id="a_node25"><a xlink:href="16-glm.html" xlink:title="Generalized linear models">
+<path d="M277.95,-158C277.95,-158 186.95,-158 186.95,-158 180.95,-158 174.95,-152 174.95,-146 174.95,-146 174.95,-134 174.95,-134 174.95,-128 180.95,-122 186.95,-122 186.95,-122 277.95,-122 277.95,-122 283.95,-122 289.95,-128 289.95,-134 289.95,-134 289.95,-146 289.95,-146 289.95,-152 283.95,-158 277.95,-158" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="232.45" y="-143.6" font-family="inherit" font-size="13.00">16. Generalized</text>
+<text fill="currentColor" text-anchor="middle" x="232.45" y="-129.6" font-family="inherit" font-size="13.00">linear models</text>
+</a>
+</g>
+</g>
+<g id="edge26" class="edge">
+<path fill="none" d="M332.27,-307.15C306.76,-299.38 280.32,-289.52 271.45,-280 242.01,-248.38 234.53,-196.31 232.79,-165.68" style="stroke:var(--sup)"/>
+<polygon points="235.23,-165.26 232.47,-158.38 230.33,-165.48 235.23,-165.26" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node17" class="node">
+<g id="a_node17"><a xlink:href="06-anova.html" xlink:title="One&#45;way ANOVA">
+<path d="M302.45,-341C302.45,-341 190.45,-341 190.45,-341 184.45,-341 178.45,-335 178.45,-329 178.45,-329 178.45,-317 178.45,-317 178.45,-311 184.45,-305 190.45,-305 190.45,-305 302.45,-305 302.45,-305 308.45,-305 314.45,-311 314.45,-317 314.45,-317 314.45,-329 314.45,-329 314.45,-335 308.45,-341 302.45,-341" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="246.45" y="-319.6" font-family="inherit" font-size="13.00">6. One&#45;way ANOVA</text>
+</a>
+</g>
+</g>
+<g id="edge16" class="edge">
+<path fill="none" d="M246.45,-365.93C246.45,-360.48 246.45,-354.33 246.45,-348.45" style="stroke:var(--sup)"/>
+<polygon points="248.9,-348.23 246.45,-341.23 244,-348.23 248.9,-348.23" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node18" class="node">
+<g id="a_node18"><a xlink:href="08-mw.html" xlink:title="Mann–Whitney">
+<path d="M576.45,-341C576.45,-341 474.45,-341 474.45,-341 468.45,-341 462.45,-335 462.45,-329 462.45,-329 462.45,-317 462.45,-317 462.45,-311 468.45,-305 474.45,-305 474.45,-305 576.45,-305 576.45,-305 582.45,-305 588.45,-311 588.45,-317 588.45,-317 588.45,-329 588.45,-329 588.45,-335 582.45,-341 576.45,-341" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="525.45" y="-319.6" font-family="inherit" font-size="13.00">8. Mann–Whitney</text>
+</a>
+</g>
+</g>
+<g id="edge17" class="edge">
+<path fill="none" d="M300.14,-367.94C302.95,-367.26 305.73,-366.61 308.45,-366 372.29,-351.78 389.38,-354.08 453.45,-341 454.09,-340.87 454.72,-340.74 455.36,-340.61" style="stroke:var(--sup)"/>
+<polygon points="455.94,-342.99 462.29,-339.15 454.93,-338.2 455.94,-342.99" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node19" class="node">
+<g id="a_node19"><a xlink:href="19-trials.html" xlink:title="Clinical trials">
+<path d="M211.95,-219C211.95,-219 152.95,-219 152.95,-219 146.95,-219 140.95,-213 140.95,-207 140.95,-207 140.95,-195 140.95,-195 140.95,-189 146.95,-183 152.95,-183 152.95,-183 211.95,-183 211.95,-183 217.95,-183 223.95,-189 223.95,-195 223.95,-195 223.95,-207 223.95,-207 223.95,-213 217.95,-219 211.95,-219" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="182.45" y="-204.6" font-family="inherit" font-size="13.00">19. Clinical</text>
+<text fill="currentColor" text-anchor="middle" x="182.45" y="-190.6" font-family="inherit" font-size="13.00">trials</text>
+</a>
+</g>
+</g>
+<g id="edge18" class="edge">
+<path fill="none" d="M196.53,-365.82C185.77,-359.71 175.75,-351.61 169.45,-341 148.26,-305.3 161.25,-255.16 172.16,-225.87" style="stroke:var(--sup)"/>
+<polygon points="174.48,-226.66 174.73,-219.25 169.91,-224.89 174.48,-226.66" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node30" class="node">
+<g id="a_node30"><a xlink:href="18-cox.html" xlink:title="The Cox model">
+<path d="M269.95,-97C269.95,-97 160.95,-97 160.95,-97 154.95,-97 148.95,-91 148.95,-85 148.95,-85 148.95,-73 148.95,-73 148.95,-67 154.95,-61 160.95,-61 160.95,-61 269.95,-61 269.95,-61 275.95,-61 281.95,-67 281.95,-73 281.95,-73 281.95,-85 281.95,-85 281.95,-91 275.95,-97 269.95,-97" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="215.45" y="-75.6" font-family="inherit" font-size="13.00">18. The Cox model</text>
+</a>
+</g>
+</g>
+<g id="edge34" class="edge">
+<path fill="none" d="M142.25,-121.93C153.88,-115.27 167.33,-107.57 179.5,-100.6" style="stroke:var(--sup)"/>
+<polygon points="180.87,-102.63 185.73,-97.03 178.44,-98.38 180.87,-102.63" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge40" class="edge">
+<path fill="none" d="M704.82,-368.06C717.97,-361.74 730.93,-352.97 739.45,-341 763.69,-306.99 763.98,-256.18 761.54,-226.33" style="stroke:var(--sup)"/>
+<polygon points="763.96,-225.96 760.87,-219.22 759.08,-226.42 763.96,-225.96" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node20" class="node">
+<g id="a_node20"><a xlink:href="07-mice.html" xlink:title="Nested data">
+<path d="M377.95,-280C377.95,-280 292.95,-280 292.95,-280 286.95,-280 280.95,-274 280.95,-268 280.95,-268 280.95,-256 280.95,-256 280.95,-250 286.95,-244 292.95,-244 292.95,-244 377.95,-244 377.95,-244 383.95,-244 389.95,-250 389.95,-256 389.95,-256 389.95,-268 389.95,-268 389.95,-274 383.95,-280 377.95,-280" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="335.45" y="-258.6" font-family="inherit" font-size="13.00">7. Nested data</text>
+</a>
+</g>
+</g>
+<g id="edge19" class="edge">
+<path fill="none" d="M272.2,-304.93C282.07,-298.39 293.45,-290.85 303.81,-283.98" style="stroke:var(--sup)"/>
+<polygon points="305.29,-285.94 309.77,-280.03 302.58,-281.85 305.29,-285.94" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge22" class="edge">
+<path fill="none" d="M543.39,-304.93C549.89,-298.75 557.32,-291.68 564.21,-285.12" style="stroke:var(--sup)"/>
+<polygon points="565.97,-286.83 569.35,-280.23 562.59,-283.28 565.97,-286.83" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge23" class="edge">
+<path fill="none" d="M507.23,-304.93C500.63,-298.75 493.07,-291.68 486.07,-285.12" style="stroke:var(--sup)"/>
+<polygon points="487.64,-283.23 480.85,-280.23 484.29,-286.8 487.64,-283.23" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node29" class="node">
+<g id="a_node29"><a xlink:href="23-causal.html" xlink:title="Causal inference">
+<path d="M370.45,-97C370.45,-97 312.45,-97 312.45,-97 306.45,-97 300.45,-91 300.45,-85 300.45,-85 300.45,-73 300.45,-73 300.45,-67 306.45,-61 312.45,-61 312.45,-61 370.45,-61 370.45,-61 376.45,-61 382.45,-67 382.45,-73 382.45,-73 382.45,-85 382.45,-85 382.45,-91 376.45,-97 370.45,-97" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="341.45" y="-82.6" font-family="inherit" font-size="13.00">23. Causal</text>
+<text fill="currentColor" text-anchor="middle" x="341.45" y="-68.6" font-family="inherit" font-size="13.00">inference</text>
+</a>
+</g>
+</g>
+<g id="edge35" class="edge">
+<path fill="none" d="M223.99,-192.57C247.93,-186.56 277.37,-176.02 298.45,-158 315.12,-143.76 326.51,-121.37 333.36,-104.23" style="stroke:var(--sup)"/>
+<polygon points="335.82,-104.66 336.02,-97.24 331.24,-102.91 335.82,-104.66" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node21" class="node">
+<g id="a_node21"><a xlink:href="14-reg.html" xlink:title="Linear regression">
+<path d="M364.95,-219C364.95,-219 305.95,-219 305.95,-219 299.95,-219 293.95,-213 293.95,-207 293.95,-207 293.95,-195 293.95,-195 293.95,-189 299.95,-183 305.95,-183 305.95,-183 364.95,-183 364.95,-183 370.95,-183 376.95,-189 376.95,-195 376.95,-195 376.95,-207 376.95,-207 376.95,-213 370.95,-219 364.95,-219" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="335.45" y="-204.6" font-family="inherit" font-size="13.00">14. Linear</text>
+<text fill="currentColor" text-anchor="middle" x="335.45" y="-190.6" font-family="inherit" font-size="13.00">regression</text>
+</a>
+</g>
+</g>
+<g id="edge20" class="edge">
+<path fill="none" d="M335.45,-243.93C335.45,-238.48 335.45,-232.33 335.45,-226.45" style="stroke:var(--sup)"/>
+<polygon points="337.9,-226.23 335.45,-219.23 333,-226.23 337.9,-226.23" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node22" class="node">
+<g id="a_node22"><a xlink:href="22-multi.html" xlink:title="Multilevel models">
+<path d="M481.95,-219C481.95,-219 406.95,-219 406.95,-219 400.95,-219 394.95,-213 394.95,-207 394.95,-207 394.95,-195 394.95,-195 394.95,-189 400.95,-183 406.95,-183 406.95,-183 481.95,-183 481.95,-183 487.95,-183 493.95,-189 493.95,-195 493.95,-195 493.95,-207 493.95,-207 493.95,-213 487.95,-219 481.95,-219" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="444.45" y="-204.6" font-family="inherit" font-size="13.00">22. Multilevel</text>
+<text fill="currentColor" text-anchor="middle" x="444.45" y="-190.6" font-family="inherit" font-size="13.00">models</text>
+</a>
+</g>
+</g>
+<g id="edge21" class="edge">
+<path fill="none" d="M366.98,-243.93C379.41,-237.21 393.79,-229.43 406.76,-222.4" style="stroke:var(--sup)"/>
+<polygon points="408.01,-224.51 413,-219.03 405.68,-220.2 408.01,-224.51" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge29" class="edge">
+<path fill="none" d="M305.66,-182.93C294.03,-176.27 280.58,-168.57 268.41,-161.6" style="stroke:var(--sup)"/>
+<polygon points="269.47,-159.38 262.18,-158.03 267.04,-163.63 269.47,-159.38" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node27" class="node">
+<g id="a_node27"><a xlink:href="15-regp.html" xlink:title="Regression in practice">
+<path d="M458.45,-158C458.45,-158 358.45,-158 358.45,-158 352.45,-158 346.45,-152 346.45,-146 346.45,-146 346.45,-134 346.45,-134 346.45,-128 352.45,-122 358.45,-122 358.45,-122 458.45,-122 458.45,-122 464.45,-122 470.45,-128 470.45,-134 470.45,-134 470.45,-146 470.45,-146 470.45,-152 464.45,-158 458.45,-158" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="408.45" y="-143.6" font-family="inherit" font-size="13.00">15. Regression in</text>
+<text fill="currentColor" text-anchor="middle" x="408.45" y="-129.6" font-family="inherit" font-size="13.00">practice</text>
+</a>
+</g>
+</g>
+<g id="edge28" class="edge">
+<path fill="none" d="M356.57,-182.93C364.44,-176.57 373.48,-169.27 381.78,-162.56" style="stroke:var(--sup)"/>
+<polygon points="383.48,-164.33 387.39,-158.03 380.4,-160.52 383.48,-164.33" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node28" class="node">
+<g id="a_node28"><a xlink:href="25-gmm.html" xlink:title="GMM and the bootstrap">
+<path d="M549.95,-97C549.95,-97 446.95,-97 446.95,-97 440.95,-97 434.95,-91 434.95,-85 434.95,-85 434.95,-73 434.95,-73 434.95,-67 440.95,-61 446.95,-61 446.95,-61 549.95,-61 549.95,-61 555.95,-61 561.95,-67 561.95,-73 561.95,-73 561.95,-85 561.95,-85 561.95,-91 555.95,-97 549.95,-97" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="498.45" y="-82.6" font-family="inherit" font-size="13.00">25. GMM and the</text>
+<text fill="currentColor" text-anchor="middle" x="498.45" y="-68.6" font-family="inherit" font-size="13.00">bootstrap</text>
+</a>
+</g>
+</g>
+<g id="edge30" class="edge">
+<path fill="none" d="M377.13,-185.6C379.94,-184.7 382.73,-183.82 385.45,-183 426.83,-170.48 449.21,-188.89 479.45,-158 493.28,-143.88 497.62,-121.49 498.74,-104.31" style="stroke:var(--sup)"/>
+<polygon points="501.19,-104.4 499.04,-97.3 496.29,-104.19 501.19,-104.4" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge27" class="edge">
+<path fill="none" d="M517.02,-245.97C519.87,-245.28 522.69,-244.62 525.45,-244 584.2,-230.8 652,-218.96 699.26,-211.24" style="stroke:var(--sup)"/>
+<polygon points="699.86,-213.62 706.38,-210.08 699.07,-208.79 699.86,-213.62" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge32" class="edge">
+<path fill="none" d="M227.54,-121.93C225.93,-116.36 224.11,-110.05 222.39,-104.06" style="stroke:var(--sup)"/>
+<polygon points="224.71,-103.28 220.42,-97.23 220,-104.64 224.71,-103.28" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge33" class="edge">
+<path fill="none" d="M188.49,-121.93C170.53,-114.96 149.65,-106.86 131.06,-99.64" style="stroke:var(--sup)"/>
+<polygon points="131.73,-97.28 124.32,-97.03 129.96,-101.84 131.73,-97.28" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge31" class="edge">
+<path fill="none" d="M389.08,-121.93C382.05,-115.75 374.02,-108.68 366.57,-102.12" style="stroke:var(--sup)"/>
+<polygon points="367.89,-100.02 361.02,-97.23 364.66,-103.7 367.89,-100.02" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge38" class="edge">
+<path fill="none" d="M300.3,-63.72C278.39,-56.11 251.11,-46.65 227.31,-38.39" style="stroke:var(--sup)"/>
+<polygon points="228.11,-36.07 220.7,-36.09 226.51,-40.7 228.11,-36.07" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+</g>
+</svg>
+<figcaption>An arrow goes from a section to a section that needs it. Click a box to go there. To study one topic, follow its arrows backward. The list below gives what this primer needs from the other primers.</figcaption></figure>
+<ul class="depx"><li>From <a href="../Mathematical_background/index.html">Mathematical background</a>: <a href="../Mathematical_background/03-calculus-of-one-variable.html">3. Calculus of one variable</a> (for B, 1), <a href="../Mathematical_background/05-linear-algebra.html">5. Linear algebra</a> (for A), <a href="../Mathematical_background/06-calculus-of-many-variables.html">6. Calculus of many variables</a> (for B, 2), <a href="../Mathematical_background/08-probability.html">8. Probability</a> (for 1), <a href="../Mathematical_background/09-fourier-analysis.html">9. Fourier analysis</a> (for B)</li></ul>
+<h3 id="covers">What this course covers</h3>
+<p>The book proves its results from the rules of probability. It covers estimation, tests, regression, survival, studies, causal questions, time series, Bayesian inference, fat tails and the measurement of people. <a href="30-summary.html">Section 36</a> says what is proved here, and what is only quoted. <a href="35-map.html">The decision map</a> leads from your question to a method.</p>
+<h3 id="labels">The labels, and their order</h3>
+<p>All primers of this series use the same boxes, with the same names, in the same order. A subsection shows only those that it needs.</p>
+<ol><li><b>The question</b> under the title. The subsection answers it.</li><li><b>Companion reading</b>: the same topic in other books, notes and videos. One source is enough.</li><li><b>Intuition</b>, then a <b>Definition</b> or a <b>Theorem</b>, then its <b>Proof</b>, which is folded. A <b>Lemma</b> is a small claim on the way to a theorem.</li><li><b>Example</b> and <b>Non-example</b>. The second one shows where an idea ends.</li><li><b>Figures</b>, and <b>New notation</b> just before a new symbol is used.</li><li><b>Steps</b>: a method to copy, with <b>Use it when</b> at the top.</li><li><b>Common misconception</b>: a wrong sentence, and its correction.</li><li><b>Drill</b>: short questions with short answers.</li><li><b>Self-test</b>: exercises with a hint and a full solution.</li></ol>
+<p>Each section opens with <b>Another voice</b> (videos, notes and books) where there is one. It closes with <b>What to carry forward</b> and <b>Confusion pairs in this section</b>.</p>
+<p><b>Difficulty</b> is <span class="r g">● easy</span>, <span class="r b">■ medium</span>, <span class="r k">◆ hard</span> or <span class="r k">◆◆ very hard</span>, on one scale for all primers. <b>Importance</b> is <b>!!</b> very important, <b>!</b> important, no mark for average, and <b>?</b> optional.</p>
+<h3 id="sources">Books and sources</h3>
+<p id="books"><b>Looking for a book?</b> <a href="31-glossary.html#books">Section 37.3</a> ranks the 40 best books, undergraduate and graduate, with the strong and the weak side of each one.</p>
+<p>For each topic, one free source is the main guide:</p>
+<ul>
+<li><b>Margalit and Rabinoff, <a href="https://textbooks.math.gatech.edu/ila/"><em>Interactive Linear Algebra</em></a>.</b> Pictures that you can move, for section <a class="xr" href="00-linalg.html">A</a>. Strang's <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">MIT 18.06</a> gives the lectures on video.</li>
+<li><b>Blitzstein and Hwang, <a href="http://probabilitybook.net"><em>Introduction to Probability</em></a>, 2nd ed.</b> Reasons and stories. Chapters 1 to 10 go with section <a class="xr" href="01-prob.html">1</a>, and chapters 11 and 12 with <a class="xr" href="26-bayes.html#s26-5">26.5</a> and <a class="xr" href="26-bayes.html#s26-6">26.6</a>.</li>
+<li><b>Penn State <a href="https://online.stat.psu.edu/stat414/">STAT 414</a> and <a href="https://online.stat.psu.edu/stat415/">STAT 415</a>.</b> Short lessons with worked problems. STAT 414 goes with sections <a class="xr" href="01-prob.html">1</a> to <a class="xr" href="03-normal.html">3</a>, and STAT 415 with sections <a class="xr" href="02-est.html">2</a> to <a class="xr" href="05-ttests.html">5</a>.</li>
+<li><b>Lakens, <a href="https://lakens.github.io/statistical_inferences/"><em>Improving Your Statistical Inferences</em></a>.</b> Errors, power, equivalence and early looks. For sections <a class="xr" href="04-tests.html">4</a>, <a class="xr" href="09-bh.html">9</a> and <a class="xr" href="19-trials.html">19</a>.</li>
+<li><b>James and others, <a href="https://www.statlearning.com"><em>An Introduction to Statistical Learning</em></a>, 2nd ed.</b> Chapters 3 and 4 go with sections <a class="xr" href="14-reg.html">14</a> to <a class="xr" href="16-glm.html">16</a>, chapter 11 with sections <a class="xr" href="17-surv.html">17</a> and <a class="xr" href="18-cox.html">18</a>, and chapter 13 with section <a class="xr" href="09-bh.html">9</a>.</li>
+<li><b>Rodríguez, <a href="https://grodri.github.io/glms/notes/"><em>Lecture Notes on Generalized Linear Models</em></a>.</b> The best short derivations. Chapter 2 goes with sections <a class="xr" href="14-reg.html">14</a> and <a class="xr" href="15-regp.html">15</a>, chapter 3 with section <a class="xr" href="16-glm.html">16</a>, and chapter 7 with sections <a class="xr" href="17-surv.html">17</a> and <a class="xr" href="18-cox.html">18</a>.</li>
+<li><b>Oehlert, <a href="https://users.stat.umn.edu/~gary/book/fcdae.pdf"><em>A First Course in Design and Analysis of Experiments</em></a>.</b> Chapters 3 and 7 to 12 go with sections <a class="xr" href="06-anova.html">6</a>, <a class="xr" href="07-mice.html">7</a> and <a class="xr" href="15-regp.html#s15-6">15.6</a>.</li>
+<li><b>Harrer and others, <a href="https://doing-meta.guide/"><em>Doing Meta-Analysis in R</em></a>.</b> Chapters 4 to 9 go with section <a class="xr" href="20-meta.html">20</a>.</li>
+<li><b>Revelle, <a href="https://personality-project.org/r/book"><em>An Introduction to Psychometric Theory</em></a>.</b> Chapters 6 to 8 go with sections <a class="xr" href="21-meas.html">21</a>, <a class="xr" href="33-scores.html">30</a> and <a class="xr" href="34-ability.html">31</a>.</li>
+<li><b>Cunningham, <a href="https://mixtape.scunning.com/01-introduction"><em>Causal Inference: The Mixtape</em></a>.</b> For section <a class="xr" href="23-causal.html">23</a>. Van Buuren, <a href="https://stefvanbuuren.name/fimd/"><em>Flexible Imputation of Missing Data</em></a>, goes with <a class="xr" href="22-multi.html#s22-3">22.3</a> and <a class="xr" href="22-multi.html#s22-4">22.4</a>.</li>
+<li><b>Hyndman and Athanasopoulos, <a href="https://otexts.com/fpp3/"><em>Forecasting: Principles and Practice</em></a>, 3rd ed.</b> Chapter 9 goes with section <a class="xr" href="24-ts.html">24</a>.</li>
+<li><b>Efron and Hastie, <a href="https://hastie.su.domains/CASI/"><em>Computer Age Statistical Inference</em></a>.</b> For sections <a class="xr" href="09-bh.html">9</a>, <a class="xr" href="25-gmm.html">25</a> and <a class="xr" href="26-bayes.html">26</a>, after the primer.</li>
+<li><b>Johnson, Ott and Dogucu, <a href="https://www.bayesrulesbook.com/"><em>Bayes Rules!</em></a></b> A gentle course for section <a class="xr" href="26-bayes.html">26</a>.</li>
+<li><b>Taleb, <a href="https://arxiv.org/abs/2001.10488"><em>Statistical Consequences of Fat Tails</em></a>.</b> For sections <a class="xr" href="27-tails.html">27</a> to <a class="xr" href="29-taildec.html">29</a>.</li>
+</ul>
+<p><b>Videos and lectures for a second voice:</b></p>
+<ul>
+<li><a href="https://www.3blue1brown.com/">3Blue1Brown</a>. Pictures for linear algebra, the central limit theorem and Bayes' rule. For sections <a class="xr" href="00-linalg.html">A</a>, <a class="xr" href="40-calc.html">B</a>, <a class="xr" href="01-prob.html">1</a> and <a class="xr" href="02-est.html">2</a>.</li>
+<li><a href="https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/">MIT 18.650, Statistics for Applications</a>. The full mathematics of sections <a class="xr" href="02-est.html">2</a> to <a class="xr" href="04-tests.html">4</a>, <a class="xr" href="14-reg.html">14</a>, <a class="xr" href="16-glm.html">16</a> and <a class="xr" href="26-bayes.html">26</a>.</li>
+<li><a href="https://statquest.org/video_index.html">StatQuest</a>. One idea in each short video, with almost no algebra. Watch one before a hard subsection.</li>
+<li><a href="https://www.youtube.com/playlist?list=PLJb1qAQIrmmCgLyHWMXGZnioRHLqOk2bW">Dr Peyam</a> and <a href="https://www.youtube.com/watch?v=5K3tfbA5gtk">Michael Penn</a>. The integrals of <a class="xr" href="40-calc.html#s40-3">B.3</a>, slowly and with joy.</li>
+</ul>
+<p>Every subsection starts with its own companion reading. Every other source is linked where it is used.</p>
+<details><summary>All other sources: papers, courses, and textbooks cited by section</summary>
+<ul>
+<li>The strong law (2.11): <a href="https://napkin.evanchen.cc/Parts/part-11-napkin-probability-to-do.pdf">Chen, An Infinitely Large Napkin, chapter 41</a>, version 1.6.</li>
+<li>Generating functions (1.11): <a href="https://www2.math.upenn.edu/~wilf/DownldGF.html">Wilf, generatingfunctionology</a>. Zeitz, The Art and Craft of Problem Solving, 4.3. <a href="https://stats.libretexts.org/Bookshelves/Probability_Theory/Introductory_Probability_(Grinstead_and_Snell)/10%3A_Generating_Functions/10.02%3A_Branching_Processes">Grinstead and Snell, Introductory Probability, chapter 10</a>. <a href="https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_and_Computation_Fundamentals/Mathematics_for_Computer_Science_(Lehman_Leighton_and_Meyer)/03%3A_Counting/15%3A_Generating_Functions">Lehman, Leighton, and Meyer, Mathematics for Computer Science, chapter 15</a>. <a href="https://arxiv.org/abs/2409.05741">Sills 2024</a>.</li>
+<li>Penn State Eberly College of Science, STAT 414 Introduction to Probability Theory, Section 5, Distributions of Functions of Random Variables, lessons 22 to 28 (<a href="https://online.stat.psu.edu/stat414/">online.stat.psu.edu/stat414</a>, CC BY-NC 4.0). The companion reading boxes link its lessons.</li>
+<li>Lehman, Leighton, and Meyer, Mathematics for Computer Science, sections 19.3, 19.5, 20.2, 20.3, and 20.5 (expectation, variance, Chebyshev's theorem, and deviation bounds).</li>
+<li>Textbooks, cited by section at each use: Wasserman, All of Statistics. Rice, Mathematical Statistics and Data Analysis. Hogg, McKean, and Craig, Introduction to Mathematical Statistics. DeGroot and Schervish, Probability and Statistics. Freedman, Pisani, and Purves, Statistics. Casella and Berger, Statistical Inference. Wooldridge, Introductory Econometrics. Oppenheim and Willsky, Signals and Systems. Oppenheim and Schafer, Discrete-Time Signal Processing.</li>
+<li>Original papers: Welch 1947, Satterthwaite 1946 (Source: <a href="https://doi.org/10.2307/3002019">doi</a>), Clopper and Pearson 1934 (Source: <a href="https://doi.org/10.1093/biomet/26.4.404">doi</a>), Benjamini and Hochberg 1995 (Source: <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">doi</a>), Mann and Whitney 1947 (Source: <a href="https://doi.org/10.1214/aoms/1177730491">doi</a>), Hurlbert 1984 (Source: <a href="https://doi.org/10.2307/1942661">doi</a>) (Source: <a href="https://doi.org/10.1093/biomet/34.1-2.28">doi</a>).</li>
+<li>Kish, Survey Sampling, 1965 (the design effect). Casey Handmer, <a href="https://science.caseyhandmer.com">science.caseyhandmer.com</a> (the df check of <a class="xr" href="07-mice.html#s7-6">7.6</a>).</li>
+<li>Applied: Lazic 2010, Delacre, Lakens, and Leys 2017 (Source: <a href="https://doi.org/10.5334/irsp.82">doi</a>), Thulin (Source: <a href="https://arxiv.org/abs/1303.1288">arXiv:1303.1288</a>) (Source: <a href="https://doi.org/10.1186/1471-2202-11-5">doi</a>).</li>
+<li>Frontier results: Wilks 1938, Self and Liang 1987 (Source: <a href="https://doi.org/10.1080/01621459.1987.10478472">doi</a>), Basu 1955 (Sankhyā 15(4), 377–380), Storey 2002 (Source: <a href="https://doi.org/10.1111/1467-9868.00346">doi</a>), Storey, Taylor, and Siegmund 2004 (Source: <a href="https://doi.org/10.1111/j.1467-9868.2004.00439.x">doi</a>), Storey and Tibshirani 2003 (Source: <a href="https://doi.org/10.1073/pnas.1530509100">doi</a>) (Source: <a href="https://doi.org/10.1214/aoms/1177732360">doi</a>).</li>
+<li>Misconceptions: Greenland and coauthors 2016, Wasserstein and Lazar 2016, the ASA statement on p-values (Source: <a href="https://doi.org/10.1080/00031305.2016.1154108">doi</a>), Gelman and Stern 2006 (Source: <a href="https://doi.org/10.1198/000313006X152649">doi</a>), Hoenig and Heisey 2001 (Source: <a href="https://doi.org/10.1198/000313001300339897">doi</a>), Schenker and Gentleman 2001 (Source: <a href="https://doi.org/10.1198/000313001317097960">doi</a>), Zimmerman 2004 (Source: <a href="https://doi.org/10.1348/000711004849222">doi</a>) (Source: <a href="https://doi.org/10.1007/s10654-016-0149-3">doi</a>).</li>
+<li>Papers and guidance documents of sections 11 to 15, linked inline at each use.</li>
+<li>Wikipedia pages, linked inline at the first use of each concept.</li>
+<li>Checks: the Python and MATLAB scripts that produced the printed numbers are not part of this artifact.</li>
+</ul>
+</details><p><b>One course in parallel.</b> This text works alongside Section 5 of the Penn State course <a href="https://online.stat.psu.edu/stat414/Lesson22.html">STAT 414</a>, "Distributions of Functions of Random Variables", lessons 22 to 28. A box like this one tells you when to switch. Each subsection starts with such a box, with one or more sources. Read them only if you want a second view. This is the plan, in the order of this text:</p>
+<ol>
+<li>Lesson 24, all pages, in <a class="xr" href="01-prob.html#s1-2">1.2</a>: independence and the variance of linear combinations.</li>
+<li>Lesson 22, all pages, in <a class="xr" href="01-prob.html#s1-7">1.7</a>: the distribution function technique and the inverse distribution function.</li>
+<li>Lesson 23, pages 23.1 and 23.2, in <a class="xr" href="01-prob.html#s1-8">1.8</a>: the change of variables and the Beta distribution.</li>
+<li>Lessons 25 and 27, all pages, in <a class="xr" href="02-est.html#s2-5">2.5</a>: moment-generating functions and the central limit theorem.</li>
+<li>Lesson 26, all pages, after 3.3: the sample mean, the sample variance, and t for normal data.</li>
+<li>Lesson 23, page 23.3, in <a class="xr" href="06-anova.html#s6-1">6.1</a>: the F distribution.</li>
+<li>Lesson 28, all pages, in <a class="xr" href="10-cp.html#s10-1">10.1</a>: normal approximations to discrete distributions.</li>
+</ol>
+<p>This plan covers every page of lessons 22 to 28. Section 5 of STAT 414 assumes its Sections 1 to 4, in particular Lesson 9 on moment-generating functions.</p>
+</section>
+</main></div>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 25. GMM and the bootstrap | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555} div.ex{border-color:#3b6ea5;background:#f1f5fa} div.ex span.pat-t{color:#2b5a8a}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a class=pv href="24-ts.html">← Section 24. Time series</a><a class=up href="index.html">Contents</a><a class=nx href="26-bayes.html">Section 26. Bayesian inference →</a></nav>
+
+<h2 id="gmm">Section 25. GMM and the bootstrap <a class="hl" href="#gmm" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">More ways to estimate: GMM, quantile regression, and the bootstrap</p>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>3–4 hours</span></p>
+<nav class="subs"><ul><li><a href="#s25-1">25.1 The generalized method of moments</a> <span class="r k" title="very hard">◆◆</span> <small class="time">60–80 min</small></li><li><a href="#s25-2">25.2 Quantile regression</a> <span class="r b" title="medium">■</span> <small class="time">25–30 min</small></li><li><a href="#s25-3">25.3 The bootstrap: the idea</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">20–25 min</small></li><li><a href="#s25-4">25.4 The bootstrap: use and limits</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">20–25 min</small></li><li><a href="#s25-5">25.5 Permutation tests and the jackknife</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li><li><a href="#s25-6">25.6 Hidden groups in the data: mixture models and the EM algorithm</a> <span class="r k" title="hard">◆</span> <small class="time">50–70 min</small></li></ul></nav>
+<p>The goal of this section is to extend the method of moments to more equations than unknowns, and to fit conditional quantiles instead of means. The section also estimates standard errors by resampling when no formula exists.</p>
+<h3 id="s25-1">25.1 The generalized method of moments <a class="hl" href="#s25-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆◆ very hard</span><span>60–80 min</span></p><p class="needs">Needs: <a href="02-est.html#s2-4">2.4 Two ways to build an estimator: moments and maximum likelihood</a>, <a href="02-est.html#s2-6">2.6 Convergence in probability, Slutsky's theorem, and the multivariate CLT</a>, <a href="00-linalg.html#s0-6">A.6 The spectral theorem and quadratic forms</a></p>
+<p class="secq">How to estimate from more equations than unknowns?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://en.wikipedia.org/wiki/Generalized_method_of_moments">Wikipedia: Generalized method of moments</a>: the conditions in one place.</li><li><a href="https://doi.org/10.2307/1912775">Hansen, 1982</a>: the original paper. ◆◆&nbsp;very&nbsp;hard</li><li><a href="https://faculty.washington.edu/ezivot/econ583/gmm.pdf">Zivot, Generalized Method of Moments</a>, pp. iv–vii: a compact chapter on linear GMM. ◆&nbsp;hard</li></ul></aside>
+<p>The method of moments of <a class="xr" href="02-est.html#s2-4">2.4</a> sets \(p\) sample moments equal to \(p\) population moments, and it solves \(p\) equations for \(p\) unknowns. What can an estimator do when a model gives more moment equations than unknowns? The <span id="fm-generalized-method-of-moments"></span>generalized method of moments, GMM, answers this question (<a href="https://doi.org/10.2307/1912775"><span id="fm-hansen-j-statistic"></span>Hansen 1982, Econometrica 50(4)</a>, <a href="https://en.wikipedia.org/wiki/Generalized_method_of_moments">Wikipedia</a>).</p>
+<p>A tiny example shows the problem. Read \(x!\) as 'x factorial', the product \(1\cdot2\cdots x\), with \(0!=1\). A Poisson count \(X\) has \(P(X=x)=e^{-\lambda}\lambda^x/x!\), and its mean and its variance are both \(\lambda\) (Source: <a href="https://en.wikipedia.org/wiki/Poisson_distribution">Wikipedia</a>). So two moments give two equations for the one unknown \(\lambda\):</p>
+\[ \begin{aligned} E[X]-\lambda&=0\\ E[X^2]-\lambda-\lambda^2&=0 \end{aligned} \]
+<ul class="vars"><li>\(\lambda\): the Poisson mean. The second line uses \(E[X^2]=\operatorname{Var}(X)+E[X]^2=\lambda+\lambda^2\), as in <a class="xr" href="02-est.html#s2-4">2.4</a>.</li></ul>
+<p>Take the six counts 0, 1, 1, 2, 3, 5. Their mean is \(m_1=2\). The mean of their squares is \(m_2=(0+1+1+4+9+25)/6=6.667\). The first equation gives \(\lambda=2\). The second equation is a quadratic. Solve it with the quadratic formula, and keep the positive root:</p>
+\[ \begin{aligned} \lambda^2+\lambda-6.667&=0\\ \lambda&=\frac{-1+\sqrt{1+4\cdot6.667}}{2}\\ &=\frac{-1+5.260}{2}\\ &=2.130 \end{aligned} \]
+<p>The two equations disagree, because the sample moments contain noise. So no single \(\lambda\) solves both, and an estimator must make both gaps small at once. An overdetermined linear system \(A\theta\approx b\), with more measurements than unknowns, has the same problem. Least squares picks the \(\theta\) that makes the weighted sum of the squared gaps smallest. GMM applies the same idea to moment equations.</p>
+<p>A weighted sum of squares is a quadratic form \(v^{\mathsf T}Wv\) (Source: <a href="https://en.wikipedia.org/wiki/Quadratic_form">Wikipedia</a>). For \(W=\operatorname{diag}(w_1,w_2)\), the diagonal matrix with \(w_1\) and \(w_2\) on its diagonal, the form is \(w_1v_1^2+w_2v_2^2\). A symmetric \(W\) is positive definite when \(v^{\mathsf T}Wv\gt0\) for every \(v\ne0\) (Source: <a href="https://en.wikipedia.org/wiki/Definite_matrix">Wikipedia</a>). Then the form is at least 0, and it is 0 only when every gap is 0. A symmetric \(W\) is <b>positive semidefinite</b> when \(v^{\mathsf T}Wv\ge0\) for every \(v\), and the form can then be 0 for some \(v\ne0\) (Definition <a class="xr" href="00-linalg.html#L0-25">A.25</a>).</p>
+<div class="key"><p><span class="lab" id="L25-1">Definition 25.1</span> (GMM estimator). Let \(X_1,\dots,X_n\) be iid data from a model with the parameter \(\theta\in\mathbb R^k\) and the true value \(\theta_0\). Let \(g(x,\theta)\in\mathbb R^m\), \(m\ge k\), be a <b>moment function</b>, that is, \(E[g(X_i,\theta_0)]=0\). Let \(W\) be a symmetric positive definite \(m\times m\) matrix. The <b>GMM estimator</b> \(\hat\theta_W\) is the value of \(\theta\) that minimizes</p>
+\[ Q(\theta)=\hat g(\theta)^{\mathsf T}W\,\hat g(\theta)\qquad\text{with}\qquad\hat g(\theta)=\frac1n\sum_{i=1}^n g(X_i,\theta) \]
+<p class="src">(Source: Zivot, <a href="https://faculty.washington.edu/ezivot/econ583/gmm.pdf">Generalized Method of Moments (chapter)</a>, equations 1.6 and 1.7 (p. iv), for the linear case.)</p>
+</div>
+<ul class="vars"><li>\(m\) is the number of moment conditions, and \(k\) is the number of parameters. \(W\) is the weight matrix.</li></ul>
+<p>The count \(m\) of conditions against the count \(k\) of parameters gives two cases.</p>
+<div class="key"><p><span class="lab" id="L25-2">Definition 25.2.</span> <span id="fm-overidentified"></span>(Exact identification and overidentification.) Let a GMM model have \(m\) moment conditions and \(k\) parameters. It is <b>exactly identified</b> if \(m=k\), and <b>overidentified</b> if \(m\gt k\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>In the exactly identified case, \(\hat g(\theta)=0\) has a solution in the usual case. Then \(Q\) reaches 0, and GMM is the method of moments of <a class="xr" href="02-est.html#s2-4">2.4</a> for every \(W\). In the overidentified case, usually no \(\theta\) gives \(\hat g=0\), and \(W\) decides the compromise.</p>
+<p>The six counts show that the compromise depends on \(W\). The identity \(W=I\) gives \(\hat\lambda=2.125\), close to the answer 2.130 of the second equation. The second gap is in squared counts, so it is larger, and it dominates \(Q\). So the identity mixes units, and it is a poor weight. Which \(W\) is best? The answer needs the precision of \(\hat\theta_W\), and moments that are linear in \(\theta\) give it in closed form.</p>
+<p>Many models have such linear moments. Let \(y_i\) be a response, \(x_i\in\mathbb R^k\) the regressors, and \(z_i\in\mathbb R^m\) the instruments of Section 23. The condition \(E[z_i(y_i-x_i^{\mathsf T}\theta_0)]=0\) says that the error is uncorrelated with the instruments. Stack the rows into matrices \(y\), \(X\), and \(Z\). Then the sample gaps are linear in \(\theta\):</p>
+\[ \begin{aligned} \hat g(\theta)&=\frac1n\sum_{i=1}^n z_i\big(y_i-x_i^{\mathsf T}\theta\big)\\ &=\frac1nZ^{\mathsf T}y-\frac1nZ^{\mathsf T}X\,\theta\\ &=a-\hat G\theta \end{aligned} \]
+<ul class="vars"><li>\(y\): the \(n\times1\) response vector. \(X\): the \(n\times k\) regressor matrix. \(Z\): the \(n\times m\) instrument matrix. \(a=Z^{\mathsf T}y/n\). \(\hat G=Z^{\mathsf T}X/n\), an \(m\times k\) matrix.</li></ul>
+<div class="key"><p><span class="lab" id="L25-3">Theorem 25.3</span> (linear GMM). Let \(\hat g(\theta)=a-\hat G\theta\) with \(a\in\mathbb R^m\) and an \(m\times k\) matrix \(\hat G\) of the rank \(k\). Let \(W\) be a symmetric positive definite \(m\times m\) matrix. Then:</p>
+<ol><li>\(Q(\theta)=\hat g(\theta)^{\mathsf T}W\hat g(\theta)\) has exactly one minimum, \(\hat\theta_W=\big(\hat G^{\mathsf T}W\hat G\big)^{-1}\hat G^{\mathsf T}W\,a\).</li><li>If \(m=k\), then \(\hat\theta_W=\hat G^{-1}a\) for every \(W\).</li></ol>
+<p class="src">(Source: Zivot, <a href="https://faculty.washington.edu/ezivot/econ583/gmm.pdf">Generalized Method of Moments (chapter)</a>, equation 1.7 (p. iv).)</p>
+</div>
+<ul class="vars"><li>For instruments \(z_i\) and the model \(y_i=x_i^{\mathsf T}\theta_0+u_i\), \(a=Z^{\mathsf T}y/n\) and \(\hat G=Z^{\mathsf T}X/n\).</li></ul>
+<details><summary>Proof: Theorem 25.3 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must minimize a quadratic function of \(\theta\).</p>
+<p><b>1.</b> From matrix calculus: the gradient of \(b^{\mathsf T}\theta\) is \(b\), and the gradient of \(\theta^{\mathsf T}A\theta\) is \(2A\theta\) for a symmetric \(A\). Expand \(Q\). The two cross terms are equal scalars, because \(W\) is symmetric:</p>
+\[ \begin{aligned} Q(\theta)&=(a-\hat G\theta)^{\mathsf T}W(a-\hat G\theta)\\ &=a^{\mathsf T}Wa-2\,\theta^{\mathsf T}\hat G^{\mathsf T}Wa+\theta^{\mathsf T}\hat G^{\mathsf T}W\hat G\,\theta \end{aligned} \]
+<p>Set the gradient to zero, and solve for \(\theta\):</p>
+\[ \begin{aligned} \nabla Q(\theta)=-2\hat G^{\mathsf T}Wa+2\hat G^{\mathsf T}W\hat G\,\theta&=0\\ \hat G^{\mathsf T}W\hat G\,\theta&=\hat G^{\mathsf T}Wa\\ \hat\theta_W&=\big(\hat G^{\mathsf T}W\hat G\big)^{-1}\hat G^{\mathsf T}Wa \end{aligned} \]
+<p>For every vector \(v\), \(v^{\mathsf T}\hat G^{\mathsf T}W\hat Gv=(\hat Gv)^{\mathsf T}W(\hat Gv)\ge0\), because \(W\) is positive definite. The value 0 needs \(\hat Gv=0\), so \(v=0\), because \(\hat G\) has the rank \(k\). So \(\hat G^{\mathsf T}W\hat G\) is positive definite. So it is invertible, and \(Q\) is strictly convex. This zero of the gradient is the only minimum. This proves part 1.</p>
+<p><b>2.</b> For a square invertible \(\hat G\), the inverse of the product is the product of the inverses in reverse order. Then everything except \(\hat G^{-1}\) cancels:</p>
+\[ \begin{aligned} \hat\theta_W&=\hat G^{-1}W^{-1}\big(\hat G^{\mathsf T}\big)^{-1}\hat G^{\mathsf T}Wa\\ &=\hat G^{-1}W^{-1}Wa\\ &=\hat G^{-1}a \end{aligned} \]
+<p class="src"></p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>Two familiar estimators are special cases. First, OLS is GMM. Take the regressors as their own instruments, \(z_i=x_i\). The moment condition \(E[x_i(y_i-x_i^{\mathsf T}\beta)]=0\) is the exogeneity condition of Section 14. Now \(m=k\), and the second part of Theorem <a class="xr" href="#L25-3">25.3</a> gives the OLS estimator of Section <a class="xr" href="14-reg.html">14</a>:</p>
+\[ \begin{aligned} \hat\beta&=\Big(\frac1nX^{\mathsf T}X\Big)^{-1}\frac1nX^{\mathsf T}y\\ &=\big(X^{\mathsf T}X\big)^{-1}X^{\mathsf T}y \end{aligned} \]
+<p>Second, two-stage least squares (2SLS) of Section <a class="xr" href="23-causal.html">23</a> is GMM. There, some regressors are endogenous, and \(m\gt k\) instruments are available. Take \(W=(Z^{\mathsf T}Z/n)^{-1}=n(Z^{\mathsf T}Z)^{-1}\). Insert \(\hat G\), \(a\), and \(W\) into Theorem <a class="xr" href="#L25-3">25.3</a>. The factors \(1/n\) cancel:</p>
+\[ \begin{aligned} \hat G^{\mathsf T}W\hat G&=\frac1nX^{\mathsf T}Z\big(Z^{\mathsf T}Z\big)^{-1}Z^{\mathsf T}X=\frac1nX^{\mathsf T}P_ZX\\ \hat G^{\mathsf T}Wa&=\frac1nX^{\mathsf T}Z\big(Z^{\mathsf T}Z\big)^{-1}Z^{\mathsf T}y=\frac1nX^{\mathsf T}P_Zy\\ \hat\theta&=\big(X^{\mathsf T}P_ZX\big)^{-1}X^{\mathsf T}P_Zy \end{aligned} \]
+<ul class="vars"><li>\(P_Z=Z(Z^{\mathsf T}Z)^{-1}Z^{\mathsf T}\): the projection matrix onto the column space of \(Z\), as in Section <a class="xr" href="14-reg.html">14</a> (Source: <a href="https://en.wikipedia.org/wiki/Projection_matrix">Wikipedia</a>). It is symmetric, and \(P_ZP_Z=P_Z\).</li></ul>
+<p>Let \(\hat X=P_ZX\) be the fitted values of the first stage. Symmetry and \(P_ZP_Z=P_Z\) turn the two products into products of \(\hat X\):</p>
+\[ \begin{aligned} X^{\mathsf T}P_ZX&=X^{\mathsf T}P_Z^{\mathsf T}P_ZX=\hat X^{\mathsf T}\hat X\\ X^{\mathsf T}P_Zy&=\hat X^{\mathsf T}y\\ \hat\theta&=\big(\hat X^{\mathsf T}\hat X\big)^{-1}\hat X^{\mathsf T}y \end{aligned} \]
+<p>The last line is OLS of \(y\) on \(\hat X\), which is the second stage of 2SLS. The second snippet of this subsection checks both identities. Its true slope is 0.5. OLS and GMM with \(z_i=x_i\) both give 0.839. 2SLS and GMM with \(W=(Z^{\mathsf T}Z)^{-1}\) both give 0.537.</p>
+<p>For the precision, write the model as \(y=X\theta_0+u\), with iid rows and \(E[z_iu_i]=0\).</p>
+<div class="key"><p><span class="lab" id="L25-4">Theorem 25.4</span> (sampling distribution of linear GMM). Let \((x_i,z_i,u_i)\), \(i=1,2,\dots\), be iid with \(x_i\in\mathbb R^k\), \(z_i\in\mathbb R^m\), and \(y_i=x_i^{\mathsf T}\theta_0+u_i\). Let \(E[z_iu_i]=0\), let \(S=E[u_i^2z_iz_i^{\mathsf T}]\) be finite and positive definite, and let \(G=E[z_ix_i^{\mathsf T}]\) be finite with the rank \(k\). Let \(\hat\theta_W\) be the linear GMM estimator with \(a=\frac1n\sum_iz_iy_i\), \(\hat G=\frac1n\sum_iz_ix_i^{\mathsf T}\), and a fixed symmetric positive definite \(W\). Then as \(n\to\infty\), in distribution,</p>
+\[ \sqrt n\,\big(\hat\theta_W-\theta_0\big)\to N\big(0,V_W\big),\qquad V_W=\big(G^{\mathsf T}WG\big)^{-1}G^{\mathsf T}WSWG\big(G^{\mathsf T}WG\big)^{-1} \]
+<p class="src">(Source: Zivot, <a href="https://faculty.washington.edu/ezivot/econ583/gmm.pdf">Generalized Method of Moments (chapter)</a>, equation 1.8 (p. v).)</p>
+</div>
+<ul class="vars"><li>\(S\) is the covariance matrix of one term \(z_iu_i\). \(V_W\) is the asymptotic covariance matrix of the estimator.</li></ul>
+<details><summary>Proof: Theorem 25.4 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must write the error of the estimator as a matrix times a sum of iid terms.</p>
+<p>Substitute \(y=X\theta_0+u\) into \(a\). This gives \(a=\hat G\theta_0+Z^{\mathsf T}u/n\). Insert it into Theorem <a class="xr" href="#L25-3">25.3</a>. That theorem needs \(\hat G\) of the rank \(k\), and \(\hat G\) is random. By the LLN of <a class="xr" href="02-est.html#s2-5">2.5</a>, \(\hat G\to G\) in probability, so \(\hat G^{\mathsf T}W\hat G\to G^{\mathsf T}WG\), which is invertible because \(G\) has the rank \(k\). The determinant is continuous, so \(\hat G^{\mathsf T}W\hat G\) is invertible with probability tending to 1, and so is the formula of Theorem <a class="xr" href="#L25-3">25.3</a>. An event of probability tending to 1 does not change a limit in distribution. So we can work on that event. The \(\theta_0\) terms cancel:</p>
+\[ \begin{aligned} \hat\theta_W-\theta_0&=\big(\hat G^{\mathsf T}W\hat G\big)^{-1}\hat G^{\mathsf T}W\Big(\hat G\theta_0+\frac1nZ^{\mathsf T}u\Big)-\theta_0\\ &=\theta_0+\big(\hat G^{\mathsf T}W\hat G\big)^{-1}\hat G^{\mathsf T}W\,\frac1nZ^{\mathsf T}u-\theta_0\\ \sqrt n\,\big(\hat\theta_W-\theta_0\big)&=\big(\hat G^{\mathsf T}W\hat G\big)^{-1}\hat G^{\mathsf T}W\,\frac1{\sqrt n}\sum_{i=1}^nz_iu_i \end{aligned} \]
+<p>The terms \(z_iu_i\) are iid with mean 0 and covariance \(S\). So the multivariate CLT of <a class="xr" href="02-est.html#s2-6">2.6</a> gives \(\frac1{\sqrt n}\sum z_iu_i\to N(0,S)\). By the LLN of <a class="xr" href="02-est.html#s2-5">2.5</a>, \(\hat G\to G\). Slutsky's theorem (Theorem <a class="xr" href="02-est.html#L2-22">2.22</a>) lets the limit \(G\) replace \(\hat G\). A fixed matrix \(M\) maps \(N(0,S)\) to \(N(0,MSM^{\mathsf T})\). Use \(M=(G^{\mathsf T}WG)^{-1}G^{\mathsf T}W\), and \(W^{\mathsf T}=W\):</p>
+\[ \begin{aligned} MSM^{\mathsf T}&=\big(G^{\mathsf T}WG\big)^{-1}G^{\mathsf T}W\,S\,W^{\mathsf T}G\big(G^{\mathsf T}WG\big)^{-1}\\ &=V_W \end{aligned} \]
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Central_limit_theorem#Multidimensional_CLT">Wikipedia</a>)</p>
+<p>This proves Theorem 25.4. ∎</p>
+</details>
+<p><b>Remark.</b> The limit also holds if \(W\) is replaced by random weights \(\hat W_n\) that converge in probability to \(W\), by Slutsky's theorem (Theorem <a class="xr" href="02-est.html#L2-22">2.22</a>).</p>
+
+<p>\(V_W\) has the sandwich form of the robust standard errors of Section 14. Read \(\partial\) as "a small change in", as in a partial derivative. For a nonlinear \(g\), the same result holds with \(G=E[\partial g/\partial\theta^{\mathsf T}]\), the expected \(m\times k\) matrix of partial derivatives of \(g\). A first-order Taylor expansion of \(g\) gives this result (Hansen 1982).</p>
+<p>The sandwich depends on \(W\), and one choice makes it smallest.</p>
+<div class="key"><p><span class="lab" id="L25-5">Theorem 25.5</span> (optimal weight). Let \(S\) be a symmetric positive definite \(m\times m\) matrix, and \(G\) an \(m\times k\) matrix of the rank \(k\). For each symmetric positive definite \(W\), let \(V_W\) be as in Theorem <a class="xr" href="#L25-4">25.4</a>. Let \(V_{\mathrm{opt}}=\big(G^{\mathsf T}S^{-1}G\big)^{-1}\). Then:</p>
+<ol><li>For \(W=S^{-1}\), \(V_W=V_{\mathrm{opt}}\).</li><li>\(V_W-V_{\mathrm{opt}}\) is positive semidefinite for every such \(W\).</li></ol>
+<p class="src">(Source: Zivot, <a href="https://faculty.washington.edu/ezivot/econ583/gmm.pdf">Generalized Method of Moments (chapter)</a>, equation 1.10 (p. v).)</p>
+</div>
+<details><summary>Proof: Theorem 25.5 <span class="r k" title="Proof: hard">◆</span></summary>
+<p>We must compute one covariance matrix, and compare all others with it.</p>
+<p><b>1.</b> Put \(W=S^{-1}\) into \(V_W\). The middle \(S^{-1}SS^{-1}\) is \(S^{-1}\), and one factor cancels its inverse:</p>
+\[ \begin{aligned} V_{S^{-1}}&=\big(G^{\mathsf T}S^{-1}G\big)^{-1}G^{\mathsf T}S^{-1}SS^{-1}G\big(G^{\mathsf T}S^{-1}G\big)^{-1}\\ &=\big(G^{\mathsf T}S^{-1}G\big)^{-1}\big(G^{\mathsf T}S^{-1}G\big)\big(G^{\mathsf T}S^{-1}G\big)^{-1}\\ &=\big(G^{\mathsf T}S^{-1}G\big)^{-1} \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> A symmetric positive definite \(S\) has the eigendecomposition \(S=Q\Lambda Q^{\mathsf T}\), by the spectral theorem (Theorem <a class="xr" href="00-linalg.html#L0-22">A.22</a>), with an orthogonal \(Q\) and a diagonal \(\Lambda\) with positive entries. Its square root \(S^{1/2}=Q\Lambda^{1/2}Q^{\mathsf T}\) is symmetric, and \(S^{1/2}S^{1/2}=S\). Define two \(k\times m\) matrices:</p>
+\[ \begin{aligned} A&=\big(G^{\mathsf T}WG\big)^{-1}G^{\mathsf T}W\,S^{1/2}\\ B&=\big(G^{\mathsf T}S^{-1}G\big)^{-1}G^{\mathsf T}S^{-1/2} \end{aligned} \]
+<p>Then \(AA^{\mathsf T}=V_W\), because \(S^{1/2}S^{1/2}=S\). Also \(BB^{\mathsf T}=V_{\mathrm{opt}}\), by the same computation as above. The cross product simplifies, because \(S^{1/2}S^{-1/2}=I\):</p>
+\[ \begin{aligned} AB^{\mathsf T}&=\big(G^{\mathsf T}WG\big)^{-1}G^{\mathsf T}W\,S^{1/2}S^{-1/2}G\big(G^{\mathsf T}S^{-1}G\big)^{-1}\\ &=\big(G^{\mathsf T}WG\big)^{-1}\big(G^{\mathsf T}WG\big)\big(G^{\mathsf T}S^{-1}G\big)^{-1}\\ &=V_{\mathrm{opt}} \end{aligned} \]
+<p>The transpose of this line gives \(BA^{\mathsf T}=V_{\mathrm{opt}}^{\mathsf T}=V_{\mathrm{opt}}\), because \(V_{\mathrm{opt}}\) is symmetric. Expand the product of \(A-B\) with its transpose:</p>
+\[ \begin{aligned} (A-B)(A-B)^{\mathsf T}&=AA^{\mathsf T}-AB^{\mathsf T}-BA^{\mathsf T}+BB^{\mathsf T}\\ &=V_W-V_{\mathrm{opt}}-V_{\mathrm{opt}}+V_{\mathrm{opt}}\\ &=V_W-V_{\mathrm{opt}} \end{aligned} \]
+<p>A matrix \(CC^{\mathsf T}\) is positive semidefinite, because \(v^{\mathsf T}CC^{\mathsf T}v=\|C^{\mathsf T}v\|^2\ge0\). </p>
+<p class="src"></p>
+<p>This proves part 2. ∎</p>
+</details>
+<p><b>Remark.</b> So for every vector \(c\), the asymptotic variance of \(c^{\mathsf T}\hat\theta_W\) is smallest at \(W=S^{-1}\).</p>
+
+<p>So \(S^{-1}\) gives a small weight to a noisy moment, and a large weight to a precise one. This is the inverse-variance weighting of noisy sensors (Source: <a href="https://en.wikipedia.org/wiki/Inverse-variance_weighting">Wikipedia</a>). Two independent sensors measure the same \(\theta\), with noise variances \(\sigma_1^2\) and \(\sigma_2^2\). The moments are \(E[Y_1]-\theta=0\) and \(E[Y_2]-\theta=0\). So \(G=(1,1)^{\mathsf T}\) and \(S=\operatorname{diag}(\sigma_1^2,\sigma_2^2)\). Theorem <a class="xr" href="#L25-5">25.5</a> then gives the familiar weights:</p>
+\[ \begin{aligned} \hat\theta&=\big(G^{\mathsf T}S^{-1}G\big)^{-1}G^{\mathsf T}S^{-1}a=\frac{\bar Y_1/\sigma_1^2+\bar Y_2/\sigma_2^2}{1/\sigma_1^2+1/\sigma_2^2}\\ V_{\mathrm{opt}}&=\big(G^{\mathsf T}S^{-1}G\big)^{-1}=\frac1{1/\sigma_1^2+1/\sigma_2^2} \end{aligned} \]
+<ul class="vars"><li>\(\bar Y_j\): the mean reading of sensor \(j\). \(a=(\bar Y_1,\bar Y_2)^{\mathsf T}\).</li></ul>
+<p>With \(\sigma_1=1\) and \(\sigma_2=2\), the weights are 1 and 0.25, and \(V_{\mathrm{opt}}=1/1.25=0.8\). The equal weights of \(W=I\) give \((1+4)/4=1.25\).</p>
+<p>\(S\) is unknown, so practice estimates it from a first fit. A tilde marks this first, rough estimate, as in \(\tilde\theta\).</p>
+<div class="key"><p><span class="lab" id="L25-6">Definition 25.6</span> (two-step GMM). <b>Two-step GMM</b> has these steps:</p>
+<ol><li>Minimize \(Q\) with a simple weight, for example \(W=I\). Call the result \(\tilde\theta\).</li><li>Compute \(\hat S=\frac1n\sum_ig(X_i,\tilde\theta)\,g(X_i,\tilde\theta)^{\mathsf T}\).</li><li>Minimize \(Q\) again with \(W=\hat S^{-1}\).</li></ol>
+<p class="src">(Source: Zivot, <a href="https://faculty.washington.edu/ezivot/econ583/gmm.pdf">Generalized Method of Moments (chapter)</a>, equations 1.12 and 1.13 (p. vi).)</p>
+</div>
+<p>The surplus conditions of the overidentified case also give a test. If all \(m\) conditions hold, the minimized gaps contain only noise. If some conditions are false, the gaps stay large.</p>
+<div class="key"><p><span class="lab" id="L25-7">Theorem 25.7</span> (Hansen's J test of overidentifying restrictions). In the setting of Theorem <a class="xr" href="#L25-4">25.4</a>, let \(m\gt k\). Let \(\hat S\) be matrices that converge in probability to \(S\). Let \(\hat\theta\) be the linear GMM estimator with the weight \(\hat S^{-1}\), and \(\hat g(\theta)=a-\hat G\theta\). Then as \(n\to\infty\), in distribution,</p>
+\[ J=n\,\hat g(\hat\theta)^{\mathsf T}\hat S^{-1}\hat g(\hat\theta)\ \to\ \chi^2_{m-k} \]
+<p class="src">(Source: Zivot, <a href="https://faculty.washington.edu/ezivot/econ583/gmm.pdf">Generalized Method of Moments (chapter)</a>, equation 1.15 (p. vii).)</p>
+</div>
+<ul class="vars"><li>\(m-k\) is the number of overidentifying restrictions, the conditions beyond the \(k\) that the fit needs.</li></ul>
+<details><summary>Proof: Theorem 25.7 <span class="r k" title="Proof: hard">◆</span></summary>
+<p>We must show that \(J\) is, in the limit, the squared length of a projected standard normal vector.</p>
+<p>Write \(\hat g_0=\hat g(\theta_0)\) and \(\xi_n=\sqrt n\,S^{-1/2}\hat g_0\). By the CLT step of Theorem <a class="xr" href="#L25-4">25.4</a>, \(\xi_n\to\xi\sim N(0,I_m)\), because \(S^{-1/2}SS^{-1/2}=I_m\). Here \(\sim\) reads 'is distributed as', and \(I_m\) is the \(m\times m\) identity matrix. First take the weight \(S^{-1}\) itself. The paragraph before the rotation argument replaces \(S\) by \(\hat S\), by Slutsky's theorem (Theorem <a class="xr" href="02-est.html#L2-22">2.22</a>).</p>
+<p>The gaps are linear, so \(\hat g(\hat\theta)=\hat g_0-\hat G(\hat\theta-\theta_0)\). Also \(\hat g_0=a-\hat G\theta_0=Z^{\mathsf T}u/n\). So the proof of Theorem <a class="xr" href="#L25-4">25.4</a> gives \(\hat\theta-\theta_0=\big(\hat G^{\mathsf T}S^{-1}\hat G\big)^{-1}\hat G^{\mathsf T}S^{-1}\hat g_0\) with \(W=S^{-1}\):</p>
+\[ \begin{aligned} \hat g(\hat\theta)&=\hat g_0-\hat G\big(\hat G^{\mathsf T}S^{-1}\hat G\big)^{-1}\hat G^{\mathsf T}S^{-1}\hat g_0\\ \sqrt n\,S^{-1/2}\hat g(\hat\theta)&=\xi_n-S^{-1/2}\hat G\big(\hat G^{\mathsf T}S^{-1}\hat G\big)^{-1}\hat G^{\mathsf T}S^{-1/2}\,\xi_n\\ &=(I_m-H)\,\xi_n \end{aligned} \]
+<ul class="vars"><li>\(H=S^{-1/2}\hat G(\hat G^{\mathsf T}S^{-1}\hat G)^{-1}\hat G^{\mathsf T}S^{-1/2}\): an \(m\times m\) matrix.</li></ul>
+<p>\(H\) is symmetric. It is also idempotent, because the middle factors cancel:</p>
+\[ \begin{aligned} HH&=S^{-1/2}\hat G\big(\hat G^{\mathsf T}S^{-1}\hat G\big)^{-1}\big(\hat G^{\mathsf T}S^{-1}\hat G\big)\big(\hat G^{\mathsf T}S^{-1}\hat G\big)^{-1}\hat G^{\mathsf T}S^{-1/2}\\ &=H \end{aligned} \]
+<p>So \(H\) is an orthogonal projection. For a projection, the rank equals the trace, by Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>. The trace does not change under a cyclic shift of the factors, by Lemma <a class="xr" href="00-linalg.html#L0-13">A.13</a>:</p>
+\[ \begin{aligned} \operatorname{tr}H&=\operatorname{tr}\Big(\big(\hat G^{\mathsf T}S^{-1}\hat G\big)^{-1}\hat G^{\mathsf T}S^{-1/2}S^{-1/2}\hat G\Big)\\ &=\operatorname{tr}I_k\\ &=k \end{aligned} \]
+<p>So \(I_m-H\) is a projection of rank \(m-k\). Insert the result into \(J\), and use \((I-H)^{\mathsf T}(I-H)=I-H\):</p>
+\[ \begin{aligned} J&=\big(\sqrt n\,S^{-1/2}\hat g(\hat\theta)\big)^{\mathsf T}\big(\sqrt n\,S^{-1/2}\hat g(\hat\theta)\big)\\ &=\xi_n^{\mathsf T}(I_m-H)\,\xi_n \end{aligned} \]
+<p>Now let the weight be \(\hat S^{-1}\), as in the theorem. The lines above used only that the weight is symmetric and positive definite. So they hold with \(\hat S\) in place of \(S\). Write \(\hat\xi_n=\sqrt n\,\hat S^{-1/2}\hat g_0\) and \(\hat H_n=\hat S^{-1/2}\hat G(\hat G^{\mathsf T}\hat S^{-1}\hat G)^{-1}\hat G^{\mathsf T}\hat S^{-1/2}\). Then \(J=\hat\xi_n^{\mathsf T}(I_m-\hat H_n)\hat\xi_n\). Let \(H_0\) be \(H\) with \(G\) in place of \(\hat G\).</p>
+<p>By the LLN of <a class="xr" href="02-est.html#s2-5">2.5</a>, \(\hat G\to G\) in probability, and \(\hat S\to S\) by hypothesis. The matrix inverse and the matrix square root are continuous on positive definite matrices. So \(\hat H_n\to H_0\) and \(\hat S^{-1/2}S^{1/2}\to I_m\) in probability, by the continuous mapping theorem (Theorem <a class="xr" href="02-est.html#L2-21">2.21</a>). Also \(\hat\xi_n=\hat S^{-1/2}S^{1/2}\,\xi_n\), and \(\xi_n\to\xi\) in distribution. Slutsky's theorem (Theorem <a class="xr" href="02-est.html#L2-22">2.22</a>) gives \(\hat\xi_n\to\xi\) jointly with \(\hat H_n\to H_0\). The continuous mapping theorem for convergence in distribution (<a class="xr" href="02-est.html#s2-6">2.6</a>) then gives:</p>
+\[ J=\hat\xi_n^{\mathsf T}(I_m-\hat H_n)\,\hat\xi_n\ \to\ \xi^{\mathsf T}(I_m-H_0)\,\xi \]
+<p>The two displays that show symmetry, idempotence and trace \(k\) hold for \(H_0\) as well, because \(G\) has the rank \(k\). So \(I_m-H_0\) is a projection of rank \(m-k\). The same holds for \(\hat H_n\) whenever \(\hat G\) has the rank \(k\), which has probability tending to 1.</p>
+<p>The rotation argument of <a class="xr" href="03-normal.html#s3-2">3.2</a> and <a class="xr" href="03-normal.html#s3-4">3.4</a> now applies. A standard normal vector, projected onto a subspace of dimension \(m-k\), has a squared length that is \(\chi^2_{m-k}\).</p>
+<p>This proves Theorem 25.7. ∎</p>
+</details>
+<p><b>Remark.</b> The hypothesis \(E[z_iu_i]=0\) is what the test checks. A large \(J\) speaks against at least one moment condition.</p>
+<p>Intuition: the fit uses \(k\) of the \(m\) directions of the gap vector. The other \(m-k\) directions keep pure noise. This is the residual df of <a class="xr" href="03-normal.html#s3-4">3.4</a>: a projection onto \(k\) dimensions leaves \(m-k\) for the residual.</p>
+
+<p>The first snippet below applies the test to counts. It draws 500 Poisson values with \(\lambda=3\). Two-step GMM gives \(\hat\lambda=2.856\), close to the sample mean 2.860.</p>
+<p>\(J=1.33\) on 1 df, and the p-value is 0.25. So the two moments agree. Then it draws 500 negative binomial counts with mean 3 and variance 6 (Source: <a href="https://en.wikipedia.org/wiki/Negative_binomial_distribution">Wikipedia</a>). Their variance exceeds their mean, which is overdispersion (Source: <a href="https://en.wikipedia.org/wiki/Overdispersion">Wikipedia</a>). Now \(J=39.6\), and the p-value is below \(10^{-4}\). So the test rejects the Poisson model.</p>
+<details><summary>MATLAB: GMM for a Poisson mean with two moments, and the J test</summary>
+<pre>rng(95); n = 500;
+g = @(l, x) [x - l, x.^2 - l - l^2];               % two moment functions per value
+Q = @(l, x, W) mean(g(l, x)) * W * mean(g(l, x))&#x27;; % the quadratic form g&#x27;Wg
+data = {poissrnd(3, n, 1), nbinrnd(3, 0.5, n, 1)}; % Poisson, then overdispersed with mean 3
+for k = 1:2
+    x = data{k};
+    l1 = fminbnd(@(l) Q(l, x, eye(2)), 0, 10);     % step 1: identity weight
+    W = inv(cov(g(l1, x), 1));                     % step 2: W = inverse of S hat
+    l2 = fminbnd(@(l) Q(l, x, W), 0, 10);
+    J = n*Q(l2, x, W);                             % Hansen&#x27;s J statistic
+    disp([mean(x), var(x), l1, l2, J, 1 - chi2cdf(J, 1)])  % J large only for the overdispersed data
+end</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/chi2cdf.html"><code>chi2cdf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/cov.html"><code>cov</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/disp.html"><code>disp</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/eye.html"><code>eye</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fminbnd.html"><code>fminbnd</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/inv.html"><code>inv</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/stats/nbinrnd.html"><code>nbinrnd</code></a>, <a href="https://www.mathworks.com/help/stats/poissrnd.html"><code>poissrnd</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.var.html"><code>var</code></a></p>
+<pre class="out">    2.8600    3.0826    2.8914    2.8562    1.3254    0.2496
+    3.2620    6.5104    3.6641    2.8558   39.6056    0.0000</pre>
+</details>
+<p>Why does efficient GMM land near the sample mean for Poisson data? By <a class="xr" href="02-est.html#s2-7">2.7</a>, the mean reaches the Cramér–Rao bound \(\lambda/n\). An extra moment cannot beat that bound. The second exercise of <a class="xr" href="#s25-1">25.1</a> shows that \(V_{\mathrm{opt}}=\lambda\) exactly.</p>
+<p>In the IV setting, \(J\) has a simple form. For linear moments with homoskedastic errors, \(S=\sigma^2E[z_iz_i^{\mathsf T}]\). Then \(J\) is \(nR^2\) of the regression of the 2SLS residuals on all instruments. This is the Sargan test (Source: Wooldridge, Introductory Econometrics, 15.5).</p>
+<p>The 2SLS weight is \(n(Z^{\mathsf T}Z)^{-1}\). Under homoskedasticity, the estimate \(\hat S=\hat\sigma^2Z^{\mathsf T}Z/n\) has \(\hat S^{-1}=n(Z^{\mathsf T}Z)^{-1}/\hat\sigma^2\), a scalar multiple of the 2SLS weight. A positive scalar factor does not change the minimizer of \(Q\). So the 2SLS fit is also the GMM fit with the weight \(\hat S^{-1}\). It is the efficient GMM of Theorem <a class="xr" href="#L25-5">25.5</a> under homoskedasticity, and the \(J\) of Theorem <a class="xr" href="#L25-7">25.7</a> is the \(J\) below.</p>
+<div class="key"><p><span class="lab" id="L25-7a">Theorem 25.7a</span> (j under homoskedasticity). Let \(\hat u=y-X\hat\theta\) be the residuals of the 2SLS fit with the instrument matrix \(Z\) of the rank \(m\). Let the constant be a column of both \(X\) and \(Z\), and \(\hat u\ne0\). Let \(\hat g=Z^{\mathsf T}\hat u/n\) and \(\hat S=\hat\sigma^2Z^{\mathsf T}Z/n\) with \(\hat\sigma^2=\hat u^{\mathsf T}\hat u/n\). Then \(J=n\,\hat g^{\mathsf T}\hat S^{-1}\hat g=nR^2\), where \(R^2\) belongs to the regression of \(\hat u\) on \(Z\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 25.7a <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must simplify the formula of \(J\).</p>
+<p>Use \(\hat S=\hat\sigma^2Z^{\mathsf T}Z/n\) with \(\hat\sigma^2=\hat u^{\mathsf T}\hat u/n\), and \(\hat g=Z^{\mathsf T}\hat u/n\). The factors of \(n\) collect into one:</p>
+\[ \begin{aligned} J&=n\cdot\frac1nZ^{\mathsf T}\hat u\cdot\Big(\hat\sigma^2\frac{Z^{\mathsf T}Z}n\Big)^{-1}\cdot\frac1nZ^{\mathsf T}\hat u\\ &=\frac{\hat u^{\mathsf T}Z\big(Z^{\mathsf T}Z\big)^{-1}Z^{\mathsf T}\hat u}{\hat\sigma^2}\\ &=n\,\frac{\hat u^{\mathsf T}P_Z\hat u}{\hat u^{\mathsf T}\hat u}\\ &=n\,\frac{\|P_Z\hat u\|^2}{\|\hat u\|^2} \end{aligned} \]
+<p>The ratio is the share of \(\|\hat u\|^2\) that the regression on \(Z\) explains. We must show that it is the usual \(R^2\), which divides by the centered sum of squares. The 2SLS estimator satisfies \(X^{\mathsf T}P_Zy=X^{\mathsf T}P_ZX\hat\theta\), so:</p>
+\[ \begin{aligned} X^{\mathsf T}P_Z\hat u&=X^{\mathsf T}P_Zy-X^{\mathsf T}P_ZX\hat\theta\\ &=0 \end{aligned} \]
+<p>The constant \(\mathbf 1\) is a column of \(Z\), so \(P_Z\mathbf 1=\mathbf 1\). It is also a column of \(X\). The matching row of the display is \(\mathbf 1^{\mathsf T}P_Z\hat u=\mathbf 1^{\mathsf T}\hat u=0\). So \(\hat u\) has mean 0, and its centered sum of squares is \(\hat u^{\mathsf T}\hat u\). The regression of \(\hat u\) on \(Z\) has the constant, so its \(R^2\) is \(\|P_Z\hat u\|^2/\|\hat u\|^2\).</p>
+<p>This proves Theorem 25.7a. ∎</p>
+</details>
+
+<p>The second snippet checks this. In its first run the instruments are valid. Then \(J=2.16=nR^2\) on \(3-2=1\) df, with the p-value 0.14. In a second run, instrument 2 also enters the error. Now 2SLS gives the biased slope 0.648, and \(J=118\), with a p-value near 0.</p>
+<details><summary>MATLAB: OLS and 2SLS as GMM, and J as n R squared</summary>
+<pre>rng(96); n = 1000;
+z = randn(n, 2); v = randn(n, 1);
+for gam = [0 0.3]                                 % gam &gt; 0: instrument 2 enters the error
+    u = 0.8*v + 0.6*randn(n, 1) + gam*z(:, 2);   % u depends on v, so x is endogenous
+    x = 1 + z*[1; 0.5] + v; y = 2 + 0.5*x + u;    % true slope 0.5
+    X = [ones(n, 1) x]; Z = [ones(n, 1) z];
+    lin = @(Z, W) ((Z&#x27;*X)&#x27;*W*(Z&#x27;*X)) \ ((Z&#x27;*X)&#x27;*W*(Z&#x27;*y));  % linear GMM formula
+    b2 = lin(Z, inv(Z&#x27;*Z)); Xh = Z*(Z\X);
+    disp([X\y, lin(X, eye(2)), b2, Xh\y])         % OLS = GMM(Z=X), 2SLS = GMM = OLS on fitted X
+    uh = y - X*b2; gh = Z&#x27;*uh/n;
+    J = n*gh&#x27;*inv(mean(uh.^2)*(Z&#x27;*Z)/n)*gh;       % J with the homoskedastic S
+    e = uh - Z*(Z\uh); R2 = 1 - sum(e.^2)/sum((uh - mean(uh)).^2);
+    disp([J, n*R2, 1 - chi2cdf(J, 1)])            % J = n R^2 (Sargan), df = 3 - 2 = 1
+end</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/chi2cdf.html"><code>chi2cdf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/disp.html"><code>disp</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/eye.html"><code>eye</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/inv.html"><code>inv</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p>
+<pre class="out">    1.6384    1.6384    1.9479    1.9479
+    0.8386    0.8386    0.5366    0.5366
+    2.1626    2.1626    0.1414
+    1.6100    1.6100    1.8852    1.8852
+    0.9163    0.9163    0.6477    0.6477
+  118.1573  118.1573         0</pre>
+</details>
+<p>The test needs surplus conditions. With \(m=k\), the fit makes \(\hat g(\hat\theta)=0\), so \(J=0\) for every data set. So an exactly identified model cannot be tested this way (Source: Wooldridge, Introductory Econometrics, 15.5).</p>
+<p>So GMM combines more moment conditions than parameters into one estimate. The weight \(S^{-1}\) makes it most precise, and \(J\) tests whether the conditions agree.</p>
+
+<p class="tie">Section <a class="xr" href="#s25-2">25.2</a> changes the loss instead of the moments.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A J test that does not reject proves the instruments valid." It does not. \(J\) checks only that the instruments agree with each other. In a simulation with the same design, the error contains \(0.3(z_1+0.5z_2)\), so both instruments are invalid in the same proportion. Both point to the same wrong slope 0.787, and \(J=0.67\) with the p-value 0.41.</p><p>"In GMM, every weight matrix \(W\) gives an equally good estimate." Only with \(m=k\) does \(W\) not matter. For two sensors, \(W=S^{-1}\) gives the variance 0.8, and \(W=I\) gives 1.25.</p><p>"Extra moments always make a GMM estimate more precise." No estimate beats the Cramér–Rao bound. For Poisson data, the mean already reaches it, so efficient GMM gives exactly \(V_{\mathrm{opt}}=\lambda\), by <a class="xr" href="#s25-1">25.1</a>.</p></div>
+<div class="selftest"><h4>Self-test 25.1</h4>
+<div class="quiz" id="ex-25-1-1"><p><a class="qn" href="#ex-25-1-1">Exercise 25.1.1</a> <span class="r g">● easy</span> Two independent sensors read 10 and 13. Their noise SDs are 1 and 3. Use the optimal GMM weight to combine them. Give the estimate and its variance.</p>
+<details class="hint"><summary>Hint</summary><div>The weights are \(1/\sigma_j^2\), by the sensor example of <a class="xr" href="#s25-1">25.1</a>.</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(\theta\) be the true value, a fixed number. The readings are \(X_j=\theta+e_j\) for \(j=1,2\), with independent errors of mean 0 and the variances \(\sigma_1^2=1\) and \(\sigma_2^2=9\). The moments are \(g_j=X_j-\theta\). The optimal weights are \(1/\sigma_j^2\), that is, 1 and \(1/9\).</p>\[ \begin{aligned} \hat\theta&=\frac{10\cdot1+13\cdot\frac19}{1+\frac19}=\frac{90+13}{10}=10.3\\ V_{\mathrm{opt}}&=\frac1{1+\frac19}=\frac9{10}=0.9 \end{aligned} \]<p>The estimate lies close to the precise sensor. The variance 0.9 is below the smaller sensor variance 1.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-1-2"><p><a class="qn" href="#ex-25-1-2">Exercise 25.1.2</a> <span class="r k">◆◆ very hard</span> For Poisson data, use the moments \(g(x,\lambda)=(x-\lambda,\ x^2-\lambda-\lambda^2)^{\mathsf T}\). Show that \(V_{\mathrm{opt}}=(G^{\mathsf T}S^{-1}G)^{-1}=\lambda\). Use \(E[X^3]=\lambda^3+3\lambda^2+\lambda\).</p>
+<details class="hint"><summary>Hint</summary><div>Compute \(G=E[\partial g/\partial\lambda]\) and the first column of \(S\). Compare the two vectors.</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The derivative and the first column of \(S\) follow from the Poisson moments:</p>\[ \begin{aligned} G&=\big(-1,\ -1-2\lambda\big)^{\mathsf T}\\ S_{11}&=\operatorname{Var}(X)=\lambda\\ S_{21}&=E[X^3]-E[X]E[X^2]=\lambda^3+3\lambda^2+\lambda-\lambda(\lambda+\lambda^2)=\lambda(1+2\lambda) \end{aligned} \]<p>So \(Se_1=-\lambda G\), with \(e_1=(1,0)^{\mathsf T}\). Multiply by \(S^{-1}\):</p>\[ \begin{aligned} S^{-1}G&=-\frac1\lambda e_1\\ G^{\mathsf T}S^{-1}G&=-\frac1\lambda G_1=\frac1\lambda\\ V_{\mathrm{opt}}&=\lambda \end{aligned} \]<p>This is \(n\) times the Cramér–Rao bound \(\lambda/n\) of <a class="xr" href="02-est.html#s2-7">2.7</a>. The second moment adds no precision to the mean.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-1-3"><p><a class="qn" href="#ex-25-1-3">Exercise 25.1.3</a> <span class="r b">■ medium</span> <span class="tag">True or false</span> <p>True or false: with as many moment conditions as parameters, \(m=k\), the Hansen J statistic is 0 for every data set.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Ask whether GMM can set every sample moment to 0 when \(m=k\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>True.</p><p>With \(m=k\), GMM solves \(k\) equations in \(k\) unknowns, so every sample moment is exactly 0 (by <a class="xr" href="#s25-1">25.1</a>). Then \(J=0\), whatever the data. The J test checks only that extra moment conditions agree with each other. So it needs \(m\gt k\), and even then a non-rejection does not prove the instruments valid.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s25-2">25.2 Quantile regression <a class="hl" href="#s25-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>25–30 min</span></p><p class="needs">Needs: <a href="14-reg.html#s14-1">14.1 Least squares as a projection</a>, <a href="02-est.html#s2-4">2.4 Two ways to build an estimator: moments and maximum likelihood</a></p>
+<p class="secq">How does the median, not the mean, depend on x?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://en.wikipedia.org/wiki/Quantile_regression">Wikipedia: Quantile regression</a>: the check loss, and how to compute the fit.</li></ul></aside>
+<p>Least squares of Section <a class="xr" href="14-reg.html">14</a> fits a conditional mean. Many questions ask for a median or a tail value instead, for example the 90th percentile of a delay. Which loss gives a quantile? Start with the simplest fit, a constant \(c\).</p>
+<p>The sum of squares \(\sum(x_i-c)^2\) has the derivative \(-2\sum(x_i-c)\), which is zero at \(c=\bar x\). So the mean is the least-squares constant. Now replace the square by the absolute value.</p>
+<p>Take the data 1, 2, 9 of <a class="xr" href="02-est.html#s2-4">2.4</a>. The sum \(\sum|x_i-c|\) is 9 at \(c=1\), 8 at \(c=2\), 10 at \(c=4\), and 15 at \(c=9\). The smallest value is at the median 2, not at the mean 4. The sum of squares, in contrast, is 50 at \(c=2\) and 38 at \(c=4\). In the theorem below, a subscript in parentheses marks a sorted value: \(x_{(j)}\) is the \(j\)-th smallest data value.</p>
+<div class="key"><p><span class="lab" id="L25-8">Theorem 25.8</span> (the median minimizes the absolute deviations). Let \(x_{(1)}\le\dots\le x_{(n)}\) be the sorted values of \(x_1,\dots,x_n\), and \(f(c)=\sum_{i=1}^n|x_i-c|\) for \(c\in\mathbb R\). Then:</p>
+<ol><li>For odd \(n\), \(f\) is smallest at exactly one point, the middle value \(x_{((n+1)/2)}\).</li><li>For even \(n\), \(f\) is smallest at exactly the points of the interval \([x_{(n/2)},x_{(n/2+1)}]\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 25.8 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find where \(f\) is smallest. The function \(f\) is continuous, and it is linear between neighboring data values. For \(c\) that is not a data value, let \(N_\lt(c)\) and \(N_\gt(c)\) be the numbers of data values below and above \(c\). Each term \(|x_i-c|\) has the slope \(+1\) if \(x_i\lt c\), and \(-1\) if \(x_i\gt c\). So</p>
+\[ f'(c)=N_\lt(c)-N_\gt(c)=2N_\lt(c)-n \]
+<p>The slope is negative while \(N_\lt(c)\lt n/2\), and positive when \(N_\lt(c)\gt n/2\).</p>
+<p><b>1.</b> Let \(n\) be odd, and \(M=x_{((n+1)/2)}\). For \(c\lt M\), at most \((n-1)/2\) values lie below \(c\), so the slope is negative. For \(c\gt M\), at least \((n+1)/2\) values lie below \(c\), so the slope is positive. So \(f\) falls up to \(M\) and rises after it. This proves part 1.</p>
+<p><b>2.</b> Let \(n\) be even. In the same way, the slope is negative for \(c\lt x_{(n/2)}\) and positive for \(c\gt x_{(n/2+1)}\). Between these two values, \(N_\lt(c)=n/2\), so the slope is 0. So \(f\) is constant on the interval and larger outside it. This proves part 2. ∎</p>
+</details>
+
+<p>The median charges a point above \(c\) and a point below \(c\) the same amount per unit. Other quantiles need unequal charges, that is, a tilted absolute value.</p>
+<div class="key"><p><span class="lab" id="L25-9">Definition 25.9.</span> <span id="fm-check-function"></span>(Check function.) Let \(0\lt\tau\lt1\). The <b>check function</b> at the level \(\tau\) is the function of the residual \(u\in\mathbb R\) with \(\rho_\tau(u)=\tau u\) for \(u\ge0\), and \(\rho_\tau(u)=(\tau-1)u\) for \(u\lt0\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>Both values are at least 0. For \(\tau=\frac12\), \(\rho_{1/2}(u)=|u|/2\), and this gives the median again.</li></ul>
+<p>So the check function charges \(\tau\) per unit for a point above \(c\), and \(1-\tau\) per unit for a point below. Repeat the slope argument with these charges. Use \(N_\gt=n-N_\lt\) when no value equals \(c\):</p>
+\[ \begin{aligned} \frac{d}{dc}\sum_{i=1}^n\rho_\tau(x_i-c)&=\sum_{x_i\gt c}(-\tau)+\sum_{x_i\lt c}(1-\tau)\\ &=-\tau N_\gt+(1-\tau)N_\lt\\ &=-\tau(n-N_\lt)+(1-\tau)N_\lt\\ &=N_\lt-\tau n \end{aligned} \]
+<p>The slope changes sign where the share of values below \(c\) passes \(\tau\). So the minimizer is a \(\tau\)-quantile (Source: <a href="https://en.wikipedia.org/wiki/Quantile">Wikipedia</a>). In the population, the slope per value is \(F(c)-\tau\), so the minimizer solves \(F(c)=\tau\). The next theorem states the sample case exactly, with ties.</p>
+<div class="key"><p><span class="lab" id="L25-9a">Theorem 25.9a</span> (the check loss is minimized at a \(\tau\)-quantile). Let \(x_1,\dots,x_n\) be real numbers, let \(0\lt\tau\lt1\), and let \(L_\tau(c)=\sum_{i=1}^n\rho_\tau(x_i-c)\) for \(c\in\mathbb R\). Let \(N_\lt(c)\) and \(N_\le(c)\) be the numbers of values below \(c\), and at or below \(c\). Then \(L_\tau\) is smallest at exactly those \(c\) with \(N_\lt(c)\le\tau n\le N_\le(c)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 25.9a <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must compare the one-sided slopes of \(L_\tau\) at \(c\). Each term \(\rho_\tau(x_i-c)\) is a convex function of \(c\), with a corner at \(c=x_i\). So \(L_\tau\) is convex, and it is piecewise linear. A convex function of one variable is smallest at \(c\) exactly when its slope from the left is at most 0, and its slope from the right is at least 0.</p>
+<p>Move \(c\) to the right by a small \(h\gt0\). A value with \(x_i\le c\) lies below the new \(c\), and its term grows by \((1-\tau)h\). A value with \(x_i\gt c\) stays above for a small \(h\), and its term falls by \(\tau h\). So the slope from the right is:</p>
+\[ \begin{aligned} L_\tau'(c^+)&=(1-\tau)N_\le(c)-\tau\big(n-N_\le(c)\big)\\ &=N_\le(c)-\tau n \end{aligned} \]
+<p>Move \(c\) to the left by a small \(h\gt0\). A value with \(x_i\lt c\) stays below, and its term falls by \((1-\tau)h\). A value with \(x_i\ge c\) lies at or above the new \(c\), and its term grows by \(\tau h\). So \(L_\tau(c)-L_\tau(c-h)\) equals \(h\) times the expression below, and this is the slope from the left:</p>
+\[ \begin{aligned} L_\tau'(c^-)&=(1-\tau)N_\lt(c)-\tau\big(n-N_\lt(c)\big)\\ &=N_\lt(c)-\tau n \end{aligned} \]
+<p>The conditions \(L_\tau'(c^-)\le0\) and \(L_\tau'(c^+)\ge0\) are \(N_\lt(c)\le\tau n\le N_\le(c)\). This proves Theorem 25.9a. ∎</p>
+</details>
+<p>If no value equals \(c\), then \(N_\lt(c)=N_\le(c)\), and the condition says \(N_\lt(c)=\tau n\). So a value of \(c\) between data points can be a minimizer only when \(\tau n\) is a whole number. In the population, the same argument gives \(F(c^-)\le\tau\le F(c)\), where \(F(c^-)\) is the probability below \(c\). If \(F\) is continuous, this is \(F(c)=\tau\).</p>
+<p>For example, take the values 1 to 20 and \(\tau=0.9\). Then \(\tau n=18\), and every \(c\) in \([18,19]\) is a minimizer, as for an even-\(n\) median. In contrast, the mean of the top 10% of the values is 19.5. That mean is not a 0.9-quantile.</p>
+<p>A regression replaces the constant \(c\) by a line \(x_i^{\mathsf T}\beta\).</p>
+<div class="key"><p><span class="lab" id="L25-10">Definition 25.10.</span> <span id="fm-quantile-regression"></span><span id="fm-least-absolute-deviations"></span>(Quantile regression.) Let \((x_i,y_i)\), \(i=1,\dots,n\), be data with \(x_i\in\mathbb R^p\), and \(0\lt\tau\lt1\). A <b>regression quantile</b> at the level \(\tau\) is a vector \(\hat\beta(\tau)\in\mathbb R^p\) that minimizes \(\sum_{i=1}^n\rho_\tau\big(y_i-x_i^{\mathsf T}\beta\big)\) over \(\beta\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>It estimates \(\beta(\tau)\) in the model \(Q_\tau(y\mid x)=x^{\mathsf T}\beta(\tau)\), where \(Q_\tau(y\mid x)\) is the \(\tau\)-quantile of \(y\) given \(x\).</li></ul>
+<p><b>Remark.</b> The case \(\tau=\frac12\) is the method of least absolute deviations, LAD.</p>
+<p>The slope argument also links quantile regression to 25.1. The condition "slope 0" is the moment condition \(E\big[x_i\big(\tau-\mathbf 1\{y_i\lt x_i^{\mathsf T}\beta\}\big)\big]=0\). So a regression quantile is a method-of-moments estimator, with a moment function that jumps.</p>
+<p>How can a computer find \(\hat\beta(\tau)\)? The objective has no closed-form minimizer, but it is a linear program (Source: <a href="https://en.wikipedia.org/wiki/Linear_programming">Wikipedia</a>). Split each residual into a positive part and a negative part:</p>
+\[ \begin{aligned} \min_{\beta,\,u^+,\,u^-}\ &\tau\sum_iu_i^++(1-\tau)\sum_iu_i^-\\ \text{subject to}\ &X\beta+u^+-u^-=y,\qquad u^+\ge0,\ u^-\ge0 \end{aligned} \]
+<ul class="vars"><li>\(u_i^+\), \(u_i^-\): the parts of the residual \(y_i-x_i^{\mathsf T}\beta=u_i^+-u_i^-\) above and below the fit.</li></ul>
+<p>At the optimum, \(u_i^+\) or \(u_i^-\) is 0. If both were positive, a decrease of both by their minimum \(\delta\) keeps the constraint, and it lowers the cost by \(\tau\delta+(1-\tau)\delta=\delta\). So the cost equals \(\sum_i\rho_\tau(u_i)\). A linear program has an optimum at a vertex of its feasible set. For this program, a vertex solution sets at least \(k\) residuals to exactly 0, so the fit passes through \(k\) data points.</p>
+<p>The snippet below shows the gain from the absolute value. It fits a line to 30 points from \(y=1+2x+\text{noise}\), with one value replaced by 100. OLS gives the intercept \(-3.84\) and the slope 3.44.</p>
+<p>Without the outlier, OLS gives 1.46 and 1.90. LAD with the outlier gives 0.94 and 1.97, close to the true 1 and 2. The LAD line passes through exactly 2 data points. The 0.9 line has the slope 1.86, and 28 of the 30 points lie on or below it.</p>
+<details><summary>MATLAB: Quantile regression as a linear program, with an outlier</summary>
+<pre>rng(97); n = 30; x = (1:n)&#x27;/3;
+y = 1 + 2*x + randn(n, 1); y(n) = 100;            % true line 1 + 2x, one gross outlier
+X = [ones(n, 1) x]; k = 2; I = eye(n);
+opt = optimoptions(&#x27;linprog&#x27;, &#x27;Display&#x27;, &#x27;none&#x27;);
+qr = @(tau) linprog([zeros(k, 1); tau*ones(n, 1); (1 - tau)*ones(n, 1)], ...
+    [], [], [X I -I], y, [-inf(k, 1); zeros(2*n, 1)], [], opt);  % LP: min tau*u+ + (1-tau)*u-
+s = qr(0.5); bLAD = s(1:k);
+[X\y, X(1:n-1, :)\y(1:n-1), bLAD]                 % OLS with outlier, OLS without, LAD
+sum(abs(y - X*bLAD) &lt; 1e-6)                       % the LAD line passes through k = 2 points
+s = qr(0.9); b90 = s(1:k);
+[b90&#x27;, mean(y &lt;= X*b90 + 1e-6)]                    % 0.9-quantile line: about 90% of points on or below</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/eye.html"><code>eye</code></a>, <a href="https://www.mathworks.com/help/optim/ug/linprog.html"><code>linprog</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/optim/ug/optimoptions.html"><code>optimoptions</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">ans =
+   -3.8393    1.4642    0.9383
+    3.4380    1.8982    1.9746
+ans =
+     2
+ans =
+    2.8402    1.8552    0.9333</pre>
+</details>
+<p>One outlier moved the OLS line far. A number measures this weakness.</p>
+<div class="key"><p><span class="lab" id="L25-11">Definition 25.11.</span> <span id="fm-breakdown-point"></span>(Breakdown point.) Let an estimator be applied to \(n\) values. Suppose that you may replace \(m\) of the values by any other numbers. Let \(m\) be the smallest number for which this can make the estimate as large in size as we want. The <b>breakdown point</b> of the estimator for \(n\) values is \(m/n\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<div class="pat ex"><p><span class="pat-t">Example.</span> The mean has the breakdown point \(1/n\). The median has a breakdown point of about \(1/2\).</p></div>
+<p>The mean has the breakdown point \(1/n\), because one value can move it anywhere. The median has a breakdown point of about \(\frac12\). To move the median beyond every bound, more than half of the values must move.</p>
+<p>This robustness covers outliers in \(y\), not outliers in \(x\). With the same 30 points, move the last point to \(x=100\), \(y=0\). Then LAD gives the slope \(-0.119\), and OLS gives \(-0.059\). Both lines turn toward this one leverage point.</p>
+<p>A median filter of a sampled signal uses the same robustness (Source: <a href="https://en.wikipedia.org/wiki/Median_filter">Wikipedia</a>). In each window, the moving average is the least-squares constant, and the median filter is the least-absolute-deviations constant. A computation with a unit step, small noise of SD 0.05, and 10 impulses of size \(\pm3\) shows the difference. With a window of 5, the median filter has the largest error 0.076. The moving average has 1.23, because it smears each impulse over 5 samples.</p>
+<p>How precise is a sample quantile? Write \(\hat F_n(c)\) for the share of the data at or below \(c\), the empirical CDF of <a class="xr" href="#s25-3">25.3</a>. Then the slope of the check loss from the right is \(N_\le(c)-\tau n=n\big(\hat F_n(c)-\tau\big)\). This is a derivation, not a proof. Near the true quantile \(q_\tau\), \(\hat F_n(c)\approx\hat F_n(q_\tau)+f(q_\tau)(c-q_\tau)\). Set the slope to 0, and solve for \(c\). The binomial of <a class="xr" href="01-prob.html#s1-6">1.6</a> gives \(\operatorname{Var}(\hat F_n(q_\tau))=\tau(1-\tau)/n\):</p>
+\[ \begin{aligned} \hat q_\tau&\approx q_\tau+\frac{\tau-\hat F_n(q_\tau)}{f(q_\tau)}\\ \operatorname{Var}(\hat q_\tau)&\approx\frac{\operatorname{Var}\big(\hat F_n(q_\tau)\big)}{f(q_\tau)^2}=\frac{\tau(1-\tau)}{n\,f(q_\tau)^2} \end{aligned} \]
+<ul class="vars"><li>\(f\): the density of the data. \(q_\tau\): the true \(\tau\)-quantile, with \(F(q_\tau)=\tau\). \(\hat q_\tau\): the sample quantile.</li></ul>
+<p>Check with the table of <a class="xr" href="02-est.html#s2-7">2.7</a>: for normal data and \(\tau=\frac12\), \(f(q_{1/2})=1/(\sigma\sqrt{2\pi})\). The variance is \(2\pi\sigma^2/(4n)=\pi\sigma^2/(2n)\), the value in the table of <a class="xr" href="02-est.html#s2-7">2.7</a>. For exponential data with mean 1, \(f(\ln2)=\frac12\), so the variance of the median is \(1/n\). But the formula needs the unknown density \(f\) at the quantile. Section <a class="xr" href="#s25-3">25.3</a> estimates the precision without it.</p>
+<p>The step \(\hat F_n(c)-\hat F_n(q_\tau)\approx f(q_\tau)(c-q_\tau)\) is not exact. It needs the fact that \(\hat F_n-F\) changes little near \(q_\tau\). The exact statement is this theorem.</p>
+<div class="key"><p><span class="lab" id="L25-11a">Theorem 25.11a</span> (asymptotic normality of a sample quantile). Let \(X_1,X_2,\dots\) be iid with a CDF \(F\) that has a density \(f\), with \(f\) continuous and positive at \(q_\tau\), where \(F(q_\tau)=\tau\) and \(0\lt\tau\lt1\). Let \(\hat q_\tau\) be the sample \(\tau\)-quantile. Then, in distribution,</p>
+\[ \sqrt n\,\big(\hat q_\tau-q_\tau\big)\to N\!\left(0,\frac{\tau(1-\tau)}{f(q_\tau)^2}\right) \]
+<p class="src">(Source: van der Vaart, Asymptotic Statistics, chapter 21, on sample quantiles. This page does not prove it.)</p>
+</div>
+
+<div class="mis"><p class="box-t">Common misconception</p><p>"LAD estimates the same line as OLS, only with more robustness." LAD estimates the conditional median, and OLS the conditional mean. For skewed errors the two lines differ, even without outliers (Source: Wooldridge, Introductory Econometrics, 9.6).</p></div>
+<div class="selftest"><h4>Self-test 25.2</h4>
+<div class="quiz" id="ex-25-2-1"><p><a class="qn" href="#ex-25-2-1">Exercise 25.2.1</a> <span class="r b">■ medium</span> For the data 1, 3, 4, 8, 20, compute \(\sum|x_i-c|\) at the median and at the mean. Then find the minimizer of \(\sum\rho_{0.7}(x_i-c)\) and its value.</p>
+<details class="hint"><summary>Hint</summary><div>The slope of the check sum is \(N_\lt-\tau n\), by <a class="xr" href="#s25-2">25.2</a>.</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The median is 4 and the mean is 7.2.</p>\[ \begin{aligned} \textstyle\sum|x_i-4|&=3+1+0+4+16=24\\ \textstyle\sum|x_i-7.2|&=6.2+4.2+3.2+0.8+12.8=27.2 \end{aligned} \]<p>With \(\tau n=3.5\), the slope changes sign at the fourth value, 8. One value lies above 8, and three lie below:</p>\[ \begin{aligned} \textstyle\sum\rho_{0.7}(x_i-8)&=0.7\cdot12+0.3\cdot(7+5+4)\\ &=8.4+4.8=13.2 \end{aligned} \]</div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-2-2"><p><a class="qn" href="#ex-25-2-2">Exercise 25.2.2</a> <span class="r g">● easy</span> A sample has 11 values. How many values must move to drive the mean, and the median, beyond every bound?</p>
+<details class="hint"><summary>Hint</summary><div>The median is the sixth value in sorted order.</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The mean \(\bar x=\frac1{11}\sum x_i\) grows without bound when one value does. So one value is enough. The median stays between the smallest and the largest of the unmoved values as long as at least 6 values stay put. So 6 of 11 values must move, a share of about one half.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-2-3"><p><a class="qn" href="#ex-25-2-3">Exercise 25.2.3</a> <span class="r b">■ medium</span> <span class="tag">Multiple choice</span> <p>A line is fitted to 30 points from \(y=1+2x+\text{noise}\). One \(y\) value becomes 100. Which statement is true?</p><ol type="A"><li>OLS moves little, because one point is only 1/30 of the data.</li><li>LAD moves little, because it is robust to outliers in \(y\).</li><li>LAD and OLS estimate the same line, so they move by the same amount.</li><li>LAD also moves little when the point moves to \(x=100\).</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>The slope of the LAD objective counts the points above and below the fit. Compare the breakdown points of the mean and the median.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>B.</p><p>The slope of the LAD objective counts the points above and below the fit, not their distances (by <a class="xr" href="#s25-2">25.2</a>). So one far point pulls no harder than a near one. In the example, LAD gives 0.94 and 1.97, near the true 1 and 2. A fails, because the mean has the breakdown point \(1/n\), and OLS gives the slope 3.44. C fails, because LAD estimates the conditional median and OLS the conditional mean. D fails, because LAD is not robust to a leverage point in \(x\), and its slope becomes \(-0.119\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s25-3">25.3 The bootstrap: the idea <a class="hl" href="#s25-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>20–25 min</span></p><p class="needs">Needs: <a href="02-est.html#s2-1">2.1 Samples, statistics, and sampling distributions</a>, <a href="02-est.html#s2-5">2.5 The law of large numbers and the central limit theorem</a></p>
+<p class="secq">How can a sample estimate its own sampling distribution?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://youtu.be/Xz0x-8-cgaQ">Video: StatQuest, Bootstrapping</a>: the main ideas.</li><li><a href="https://web.stanford.edu/~hastie/CASI_files/PDF/casi_corrected_11102017.pdf">Efron and Hastie, Computer Age Statistical Inference</a>, chapter 10: the jackknife and the bootstrap.</li><li><a href="https://doi.org/10.1214/aos/1176344552">Efron, 1979</a>: the paper that introduced the bootstrap. ◆&nbsp;hard</li></ul></aside>
+<p>By <a class="xr" href="02-est.html#s2-1">2.1</a>, the standard error (SE) of a statistic is the SD of its sampling distribution. For the mean, it is \(\sigma/\sqrt n\). For the median, the formula of <a class="xr" href="#s25-2">25.2</a> needs the unknown density at the median, and for many statistics no formula exists at all. Can the data alone give the SE? The bootstrap does this (Sources: <a href="https://doi.org/10.1214/aos/1176344552">Efron 1979, Annals of Statistics 7(1)</a>, <a href="https://en.wikipedia.org/wiki/Bootstrapping_(statistics)">Wikipedia</a>).</p>
+<p>First suppose that \(F\) is known. Then simulation answers the question.</p>
+<div class="key"><p><span class="lab" id="L25-12">Definition 25.12</span> (Monte Carlo method). Let \(F\) be a known distribution, and \(T\) a statistic of \(n\) values. The <b>Monte Carlo method</b> draws \(B\) independent samples of the size \(n\) from \(F\), and computes \(T\) on each. The mean and the SD of the \(B\) values estimate the mean and the standard error of \(T\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>By the LLN of <a class="xr" href="02-est.html#s2-5">2.5</a>, the SD of the \(B\) values approaches the true SE as \(B\) grows. The snippet of this subsection uses it with the known exponential \(F\), to find the true SE of a median. In practice \(F\) is unknown. So the bootstrap replaces \(F\) by an estimate from the data.</p>
+<div class="key"><p><span class="lab" id="L25-13">Definition 25.13.</span> <span id="fm-plug-in-estimator"></span>(EDF and plug-in estimator.) Let \(X_1,\dots,X_n\) be iid with the CDF \(F\).</p>
+<ol><li>The <b>empirical distribution function</b> (EDF) is \(\hat F_n(x)=\frac1n\sum_{i=1}^n\mathbf 1\{X_i\le x\}\) for \(x\in\mathbb R\). It is the CDF of the distribution with the mass \(1/n\) on each data value.</li><li>Let a parameter be a function of the distribution, \(\theta=T(F)\). Its <b>plug-in estimator</b> is \(\hat\theta=T(\hat F_n)\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(\hat F_n\): the EDF, a staircase with a step of \(1/n\) at each data value. \(T\): a functional, a rule that maps a distribution to a number. Examples: the mean \(\int x\,dF\), read 'the average of \(x\) under \(F\)', and the median \(F^{-1}(\frac12)\).</li></ul>
+<p>How close is \(\hat F_n\) to \(F\)? For a fixed \(x\), \(n\hat F_n(x)\) counts the values at or below \(x\). So it is \(\mathrm{Bin}(n,F(x))\) by <a class="xr" href="01-prob.html#s1-6">1.6</a>, read 'binomial with \(n\) trials and the success probability \(F(x)\)'. Its share \(\hat F_n(x)\) has the mean \(F(x)\) and the variance \(F(x)(1-F(x))/n\).</p>
+<p>The Glivenko–Cantelli <span class="ipa" title="pronunciation inferred from the spelling">(Cantelli, inferred: Italian [kanˈtɛlli])</span> <span class="ipa" title="pronunciation inferred from the spelling">(Glivenko, inferred: Russian [ɡlʲɪˈvʲenkə])</span> theorem adds more (Sources: <a href="https://en.wikipedia.org/wiki/Glivenko%E2%80%93Cantelli_theorem">Wikipedia</a>, Wasserman, All of Statistics, 7.1). The largest distance \(\sup_x|\hat F_n(x)-F(x)|\) goes to 0, with \(\sup_x\) read as 'the largest value over all \(x\)'. For exponential data, this largest distance averaged 0.122 at \(n=50\), 0.039 at \(n=500\), and 0.012 at \(n=5000\). Each average is over 500 simulated samples (Source: <a href="https://en.wikipedia.org/wiki/Empirical_distribution_function">Wikipedia</a>).</p>
+<p>Familiar estimators are plug-in estimators (Source: <a href="https://en.wikipedia.org/wiki/Plug-in_principle">Wikipedia</a>). The mean of \(\hat F_n\) is \(\bar x\). Its variance is \(\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2\), the biased version of <a class="xr" href="02-est.html#s2-3">2.3</a>. Its median is the sample median. But \(s^2\), with the divisor \(n-1\), is not a plug-in estimator, because it is not the variance of \(\hat F_n\).</p>
+<p>The key step: the SE is a functional of \(F\) too. Write it as \(\mathrm{se}_F(\hat\theta)\). The bootstrap inserts \(\hat F_n\), and it computes \(\mathrm{se}_{\hat F_n}(\hat\theta)\) by simulation from \(\hat F_n\). One draw from \(\hat F_n\) is one data value picked at random. So a sample from \(\hat F_n\) is a draw of \(n\) values with replacement from the data (Source: Wasserman, All of Statistics, 8.2). The result carries two approximations:</p>
+\[ \mathrm{se}_F(\hat\theta)\ \underset{\text{statistical, set by }n}{\approx}\ \mathrm{se}_{\hat F_n}(\hat\theta)\ \underset{\text{Monte Carlo, set by }B}{\approx}\ \widehat{\mathrm{se}}_{\mathrm{boot}} \]
+<ul class="vars"><li>\(\mathrm{se}_F(\hat\theta)\): the true SE. \(\mathrm{se}_{\hat F_n}(\hat\theta)\): the SE if the data came from \(\hat F_n\). \(\widehat{\mathrm{se}}_{\mathrm{boot}}\): its simulated value from \(B\) resamples.</li></ul>
+<p>A star marks a resample: \(\bar X^*\) is the mean of one resample. \(\operatorname{Var}^*\) and \(P^*\) are a variance and a probability over the resamples, with the data held fixed. A tiny example with \(n=3\) shows the method without simulation. Take the data 1, 2, 9. A resample is 3 draws with replacement, so the \(3^3=27\) ordered resamples are equally likely.</p>
+<p>For the mean, the bootstrap variance over all 27 is 4.222. This equals \(\hat\sigma^2/n\), with \(\hat\sigma^2=(9+4+25)/3=12.667\). So the bootstrap SE is 2.055, and the usual \(s/\sqrt n\) is 2.517. The bootstrap uses the divisor \(n\), so the ratio is \(\sqrt{(n-1)/n}\). The second exercise of <a class="xr" href="#s25-3">25.3</a> proves \(\operatorname{Var}^*(\bar X^*)=\hat\sigma^2/n\) in general.</p>
+<p>The median needs a count. The median of a resample is 1 when at least two draws are 1. For exactly two, there are 3 positions for the single non-1 draw, and 2 values for it:</p>
+\[ \begin{aligned} P^*(\text{median}=1)&=3\cdot\Big(\frac13\Big)^2\cdot\frac23+\Big(\frac13\Big)^3\\ &=\frac6{27}+\frac1{27}\\ &=\frac7{27} \end{aligned} \]
+<ul class="vars"><li>\(m^*\): the median of one resample.</li></ul>
+<p>By the same count, \(P^*(\text{median}=9)=7/27\). So \(P^*(\text{median}=2)=13/27\). The bootstrap mean and variance of the median follow:</p>
+\[ \begin{aligned} E^*[m^*]&=\frac{7\cdot1+13\cdot2+7\cdot9}{27}=\frac{96}{27}=3.556\\ E^*[m^{*2}]&=\frac{7\cdot1+13\cdot4+7\cdot81}{27}=\frac{626}{27}=23.185\\ \operatorname{Var}^*(m^*)&=23.185-3.556^2=10.543 \end{aligned} \]
+<p>So the bootstrap SE of the median is \(\sqrt{10.543}=3.247\). The bootstrap distribution has only three values, like the data.</p>
+<div class="key"><p><span class="lab" id="L25-14">Definition 25.14.</span> <span id="fm-percentile-interval"></span>(Bootstrap SE and percentile interval.) Let \(\hat\theta\) be a statistic of the data \(X_1,\dots,X_n\), and \(0\lt\alpha\lt1\). For \(b=1,\dots,B\), draw \(n\) values with replacement from the data, and let \(\hat\theta_b^*\) be the statistic of this resample. Let \(\bar\theta^*\) be the mean of the \(B\) values.</p>
+<ol><li>The <b>bootstrap standard error</b> is \(\widehat{\mathrm{se}}_{\mathrm{boot}}=\sqrt{\frac1{B-1}\sum_{b=1}^B\big(\hat\theta_b^*-\bar\theta^*\big)^2}\).</li><li>The <b>percentile interval</b> with the level \(1-\alpha\) is \(\big[\hat\theta^*_{(\alpha/2)},\ \hat\theta^*_{(1-\alpha/2)}\big]\), where \(\hat\theta^*_{(\beta)}\) is the \(\beta\)-quantile of the \(B\) values.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> The level \(1-\alpha\) is approximate.</p>
+<p>Why the percentile interval works: suppose an unknown increasing map \(h\) makes \(h(\hat\theta)\) normal around \(h(\theta)\). Quantiles pass through \(h\), so the percentile interval inherits the exact coverage of the normal interval (Source: Wasserman, All of Statistics, 8.5.2). The interval does not need to know \(h\).</p>
+<p>The snippet below returns to the median, now with one sample of 50 exponential values with mean 1. The true median is \(\ln2=0.693\), and the sample median is 0.790. With \(B=2000\), the bootstrap SE is 0.125. The true SE, by Monte Carlo from the true \(F\), is 0.141, and the formula of <a class="xr" href="#s25-2">25.2</a> gives \(1/\sqrt{50}=0.1414\). The 95% percentile interval is \([0.506,0.976]\), and it contains 0.693. In 1000 such samples, the percentile interval covered the true median in 93.7% of them (Source: Rice, Mathematical Statistics and Data Analysis, 10.4.6).</p>
+<p>This bootstrap draws from the data. A variant draws from a fitted model.</p>
+<div class="key"><p><span class="lab" id="L25-15">Definition 25.15.</span> <span id="fm-parametric-bootstrap"></span>(Parametric bootstrap.) Let \(F_\theta\) be a parametric model, and \(\hat\theta\) the estimate of \(\theta\) from the data. The <b>parametric bootstrap</b> draws its resamples from \(F_{\hat\theta}\), and not from the EDF.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>In the snippet, samples from the exponential with the fitted mean \(\bar x\) give the SE 0.146 for the median. A Monte Carlo tolerance analysis of a circuit is a parametric bootstrap, when it draws component values from a fitted model of their spread.</p>
+<details><summary>MATLAB: Bootstrap SE and intervals for a median</summary>
+<pre>rng(98); n = 50; B = 2000;
+x = exprnd(1, n, 1);                              % one sample, true median log(2) = 0.693
+mb = bootstrp(B, @median, x);                     % B bootstrap medians
+[median(x), std(mb)]                              % estimate and bootstrap SE
+seTrue = std(median(exprnd(1, n, 1e5)))           % true SE, by sampling from the true F
+1/sqrt(n)                                         % large-n SE 1/(2 f(eta) sqrt(n)), f(eta) = 1/2
+prctile(mb, [2.5 97.5])                           % 95% percentile interval by hand
+ciPer = bootci(B, {@median, x}, &#x27;Type&#x27;, &#x27;per&#x27;)&#x27;   % the same kind of interval with bootci
+ciBCa = bootci(B, {@median, x})&#x27;                  % default type of bootci: BCa
+mp = median(exprnd(mean(x), n, B));               % parametric bootstrap: samples from Exp(mean(x))
+std(mp)                                           % parametric bootstrap SE</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/bootci.html"><code>bootci</code></a>, <a href="https://www.mathworks.com/help/stats/bootstrp.html"><code>bootstrp</code></a>, <a href="https://www.mathworks.com/help/stats/exprnd.html"><code>exprnd</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.median.html"><code>median</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/prctile.html"><code>prctile</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a></p>
+<pre class="out">ans =
+    0.7899    0.1254
+seTrue =
+    0.1411
+ans =
+    0.1414
+ans =
+    0.5059    0.9763
+ciPer =
+    0.5059    0.9724
+ciBCa =
+    0.4682    0.9763
+ans =
+    0.1462</pre>
+</details>
+<p>So the bootstrap gives an SE and an interval from the data alone, with no formula for the statistic. Section <a class="xr" href="#s25-4">25.4</a> asks when these answers fail.</p>
+
+<details class="code"><summary>Python: The bootstrap in one line of indices</summary>
+<pre>import numpy as np
+rng = np.random.default_rng(98)
+x = rng.exponential(1.0, 50)                       # one sample of 50 waiting times
+
+B = 10000
+i = rng.integers(0, 50, size=(B, 50))              # each row: 50 places, with replacement
+m = np.median(x[i], axis=1)                        # B bootstrap medians, no loop
+
+print("median       ", round(np.median(x), 3))
+print("bootstrap SE ", round(m.std(ddof=1), 3))
+print("95% interval ", np.percentile(m, [2.5, 97.5]).round(3))
+print("true SE      ", round(np.median(rng.exponential(1.0, (B, 50)), axis=1).std(), 3))</pre>
+<pre class="out">median        0.48
+bootstrap SE  0.135
+95% interval  [0.273 0.778]
+true SE       0.139</pre></details>
+<div class="selftest"><h4>Self-test 25.3</h4>
+<div class="quiz" id="ex-25-3-1"><p><a class="qn" href="#ex-25-3-1">Exercise 25.3.1</a> <span class="r k">◆ hard</span> <p>The data are 1, 2, 9. Find the exact bootstrap distribution of the median of a resample of size 3. Compute the bootstrap SE of the median. Explain why this SE is a poor guide here.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Count the 27 ordered resamples. The median is 1 if at least two draws are 1.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The data are fixed. Let \(X_1^*,X_2^*,X_3^*\) be a resample, drawn iid from \(\hat F_n\), which puts the mass 1/3 on each of 1, 2, and 9. Let \(m^*\) be its median, a random variable.</p><p>The median is 1 if at least two draws are 1. Exactly two 1s occur in \(3\cdot2=6\) ordered resamples, and three 1s in 1. So the count is 7. By symmetry, the median is 9 in 7 resamples. It is 2 in the other \(27-14=13\).</p>\[ \begin{aligned} E^*[m^*]&=\frac{7\cdot1+13\cdot2+7\cdot9}{27}=\frac{96}{27}=3.556\\ E^*[m^{*2}]&=\frac{7\cdot1+13\cdot4+7\cdot81}{27}=\frac{626}{27}=23.185\\ \operatorname{Var}^*(m^*)&=23.185-3.556^2=10.543 \end{aligned} \]<p>The bootstrap SE is \(\sqrt{10.543}=3.25\).</p><p>The bootstrap distribution of the median takes only the three data values. Its SE is driven by the one far value 9, and it changes a lot if that value moves. The bootstrap of the median is consistent only as \(n\) grows. With \(n=3\), \(\hat F_n\) is too far from \(F\) for the plug-in idea of Definition <a class="xr" href="#L25-13">25.13</a> to work.</p><p class="src">(Source: Efron and Tibshirani, An Introduction to the Bootstrap)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-3-2"><p><a class="qn" href="#ex-25-3-2">Exercise 25.3.2</a> <span class="r g">● easy</span> The data are 1, 2, 9. How many ordered resamples exist, and how many distinct resamples as unordered sets? List the unordered sets.</p>
+<details class="hint"><summary>Hint</summary><div>An unordered resample is a multiset of size 3 from 3 values.</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>There are \(3^3=27\) ordered resamples. The unordered count is \(\binom{2n-1}{n}=\binom53=10\). The sets are {1,1,1}, {2,2,2}, {9,9,9}, {1,1,2}, {1,1,9}, {2,2,1}, {2,2,9}, {9,9,1}, {9,9,2}, and {1,2,9}.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-3-3"><p><a class="qn" href="#ex-25-3-3">Exercise 25.3.3</a> <span class="r k">◆ hard</span> Prove that the bootstrap mean has \(E^*[\bar X^*]=\bar x\) and \(\operatorname{Var}^*(\bar X^*)=\hat\sigma^2/n\), with \(\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2\).</p>
+<details class="hint"><summary>Hint</summary><div>Each \(X_j^*\) is one draw from \(\hat F_n\). The draws are independent.</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The bootstrap holds the data \(x_1,\dots,x_n\) fixed. Only the draws \(X_1^*,\dots,X_n^*\) are random. \(E^*\) and \(\operatorname{Var}^*\) are the mean and the variance over these draws, given the data. One draw takes each \(x_i\) with the probability \(1/n\):</p>\[ \begin{aligned} E^*[X_j^*]&=\frac1n\sum_ix_i=\bar x\\ \operatorname{Var}^*(X_j^*)&=\frac1n\sum_i(x_i-\bar x)^2=\hat\sigma^2 \end{aligned} \]<p>The \(n\) draws are iid, so linearity and 1.2 give</p>\[ \begin{aligned} E^*[\bar X^*]&=\frac1n\sum_jE^*[X_j^*]=\bar x\\ \operatorname{Var}^*(\bar X^*)&=\frac1{n^2}\sum_j\operatorname{Var}^*(X_j^*)=\frac{\hat\sigma^2}n \end{aligned} \]</div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-3-4"><p><a class="qn" href="#ex-25-3-4">Exercise 25.3.4</a> <span class="r g">● easy</span> <span class="tag">Matching</span> <p>Match each simulation method or error to its description.</p><ol><li>The Monte Carlo method</li><li>The nonparametric bootstrap</li><li>The parametric bootstrap</li><li>The gap between \(\mathrm{se}_F(\hat\theta)\) and \(\mathrm{se}_{\hat F_n}(\hat\theta)\)</li></ol><ol type="A"><li>Draws \(n\) values with replacement from the data</li><li>A statistical error that only a larger \(n\) shrinks</li><li>Draws from a known \(F\)</li><li>Draws from a fitted model \(F_{\hat\theta}\)</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>Ask what each method draws from. A larger \(B\) removes only one of the two errors.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>1-C, 2-A, 3-D, 4-B.</p><p>1-C: Monte Carlo needs a known \(F\), and its only error is set by \(B\) (by <a class="xr" href="#s25-3">25.3</a>).</p><p>2-A: one draw from \(\hat F_n\) picks one data value at random, so a sample from \(\hat F_n\) is a draw with replacement (by <a class="xr" href="#s25-3">25.3</a>).</p><p>3-D: the parametric version simulates from \(F_{\hat\theta}\) in place of \(\hat F_n\) (by <a class="xr" href="#s25-3">25.3</a>).</p><p>4-B: this gap comes from \(\hat F_n\ne F\), and a larger \(B\) does not change it (by <a class="xr" href="#s25-3">25.3</a>).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s25-4">25.4 The bootstrap: use and limits <a class="hl" href="#s25-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>20–25 min</span></p><p class="needs">Needs: <a href="#s25-3">25.3 The bootstrap: the idea</a></p>
+<p class="secq">When does the bootstrap work, and when not?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://web.stanford.edu/~hastie/CASI_files/PDF/casi_corrected_11102017.pdf">Efron and Hastie, Computer Age Statistical Inference</a>, chapter 11: bootstrap confidence intervals.</li></ul></aside>
+<p>The bootstrap of <a class="xr" href="#s25-3">25.3</a> rests on three conditions: a well-behaved sampling distribution, independent resampled units, and a smooth statistic. What goes wrong when one of them fails, and what repairs it? Skewed data come first. For exponential data with \(n=15\), the 95% percentile interval for the mean covers the true mean in only 88.5% of 2000 samples. The t-interval of <a class="xr" href="04-tests.html#s4-3">4.3</a> reaches 90.5%.</p>
+<p>The t-test of <a class="xr" href="03-normal.html#s3-3">3.3</a> suggests a repair. It divides the statistic by its own estimated SE, that is, it studentizes it. The bootstrap-t interval resamples this studentized statistic.</p>
+<div class="key"><p><span class="lab" id="L25-16">Definition 25.16</span> (bootstrap-t interval). Let \(\hat\theta\) be an estimate with the standard error \(\widehat{\mathrm{se}}\gt0\). For each resample \(b\), let \(\hat\theta_b^*\) and \(\widehat{\mathrm{se}}_b^*\gt0\) be the same two statistics, and \(t_b^*=(\hat\theta_b^*-\hat\theta)/\widehat{\mathrm{se}}_b^*\). Let \(t^*_{(\beta)}\) be the \(\beta\)-quantile of the \(t_b^*\). The <b>bootstrap-t interval</b> is</p>
+\[ C_{t}=\big[\hat\theta-t^*_{(1-\alpha/2)}\,\widehat{\mathrm{se}},\ \hat\theta-t^*_{(\alpha/2)}\,\widehat{\mathrm{se}}\big] \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>So the quantiles of \(t_b^*\) take the place of the quantiles of the \(t\) distribution. The value \(\widehat{\mathrm{se}}_b^*\) comes from a formula, for the mean \(s_b^*/\sqrt n\) with \(s_b^*\) the SD of resample \(b\), or from a second bootstrap inside resample \(b\). A statistic such as the median has no such formula, so it needs the second bootstrap.</li></ul>
+<p>The skewed \(t_b^*\) values make the interval asymmetric in the right direction. The BCa interval, bias-corrected and accelerated, instead moves the two percentile levels (Source: <a href="https://doi.org/10.1080/01621459.1987.10478410">Efron 1987, JASA 82(397)</a>). A bias term \(z_0\) is the normal quantile of the share of \(\hat\theta_b^*\) below \(\hat\theta\). An acceleration \(a\) comes from the skewness of <span id="fm-jackknife"></span>jackknife values, as in <a class="xr" href="#s25-5">25.5</a>. The same simulation, of the mean of \(n=15\) exponential values in 2000 samples, measured the coverage of all four intervals. For the bootstrap-t interval, \(\widehat{\mathrm{se}}_b^*=s_b^*/\sqrt n\).</p>
+<table>
+<tr><th>Interval</th><th>Coverage</th></tr>
+<tr><td>t-interval of <a class="xr" href="04-tests.html#s4-3">4.3</a></td><td class="n">0.905</td></tr>
+<tr><td>percentile</td><td class="n">0.885</td></tr>
+<tr><td>BCa</td><td class="n">0.891</td></tr>
+<tr><td>bootstrap-t</td><td class="n">0.935</td></tr>
+</table>
+<p>Only the bootstrap-t interval comes near 0.95. MATLAB <a href="https://www.mathworks.com/help/stats/bootci.html">bootci</a> computes BCa by default, and it computes the bootstrap-t with the type 'stud'. In the snippet of <a class="xr" href="#s25-3">25.3</a>, bootci gives the BCa interval \([0.468,0.976]\) for the median.</p>
+<p>The second condition is independence. The bootstrap must resample independent units. Section <a class="xr" href="07-mice.html">7</a> measured 20 neurons in each mouse. The neurons of one mouse share an offset, so they are not independent, but the mice are.</p>
+<div class="key"><p><span class="lab" id="L25-17">Definition 25.17.</span> <span id="fm-cluster-bootstrap"></span>(Cluster bootstrap.) Let the units of the data belong to independent clusters. The <b>cluster bootstrap</b> draws whole clusters with replacement, each with all its units.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<div class="pat ex"><p><span class="pat-t">Example.</span> The clusters are mice, and the units are neurons.</p></div>
+<p>The snippet below simulates 10 mice with 20 neurons each and \(\rho=0.3\). A bootstrap of the 200 neurons gives the SE 0.075 for the grand mean. The cluster bootstrap gives 0.200, and the true SE by <a class="xr" href="07-mice.html#s7-4">7.4</a> is 0.183. The ratio \(0.200/0.075=2.66\) is close to \(\sqrt{\mathrm{deff}}=\sqrt{1+19\cdot0.3}=2.59\) of <a class="xr" href="07-mice.html#s7-4">7.4</a>.</p>
+<p>Time series break independence in another way. Section <a class="xr" href="24-ts.html">24</a> treats autocorrelated series. For an AR(1) series \(x_t=\phi x_{t-1}+e_t\) with \(\operatorname{Var}(e_t)=1\), the autocovariance at lag \(h\) is \(\sigma_x^2\phi^{|h|}\), with \(\sigma_x^2=1/(1-\phi^2)\). The variance of the mean is about \(1/n\) times the sum of all autocovariances:</p>
+\[ \begin{aligned} n\operatorname{Var}(\bar x)&\approx\sigma_x^2\sum_{h=-\infty}^{\infty}\phi^{|h|}=\sigma_x^2\Big(1+\frac{2\phi}{1-\phi}\Big)\\ &=\frac{1}{1-\phi^2}\cdot\frac{1+\phi}{1-\phi}\\ &=\frac{1}{(1-\phi)^2} \end{aligned} \]
+<ul class="vars"><li>\(\phi\): the AR coefficient. \(e_t\): white noise. \(\sigma_x^2\): the variance of one \(x_t\).</li></ul>
+<p>The iid bootstrap shuffles single values, so it destroys this correlation.</p>
+<div class="key"><p><span class="lab" id="L25-18">Definition 25.18</span> (moving-block bootstrap). Let \(x_1,\dots,x_n\) be a time series, and \(1\le l\le n\) a block length. The <b>moving-block bootstrap</b> draws blocks \((x_s,\dots,x_{s+l-1})\) of \(l\) consecutive values with replacement. It joins them to a resample of about \(n\) values.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>A computation with \(\phi=0.7\) and \(n=200\) gives the true SE 0.233 of the mean, and the formula gives \(1/(\sqrt{200}\cdot0.3)=0.236\). On one series, the iid bootstrap gives 0.100, and blocks of length 10 give 0.257.</p>
+<p>The spectral density explains the failure. The sum of all autocovariances is the power spectral density at frequency 0, up to a constant (Source: <a href="https://en.wikipedia.org/wiki/Spectral_density">Wikipedia</a>). The iid bootstrap makes the noise white, so the SE of the mean comes out wrong. Blocks keep the short-time correlation and the low-frequency power.</p>
+<p>The third condition is a smooth statistic. The maximum of \(\mathrm{Uniform}(0,\theta)\), the MLE of <a class="xr" href="02-est.html#s2-4">2.4</a>, is not smooth in this sense (Source: Wasserman, All of Statistics, 8.6, exercise 7). A resample has the maximum \(\hat\theta=x_{(n)}\) unless none of its \(n\) draws hits \(x_{(n)}\):</p>
+\[ \begin{aligned} P^*\big(\hat\theta^*=\hat\theta\big)&=1-P^*(\text{no draw equals }x_{(n)})\\ &=1-\Big(1-\frac1n\Big)^n\\ &\to1-e^{-1}=0.632 \end{aligned} \]
+<p>So the bootstrap distribution puts the mass 0.632 on one point. The true distribution of \(n(\theta-\hat\theta)/\theta\) has no such atom. Its tail is \((1-t/n)^n\to e^{-t}\), an exponential. In the snippet below, with \(n=50\), 63.9% of the resamples have \(\hat\theta^*=\hat\theta\), against \(1-0.98^{50}=0.636\).</p>
+<p>Every \(\hat\theta^*\) is at most \(\hat\theta\), and \(\hat\theta\lt\theta\). So the percentile interval \([0.987,0.996]\) misses \(\theta=1\), and it misses in every sample. The pivotal interval \([2\hat\theta-\hat\theta^*_{(1-\alpha/2)},\,2\hat\theta-\hat\theta^*_{(\alpha/2)}]\) of Wasserman 8.3 covered \(\theta\) in only 86.6% of 2000 simulated samples. The cause is that \(\hat\theta\) depends on the far tail of \(F\), and \(\hat F_n\) has no mass above \(x_{(n)}\).</p>
+<details><summary>MATLAB: Cluster bootstrap, and the bootstrap of a maximum</summary>
+<pre>rng(99); nm = 10; m = 20; rho = 0.3; B = 2000;    % 10 mice, 20 neurons each
+y = sqrt(rho)*randn(nm, 1) + sqrt(1-rho)*randn(nm, m);  % row = mouse, offset shared by its neurons
+seCells = std(bootstrp(B, @mean, y(:)))           % resample neurons: ignores the mouse offset
+idx = randi(nm, nm, B);                           % column b: the mice of resample b
+seMice = std(arrayfun(@(b) mean(y(idx(:, b), :), &#x27;all&#x27;), 1:B))  % cluster bootstrap: resample mice
+seTrue = sqrt((rho + (1-rho)/m)/nm)               % true SE of the grand mean, by 7.4
+n = 50; u = rand(n, 1);                           % non-example: Uniform(0, 1), theta = 1
+tb = bootstrp(B, @max, u);
+[max(u), mean(tb == max(u)), 1 - (1 - 1/n)^n]     % share of resamples with max* = max
+prctile(tb, [2.5 97.5])                           % percentile interval: below max(u), misses theta = 1</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/arrayfun.html"><code>arrayfun</code></a>, <a href="https://www.mathworks.com/help/stats/bootstrp.html"><code>bootstrp</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/prctile.html"><code>prctile</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randi.html"><code>randi</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a></p>
+<pre class="out">seCells =
+    0.0753
+seMice =
+    0.2001
+seTrue =
+    0.1830
+ans =
+    0.9956    0.6385    0.6358
+ans =
+    0.9869    0.9956</pre>
+</details>
+<p>So a valid bootstrap needs independent resampled units and a smooth statistic. For skewed data, it also needs a studentized interval.</p>
+
+<details class="steps" id="m-boot"><summary>Steps: a bootstrap interval</summary>
+<p><b>Use it when</b> you want the precision of a statistic, and no formula for its standard error is at hand.</p>
+<ol><li>Name the independent unit. Resample <i>units</i>: whole mice, whole blocks of time.</li><li>Draw \(n\) units with replacement, and recompute the statistic.</li><li>Repeat at least 2000 times for an interval, 200 for a standard error.</li><li>Look at the histogram. If it is lumpy or has a spike, the statistic is not smooth, and the bootstrap may fail.</li><li>If the histogram is centered and symmetric, use the percentile interval. If it is skewed, use BCa or bootstrap-t.</li></ol>
+<p><b>Example.</b> See the table above for how the four intervals compare at \(n=15\).</p>
+<p><b>The usual slip:</b> resampling single measurements from clustered data, or bootstrapping a maximum.</p>
+<p><b>In MATLAB:</b> <code>bootci(2000,@median,x)</code></p>
+</details>
+
+<p class="tie">Section <a class="xr" href="#s25-5">25.5</a> uses resampling for tests.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"The bootstrap creates new information, or new data." It does not. Every resample holds only the \(n\) original values. For \(n=3\), only \(\binom{2n-1}{n}=10\) distinct resamples exist, as unordered sets (Source: Wasserman, All of Statistics, 8.6, exercise 4). Here \(\binom ab\), read 'a choose b', counts the ways to pick \(b\) items out of \(a\). A large \(B\) removes only the Monte Carlo error of <a class="xr" href="#s25-3">25.3</a>. The statistical error from \(\hat F_n\ne F\) stays. A biased or a too small sample stays biased or too small.</p><p>"The bootstrap needs no assumptions." It assumes that the resampled units are independent and that \(\hat\theta\) is a smooth functional of \(F\). The cluster example breaks the first assumption, and the maximum breaks the second.</p><p>"The iid bootstrap gives a valid SE for the mean of a time series." It breaks the serial correlation. For an AR(1) series with \(\phi=0.7\), it gives 0.100 against the true 0.233, and blocks give 0.257.</p><p>"A 95% percentile interval has coverage near 0.95 for any data." For exponential data with \(n=15\), its coverage is 0.885. The bootstrap-t interval reaches 0.935.</p></div>
+<div class="selftest"><h4>Self-test 25.4</h4>
+<div class="quiz" id="ex-25-4-1"><p><a class="qn" href="#ex-25-4-1">Exercise 25.4.1</a> <span class="r k">◆◆ very hard</span> <span class="tag">Short answer</span> <p>The data come from a Cauchy distribution. An analyst bootstraps \(\bar x\) with \(B=10000\) resamples and reports a 95% percentile interval for the center. Use the results of <a class="xr" href="02-est.html#s2-5">2.5</a> and <a class="xr" href="#s25-3">25.3</a> to explain why this interval is not valid. Name a method that works.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The bootstrap copies the behavior of \(\bar X\) under \(\hat F_n\). Ask whether \(\bar X\) has a stable limit shape under \(F\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The bootstrap works when \(\sqrt n(\hat\theta-\theta)\) has a limit that depends smoothly on \(F\). Then the same limit holds under \(\hat F_n\). For the mean, that limit comes from the CLT of Theorem <a class="xr" href="02-est.html#L2-11">2.11</a>, which needs a finite variance.</p><p>Cauchy data have no finite variance. By <a class="xr" href="02-est.html#s2-5">2.5</a>, the mean of \(n\) values has the same Cauchy distribution as one value, so no \(\sqrt n\) limit exists.</p><p>Under \(\hat F_n\), the bootstrap variance is \(\hat\sigma^2/n\), by <a class="xr" href="#s25-3">25.3</a>. This \(\hat\sigma^2\) is driven by the one or two largest \(|x_i|\). So the shape of the bootstrap distribution depends on a few extreme values, and it changes from sample to sample. Athreya proved that the bootstrap of the mean has a random limit when the variance is infinite.</p><p>The median has a normal limit for Cauchy data, because the density at the median is positive. So a bootstrap interval for the median is valid.</p><p class="src">(Source: Athreya 1987, Annals of Statistics 15, 724–731)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-4-2"><p><a class="qn" href="#ex-25-4-2">Exercise 25.4.2</a> <span class="r k">◆ hard</span> <p>A series follows an AR(1) model with \(\phi=0.6\) and \(n=500\). An analyst bootstraps single values to find the SE of the mean. By what factor is that SE too small? Use Theorem <a class="xr" href="24-ts.html#L24-6">24.6</a>. Explain how the moving-block bootstrap of Definition <a class="xr" href="#L25-18">25.18</a> fixes the error, and how long the blocks must be.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>For AR(1), \(\rho_h=\phi^h\). Sum the geometric series.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_t=\phi X_{t-1}+\varepsilon_t\) be the stationary series, with \(\operatorname{Var}(X_t)=\sigma^2\) and \(\rho_h=\phi^h\). Let \(\bar X\) be the mean of \(X_1,\dots,X_n\).</p><p>A bootstrap of single values treats the data as iid. So it estimates \(\sigma^2/n\), by <a class="xr" href="#s25-3">25.3</a>. Theorem <a class="xr" href="24-ts.html#L24-6">24.6</a> gives the true variance of the mean:</p>\[ \begin{aligned} \operatorname{Var}(\bar X)&\approx\frac{\sigma^2}n\Big(1+2\sum_{h=1}^\infty\phi^h\Big)\\ &=\frac{\sigma^2}n\Big(1+\frac{2\phi}{1-\phi}\Big)\\ &=\frac{\sigma^2}n\cdot\frac{1+\phi}{1-\phi}\\ &=\frac{\sigma^2}n\cdot4 \end{aligned} \]<p>The variance is 4 times too small, so the SE is 2 times too small.</p><p>The moving-block bootstrap keeps consecutive values together. So each block keeps the correlation inside it. The blocks must be long against the reach of the correlation, here \(0.6^{10}=0.006\), so a length of 10 or more. They must also be short against \(n\), so that many blocks exist.</p><p class="src">(Source: Efron and Tibshirani, An Introduction to the Bootstrap)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-4-3"><p><a class="qn" href="#ex-25-4-3">Exercise 25.4.3</a> <span class="r b">■ medium</span> Take 10 values from \(\mathrm{Uniform}(0,\theta)\). Compute the bootstrap probability that a resample has the same maximum as the data. Explain why the percentile interval never covers \(\theta\).</p>
+<details class="hint"><summary>Hint</summary><div>A resample misses the maximum when all 10 draws miss it.</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_1,\dots,X_{10}\) be iid \(\mathrm{Uniform}(0,\theta)\), with the observed values \(x_1,\dots,x_{10}\). The values are distinct with probability 1. The estimate is \(\hat\theta=x_{(n)}\), the largest value. A resample draws 10 times from the data, and \(\hat\theta^*\) is its maximum. Each draw misses \(x_{(n)}\) with the probability \(9/10\):</p>\[ \begin{aligned} P^*(\hat\theta^*=\hat\theta)&=1-\Big(1-\frac1{10}\Big)^{10}\\ &=1-0.3487=0.6513 \end{aligned} \]<p>Every \(\hat\theta^*\) is a data value, so \(\hat\theta^*\le x_{(n)}\). Also \(x_{(n)}\lt\theta\) with probability 1. So the whole interval lies below \(\theta\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-4-4"><p><a class="qn" href="#ex-25-4-4">Exercise 25.4.4</a> <span class="r g">● easy</span> Ten mice have 20 neurons each, with \(\rho=0.3\). By what factor does a bootstrap of single neurons understate the SE of the grand mean? Compare with the snippet values 0.0753 and 0.2001.</p>
+<details class="hint"><summary>Hint</summary><div>Use the design effect of <a class="xr" href="07-mice.html#s7-4">7.4</a>.</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Each mouse has \(m=20\) neurons. Two neurons of the same mouse have the correlation \(\rho=0.3\), and neurons of different mice are independent. A bootstrap of single neurons treats all 200 values as independent. So its SE is too small by the factor \(\sqrt{\mathrm{deff}}\):</p>\[ \begin{aligned} \mathrm{deff}&=1+(m-1)\rho=1+19\cdot0.3=6.7\\ \sqrt{\mathrm{deff}}&=2.588\\ 0.2001/0.0753&=2.657 \end{aligned} \]<p>The two factors agree within the noise of one simulated data set.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s25-5">25.5 Permutation tests and the jackknife <a class="hl" href="#s25-5" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>15–20 min</span></p><p class="needs">Needs: <a href="#s25-3">25.3 The bootstrap: the idea</a>, <a href="04-tests.html#s4-2">4.2 The p-value</a></p>
+<p class="secq">How can shuffled labels give an exact test?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://youtu.be/N4ZQQqyIf6k">Video: StatQuest, Bootstrapping and p-values</a>: resampling for a test.</li><li><a href="https://web.stanford.edu/~hastie/CASI_files/PDF/casi_corrected_11102017.pdf">Efron and Hastie, Computer Age Statistical Inference</a>, section 4.4: permutation and randomization.</li><li><a href="https://web.stanford.edu/~hastie/CASI_files/PDF/casi_corrected_11102017.pdf">Efron and Hastie, Computer Age Statistical Inference</a>, chapter 10: the jackknife.</li></ul></aside>
+<p>The bootstrap estimates precision. Can resampling also test a hypothesis? Section <a class="xr" href="08-mw.html#s8-4">8.4</a> introduced the permutation test. Under \(H_0\), the group labels are exchangeable: a shuffle of the labels does not change the joint distribution. So every assignment of values to groups is equally likely.</p>
+<div class="key"><p><span class="lab" id="L25-19">Definition 25.19</span> (permutation test). Let the values \(x_1,\dots,x_N\) belong to two groups of the sizes \(n_1\) and \(n_2\), and let \(T\) be a statistic that is large when the groups differ. A <b>permutation test</b> computes \(T\) for every assignment of the values to groups of these sizes. Its p-value is the share of the assignments with a \(T\) at least as large as the observed one.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>Take the data of Section <a class="xr" href="08-mw.html">8</a>, \(A=\{12,15,18,20\}\) and \(B=\{9,10,11,14,16\}\). The difference of the means is \(16.25-12=4.25\). Of the \(\binom94=126\) assignments, 7 give a difference of at least 4.25. So the exact one-sided p-value is \(7/126=0.056\). The one-sided Student t-test of <a class="xr" href="05-ttests.html#s5-2">5.2</a> gives 0.043.</p>
+<div class="key"><p><span class="lab" id="L25-19a">Theorem 25.19a</span> (the permutation p-value is valid). Let \(X=(X_1,\dots,X_N)\) be random values whose joint distribution does not change under any reordering of the values (exchangeable). Let \(T(X)\) be a statistic of the ordered vector, where the first \(n_1\) places form group 1. Let \(p\) be the share of the \(N!\) reorderings \(\pi X\) with \(T(\pi X)\ge T(X)\). Then \(P(p\le\alpha)\le\alpha\) for every \(\alpha\in[0,1]\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 25.19a <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show that \(T(X)\) is a uniform draw from a list of \(N!\) numbers, and that \(p\) is its upper rank share.</p>
+<p>Fix the set of pooled values, as a multiset. The \(N!\) reorderings of \(X\) are the same vectors for every ordering of the data. Given the pooled values, exchangeability makes \(X\) equally likely to be each of the \(N!\) reorderings. So \(T(X)\) is one entry of the list \(t_1,\dots,t_M\), with \(M=N!\), and each entry has the probability \(1/M\).</p>
+<p>The p-value of the entry \(t\) is \(p(t)=\#\{j:t_j\ge t\}/M\). Let \(S\) be the set of entries with \(p(t)\le\alpha\), and let \(t^*\) be the smallest value in \(S\). Every entry of \(S\) is at least \(t^*\), so:</p>
+\[ \begin{aligned} |S|&\le\#\{j:t_j\ge t^*\}\\ &=M\,p(t^*)\\ &\le M\alpha \end{aligned} \]
+<p>So \(P(p\le\alpha\mid\text{pooled values})=|S|/M\le\alpha\). Average over the pooled values, by the law of total probability. This proves Theorem 25.19a. ∎</p>
+</details>
+<p>The theorem holds with ties, because \(p\) counts the ties as large. For large \(N\), the list of assignments is too long. Then the test draws \(B\) random shuffles with the statistics \(T_1,\dots,T_B\), and it uses \(p=(1+k)/(B+1)\), where \(k\) is the number of \(T_b\ge T_{\mathrm{obs}}\) (Source: Phipson and Smyth 2010, Statistical Applications in Genetics and Molecular Biology 9(1), article 39). Under \(H_0\), the \(B+1\) values \(T_{\mathrm{obs}},T_1,\dots,T_B\) are exchangeable. So the same rank argument shows \(P(p\le\alpha)\le\alpha\). For a two-sided test, use \(|T|\) as the statistic.</p>
+<p>A bootstrap on the same data answers a different question: how precise is the estimate 4.25? It resamples each group with replacement, and it does not assume \(H_0\). Its 95% percentile interval for \(\mu_A-\mu_B\) is \([0.45,7.90]\), from \(10^4\) resamples.</p>
+<p>A resampling method older than the bootstrap omits one value at a time.</p>
+<div class="key"><p><span class="lab" id="L25-20">Definition 25.20</span> (jackknife). Let \(T\) be a statistic of the \(n\ge2\) values \(x_1,\dots,x_n\). Let \(T_{(-i)}\) be the statistic without the value \(x_i\), and \(\bar T=\frac1n\sum_iT_{(-i)}\). The <b>jackknife</b> estimate of the variance of \(T\) is</p>
+\[ v_{\mathrm{jack}}=\frac{n-1}n\sum_{i=1}^n\big(T_{(-i)}-\bar T\big)^2 \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The factor \(n-1\) corrects for the small spread of the \(T_{(-i)}\), which share \(n-2\) values in each pair.</li></ul>
+<p>For the mean, the jackknife gives the usual answer exactly.</p>
+<div class="key"><p><span class="lab" id="L25-21">Theorem 25.21</span> (jackknife variance of the mean). Let \(T=\bar x\) be the mean of \(n\ge2\) values \(x_1,\dots,x_n\) with the sample variance \(s^2\). Then \(v_{\mathrm{jack}}=s^2/n\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 25.21 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must compute the jackknife estimate for the mean.</p>
+<p>Leaving out \(x_i\) leaves the sum \(n\bar x-x_i\) of \(n-1\) values. Subtract \(\bar x\):</p>
+\[ \begin{aligned} T_{(-i)}&=\frac{n\bar x-x_i}{n-1}\\ T_{(-i)}-\bar x&=\frac{n\bar x-x_i-(n-1)\bar x}{n-1}=\frac{\bar x-x_i}{n-1} \end{aligned} \]
+<p>These differences sum to 0, so \(\bar T=\bar x\). Insert them into \(v_{\mathrm{jack}}\), and use the definition of \(s^2\) from 2.3:</p>
+\[ \begin{aligned} v_{\mathrm{jack}}&=\frac{n-1}n\sum_{i=1}^n\frac{(x_i-\bar x)^2}{(n-1)^2}\\ &=\frac1{n(n-1)}\sum_{i=1}^n(x_i-\bar x)^2\\ &=\frac{s^2}n \end{aligned} \]
+
+<p>This proves Theorem 25.21. ∎</p>
+</details>
+
+<p>For group \(A\), the leave-one-out means are 17.67, 16.67, 15.67, and 15. The jackknife SE is 1.75, which equals \(s/\sqrt n=3.5/2\).</p>
+<p>For the median, the jackknife fails. Take an even \(n\). Leaving out a value of the lower half gives \(x_{(n/2+1)}\), and leaving out a value of the upper half gives \(x_{(n/2)}\). So \(T_{(-i)}\) takes only two values, each \(n/2\) times. Their mean is the midpoint, and each deviation is half the gap \(d=x_{(n/2+1)}-x_{(n/2)}\):</p>
+\[ \begin{aligned} v_{\mathrm{jack}}&=\frac{n-1}n\cdot n\cdot\Big(\frac d2\Big)^2\\ &=\frac{(n-1)\,d^2}4 \end{aligned} \]
+<p>The estimate rests on one gap between two neighbors, and one gap is very noisy. In 2000 samples of 50 exponential values, the ratio \(v_{\mathrm{jack}}/\operatorname{Var}(\text{median})\) had the 10%, 50%, and 90% quantiles 0.010, 0.47, and 4.81. For the bootstrap with \(B=500\), the same quantiles were 0.45, 0.98, and 2.04. So the jackknife is not consistent for sample quantiles (Source: Wasserman, All of Statistics, 8.5.1).</p>
+<p>One attribute separates each pair of the three resampling methods and the Monte Carlo method of <a class="xr" href="#s25-3">25.3</a>:</p>
+<table>
+<tr><th>Pair</th><th>The attribute that separates them</th><th>Consequence</th></tr>
+<tr><td>permutation test against bootstrap</td><td>whether the resampling builds in \(H_0\): relabel the pooled values without replacement, or draw from \(\hat F_n\) with replacement</td><td>the permutation test gives an exact p-value. The bootstrap gives an approximate SE or interval.</td></tr>
+<tr><td>bootstrap against jackknife</td><td>random resamples of size \(n\) with replacement, against the \(n\) fixed leave-one-out sets</td><td>the jackknife is a linear approximation. It works for smooth statistics like the mean, and it fails for the median.</td></tr>
+<tr><td>bootstrap against Monte Carlo simulation</td><td>the source distribution: \(\hat F_n\) from the data, against a known model \(F\)</td><td>Monte Carlo has only the error set by \(B\). The bootstrap also has the error of \(\hat F_n\).</td></tr>
+</table>
+<p>The title of Efron's first paper on the bootstrap was "Another look at the jackknife". The bootstrap replaced the fixed leave-one-out sets by random resamples, and that change made it work for the median.</p>
+<p class="tie">Section <a class="xr" href="#s25-6">25.6</a> uses a different computation, for data whose groups are hidden.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A permutation test and a bootstrap test of the same statistic answer the same question." The permutation test assumes exchangeable groups under \(H_0\), so it tests equal distributions. A bootstrap interval for \(\mu_A-\mu_B\) targets the difference of the means alone, as Welch's test of <a class="xr" href="05-ttests.html#s5-3">5.3</a> does.</p><p>"The jackknife gives a good SE for any statistic." For the median, the ratio of \(v_{\mathrm{jack}}\) to the true variance had the 10% and 90% quantiles 0.010 and 4.81. The jackknife is not consistent for sample quantiles.</p></div>
+<div class="selftest"><h4>Self-test 25.5</h4>
+<div class="quiz" id="ex-25-5-1"><p><a class="qn" href="#ex-25-5-1">Exercise 25.5.1</a> <span class="r b">■ medium</span> <span class="tag">MATLAB</span> Use the data \(A=\{12,15,18,20\}\) and \(B=\{9,10,11,14,16\}\). In MATLAB, compute the exact one-sided permutation p-value for the difference of the means. Then compute a bootstrap percentile interval with <code>bootstrp</code>. Last, compute the jackknife SE of the mean of \(A\) with <code>jackknife</code>.</p>
+<details class="hint"><summary>Hint</summary><div>Use <code>nchoosek(1:9, 4)</code> for all assignments of group \(A\).</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><pre>A = [12 15 18 20]; B = [9 10 11 14 16]; v = [A B];
+d = mean(A) - mean(B)                             % observed difference of the means
+C = nchoosek(1:9, 4);                             % all 126 ways to choose group A
+dp = arrayfun(@(r) mean(v(C(r, :))) - mean(v(setdiff(1:9, C(r, :)))), (1:126)&#x27;);
+[sum(dp &gt;= d - 1e-9), mean(dp &gt;= d - 1e-9)]       % exact one-sided permutation p-value
+rng(99); db = bootstrp(1e4, @mean, A) - bootstrp(1e4, @mean, B);
+prctile(db, [2.5 97.5])                           % bootstrap percentile interval for the difference
+jk = jackknife(@mean, A); m = numel(A);
+[sqrt((m-1)/m*sum((jk - mean(jk)).^2)), std(A)/sqrt(m)]  % jackknife SE of a mean = s/sqrt(n)
+jm = jackknife(@median, B)&#x27;                       % leave-one-out medians of B</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/arrayfun.html"><code>arrayfun</code></a>, <a href="https://www.mathworks.com/help/stats/bootstrp.html"><code>bootstrp</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.median.html"><code>median</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/nchoosek.html"><code>nchoosek</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.numel.html"><code>numel</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/prctile.html"><code>prctile</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p><p>The difference is 4.25. Seven of 126 assignments reach it, so \(p=0.0556\). The interval is \([0.45,7.90]\). The jackknife SE is 1.75, equal to \(s/\sqrt n\) by Theorem <a class="xr" href="#L25-21">25.21</a>. The leave-one-out medians of \(B\) are 12.5, 12.5, 12, 10.5, 10.5.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-5-2"><p><a class="qn" href="#ex-25-5-2">Exercise 25.5.2</a> <span class="r b">■ medium</span> For the data 1, 2, 5, 9, list the leave-one-out medians. Compute \(v_{\mathrm{jack}}\), and check it against \((n-1)d^2/4\).</p>
+<details class="hint"><summary>Hint</summary><div>Each leave-one-out set has 3 values, so its median is the middle one.</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The medians are 5, 5, 2, 2, with the mean 3.5. The gap is \(d=5-2=3\).</p>\[ \begin{aligned} v_{\mathrm{jack}}&=\frac34\cdot4\cdot1.5^2=\frac34\cdot9=6.75\\ \frac{(n-1)d^2}4&=\frac{3\cdot9}4=6.75 \end{aligned} \]</div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-5-3"><p><a class="qn" href="#ex-25-5-3">Exercise 25.5.3</a> <span class="r b">■ medium</span> <span class="tag">True or false</span> <p>True or false: the jackknife estimates the variance of the sample median well, as it does for the sample mean.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>For an even \(n\), list the values of \(T_{(-i)}\) when \(T\) is the median.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False.</p><p>For the mean, \(v_{\mathrm{jack}}=s^2/n\) exactly (by <a class="xr" href="#s25-5">25.5</a>). For the median with an even \(n\), each leave-one-out median is one of the two middle values. So \(v_{\mathrm{jack}}=(n-1)d^2/4\) rests on the single gap \(d\) between them, and one gap is very noisy. In 2000 samples, the 10% and 90% quantiles of its ratio to the true variance were 0.010 and 4.81. The jackknife is not consistent for sample quantiles.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s25-6">25.6 Hidden groups in the data: mixture models and the EM algorithm <a class="hl" href="#s25-6" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>50–70 min</span></p><p class="needs">Needs: <a href="02-est.html#s2-4">2.4 Two ways to build an estimator: moments and maximum likelihood</a>, <a href="02-est.html#s2-9">2.9 The Kullback–Leibler divergence and AIC</a></p>
+<p class="secq">How to find groups that the data do not label?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://web.stanford.edu/~hastie/CASI_files/PDF/casi_corrected_11102017.pdf">Efron and Hastie, Computer Age Statistical Inference</a>, chapter 9: the EM algorithm.</li><li><a href="https://doi.org/10.1111/j.2517-6161.1977.tb01600.x">Dempster, Laird and Rubin, 1977</a>: the original paper. ◆&nbsp;hard</li></ul></aside>
+<p class="tie">The histogram of <a class="xr" href="08-mw.html#s8-7">8.7</a> can show two peaks. This subsection fits a model with one hidden group for each peak.</p>
+<p>A distributor fills one reel with 300 resistors of the nominal value 102 Ω. Line A makes about 60% of them, with values near 100 Ω and the standard deviation 1 Ω. Line B makes the rest, near 104 Ω with the standard deviation 1.5 Ω. The reel carries no line labels. Which line made a given resistor, and what are the two means? The data are one sample from two hidden groups.</p>
+<p>Here GMM means the method of <a class="xr" href="#s25-1">25.1</a>, so the model below is called a mixture of normals.</p>
+<div class="key"><p><span class="lab" id="L25-22">Definition 25.22</span> (mixture of two normals). Let \(0\lt\pi\lt1\), \(\mu_1,\mu_2\in\mathbb R\) and \(\sigma_1,\sigma_2\gt0\). A random variable has a <b>two-component normal mixture</b> distribution if its density is</p>
+\[ f(x;\theta)=\pi\,\varphi(x;\mu_1,\sigma_1^2)+(1-\pi)\,\varphi(x;\mu_2,\sigma_2^2),\qquad \theta=(\pi,\mu_1,\mu_2,\sigma_1,\sigma_2) \]
+<p>Here \(\varphi(x;\mu,\sigma^2)\) is the density of \(N(\mu,\sigma^2)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>Here \(\pi\) is a weight, not 3.14159. In the example, it is the share of line A, and the unit of the means and SDs is Ω.</li></ul>
+<p>The density tells a two-step story. A hidden coin chooses the line, and then the line makes the value.</p>
+<div class="key"><p><span class="lab" id="L25-23">Definition 25.23</span> (latent variable). A <b>latent variable</b> is a random variable of the model that the data do not contain. In the two-component normal mixture, the latent label \(Z_i\in\{1,2\}\) of unit \(i\) has \(P(Z_i=1)=\pi\). Given \(Z_i=k\), \(X_i\sim N(\mu_k,\sigma_k^2)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>The total probability rule of <a class="xr" href="01-prob.html#s1-2">1.2</a> sums over the two labels and gives \(f(x;\theta)\). On the reel, the line of each resistor is latent. With a line code printed on each resistor, the label is observed, and each line is a plain normal sample.</p>
+<h4>Why no closed-form maximum of the likelihood is known <span class="r b">■ medium</span></h4>
+<p>Why not maximize the likelihood, as in <a class="xr" href="02-est.html#s2-4">2.4</a>? The log-likelihood for \(n\) iid values is</p>
+\[ \ln L(\theta)=\sum_{i=1}^n\ln\Big(\pi\,\varphi(x_i;\mu_1,\sigma_1^2)+(1-\pi)\,\varphi(x_i;\mu_2,\sigma_2^2)\Big) \]
+<p>The logarithm acts on a sum, so it does not split the normal exponent as it did in <a class="xr" href="02-est.html#s2-4">2.4</a>. Write \(\varphi_{ik}\) for \(\varphi(x_i;\mu_k,\sigma_k^2)\). Set the derivative with respect to \(\mu_1\) to zero. The chain rule gives</p>
+\[ \begin{aligned} \frac{\partial\ln L}{\partial\mu_1}&=\sum_{i=1}^n\frac{\pi\,\varphi_{i1}}{\pi\,\varphi_{i1}+(1-\pi)\,\varphi_{i2}}\cdot\frac{x_i-\mu_1}{\sigma_1^2}=0\\ \sum_{i=1}^n r_i\,(x_i-\mu_1)&=0\\ \mu_1&=\frac{\sum_i r_i\,x_i}{\sum_i r_i} \end{aligned} \]
+<ul class="vars"><li>\(\partial\): read "a small change in", the partial derivative. \(r_i\): the fraction in the first line, a number between 0 and 1.</li></ul>
+<p>The last line looks like a solution, but \(r_i\) itself depends on \(\mu_1\). So the equation is implicit, and no formula for its solution is known. The fraction \(r_i\) has a meaning of its own.</p>
+<div class="key"><p><span class="lab" id="L25-24">Definition 25.24.</span> <span id="fm-responsibility"></span>(Responsibility.) In the two-component normal mixture with the parameters \(\theta\), the <b>responsibility</b> of component 1 for the value \(x_i\) is the conditional probability of its label:</p>
+\[ r_i(\theta)=P(Z_i=1\mid X_i=x_i)=\frac{\pi\,\varphi(x_i;\mu_1,\sigma_1^2)}{\pi\,\varphi(x_i;\mu_1,\sigma_1^2)+(1-\pi)\,\varphi(x_i;\mu_2,\sigma_2^2)} \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The formula is Bayes' rule for densities.</li></ul>
+<p>The PPV of <a class="xr" href="11-tab2.html#s11-5">11.5</a> has the same form. The weight \(\pi\) plays the prevalence, and the normal density plays the sensitivity. The fit below gives \(\pi=0.5931\), \(\mu_1=100.1238\), \(\sigma_1=1.0518\), \(\mu_2=104.0373\), and \(\sigma_2=1.5754\). For a resistor of 102 Ω, the two weighted densities are</p>
+\[ \begin{aligned} 0.5931\cdot\frac{\varphi\big((102-100.1238)/1.0518\big)}{1.0518}&=0.5931\cdot\frac{\varphi(1.7838)}{1.0518}=0.04583\\ 0.4069\cdot\frac{\varphi\big((102-104.0373)/1.5754\big)}{1.5754}&=0.4069\cdot\frac{\varphi(-1.2932)}{1.5754}=0.04465\\ r&=\frac{0.04583}{0.04583+0.04465}=0.5065 \end{aligned} \]
+<ul class="vars"><li>\(\varphi(z)\): the standard normal density \(\varphi(z;0,1)\), in 1/Ω after the division by \(\sigma_k\).</li></ul>
+<p>So this resistor comes from line A with the probability 0.5065. Non-example: a responsibility is not a label. No resistor is half from line A.</p>
+<h4>The EM algorithm <span class="r b">■ medium</span></h4>
+<p>The implicit equation suggests a loop. Hold the responsibilities fixed, solve for the parameters, then update the responsibilities. Dempster, Laird, and Rubin (1977, <a href="https://doi.org/10.1111/j.2517-6161.1977.tb01600.x">doi:10.1111/j.2517-6161.1977.tb01600.x</a>, <a href="https://en.wikipedia.org/wiki/Expectation%E2%80%93maximization_algorithm">Wikipedia</a>) named it and gave its general form.</p>
+<div class="key"><p><span class="lab" id="L25-25">Definition 25.25.</span> <span id="fm-em-algorithm"></span>(EM algorithm for a mixture of two normals.) Let \(x_1,\dots,x_n\) be data from a two-component normal mixture. The <b>EM algorithm</b> starts from a guess \(\theta^{(0)}\). For \(t=0,1,2,\dots\), it repeats two steps until the log-likelihood stops rising:</p>
+<ol><li><b>E step.</b> Compute the responsibilities \(r_i=r_i(\theta^{(t)})\) for \(i=1,\dots,n\).</li><li><b>M step.</b> Let \(R=\sum_ir_i\), and compute</li></ol>
+\[ \pi^{(t+1)}=\frac Rn,\qquad \mu_1^{(t+1)}=\frac1R\sum_i r_i\,x_i,\qquad \big(\sigma_1^{(t+1)}\big)^2=\frac1R\sum_i r_i\,\big(x_i-\mu_1^{(t+1)}\big)^2 \]
+<p>+ Component 2 has the same formulas with \(1-r_i\) in place of \(r_i\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>E stands for expectation, and M for maximization. \(R\) is the effective count of component 1.</li></ul>
+<p>The M step computes a weighted mean and a weighted variance. With known labels, each \(r_i\) is 0 or 1, and the formulas become the group means and variances of <a class="xr" href="02-est.html#s2-4">2.4</a>.</p>
+<div class="key"><p><span class="lab" id="L25-25a">Theorem 25.25a</span> (the M step maximizes the expected log-likelihood). Let \(0\le r_i\le1\) for \(i=1,\dots,n\), with \(0\lt\sum_ir_i\lt n\). Let each of the two sets of weights, \(r_i\) and \(1-r_i\), be positive at two different values \(x_i\). For a parameter \(\theta\) of the mixture, let</p>
+\[ Q(\theta)=\sum_{i=1}^n\Big(r_i\ln\big[\pi\,\varphi(x_i;\mu_1,\sigma_1^2)\big]+(1-r_i)\ln\big[(1-\pi)\,\varphi(x_i;\mu_2,\sigma_2^2)\big]\Big) \]
+<p>Then \(Q\) has exactly one maximum, and the formulas of the M step in Definition <a class="xr" href="#L25-25">25.25</a> give it.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 25.25a <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must maximize \(Q\). Let \(R=\sum_ir_i\), so \(0\lt R\lt n\) by hypothesis. The function \(Q\) is a sum of three parts: one with \(\pi\) only, one with \((\mu_1,\sigma_1^2)\) only, and one with \((\mu_2,\sigma_2^2)\) only. So maximize each part alone.</p>
+<p><b>The weight \(\pi\).</b> Its part is \(R\ln\pi+(n-R)\ln(1-\pi)\). The derivative is \(\frac R\pi-\frac{n-R}{1-\pi}=\frac{R-n\pi}{\pi(1-\pi)}\). It is positive for \(\pi\lt R/n\) and negative for \(\pi\gt R/n\). So the only maximum is \(\pi=R/n\).</p>
+<p><b>The mean \(\mu_1\).</b> Let \(m=\frac1R\sum_ir_ix_i\) and \(v=\frac1R\sum_ir_i(x_i-m)^2\). Without a constant, the part of component 1 is</p>
+\[ \begin{aligned} &-\frac R2\ln\sigma_1^2-\frac1{2\sigma_1^2}\sum_ir_i(x_i-\mu_1)^2\\ &\quad=-\frac R2\ln\sigma_1^2-\frac R{2\sigma_1^2}\big[v+(\mu_1-m)^2\big] &&\sum_ir_i(x_i-m)=0 \end{aligned} \]
+<p>For every \(\sigma_1^2\), this is largest at exactly \(\mu_1=m\).</p>
+<p><b>The variance \(\sigma_1^2\).</b> Let \(s=\sigma_1^2\). At \(\mu_1=m\), the part is \(-\frac R2\big(\ln s+\frac vs\big)\) with the derivative \(-\frac R{2s^2}(s-v)\). It is positive for \(s\lt v\) and negative for \(s\gt v\). If \(v=0\), then \(x_i=m\) for every \(i\) with \(r_i\gt0\), which is one value. The hypothesis excludes this, so \(v\gt0\). So the only maximum is \(s=v\).</p>
+<p>The part of component 2 is the same with \(1-r_i\) in place of \(r_i\), and \(R\) replaced by \(n-R\). These are the formulas of the M step. ∎</p>
+</details>
+<p><b>Remark.</b> The function \(Q\) is the expected log-likelihood of the data with labels. The average replaces each indicator \(\mathbf 1\{Z_i=1\}\) by its mean \(r_i\). The responsibilities of Definition <a class="xr" href="#L25-24">25.24</a> lie strictly between 0 and 1, so they meet the hypothesis when the data are not all equal.</p>
+
+<p>The run below starts at \(\pi=0.5\), \(\mu=(99,105)\), \(\sigma=(2,2)\). The first log-likelihoods are \(-645.2392\), \(-643.7206\), \(-643.2349\), and \(-643.0922\). The loop ends at \(-643.0403\), with no decrease in 1000 iterations. MATLAB <code>fitgmdist</code> from the same start gives the same \(-643.0403\) and the same parameters within 0.0003. A single normal reaches only \(-677.5834\). The estimate \(\pi=0.5931\) is close to the true share 0.57 of line A in this sample.</p>
+<details><summary>MATLAB: EM by hand for the resistor reel, the rising log-likelihood, and fitgmdist</summary>
+<pre>rng(115);                                          % fixed seed
+n = 300; zA = rand(n, 1) &lt; 0.6;                    % 300 resistors, about 60% from line A
+x = zA.*(100 + 1.0*randn(n, 1)) + ~zA.*(104 + 1.5*randn(n, 1));  % line A N(100,1), line B N(104,1.5^2), in ohms
+shareA = mean(zA)                                  % the true share of line A in this sample
+mix = @(x, p, m, s) p*normpdf(x, m(1), s(1)) + (1 - p)*normpdf(x, m(2), s(2));  % two-component mixture density
+p = 0.5; m = [99 105]; s = [2 2];                  % a rough start: equal weights, wide spread
+ll = zeros(1, 1000);                               % log-likelihood after each iteration
+for t = 1:1000                                     % EM iterations
+    a = p*normpdf(x, m(1), s(1)); b = (1 - p)*normpdf(x, m(2), s(2));  % weighted component densities
+    r = a./(a + b);                                % E step: responsibility of line A, by Bayes&#x27; rule
+    nA = sum(r); nB = n - nA;                      % effective counts of the two lines
+    p = nA/n;                                      % M step: new weight
+    m = [sum(r.*x)/nA, sum((1 - r).*x)/nB];        % M step: weighted means
+    s = sqrt([sum(r.*(x - m(1)).^2)/nA, sum((1 - r).*(x - m(2)).^2)/nB]);  % M step: weighted standard deviations
+    ll(t) = sum(log(mix(x, p, m, s)));             % log-likelihood at the new parameters
+end
+llFirst = ll(1:6)                                  % the log-likelihood rises at each iteration
+minIncrease = min(diff(ll))                        % smallest change over 1000 iterations
+nDown = sum(diff(ll) &lt; -1e-9)                      % number of decreases beyond rounding error
+emFit = [p, m, s]                                  % EM by hand: weight, two means, two sds
+llEM = ll(end)                                     % log-likelihood at the end
+g = fitgmdist(x, 2, &#x27;Start&#x27;, struct(&#x27;mu&#x27;, [99; 105], &#x27;Sigma&#x27;, reshape([4 4], 1, 1, 2), &#x27;ComponentProportion&#x27;, [0.5 0.5]), &#x27;Options&#x27;, statset(&#x27;TolFun&#x27;, 1e-10, &#x27;MaxIter&#x27;, 1000));  % MATLAB fit from the same start
+fitgm = [g.ComponentProportion(1), g.mu&#x27;, sqrt(squeeze(g.Sigma))&#x27;]  % fitgmdist: weight, means, sds
+llFit = -g.NegativeLogLikelihood                   % fitgmdist log-likelihood, the same maximum
+x0 = 102;                                          % one resistor between the two lines
+rA = p*normpdf(x0, m(1), s(1))/mix(x0, p, m, s)    % its responsibility for line A
+llOne = sum(log(normpdf(x, mean(x), std(x, 1))))   % one normal fitted to all values, for comparison</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.diff.html"><code>diff</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.log.html"><code>log</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.min.html"><code>min</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.reshape.html"><code>reshape</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/stats/statset.html"><code>statset</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">shareA =
+    0.5700
+llFirst =
+ -645.2392 -643.7206 -643.2349 -643.0922 -643.0554 -643.0463
+minIncrease =
+  -3.4106e-13
+nDown =
+     0
+emFit =
+    0.5931  100.1238  104.0373    1.0518    1.5754
+llEM =
+ -643.0403
+fitgm =
+    0.5931  100.1237  104.0370    1.0517    1.5756
+llFit =
+ -643.0403
+rA =
+    0.5065
+llOne =
+ -677.5834</pre>
+</details>
+<h4>Why EM never decreases the likelihood <span class="r b">■ medium</span></h4>
+<p>The log-likelihood of the run rose at every iteration. The theorem below shows that this always holds.</p>
+<div class="key"><p><span class="lab" id="L25-26">Theorem 25.26</span> (EM never lowers the likelihood). Let \(\theta^{(t)}\) and \(\theta^{(t+1)}\) be two consecutive values of the EM algorithm of Definition <a class="xr" href="#L25-25">25.25</a>, for data that are not all equal. Let \(L(\theta)=\prod_if(x_i;\theta)\) be the likelihood of the mixture. Then \(\ln L\big(\theta^{(t+1)}\big)\ge\ln L\big(\theta^{(t)}\big)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 25.26 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show that one iteration does not lower \(\ln L\). The idea is a lower bound of \(\ln L\) that touches it at \(\theta^{(t)}\).</p>
+<p>Fix \(i\) and any \(q_i\) with \(0\lt q_i\lt1\). Let \(\varphi_{ik}=\varphi(x_i;\mu_k,\sigma_k^2)\). Let \(a=\pi\varphi_{i1}\), \(b=(1-\pi)\varphi_{i2}\), and \(f_i=a+b\). Jensen's inequality of <a class="xr" href="02-est.html#s2-3">2.3</a> holds for the concave logarithm and the two weights \(q_i\) and \(1-q_i\):</p>
+\[ \begin{aligned} \ln f_i&=\ln\Big(q_i\,\frac a{q_i}+(1-q_i)\,\frac b{1-q_i}\Big)\\ &\ge q_i\ln\frac a{q_i}+(1-q_i)\ln\frac b{1-q_i}=B_i(\theta;q_i) \end{aligned} \]
+<p>The gap is a KL divergence of <a class="xr" href="02-est.html#s2-9">2.9</a>. Use \(a/f_i=r_i(\theta)\) and \(b/f_i=1-r_i(\theta)\):</p>
+\[ \begin{aligned} \ln f_i-B_i(\theta;q_i)&=q_i\ln\frac{q_i\,f_i}{a}+(1-q_i)\ln\frac{(1-q_i)\,f_i}{b}\\ &=q_i\ln\frac{q_i}{r_i(\theta)}+(1-q_i)\ln\frac{1-q_i}{1-r_i(\theta)}\\ &=D\big(q_i\,\|\,r_i(\theta)\big) \end{aligned} \]
+<p>Here both arguments of \(D\) are two-point distributions on the labels. By Gibbs' inequality, Theorem <a class="xr" href="02-est.html#L2-31">2.31</a>, the gap is at least 0, and it is 0 only for \(q_i=r_i(\theta)\). Sum over \(i\), and write \(B(\theta;q)=\sum_iB_i\). Then \(\ln L(\theta)=\sum_i\ln f_i\ge B(\theta;q)\) for every \(\theta\) and every \(q\).</p>
+<p>The E step sets \(q_i=r_i(\theta^{(t)})\). So the gap is 0 at \(\theta^{(t)}\), and \(B(\theta^{(t)};q)=\ln L(\theta^{(t)})\). Split each logarithm of \(B_i\) into two parts:</p>
+\[ \begin{aligned} B_i(\theta;q_i)&=q_i\ln a+(1-q_i)\ln b-q_i\ln q_i-(1-q_i)\ln(1-q_i)\\ &=q_i\big(\ln\pi+\ln\varphi_{i1}\big)+(1-q_i)\big(\ln(1-\pi)+\ln\varphi_{i2}\big)-q_i\ln q_i-(1-q_i)\ln(1-q_i) \end{aligned} \]
+<p>Let \(Q(\theta\mid\theta^{(t)})\) be the function \(Q\) of Theorem <a class="xr" href="#L25-25a">25.25a</a> with \(r_i=r_i(\theta^{(t)})\). Here \(r_i(\theta^{(t)})=E\big[\mathbf 1\{Z_i=1\}\mid X_i=x_i,\theta^{(t)}\big]\). With \(q_i=r_i\), the sum over \(i\) of the first two terms is \(Q(\theta\mid\theta^{(t)})\). The last two terms do not contain \(\theta\). By Theorem <a class="xr" href="#L25-25a">25.25a</a>, \(\theta^{(t+1)}\) maximizes \(Q\). So it also maximizes \(B(\theta;q)\), and \(B(\theta^{(t+1)};q)\ge B(\theta^{(t)};q)\). The chain is</p>
+\[ \begin{aligned} \ln L\big(\theta^{(t+1)}\big)&\ge B\big(\theta^{(t+1)};q\big) &&\text{the bound holds at every }\theta\\ &\ge B\big(\theta^{(t)};q\big) &&\text{the M step maximizes }B\\ &=\ln L\big(\theta^{(t)}\big) &&\text{the gap is 0 at }\theta^{(t)} \end{aligned} \]
+
+<p>This proves Theorem 25.26. ∎</p>
+</details>
+
+<h4>Limits: starting values, unbounded likelihood, labels, and the number of components <span class="r b">■ medium</span></h4>
+<p>A rising likelihood does not mean the global maximum. EM stops at a stationary point, a point with zero derivatives. In the snippet below, a start with two equal components never moves. Every \(r_i\) is 0.5, so both M-step means equal \(\bar x\).</p>
+<p>The log-likelihood stays at the single-normal value \(-677.5834\). A push of 0.01 Ω on the two means reaches \(-643.0403\). A start with one narrow component on a data point stops at a spurious local maximum. There the weight is 0.0108, about 3 resistors, with \(\sigma_1=0.0032\) Ω and \(\ln L=-673.6502\). In practice, run EM from many starts and keep the best, as <code>fitgmdist</code> does with <code>'Replicates'</code>.</p>
+<p>Worse, the likelihood has no maximum at all. Set \(\mu_1=x_1\) and let \(\sigma_1\to0\). Each term is at least its component-2 part, and the term of \(x_1\) is at least its component-1 part:</p>
+\[ \begin{aligned} \ln L&\ge\ln\frac{\pi}{\sqrt{2\pi}\,\sigma_1}+\sum_{i=2}^n\ln\big((1-\pi)\,\varphi_{i2}\big)\\ &\to\infty\quad\text{as }\sigma_1\to0 \end{aligned} \]
+<p>With \(\pi=0.5\), the snippet gives \(\ln L=-862.0642\) for \(\sigma_1=10^{-2}\) and \(-193.8192\) for \(\sigma_1=10^{-300}\), far above \(-643.0403\). This is a non-example of a well-behaved MLE. One normal has no such problem. If its \(\sigma\to0\), the other values get the density 0, and \(L\to0\) (Source: Bishop, 9.2.1). The useful estimate of a mixture is a local maximum inside the parameter space. A small floor on the variances, such as <code>'RegularizationValue'</code>, keeps EM there.</p>
+<p><span id="fm-label-switching"></span>Label switching: swap \((\pi,\mu_1,\sigma_1)\) with \((1-\pi,\mu_2,\sigma_2)\). The density \(f\) is the same, so the likelihood is the same. With \(K\) components, every maximum has \(K!\) copies (Source: Bishop, 9.2.1). So "component 1" has no fixed meaning across runs or bootstrap resamples of <a class="xr" href="#s25-3">25.3</a>. Sort the components, for example by their means, before you compare them.</p>
+<p>The number \(K\) of components: the largest likelihood never falls when \(K\) grows. So compare models by AIC of <a class="xr" href="02-est.html#s2-9">2.9</a>, or by BIC. A mixture of \(K\) normals has the density \(f(x)=\sum_{k=1}^K\pi_k\,\varphi(x;\mu_k,\sigma_k^2)\) with \(\pi_k\gt0\) and \(\sum_k\pi_k=1\), as in Definition <a class="xr" href="#L25-22">25.22</a> for \(K=2\). It has \(K-1\) free weights, \(K\) means and \(K\) variances, so \(k=3K-1\) free parameters. The EM algorithm of Definition <a class="xr" href="#L25-25">25.25</a> extends to \(K\) components. The E step gives \(r_{ik}=\pi_k\varphi_{ik}/\sum_j\pi_j\varphi_{ij}\), and the M step uses \(R_k=\sum_ir_{ik}\) in place of \(R\), with \(\pi_k=R_k/n\), \(\mu_k=\sum_ir_{ik}x_i/R_k\) and \(\sigma_k^2=\sum_ir_{ik}(x_i-\mu_k)^2/R_k\) (Source: Bishop, 9.2 and 9.3.1). For \(K=2\), this gives \(\mathrm{AIC}=2\cdot5+2\cdot643.0403=1296.08\).</p>
+<table>
+<tr><th>\(K\)</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><td>AIC</td><td class="n">1359.2</td><td class="n">1296.1</td><td class="n">1298.1</td><td class="n">1302.7</td></tr>
+<tr><td>BIC</td><td class="n">1366.6</td><td class="n">1314.6</td><td class="n">1327.7</td><td class="n">1343.4</td></tr>
+</table>
+<p>Both criteria choose two lines. The conditions of Wilks' theorem of <a class="xr" href="04-tests.html#s4-4">4.4</a> fail for a likelihood ratio test of 1 against 2 components. Under one component, \(\pi=1\) lies on the edge of \([0,1]\), and \(\mu_2\) and \(\sigma_2\) then have no effect on the likelihood.</p>
+<h4>EM as a general tool <span class="r b">■ medium</span></h4>
+<p>EM works for any model with unobserved parts. The E step averages the complete-data log-likelihood over the unobserved parts, given the data and \(\theta^{(t)}\). The M step maximizes that average. Missing values under MAR, as in <a class="xr" href="22-multi.html#s22-3">22.3</a>, are such parts.</p>
+<p>For a normal \(Y\) regressed on \(X\), the E step fills each missing \(y_i\) with \(E[Y\mid x_i]\). It also fills \(y_i^2\) with \(E[Y\mid x_i]^2+\sigma^2_{Y\mid X}\). The added residual variance repairs the error of regression imputation in <a class="xr" href="22-multi.html#s22-4">22.4</a>. EM gives a point estimate but no standard error. Multiple imputation with Rubin's rules of <a class="xr" href="22-multi.html#s22-4">22.4</a> gives both.</p>
+<p>k-means clustering is a limit of EM (Source (Source: <a href="https://en.wikipedia.org/wiki/K-means_clustering">Wikipedia</a>): Bishop, 9.3.2). Give both components the same fixed variance \(\sigma^2\). Let \(d_{ik}=|x_i-\mu_k|\) be the distance to mean \(k\). The factor \(1/\sigma\) cancels in \(r_i\):</p>
+\[ \begin{aligned} r_i&=\frac{\pi\,e^{-d_{i1}^2/(2\sigma^2)}}{\pi\,e^{-d_{i1}^2/(2\sigma^2)}+(1-\pi)\,e^{-d_{i2}^2/(2\sigma^2)}}\\ &=\frac1{1+\frac{1-\pi}{\pi}\,e^{-(d_{i2}^2-d_{i1}^2)/(2\sigma^2)}}\\ &\to\mathbf 1\{d_{i1}\lt d_{i2}\}\quad\text{as }\sigma\to0 \end{aligned} \]
+<p>So each value goes wholly to the nearest mean, and the M step averages each cluster. These are the two steps of k-means.</p>
+<h4>EE example: blind estimation of a bit channel <span class="r b">■ medium</span></h4>
+<p>A receiver samples \(y_i=\pm A+\text{noise}\) for the bits 0 and 1. The noise is \(N(0,\sigma^2)\), and the bits are not known. The received values form a mixture of two normals. EM estimates \(A\), \(\sigma\), and the share of ones with no training sequence. The snippet simulates 2000 bits with \(A=1\) V, \(\sigma=0.6\) V, and 30% ones. EM gives the weight 0.7146 for bit 0, the means \(-0.9851\) V and \(0.9786\) V, and the standard deviations 0.6134 V and 0.5851 V.</p>
+<p>The rule \(r_i\lt0.5\) decides bit 1. With equal \(\sigma\), \(r_i=0.5\) gives the MAP threshold, the most probable bit given \(y\). Take logarithms of the equal weighted densities, and cancel \(\ln\sqrt{2\pi}\sigma\):</p>
+\[ \begin{aligned} \ln p_0-\frac{(y+A)^2}{2\sigma^2}&=\ln p_1-\frac{(y-A)^2}{2\sigma^2}\\ \ln\frac{p_0}{p_1}&=\frac{(y+A)^2-(y-A)^2}{2\sigma^2}=\frac{2Ay}{\sigma^2}\\ y&=\frac{\sigma^2}{2A}\ln\frac{p_0}{p_1} \end{aligned} \]
+<ul class="vars"><li>\(p_0\), \(p_1\): the shares of bits 0 and 1. \(A\): the signal amplitude, in volts. \(y\): the threshold, in volts.</li></ul>
+<p>With the true values, the threshold is \(0.18\ln(7/3)=0.1525\) V. The bit error rates are 0.0485 for the threshold 0, 0.0425 for the true MAP threshold, and 0.0410 for the EM rule. The last two differ by less than one standard error, \(\sqrt{0.042\cdot0.958/2000}=0.0045\).</p>
+<details><summary>MATLAB: Bad starts, a collapsing variance, AIC and BIC for K, and EM for a bit channel</summary>
+<pre>rng(115);                                          % the same resistors as s115
+n = 300; zA = rand(n, 1) &lt; 0.6;                    % 300 resistors, about 60% from line A
+x = zA.*(100 + 1.0*randn(n, 1)) + ~zA.*(104 + 1.5*randn(n, 1));  % line A N(100,1), line B N(104,1.5^2), in ohms
+f1 = @(x, th) th(1)*normpdf(x, th(2), th(4));      % weighted density of component 1, th = [p m1 m2 s1 s2]
+f2 = @(x, th) (1 - th(1))*normpdf(x, th(3), th(5));  % weighted density of component 2
+logL = @(x, th) sum(log(f1(x, th) + f2(x, th)));   % mixture log-likelihood
+resp = @(x, th) f1(x, th)./(f1(x, th) + f2(x, th));  % E step: responsibilities of component 1
+wm = @(x, r) sum(r.*x)/sum(r);                     % weighted mean
+ws = @(x, r) sqrt(sum(r.*(x - wm(x, r)).^2)/sum(r));  % weighted standard deviation
+mstep = @(x, r) [mean(r), wm(x, r), wm(x, 1 - r), ws(x, r), ws(x, 1 - r)];  % M step
+th = [0.5, mean(x), mean(x), std(x, 1), std(x, 1)];  % bad start: two equal components
+for t = 1:100, th = mstep(x, resp(x, th)); end     % 100 EM iterations
+stuck = th                                         % EM never separates them
+llStuck = logL(x, th)                              % equals the one-normal log-likelihood -677.58 of s115
+th = [0.5, mean(x) - 0.01, mean(x) + 0.01, std(x, 1), std(x, 1)];  % a tiny push breaks the tie
+for t = 1:1000, th = mstep(x, resp(x, th)); end    % 1000 EM iterations
+pushed = th                                        % EM now finds the two lines
+llPushed = logL(x, th)                             % the maximum of s115
+sig = [1e-2 1e-10 1e-100 1e-300];                  % shrink one sd, with its mean on the first data value
+llCollapse = arrayfun(@(q) logL(x, [0.5, x(1), mean(x), q, std(x, 1)]), sig)  % log-likelihood grows without bound
+th = [0.5, x(1), mean(x), 0.01, std(x, 1)];        % EM from this narrow start
+for t = 1:50, th = mstep(x, resp(x, th)); end      % 50 EM iterations
+collapsed = th                                     % the narrow component keeps about 3 points
+llCollapsed = logL(x, th)                          % a spurious local maximum, below the good one
+aic = zeros(1, 4); bic = zeros(1, 4);              % information criteria for 1 to 4 components
+for K = 1:4                                        % loop over the number of components
+    gK = fitgmdist(x, K, &#x27;Replicates&#x27;, 10, &#x27;RegularizationValue&#x27;, 1e-6, &#x27;Options&#x27;, statset(&#x27;MaxIter&#x27;, 1000));  % best of 10 random starts
+    aic(K) = gK.AIC; bic(K) = gK.BIC;              % AIC = 2k - 2 lnL, BIC = k ln n - 2 lnL
+end
+aic                                                % AIC for K = 1, 2, 3, 4
+bic                                                % BIC for K = 1, 2, 3, 4
+[~, bestAIC] = min(aic)                            % K with the smallest AIC
+[~, bestBIC] = min(bic)                            % K with the smallest BIC
+rng(116); N = 2000; bit = rand(N, 1) &lt; 0.3;        % 2000 received bits, 30% ones
+y = (2*bit - 1)*1.0 + 0.6*randn(N, 1);             % antipodal amplitude +-1 V in Gaussian noise of sd 0.6 V
+th = [0.5, -0.5, 0.5, 1, 1];                       % start with no labels
+for t = 1:500, th = mstep(y, resp(y, th)); end     % 500 EM iterations
+bitFit = th                                        % weight of bit 0, the two means, the two sds
+errEM = mean((resp(y, th) &lt; 0.5) ~= bit)           % bit error rate of the EM decision rule
+errZero = mean((y &gt; 0) ~= bit)                     % bit error rate of the zero threshold
+tMAP = 0.6^2/(2*1.0)*log(0.7/0.3)                  % MAP threshold with the true weights and noise, in volts
+errMAP = mean((y &gt; tMAP) ~= bit)                   % bit error rate of the true MAP threshold</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/arrayfun.html"><code>arrayfun</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.log.html"><code>log</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.min.html"><code>min</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/stats/statset.html"><code>statset</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">stuck =
+    0.5000  101.7161  101.7161    2.3156    2.3156
+llStuck =
+ -677.5834
+pushed =
+    0.5931  100.1238  104.0373    1.0518    1.5754
+llPushed =
+ -643.0403
+llCollapse =
+ -862.0642 -861.5689 -654.3362 -193.8192
+collapsed =
+    0.0108  100.7206  101.7270    0.0032    2.3259
+llCollapsed =
+ -673.6502
+aic =
+   1.0e+03 *
+    1.3592    1.2961    1.2981    1.3027
+bic =
+   1.0e+03 *
+    1.3666    1.3146    1.3277    1.3434
+bestAIC =
+     2
+bestBIC =
+     2
+bitFit =
+    0.7146   -0.9851    0.9786    0.6134    0.5851
+errEM =
+    0.0410
+errZero =
+    0.0485
+tMAP =
+    0.1525
+errMAP =
+    0.0425</pre>
+</details>
+<p>So EM fits hidden groups by a loop of weighted means and variances. Its fit needs several starts, a variance floor, and a criterion for \(K\).</p>
+<details class="code"><summary>Python: The EM algorithm, with a check that the likelihood never falls</summary>
+<pre>import numpy as np
+from scipy.stats import norm
+rng = np.random.default_rng(115)
+a = rng.random(300) &lt; 0.6                          # hidden: True for line A
+x = np.where(a, rng.normal(100, 1.0, 300), rng.normal(104, 1.5, 300))
+
+w, m, s = 0.5, np.array([99.0, 105.0]), np.array([2.0, 2.0])   # a rough start
+old = -np.inf
+for t in range(1, 1000):
+    dA, dB = w * norm.pdf(x, m[0], s[0]), (1 - w) * norm.pdf(x, m[1], s[1])
+    ll = np.log(dA + dB).sum()                     # the log-likelihood never falls
+    assert ll &gt;= old - 1e-9
+    if t &lt;= 3 or ll - old &lt; 1e-8:
+        print(f"step {t:3d}  logL {ll:9.3f}  share {w:.3f}  means {m.round(2)}  SDs {s.round(2)}")
+    if ll - old &lt; 1e-8:
+        break
+    old = ll
+    r = dA / (dA + dB)                             # E step: chance that x is from A
+    R = np.array([r, 1 - r])
+    n = R.sum(axis=1)                              # M step: weighted mean and SD
+    w, m = n[0] / 300, R @ x / n
+    s = np.sqrt((R * (x - m[:, None]) ** 2).sum(axis=1) / n)
+print("true share in this sample", round(a.mean(), 3))</pre>
+<pre class="out">step   1  logL  -737.411  share 0.500  means [ 99. 105.]  SDs [2. 2.]
+step   2  logL  -636.587  share 0.620  means [100.07 103.83]  SDs [1.15 1.77]
+step   3  logL  -633.789  share 0.617  means [100.02 103.89]  SDs [1.05 1.71]
+step  99  logL  -631.111  share 0.545  means [ 99.82 103.52]  SDs [0.87 1.83]
+true share in this sample 0.61</pre></details>
+<p class="tie">The responsibilities of this model are posterior probabilities. Section <a class="xr" href="26-bayes.html">26</a> makes such probabilities the main tool.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"EM finds the MLE." It finds a stationary point, and the mixture likelihood has no global maximum. The equal start above stopped at \(-677.5834\).</p><p>"Two groups always give two humps." With equal weights and equal \(\sigma\), the mixture has one hump when \(|\mu_1-\mu_2|\le2\sigma\) (Source: <a href="https://en.wikipedia.org/wiki/Multimodal_distribution">Wikipedia</a>). A histogram with one hump does not exclude a mixture.</p></div>
+<div class="selftest"><h4>Self-test 25.6</h4>
+<div class="quiz" id="ex-25-6-1"><p><a class="qn" href="#ex-25-6-1">Exercise 25.6.1</a> <span class="r b">■ medium</span> <p>A mixture of two normals has \(\pi=0.6\), \(\mu_1=100\) Ω, \(\mu_2=104\) Ω, and \(\sigma_1=\sigma_2=1\) Ω. Compute the responsibility of component 1 for a resistor of 102 Ω and for a resistor of 101 Ω.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the responsibility of <a class="xr" href="#s25-6">25.6</a>. With equal \(\sigma\), the factor \(1/(\sqrt{2\pi}\sigma)\) cancels, and only the ratio of the two exponentials remains.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(Z\) be the label of a resistor, 1 or 2, with \(P(Z=1)=\pi=0.6\). Given \(Z=k\), the resistance is \(X\sim N(\mu_k,1)\). The responsibility of component 1 for the value \(x\) is \(r=P(Z=1\mid X=x)\).</p><p>At 102 Ω, both distances are 2 Ω, so the two normal densities are equal. They cancel, and the responsibility is the weight:</p>\[ \begin{aligned} r&=\frac{0.6\,\varphi(2)}{0.6\,\varphi(2)+0.4\,\varphi(-2)}\\ &=\frac{0.6}{0.6+0.4}\\ &=0.6 \end{aligned} \]<p>At 101 Ω, the standardized distances are 1 and 3. Divide the top and the bottom by \(0.6\,\varphi(1)\):</p>\[ \begin{aligned} \frac{\varphi(3)}{\varphi(1)}&=e^{-(9-1)/2}=e^{-4}=0.01832\\ r&=\frac{0.6}{0.6+0.4\cdot0.01832}\\ &=\frac{0.6}{0.60733}\\ &=0.9879 \end{aligned} \]<p>Answer: 0.6 at 102 Ω and 0.9879 at 101 Ω (by <a class="xr" href="#s25-6">25.6</a>). At the midpoint, the data carry no evidence, so the prior weight decides, as the prevalence does in <a class="xr" href="11-tab2.html#s11-5">11.5</a>.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-6-2"><p><a class="qn" href="#ex-25-6-2">Exercise 25.6.2</a> <span class="r b">■ medium</span> <p>Four values are 1, 2, 9, and 10. After an E step, the responsibilities of component 1 are 1, 0.8, 0.2, and 0. Do the M step: compute \(\pi\), \(\mu_1\), \(\sigma_1^2\), \(\mu_2\), and \(\sigma_2^2\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the weighted mean and the weighted variance of <a class="xr" href="#s25-6">25.6</a>. Component 2 uses the weights \(1-r_i\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Each value \(x_i\) has a hidden label \(Z_i\). The E step gave \(r_i=P(Z_i=1\mid X_i=x_i)\) at the current parameters. The M step treats \(r_i\) as a fixed weight.</p><p>The effective counts are \(\sum r_i=2\) and \(\sum(1-r_i)=2\). So \(\pi=2/4=0.5\). The weighted means are:</p>\[ \begin{aligned} \mu_1&=\frac{1\cdot1+0.8\cdot2+0.2\cdot9+0\cdot10}{2}=\frac{4.4}{2}=2.2\\ \mu_2&=\frac{0\cdot1+0.2\cdot2+0.8\cdot9+1\cdot10}{2}=\frac{17.6}{2}=8.8 \end{aligned} \]<p>The weighted variances use the squared deviations from these means:</p>\[ \begin{aligned} \sigma_1^2&=\frac{1\cdot1.44+0.8\cdot0.04+0.2\cdot46.24}{2}\\ &=\frac{1.44+0.032+9.248}{2}=5.36\\ \sigma_2^2&=\frac{0.2\cdot46.24+0.8\cdot0.04+1\cdot1.44}{2}\\ &=5.36 \end{aligned} \]<p>Answer: \(\pi=0.5\), \(\mu_1=2.2\), \(\sigma_1^2=5.36\), \(\mu_2=8.8\), \(\sigma_2^2=5.36\) (by <a class="xr" href="#s25-6">25.6</a>). The share 0.2 of the value 9 in component 1 inflates \(\sigma_1^2\) a lot. The next E step moves this share toward 0.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-6-3"><p><a class="qn" href="#ex-25-6-3">Exercise 25.6.3</a> <span class="r k">◆ hard</span> <p>A receiver gets \(y=\pm A+\text{noise}\) with \(A=0.5\) V and noise \(N(0,\sigma^2)\), \(\sigma=0.25\) V. Bit 0 (the value \(-A\)) has the share \(p_0=0.9\). (a) Find the threshold where the responsibility of bit 0 is 0.5. (b) Find the limit of this threshold as \(\sigma\to0\), and name the rule that results.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the MAP threshold \(\frac{\sigma^2}{2A}\ln\frac{p_0}{p_1}\) of <a class="xr" href="#s25-6">25.6</a>. For (b), compare with the k-means limit of <a class="xr" href="#s25-6">25.6</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(B\) be the bit, with \(P(B=0)=p_0=0.9\) and \(p_1=0.1\). The reading is \(Y=-A+\varepsilon\) for \(B=0\) and \(Y=A+\varepsilon\) for \(B=1\), with the noise \(\varepsilon\sim N(0,\sigma^2)\) independent of \(B\). The responsibility of bit 0 is \(P(B=0\mid Y=y)\).</p><p>(a) Put the numbers into the threshold of <a class="xr" href="#s25-6">25.6</a>:</p>\[ \begin{aligned} y&=\frac{\sigma^2}{2A}\ln\frac{p_0}{p_1}\\ &=\frac{0.0625}{1}\ln\frac{0.9}{0.1}\\ &=0.0625\cdot2.1972\\ &=0.1373\ \text{V} \end{aligned} \]<p>(b) The factor \(\ln(p_0/p_1)=2.1972\) is fixed, and \(\sigma^2/(2A)\to0\). So the threshold tends to 0 V, the midpoint of \(-A\) and \(+A\).</p><p>Answer: 0.1373 V, and 0 V in the limit. In the limit, each value goes to the nearer mean, whatever the weights are. This is the nearest-mean rule of k-means (by <a class="xr" href="#s25-6">25.6</a>). With large noise, the weights matter more and move the threshold toward the rarer bit.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-25-6-4"><p><a class="qn" href="#ex-25-6-4">Exercise 25.6.4</a> <span class="r k">◆ hard</span> <span class="tag">Short answer</span> <p>Explain why the likelihood of a mixture of two normals has no finite maximum. Then explain why the likelihood of a single normal stays bounded for data with distinct values.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Put \(\mu_1\) on one data value and let \(\sigma_1\to0\). Which density keeps the other values alive?</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Set \(\mu_1=x_1\). The density of component 1 at \(x_1\) is \(1/(\sqrt{2\pi}\sigma_1)\), which grows without bound as \(\sigma_1\to0\). Component 2 keeps a fixed positive density at every other value. So each term of \(\ln L\) has a lower bound, and the term of \(x_1\) tends to \(\infty\):</p>\[ \begin{aligned} \ln L&\ge\ln\frac{\pi}{\sqrt{2\pi}\,\sigma_1}+\sum_{i=2}^n\ln\big((1-\pi)\,\varphi_{i2}\big)\\ &\to\infty \end{aligned} \]<p>A single normal has no second component. If its \(\sigma\to0\) at \(x_1\), every other value gets a density that falls like \(e^{-c/\sigma^2}\), much faster than \(1/\sigma\) grows. So \(L\to0\) (by <a class="xr" href="#s25-6">25.6</a>, Bishop 9.2.1).</p><p>Answer: the second component carries the other values, so one collapsing component wins without limit. The useful estimate is a local maximum with variances bounded away from 0.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>The bootstrap uses the sample as a model of the population. It repairs a missing formula and not a bad sample. Permutation tests need only that the labels are exchangeable.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Parametric bootstrap</b></td><td><b>Nonparametric bootstrap</b></td><td>The source of the resamples: a fitted model \(F_{\hat\theta}\), or \(\hat F_n\), the data themselves. (<a class="xr" href="#s25-3">25.3</a>)</td></tr><tr><td><b>A mixture of two normals</b></td><td><b>A sum of two normals</b></td><td>What adds. In a mixture, the densities add with weights, and there can be two humps. In a sum \(X=A+B\) of independent normals, the values add, and \(X\) is again normal, with one hump. (<a class="xr" href="#s25-6">25.6</a>)</td></tr><tr><td><b>EM</b></td><td><b>Multiple imputation</b></td><td>The output: one parameter estimate, or \(m\) completed data sets and a variance by Rubin's rules. Both handle unobserved values. (<a class="xr" href="#s25-6">25.6</a>)</td></tr><tr><td><b>An exactly identified model</b></td><td><b>an overidentified model</b></td><td>The count of moments against parameters: \(m=k\) or \(m\gt k\). With \(m=k\), \(J=0\) for every data set, so no J test is possible (<a class="xr" href="#s25-1">25.1</a>).</td></tr><tr><td><b>The mean</b></td><td><b>the median</b></td><td>The loss that they minimize: the sum of squares or the sum of absolute values. For the data 1, 2, 9, the mean is 4 and the median is 2 (<a class="xr" href="#s25-2">25.2</a>).</td></tr><tr><td><b>The cluster bootstrap</b></td><td><b>the iid bootstrap</b></td><td>The unit that is resampled: a whole cluster or a single value. For 10 mice with 20 neurons each, they give the SEs 0.200 and 0.075 (<a class="xr" href="#s25-4">25.4</a>).</td></tr><tr><td><b>The responsibility \(r_i\)</b></td><td><b>the label \(Z_i\)</b></td><td>\(r_i\) is a probability, but \(Z_i\) is the hidden component itself. A 102 Ω resistor has \(r=0.5065\), so its line stays uncertain (<a class="xr" href="#s25-6">25.6</a>).</td></tr><tr><td><b>The bootstrap-t interval</b></td><td><b>the percentile interval</b></td><td>Whether the resampled statistic is studentized, that is, divided by its own SE. For skewed data with \(n=15\), their coverages are 0.935 and 0.885 (<a class="xr" href="#s25-4">25.4</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a class=pv href="24-ts.html">← Section 24. Time series</a><a class=up href="index.html">Contents</a><a class=nx href="26-bayes.html">Section 26. Bayesian inference →</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

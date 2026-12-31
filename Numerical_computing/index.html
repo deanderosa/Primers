@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Numerical computing primer</title>
+<meta name="claude:search" content="An upper undergraduate course-style primer, with theorems, proofs and hard sets, on why correct maths gives wrong answers on a computer and how ODE solvers work, with MATLAB. Covers floating point, conditioning, stability, matrix code, compilers, Runge-Kutta, stiffness, ode45/ode15s, least squares, sparse solvers, interpolation, FFT, debugging, SVD and eigenvalues. Has an interactive step-size lab, charts, and questions with hidden hints and solutions. Also: numerical analysis tutorial, course notes.">
+<script>try{const t=localStorage.getItem('num-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="site.css"></head><body>
+<header class="hero"><div><p class=up><a href="../index.html">All primers</a></p>
+<button type=button class=theme style="float:right;margin:0 0 10px 16px;font-size:14px;min-height:44px;padding:0 14px">Dark mode</button>
+<h1>Numerical computing primer</h1>
+<div class="intro"><div><p class="lead">Why correct maths gives wrong answers, and how ODE solvers get good ones.</p>
+<p>Part 0 supplies the mathematics that the other parts need. Skip any of its sections whose question you can already answer. Each of the next three parts answers one question. Part 1 asks why a computer can execute correct mathematics and still print a wrong number. Part 2 asks how a differential-equation solver, built on that same imperfect arithmetic, can be trusted, and how to use the solvers in MATLAB. Part 3 asks how the same ideas apply to the other everyday tools, and ends with a method for diagnosing a wrong number. Part 4 goes deeper for readers who know linear algebra. Part 5 follows the numbers into compiled code: vector lanes, fixed point, 16-bit floats, testing, and automatic differentiation.</p></div><div><div class=facts><p><b>21–32 hours</b>of reading and hard sets. The exercises and exams come on top</p><p class=rating><b><span class="r b">■ medium</span></b>on average over its 29 sections</p><p><b>33 sections</b>4 of them, A to D, are background, with 18 subsections</p><p><b>152 problems</b>all with full solutions</p><p><b>144 drills</b>and 47 proofs, each folded under its statement</p></div><dl class=legend><dt>Difficulty</dt><dd><span class="r g">● easy</span> 16 sections, <span class="r b">■ medium</span> 34 sections, <span class="r k">◆ hard</span> 14 sections, <span class="r k">◆◆ very hard</span> 0 sections<details class=scale><summary>What the ratings mean</summary>All primers use one scale, so a mark means the same in each of them. It assumes a first degree in engineering, and that you know the earlier subsections. <b>For a subsection,</b> it says how much is new at once. Easy: review, or one light idea. Medium: one or two new ideas, with calculation. Hard: several new ideas, or an abstract one, with proofs. Very hard: a long chain of ideas, or graduate-level material. <b>For a proof,</b> it says how hard it is to follow each step. Easy: a few direct lines. Medium: a standard method in several steps. Hard: an idea that is not obvious, or several results joined. Very hard: a long chain of ideas or lemmas. <b>For a problem,</b> it assumes that you have not opened the hint. Easy: one idea, a few lines. Medium: a method you were shown. Hard: you must find the method, join two ideas, or write a short proof. Very hard: it needs an idea that nobody handed you, and then real work. <b>A section</b> has the rounded average of its subsections, and <b>a primer</b> has the rounded average of its sections. <b>An exam or a hard set</b> has the rounded average of its problems.</details></dd><dt>Importance</dt><dd><b>!!</b> very important, <b>!</b> important, no mark average, <b>?</b> optional</dd><dt>Time</dt><dd>Shown for each section, as a range</dd></dl></div></div>
+
+<h3>The explosion, in one picture</h3>
+<p>A resistor–capacitor circuit settles smoothly to 1 volt. The simulation below solves the right equations with the simplest method. At this step size the computed voltage grows without limit, although the real voltage changes slowly. Move the step below 0.01 and the trouble disappears.</p>
+<div class="lab">
+<svg id="lab" height="270" style="height:270px" role="img" aria-label="Computed node voltage against time for forward and backward Euler"></svg>
+<label for="hs">Step size h: <output id="ho"></output></label><input id="hs" type="range" min="-3" max="-0.7" step="0.01" value="-1.978">
+<label for="es">Parasitic capacitance ε: <output id="eo"></output></label><input id="es" type="range" min="-3" max="0" step="0.05" value="-2">
+<p id="lm"></p></div><h3 id="cover">Before you start</h3>
+<div class="guide"><div><h4>How to use this primer</h4><ul><li>Pick a track in the <a href="#start">table below</a>. The quick one is seven sections.</li><li>Test out of Part 0. If you can answer the question of a section, skip it.</li><li>Read the main text first. Leave the parts called Theory for a second pass.</li><li>Run the code, then change one number. Predict the result before you look.</li></ul></div>
+<div><h4>Tips that pay off</h4><ul><li>Look for the cause in this order: the problem, the algorithm, and only then a bug.</li><li>Solve it twice. Digits that change with a tighter tolerance cannot be trusted.</li><li>Start from a known answer, and check that the error falls at the promised rate.</li><li>Practise with three digits by hand. The errors become visible.</li></ul></div>
+<div><h4>Traps to avoid</h4><ul><li>Testing computed numbers with <code>==</code>. Compare within a tolerance.</li><li>Subtracting nearly equal numbers. Rearrange the formula first.</li><li>Writing <code>inv(A)*b</code>. Write <code>A\b</code>.</li><li>Shrinking the step forever. Below some size, rounding error is larger.</li></ul></div>
+<div><h4>Keep these open</h4><ul><li><a href="reference.html#form">The formulas on one page</a></li><li><a href="reference.html#refn">Notation</a> and <a href="reference.html#gloss">glossary</a></li><li><a href="https://www.mathworks.com/help/matlab/math/choose-an-ode-solver.html">Choose an ODE solver</a>, from MathWorks</li><li><a href="https://www.mathworks.com/help/matlab/math/summary-of-ode-options.html">ODE options</a>, solver by solver</li></ul></div>
+</div>
+</div></header>
+<nav class="row" aria-label="Parts"><a href="#start">How to use this</a><a href="00-mathematical-background.html">Part 0. Mathematical background</a><a href="01-numerical-computing.html">Part 1. Numerical computing</a><a href="02-how-ode-solvers-work-and-how-to-use-them.html">Part 2. How ODE solvers work, and how to use them</a><a href="03-the-rest-of-the-toolkit.html">Part 3. The rest of the toolkit</a><a href="04-going-deeper-with-linear-algebra.html">Part 4. Going deeper with linear algebra</a><a href="05-numbers-in-compiled-code.html">Part 5. Numbers in compiled code</a><a href="exams.html">Exams</a><a href="reference.html">Reference: summary, notation and glossary</a></nav>
+<div class="wrap"><nav class="side" aria-label="Contents"><button type=button class=theme style="font-size:14px;min-height:40px;padding:0 14px;margin-bottom:18px">Dark mode</button><ol><li data-part=start><a href="#start">How to use this</a><ol><li><a href="#cover">Tips, traps and cheat sheets</a></li></ol></li><li data-part="part0"><a href="00-mathematical-background.html">Part 0. Mathematical background</a><ol><li class=gl><a href="00-mathematical-background.html#bgA">Section A. Statements and numbers</a></li><li><a href="00-mathematical-background.html#m-logic">A.1 Statements, sets and proofs</a></li><li><a href="00-mathematical-background.html#m-size">A.2 Sizes, logarithms and relative error</a></li><li><a href="00-mathematical-background.html#m-int">A.3 Binary numbers, two's complement and wrapping</a></li><li><a href="00-mathematical-background.html#m-seq">A.4 Repeated multiplication</a></li><li class=gl><a href="00-mathematical-background.html#bgB">Section B. Calculus</a></li><li><a href="00-mathematical-background.html#m-lim">B.1 Limits, continuity and the largest value</a></li><li><a href="00-mathematical-background.html#m-der">B.2 Derivatives and integrals</a></li><li><a href="00-mathematical-background.html#m-tay">B.3 Taylor's theorem and big-O</a></li><li><a href="00-mathematical-background.html#m-exp">B.4 Exponentials and complex numbers</a></li><li><a href="00-mathematical-background.html#m-poly">B.5 Polynomials and recurrences</a></li><li class=gl><a href="00-mathematical-background.html#bgC">Section C. Linear algebra</a></li><li><a href="00-mathematical-background.html#m-mat">C.1 Vectors, matrices and norms</a></li><li><a href="00-mathematical-background.html#m-lin">C.2 Independence, rank, inverse and determinant</a></li><li><a href="00-mathematical-background.html#m-orth">C.3 Right angles, projections and symmetric matrices</a></li><li><a href="00-mathematical-background.html#m-eig">C.4 Eigenvalues</a></li><li><a href="00-mathematical-background.html#m-diag">C.5 Diagonalization and the matrix exponential</a></li><li class=gl><a href="00-mathematical-background.html#bgD">Section D. Several variables, chance and a circuit</a></li><li><a href="00-mathematical-background.html#m-grad">D.1 Functions of several variables</a></li><li><a href="00-mathematical-background.html#m-new">D.2 Jacobians and Newton's method</a></li><li><a href="00-mathematical-background.html#m-prob">D.3 Random variables, mean and variance</a></li><li><a href="00-mathematical-background.html#ckt">D.4 The circuit used throughout</a></li></ol></li><li data-part="part1"><a href="01-numerical-computing.html">Part 1. Numerical computing</a><ol><li><a href="01-numerical-computing.html#fp">1. Floating point: numbers with gaps</a></li><li><a href="01-numerical-computing.html#cond">2. Conditioning: how sensitive the problem is</a></li><li><a href="01-numerical-computing.html#stab">3. Stability: how much the algorithm adds</a></li><li><a href="01-numerical-computing.html#lin">4. Solving linear systems</a></li><li><a href="01-numerical-computing.html#fast">5. Fast matrix code</a></li><li><a href="01-numerical-computing.html#comp">6. The compiler's view</a></li><li><a href="01-numerical-computing.html#ps1">Hard set 1</a></li></ol></li><li data-part="part2"><a href="02-how-ode-solvers-work-and-how-to-use-them.html">Part 2. How ODE solvers work, and how to use them</a><ol><li><a href="02-how-ode-solvers-work-and-how-to-use-them.html#ode">7. From a rate of change to a solution</a></li><li><a href="02-how-ode-solvers-work-and-how-to-use-them.html#err">8. How the error grows</a></li><li><a href="02-how-ode-solvers-work-and-how-to-use-them.html#rk">9. Runge–Kutta methods and automatic steps</a></li><li><a href="02-how-ode-solvers-work-and-how-to-use-them.html#stiff">10. Stability and stiffness</a></li><li><a href="02-how-ode-solvers-work-and-how-to-use-them.html#mat">11. Using the solvers in MATLAB</a></li><li><a href="02-how-ode-solvers-work-and-how-to-use-them.html#gen">12. When the solver is compiled</a></li><li><a href="02-how-ode-solvers-work-and-how-to-use-them.html#ps2">Hard set 2</a></li></ol></li><li data-part="part3"><a href="03-the-rest-of-the-toolkit.html">Part 3. The rest of the toolkit</a><ol><li><a href="03-the-rest-of-the-toolkit.html#ls">13. Least squares: fitting more data than unknowns</a></li><li><a href="03-the-rest-of-the-toolkit.html#iter">14. Sparse matrices and iterative solvers</a></li><li><a href="03-the-rest-of-the-toolkit.html#approx">15. Interpolation, derivatives and integrals</a></li><li><a href="03-the-rest-of-the-toolkit.html#root">16. Roots and minima</a></li><li><a href="03-the-rest-of-the-toolkit.html#fft">17. Two algorithms that changed the scale: the FFT and random sampling</a></li><li><a href="03-the-rest-of-the-toolkit.html#diag">18. Diagnosing a wrong number</a></li><li><a href="03-the-rest-of-the-toolkit.html#ps3">Hard set 3</a></li></ol></li><li data-part="part4"><a href="04-going-deeper-with-linear-algebra.html">Part 4. Going deeper with linear algebra</a><ol><li><a href="04-going-deeper-with-linear-algebra.html#svd">19. The SVD: what a condition number looks like</a></li><li><a href="04-going-deeper-with-linear-algebra.html#orth">20. Why orthogonal matrices are the safe ones</a></li><li><a href="04-going-deeper-with-linear-algebra.html#lu2">21. How accurate is LU in practice?</a></li><li><a href="04-going-deeper-with-linear-algebra.html#eig">22. Computing eigenvalues</a></li><li><a href="04-going-deeper-with-linear-algebra.html#kry">23. Krylov methods: the best answer from a few products</a></li><li><a href="04-going-deeper-with-linear-algebra.html#nonn">24. When eigenvalues mislead</a></li><li><a href="04-going-deeper-with-linear-algebra.html#ps4">Hard set 4 and capstone</a></li></ol></li><li data-part="part5"><a href="05-numbers-in-compiled-code.html">Part 5. Numbers in compiled code</a><ol><li><a href="05-numbers-in-compiled-code.html#cc">25. When the same program gives different numbers</a></li><li><a href="05-numbers-in-compiled-code.html#fix">26. Fixed point: fractions without a floating point</a></li><li><a href="05-numbers-in-compiled-code.html#low">27. Sixteen-bit floats</a></li><li><a href="05-numbers-in-compiled-code.html#test">28. How to test numerical code</a></li><li><a href="05-numbers-in-compiled-code.html#ad">29. Derivatives of programs</a></li><li><a href="05-numbers-in-compiled-code.html#ps5">Hard set 5</a></li></ol></li><li data-part="exams"><a href="exams.html">Exams</a><ol><li><a href="exams.html#fin">Final self-test</a></li><li><a href="exams.html#mid">Midterm exam</a></li><li><a href="exams.html#exam">Final exam</a></li><li><a href="exams.html#hard">Hard problems</a></li></ol></li><li data-part="end0"><a href="reference.html">Reference: summary, notation and glossary</a><ol><li><a href="reference.html#form">The formulas on one page</a></li><li><a href="reference.html#refm">The methods on one page</a></li><li><a href="reference.html#ledger">What this primer proves, and what it quotes</a></li><li><a href="reference.html#end">The argument in one paragraph</a></li><li><a href="reference.html#refn">Notation</a></li><li><a href="reference.html#gloss">Glossary</a></li><li><a href="reference.html#books">The best books, ranked</a></li><li><a href="reference.html#next">Where to go next</a></li></ol></li></ol></nav><main>
+<form class=find role=search onsubmit="return false"><input id=fq type=search placeholder="Search the course" aria-label="Search the course" autocomplete=off><ol id=fh></ol></form>
+
+<section class=part id=start><header><h2>How to use this</h2><p class=meta><span class="r g">● easy</span><span>!! very important</span><span>10–15 min</span></p></header><div class=body>
+<p>The cards above are the short version. Here is the longer one, with the reasons.</p><h3 id="guide">How to study</h3>
+<p>Each section asks one question, answers it, and lets you test yourself.</p><ol><li><b>Read the question under the title.</b> If you can answer it, do the drill, and continue with the next section.</li><li><b>Try the drill first,</b> if there is one, by hand. Then open the answers.</li><li><b>Read with a pencil.</b> At each line of algebra, find the reason why it follows from the line before.</li><li><b>Leave the proofs folded on the first pass.</b> Read the statement and the example. On the second pass, open the proof, then close it and write it yourself.</li><li><b>Attempt every problem in writing.</b> Make one full attempt before the hint, and a second one before the solution. Solutions stay blurred until you click them.</li><li><b>Tick the section</b> only when you have worked it on paper. Only you can see the ticks.</li></ol><p>If you are stuck for more than twenty minutes, follow the links back to the section that you need, or read the same topic in another book. Return to one old problem the next day.</p><p>The primer has two layers. The main text builds intuition and shows real output. At the end of most sections, a <b>Theory</b> part states the definitions and theorems exactly. You can read the main text without it.</p>
+<h3 id="habits">Tips that pay off</h3>
+<ul><li><b>Look for the cause in this order.</b> Ask whether the problem is sensitive, then whether the algorithm is unstable, and only then hunt for a bug (<a href="03-the-rest-of-the-toolkit.html#diag">18</a>).</li><li><b>Solve it twice.</b> Tighten the tolerance tenfold. Digits that change cannot be trusted (<a href="02-how-ode-solvers-work-and-how-to-use-them.html#mat">11</a>).</li><li><b>Start from a known answer.</b> Halve the step and check that the error falls at the promised rate (<a href="05-numbers-in-compiled-code.html#test">28</a>).</li><li><b>Rerun in another precision.</b> If the answer moves a lot, rounding matters.</li><li><b>Practise with three digits.</b> Round every step by hand to three digits, and the errors become visible.</li><li><b>Set the absolute tolerance from your units.</b> A default suits volts and may be useless for nanoamperes (<a href="02-how-ode-solvers-work-and-how-to-use-them.html#mat">11</a>).</li></ul>
+<h3 id="traps">Traps to avoid</h3>
+<ul><li><b>Testing computed numbers with <code>==</code>.</b> Compare within a tolerance that you can justify (<a href="01-numerical-computing.html#comp">6</a>).</li><li><b>Subtracting nearly equal computed numbers.</b> Rearrange the formula first (<a href="01-numerical-computing.html#fp">1</a>).</li><li><b>Writing <code>inv(A)*b</code>.</b> Write <code>A\b</code> (<a href="01-numerical-computing.html#lin">4</a>).</li><li><b>Trusting a small residual,</b> or fearing a small determinant. Look at the condition number (<a href="01-numerical-computing.html#cond">2</a>, <a href="01-numerical-computing.html#lin">4</a>).</li><li><b>Shrinking the step forever.</b> Below some size, rounding error is larger (<a href="03-the-rest-of-the-toolkit.html#approx">15</a>).</li><li><b>Forcing <code>ode45</code> through a stiff problem.</b> Try <code>ode15s</code> (<a href="02-how-ode-solvers-work-and-how-to-use-them.html#stiff">10</a>).</li><li><b>Turning on <code>-ffast-math</code> without checking what it can change</b> (<a href="01-numerical-computing.html#comp">6</a>).</li></ul>
+<h3 id="sheets">Keep these open</h3>
+<ul><li><a href="reference.html#form">The formulas on one page</a>, with the numbers worth remembering</li><li><a href="reference.html#refm">The methods on one page</a></li><li><a href="reference.html#refn">Notation</a> and <a href="reference.html#gloss">glossary</a></li><li><a href="https://www.mathworks.com/help/matlab/math/choose-an-ode-solver.html">Choose an ODE solver</a>: MathWorks' table of when to use each one.</li><li><a href="https://www.mathworks.com/help/matlab/math/summary-of-ode-options.html">ODE options</a>: which <code>odeset</code> option works with which solver.</li><li><a href="https://www.mathworks.com/help/matlab/ref/double.mldivide.html">What backslash does</a>: two flowcharts, for full and sparse matrices.</li><li><a href="https://www.mathworks.com/campaigns/offers/matlab-basic-functions-reference-cheat-sheet.html">MATLAB basic functions</a>: the official cheat sheet.</li><li><a href="https://www.netlib.org/blas/blasqr.pdf">BLAS quick reference</a>: every routine and its arguments (PDF).</li><li><a href="https://student.cs.uwaterloo.ca/~jschnell/uploads/CS_370.pdf">Numerical methods formulas</a>: four pages by a Waterloo student (PDF). Not an official source.</li><li><a href="https://float.exposed/">float.exposed</a>: flip the bits of a half, bfloat16, single or double.</li><li><a href="https://herbie.uwplse.org/">Herbie</a>: give it a formula, and it suggests a more accurate one.</li></ul>
+<h3 id="g-need">What you need</h3>
+<p>You need calculus, a first course in linear algebra and some programming. Sections A to D review these topics. Differential equations are introduced from the beginning.</p>
+<h3 id="stages">The parts</h3>
+<ol class=stages><li><h4>Part 0. Mathematical background <span class="r g" title="easy" aria-label="easy">●</span><span>3–4.5 hours, <span data-count="m-logic m-size m-int m-seq m-lim m-der m-tay m-exp m-poly m-mat m-lin m-orth m-eig m-diag m-grad m-new m-prob ckt">0 of 18</span> done</span></h4><ul><li class=gl><a href="00-mathematical-background.html#bgA">Section A. Statements and numbers</a></li><li><a href="00-mathematical-background.html#m-logic">A.1 Statements, sets and proofs</a><span class="r g" title="easy" aria-label="easy">●</span><span title="important">!</span><span>10–15 min</span></li><li><a href="00-mathematical-background.html#m-size">A.2 Sizes, logarithms and relative error</a><span class="r g" title="easy" aria-label="easy">●</span><span title="important">!</span><span>5–8 min</span></li><li><a href="00-mathematical-background.html#m-int">A.3 Binary numbers, two's complement and wrapping</a><span class="r g" title="easy" aria-label="easy">●</span><span title="important">!</span><span>9–13 min</span></li><li><a href="00-mathematical-background.html#m-seq">A.4 Repeated multiplication</a><span class="r g" title="easy" aria-label="easy">●</span><span title="very important">!!</span><span>4–6 min</span></li><li class=gl><a href="00-mathematical-background.html#bgB">Section B. Calculus</a></li><li><a href="00-mathematical-background.html#m-lim">B.1 Limits, continuity and the largest value</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>12–18 min</span></li><li><a href="00-mathematical-background.html#m-der">B.2 Derivatives and integrals</a><span class="r g" title="easy" aria-label="easy">●</span><span title="important">!</span><span>15–22 min</span></li><li><a href="00-mathematical-background.html#m-tay">B.3 Taylor's theorem and big-O</a><span class="r g" title="easy" aria-label="easy">●</span><span title="very important">!!</span><span>8–12 min</span></li><li><a href="00-mathematical-background.html#m-exp">B.4 Exponentials and complex numbers</a><span class="r g" title="easy" aria-label="easy">●</span><span title="very important">!!</span><span>6–9 min</span></li><li><a href="00-mathematical-background.html#m-poly">B.5 Polynomials and recurrences</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>12–18 min</span></li><li class=gl><a href="00-mathematical-background.html#bgC">Section C. Linear algebra</a></li><li><a href="00-mathematical-background.html#m-mat">C.1 Vectors, matrices and norms</a><span class="r b" title="medium" aria-label="medium">■</span><span title="important">!</span><span>7–10 min</span></li><li><a href="00-mathematical-background.html#m-lin">C.2 Independence, rank, inverse and determinant</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>12–18 min</span></li><li><a href="00-mathematical-background.html#m-orth">C.3 Right angles, projections and symmetric matrices</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>14–20 min</span></li><li><a href="00-mathematical-background.html#m-eig">C.4 Eigenvalues</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>9–14 min</span></li><li><a href="00-mathematical-background.html#m-diag">C.5 Diagonalization and the matrix exponential</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>12–18 min</span></li><li class=gl><a href="00-mathematical-background.html#bgD">Section D. Several variables, chance and a circuit</a></li><li><a href="00-mathematical-background.html#m-grad">D.1 Functions of several variables</a><span class="r b" title="medium" aria-label="medium">■</span><span title="important">!</span><span>10–15 min</span></li><li><a href="00-mathematical-background.html#m-new">D.2 Jacobians and Newton's method</a><span class="r b" title="medium" aria-label="medium">■</span><span title="important">!</span><span>7–10 min</span></li><li><a href="00-mathematical-background.html#m-prob">D.3 Random variables, mean and variance</a><span class="r b" title="medium" aria-label="medium">■</span><span title="important">!</span><span>12–18 min</span></li><li><a href="00-mathematical-background.html#ckt">D.4 The circuit used throughout</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>5–8 min</span></li></ul></li><li><h4>Part 1. Numerical computing <span class="r b" title="medium" aria-label="medium">■</span><span>3–4.5 hours, <span data-count="fp cond stab lin fast comp ps1">0 of 7</span> done</span></h4><ul><li><a href="01-numerical-computing.html#fp">Section 1. Floating point: numbers with gaps</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>18–26 min</span></li><li><a href="01-numerical-computing.html#cond">Section 2. Conditioning: how sensitive the problem is</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>10–15 min</span></li><li><a href="01-numerical-computing.html#stab">Section 3. Stability: how much the algorithm adds</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>12–18 min</span></li><li><a href="01-numerical-computing.html#lin">Section 4. Solving linear systems</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>14–20 min</span></li><li><a href="01-numerical-computing.html#fast">Section 5. Fast matrix code</a><span class="r b" title="medium" aria-label="medium">■</span><span title="important">!</span><span>10–14 min</span></li><li><a href="01-numerical-computing.html#comp">Section 6. The compiler's view</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>14–20 min</span></li><li><a href="01-numerical-computing.html#ps1">Hard set 1</a><span class="r k" title="hard" aria-label="hard">◆</span><span title="very important">!!</span><span>1.5–2.5 hours</span></li></ul></li><li><h4>Part 2. How ODE solvers work, and how to use them <span class="r b" title="medium" aria-label="medium">■</span><span>3–5 hours, <span data-count="ode err rk stiff mat gen ps2">0 of 7</span> done</span></h4><ul><li><a href="02-how-ode-solvers-work-and-how-to-use-them.html#ode">Section 7. From a rate of change to a solution</a><span class="r g" title="easy" aria-label="easy">●</span><span title="very important">!!</span><span>9–13 min</span></li><li><a href="02-how-ode-solvers-work-and-how-to-use-them.html#err">Section 8. How the error grows</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>15–21 min</span></li><li><a href="02-how-ode-solvers-work-and-how-to-use-them.html#rk">Section 9. Runge–Kutta methods and automatic steps</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>18–25 min</span></li><li><a href="02-how-ode-solvers-work-and-how-to-use-them.html#stiff">Section 10. Stability and stiffness</a><span class="r k" title="hard" aria-label="hard">◆</span><span title="very important">!!</span><span>22–32 min</span></li><li><a href="02-how-ode-solvers-work-and-how-to-use-them.html#mat">Section 11. Using the solvers in MATLAB</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>18–26 min</span></li><li><a href="02-how-ode-solvers-work-and-how-to-use-them.html#gen">Section 12. When the solver is compiled</a><span class="r b" title="medium" aria-label="medium">■</span><span title="important">!</span><span>12–17 min</span></li><li><a href="02-how-ode-solvers-work-and-how-to-use-them.html#ps2">Hard set 2</a><span class="r k" title="hard" aria-label="hard">◆</span><span title="very important">!!</span><span>1.5–3 hours</span></li></ul></li><li><h4>Part 3. The rest of the toolkit <span class="r b" title="medium" aria-label="medium">■</span><span>2.5–4 hours, <span data-count="ls iter approx root fft diag ps3">0 of 7</span> done</span></h4><ul><li><a href="03-the-rest-of-the-toolkit.html#ls">Section 13. Least squares: fitting more data than unknowns</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>14–19 min</span></li><li><a href="03-the-rest-of-the-toolkit.html#iter">Section 14. Sparse matrices and iterative solvers</a><span class="r k" title="hard" aria-label="hard">◆</span><span title="important">!</span><span>13–18 min</span></li><li><a href="03-the-rest-of-the-toolkit.html#approx">Section 15. Interpolation, derivatives and integrals</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>17–24 min</span></li><li><a href="03-the-rest-of-the-toolkit.html#root">Section 16. Roots and minima</a><span class="r b" title="medium" aria-label="medium">■</span><span title="important">!</span><span>10–14 min</span></li><li><a href="03-the-rest-of-the-toolkit.html#fft">Section 17. Two algorithms that changed the scale: the FFT and random sampling</a><span class="r b" title="medium" aria-label="medium">■</span><span title="optional">?</span><span>10–14 min</span></li><li><a href="03-the-rest-of-the-toolkit.html#diag">Section 18. Diagnosing a wrong number</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>12–16 min</span></li><li><a href="03-the-rest-of-the-toolkit.html#ps3">Hard set 3</a><span class="r k" title="hard" aria-label="hard">◆</span><span title="very important">!!</span><span>80–130 min</span></li></ul></li><li><h4>Part 4. Going deeper with linear algebra <span class="r k" title="hard" aria-label="hard">◆</span><span>3–4.5 hours, <span data-count="svd orth lu2 eig kry nonn ps4">0 of 7</span> done</span></h4><ul><li><a href="04-going-deeper-with-linear-algebra.html#svd">Section 19. The SVD: what a condition number looks like</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>11–15 min</span></li><li><a href="04-going-deeper-with-linear-algebra.html#orth">Section 20. Why orthogonal matrices are the safe ones</a><span class="r k" title="hard" aria-label="hard">◆</span><span title="very important">!!</span><span>10–14 min</span></li><li><a href="04-going-deeper-with-linear-algebra.html#lu2">Section 21. How accurate is LU in practice?</a><span class="r k" title="hard" aria-label="hard">◆</span><span title="important">!</span><span>14–19 min</span></li><li><a href="04-going-deeper-with-linear-algebra.html#eig">Section 22. Computing eigenvalues</a><span class="r k" title="hard" aria-label="hard">◆</span><span title="very important">!!</span><span>18–24 min</span></li><li><a href="04-going-deeper-with-linear-algebra.html#kry">Section 23. Krylov methods: the best answer from a few products</a><span class="r k" title="hard" aria-label="hard">◆</span><span title="important">!</span><span>9–13 min</span></li><li><a href="04-going-deeper-with-linear-algebra.html#nonn">Section 24. When eigenvalues mislead</a><span class="r k" title="hard" aria-label="hard">◆</span><span title="very important">!!</span><span>13–18 min</span></li><li><a href="04-going-deeper-with-linear-algebra.html#ps4">Hard set 4 and capstone</a><span class="r k" title="hard" aria-label="hard">◆</span><span title="very important">!!</span><span>1.5–3 hours</span></li></ul></li><li><h4>Part 5. Numbers in compiled code <span class="r b" title="medium" aria-label="medium">■</span><span>2.5–4 hours, <span data-count="cc fix low test ad ps5">0 of 6</span> done</span></h4><ul><li><a href="05-numbers-in-compiled-code.html#cc">Section 25. When the same program gives different numbers</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>14–20 min</span></li><li><a href="05-numbers-in-compiled-code.html#fix">Section 26. Fixed point: fractions without a floating point</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>14–20 min</span></li><li><a href="05-numbers-in-compiled-code.html#low">Section 27. Sixteen-bit floats</a><span class="r b" title="medium" aria-label="medium">■</span><span title="important">!</span><span>9–13 min</span></li><li><a href="05-numbers-in-compiled-code.html#test">Section 28. How to test numerical code</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>12–17 min</span></li><li><a href="05-numbers-in-compiled-code.html#ad">Section 29. Derivatives of programs</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>16–24 min</span></li><li><a href="05-numbers-in-compiled-code.html#ps5">Hard set 5</a><span class="r k" title="hard" aria-label="hard">◆</span><span title="very important">!!</span><span>1.5–2.5 hours</span></li></ul></li><li><h4>Exams <span class="r b" title="medium" aria-label="medium">■</span><span>9.5–12.5 hours, <span data-count="fin mid exam hard">0 of 4</span> done</span></h4><ul><li><a href="exams.html#fin">Final self-test</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>1.5–2.5 hours</span></li><li><a href="exams.html#mid">Midterm exam</a><span class="r b" title="medium" aria-label="medium">■</span><span title="very important">!!</span><span>1.5–2 hours</span></li><li><a href="exams.html#exam">Final exam</a><span class="r k" title="hard" aria-label="hard">◆</span><span title="very important">!!</span><span>3–3.5 hours</span></li><li><a href="exams.html#hard">Hard problems</a><span class="r k" title="hard" aria-label="hard">◆</span><span title="optional">?</span><span>3–5 hours</span></li></ul></li><li><h4>Reference: summary, notation and glossary <span class="r g" title="easy" aria-label="easy">●</span><span>to look things up</span></h4><ul><li><a href="reference.html#form">The formulas on one page</a><span class="r g" title="easy" aria-label="easy">●</span><span title="very important">!!</span><span>5–10 min</span></li><li><a href="reference.html#refm">The methods on one page</a><span class="r g" title="easy" aria-label="easy">●</span><span title="important">!</span><span>5 min</span></li><li><a href="reference.html#ledger">What this primer proves, and what it quotes</a><span class="r g" title="easy" aria-label="easy">●</span><span title="important">!</span><span>5 min</span></li><li><a href="reference.html#end">The argument in one paragraph</a><span class="r g" title="easy" aria-label="easy">●</span><span title="important">!</span><span>3 min</span></li><li><a href="reference.html#refn">Notation</a><span class="r g" title="easy" aria-label="easy">●</span><span title="optional">?</span><span>5 min</span></li><li><a href="reference.html#gloss">Glossary</a><span class="r g" title="easy" aria-label="easy">●</span><span title="optional">?</span><span>5 min</span></li><li><a href="reference.html#books">The best books, ranked</a><span class="r g" title="easy" aria-label="easy">●</span><span title="important">!</span><span>8–12 min</span></li><li><a href="reference.html#next">Where to go next</a><span class="r g" title="easy" aria-label="easy">●</span><span title="optional">?</span><span>5 min</span></li></ul></li></ol>
+<h3 id="g-map">What builds on what</h3>
+<figure class="dep"><svg width="1004pt" height="391pt" role="img" aria-label="Map of the sections: an arrow goes from a section to a section that needs it"
+ viewBox="0.00 0.00 1003.50 391.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 387)">
+<polygon fill="none" stroke="none" points="-4,4 -4,-387 999.5,-387 999.5,4 -4,4"/>
+<g id="node1" class="node">
+<g id="a_node1"><a xlink:href="00-mathematical-background.html" xlink:title="Statements and numbers">
+<path d="M748.5,-383C748.5,-383 640.5,-383 640.5,-383 634.5,-383 628.5,-377 628.5,-371 628.5,-371 628.5,-359 628.5,-359 628.5,-353 634.5,-347 640.5,-347 640.5,-347 748.5,-347 748.5,-347 754.5,-347 760.5,-353 760.5,-359 760.5,-359 760.5,-371 760.5,-371 760.5,-377 754.5,-383 748.5,-383" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="694.5" y="-368.6" font-family="inherit" font-size="13.00">A. Statements and</text>
+<text fill="currentColor" text-anchor="middle" x="694.5" y="-354.6" font-family="inherit" font-size="13.00">numbers</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<g id="a_node2"><a xlink:href="00-mathematical-background.html" xlink:title="Calculus">
+<path d="M660,-322C660,-322 599,-322 599,-322 593,-322 587,-316 587,-310 587,-310 587,-298 587,-298 587,-292 593,-286 599,-286 599,-286 660,-286 660,-286 666,-286 672,-292 672,-298 672,-298 672,-310 672,-310 672,-316 666,-322 660,-322" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="629.5" y="-300.6" font-family="inherit" font-size="13.00">B. Calculus</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" d="M675.7,-346.93C668.89,-340.75 661.09,-333.68 653.87,-327.12" style="stroke:var(--sup)"/>
+<polygon points="655.31,-325.12 648.48,-322.23 652.02,-328.75 655.31,-325.12" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node3" class="node">
+<g id="a_node3"><a xlink:href="01-numerical-computing.html" xlink:title="Floating point: numbers with gaps">
+<path d="M816.5,-322C816.5,-322 702.5,-322 702.5,-322 696.5,-322 690.5,-316 690.5,-310 690.5,-310 690.5,-298 690.5,-298 690.5,-292 696.5,-286 702.5,-286 702.5,-286 816.5,-286 816.5,-286 822.5,-286 828.5,-292 828.5,-298 828.5,-298 828.5,-310 828.5,-310 828.5,-316 822.5,-322 816.5,-322" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="759.5" y="-307.6" font-family="inherit" font-size="13.00">1. Floating point:</text>
+<text fill="currentColor" text-anchor="middle" x="759.5" y="-293.6" font-family="inherit" font-size="13.00">numbers with gaps</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" d="M713.3,-346.93C720.11,-340.75 727.91,-333.68 735.13,-327.12" style="stroke:var(--sup)"/>
+<polygon points="736.98,-328.75 740.52,-322.23 733.69,-325.12 736.98,-328.75" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node4" class="node">
+<g id="a_node4"><a xlink:href="00-mathematical-background.html" xlink:title="Linear algebra">
+<path d="M561.5,-261C561.5,-261 461.5,-261 461.5,-261 455.5,-261 449.5,-255 449.5,-249 449.5,-249 449.5,-237 449.5,-237 449.5,-231 455.5,-225 461.5,-225 461.5,-225 561.5,-225 561.5,-225 567.5,-225 573.5,-231 573.5,-237 573.5,-237 573.5,-249 573.5,-249 573.5,-255 567.5,-261 561.5,-261" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="511.5" y="-239.6" font-family="inherit" font-size="13.00">C. Linear algebra</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" d="M595.37,-285.93C581.79,-279.15 566.07,-271.28 551.93,-264.21" style="stroke:var(--sup)"/>
+<polygon points="552.91,-261.97 545.55,-261.03 550.72,-266.35 552.91,-261.97" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node5" class="node">
+<g id="a_node5"><a xlink:href="02-how-ode-solvers-work-and-how-to-use-them.html" xlink:title="How the error grows">
+<path d="M699.5,-261C699.5,-261 603.5,-261 603.5,-261 597.5,-261 591.5,-255 591.5,-249 591.5,-249 591.5,-237 591.5,-237 591.5,-231 597.5,-225 603.5,-225 603.5,-225 699.5,-225 699.5,-225 705.5,-225 711.5,-231 711.5,-237 711.5,-237 711.5,-249 711.5,-249 711.5,-255 705.5,-261 699.5,-261" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="651.5" y="-246.6" font-family="inherit" font-size="13.00">8. How the error</text>
+<text fill="currentColor" text-anchor="middle" x="651.5" y="-232.6" font-family="inherit" font-size="13.00">grows</text>
+</a>
+</g>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" d="M635.86,-285.93C637.94,-280.36 640.29,-274.05 642.53,-268.06" style="stroke:var(--sup)"/>
+<polygon points="644.92,-268.65 645.07,-261.23 640.33,-266.93 644.92,-268.65" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge12" class="edge">
+<path fill="none" d="M728.26,-285.93C715.95,-279.21 701.7,-271.43 688.85,-264.4" style="stroke:var(--sup)"/>
+<polygon points="689.99,-262.23 682.67,-261.03 687.64,-266.53 689.99,-262.23" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node7" class="node">
+<g id="a_node7"><a xlink:href="01-numerical-computing.html" xlink:title="Solving linear systems">
+<path d="M567.5,-193C567.5,-193 475.5,-193 475.5,-193 469.5,-193 463.5,-187 463.5,-181 463.5,-181 463.5,-169 463.5,-169 463.5,-163 469.5,-157 475.5,-157 475.5,-157 567.5,-157 567.5,-157 573.5,-157 579.5,-163 579.5,-169 579.5,-169 579.5,-181 579.5,-181 579.5,-187 573.5,-193 567.5,-193" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="521.5" y="-178.6" font-family="inherit" font-size="13.00">4. Solving linear</text>
+<text fill="currentColor" text-anchor="middle" x="521.5" y="-164.6" font-family="inherit" font-size="13.00">systems</text>
+</a>
+</g>
+</g>
+<g id="edge10" class="edge">
+<path fill="none" d="M755.43,-285.7C750.32,-267.82 739.78,-240.41 720.5,-225 682.8,-194.87 629.17,-182.91 587.09,-178.33" style="stroke:var(--sup)"/>
+<polygon points="587.12,-175.87 579.91,-177.6 586.63,-180.74 587.12,-175.87" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node11" class="node">
+<g id="a_node11"><a xlink:href="01-numerical-computing.html" xlink:title="The compiler&#39;s view">
+<path d="M945.5,-261C945.5,-261 847.5,-261 847.5,-261 841.5,-261 835.5,-255 835.5,-249 835.5,-249 835.5,-237 835.5,-237 835.5,-231 841.5,-225 847.5,-225 847.5,-225 945.5,-225 945.5,-225 951.5,-225 957.5,-231 957.5,-237 957.5,-237 957.5,-249 957.5,-249 957.5,-255 951.5,-261 945.5,-261" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="896.5" y="-246.6" font-family="inherit" font-size="13.00">6. The compiler&#39;s</text>
+<text fill="currentColor" text-anchor="middle" x="896.5" y="-232.6" font-family="inherit" font-size="13.00">view</text>
+</a>
+</g>
+</g>
+<g id="edge11" class="edge">
+<path fill="none" d="M799.13,-285.93C815.17,-279.02 833.81,-271 850.45,-263.83" style="stroke:var(--sup)"/>
+<polygon points="851.5,-266.05 856.96,-261.03 849.56,-261.55 851.5,-266.05" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node12" class="node">
+<g id="a_node12"><a xlink:href="05-numbers-in-compiled-code.html" xlink:title="Fixed point: fractions without a floating point">
+<path d="M827,-200C827,-200 730,-200 730,-200 724,-200 718,-194 718,-188 718,-188 718,-162 718,-162 718,-156 724,-150 730,-150 730,-150 827,-150 827,-150 833,-150 839,-156 839,-162 839,-162 839,-188 839,-188 839,-194 833,-200 827,-200" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="778.5" y="-185.6" font-family="inherit" font-size="13.00">26. Fixed point:</text>
+<text fill="currentColor" text-anchor="middle" x="778.5" y="-171.6" font-family="inherit" font-size="13.00">fractions without</text>
+<text fill="currentColor" text-anchor="middle" x="778.5" y="-157.6" font-family="inherit" font-size="13.00">a floating point</text>
+</a>
+</g>
+</g>
+<g id="edge13" class="edge">
+<path fill="none" d="M762.06,-285.87C765.07,-265.78 770.11,-232.08 773.82,-207.29" style="stroke:var(--sup)"/>
+<polygon points="776.26,-207.51 774.88,-200.23 771.42,-206.79 776.26,-207.51" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node6" class="node">
+<g id="a_node6"><a xlink:href="00-mathematical-background.html" xlink:title="Several variables, chance and a circuit">
+<path d="M200.5,-200C200.5,-200 100.5,-200 100.5,-200 94.5,-200 88.5,-194 88.5,-188 88.5,-188 88.5,-162 88.5,-162 88.5,-156 94.5,-150 100.5,-150 100.5,-150 200.5,-150 200.5,-150 206.5,-150 212.5,-156 212.5,-162 212.5,-162 212.5,-188 212.5,-188 212.5,-194 206.5,-200 200.5,-200" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="150.5" y="-185.6" font-family="inherit" font-size="13.00">D. Several</text>
+<text fill="currentColor" text-anchor="middle" x="150.5" y="-171.6" font-family="inherit" font-size="13.00">variables, chance</text>
+<text fill="currentColor" text-anchor="middle" x="150.5" y="-157.6" font-family="inherit" font-size="13.00">and a circuit</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" d="M449.28,-233.26C396.47,-225.52 318.76,-213.41 251.5,-200 241.13,-197.93 230.21,-195.55 219.54,-193.11" style="stroke:var(--sup)"/>
+<polygon points="219.94,-190.69 212.57,-191.5 218.84,-195.47 219.94,-190.69" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" d="M514.13,-224.66C515.24,-217.29 516.57,-208.57 517.78,-200.55" style="stroke:var(--sup)"/>
+<polygon points="520.23,-200.74 518.86,-193.45 515.38,-200.01 520.23,-200.74" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node17" class="node">
+<g id="a_node17"><a xlink:href="02-how-ode-solvers-work-and-how-to-use-them.html" xlink:title="Runge–Kutta methods and automatic steps">
+<path d="M364,-200C364,-200 273,-200 273,-200 267,-200 261,-194 261,-188 261,-188 261,-162 261,-162 261,-156 267,-150 273,-150 273,-150 364,-150 364,-150 370,-150 376,-156 376,-162 376,-162 376,-188 376,-188 376,-194 370,-200 364,-200" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="318.5" y="-185.6" font-family="inherit" font-size="13.00">9. Runge–Kutta</text>
+<text fill="currentColor" text-anchor="middle" x="318.5" y="-171.6" font-family="inherit" font-size="13.00">methods and</text>
+<text fill="currentColor" text-anchor="middle" x="318.5" y="-157.6" font-family="inherit" font-size="13.00">automatic steps</text>
+</a>
+</g>
+</g>
+<g id="edge19" class="edge">
+<path fill="none" d="M591.34,-226.96C588.35,-226.28 585.39,-225.62 582.5,-225 545.4,-216.99 448.71,-199.35 383.23,-187.57" style="stroke:var(--sup)"/>
+<polygon points="383.52,-185.13 376.2,-186.3 382.65,-189.95 383.52,-185.13" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node18" class="node">
+<g id="a_node18"><a xlink:href="03-the-rest-of-the-toolkit.html" xlink:title="Interpolation, derivatives and integrals">
+<path d="M756.5,-125C756.5,-125 656.5,-125 656.5,-125 650.5,-125 644.5,-119 644.5,-113 644.5,-113 644.5,-87 644.5,-87 644.5,-81 650.5,-75 656.5,-75 656.5,-75 756.5,-75 756.5,-75 762.5,-75 768.5,-81 768.5,-87 768.5,-87 768.5,-113 768.5,-113 768.5,-119 762.5,-125 756.5,-125" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="706.5" y="-110.6" font-family="inherit" font-size="13.00">15. Interpolation,</text>
+<text fill="currentColor" text-anchor="middle" x="706.5" y="-96.6" font-family="inherit" font-size="13.00">derivatives and</text>
+<text fill="currentColor" text-anchor="middle" x="706.5" y="-82.6" font-family="inherit" font-size="13.00">integrals</text>
+</a>
+</g>
+</g>
+<g id="edge20" class="edge">
+<path fill="none" d="M654.33,-224.86C657.82,-205.98 664.65,-174.98 675.5,-150 678.21,-143.76 681.65,-137.4 685.24,-131.42" style="stroke:var(--sup)"/>
+<polygon points="687.55,-132.34 689.17,-125.1 683.39,-129.75 687.55,-132.34" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node19" class="node">
+<g id="a_node19"><a xlink:href="05-numbers-in-compiled-code.html" xlink:title="How to test numerical code">
+<path d="M886.5,-118C886.5,-118 798.5,-118 798.5,-118 792.5,-118 786.5,-112 786.5,-106 786.5,-106 786.5,-94 786.5,-94 786.5,-88 792.5,-82 798.5,-82 798.5,-82 886.5,-82 886.5,-82 892.5,-82 898.5,-88 898.5,-94 898.5,-94 898.5,-106 898.5,-106 898.5,-112 892.5,-118 886.5,-118" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="842.5" y="-103.6" font-family="inherit" font-size="13.00">28. How to test</text>
+<text fill="currentColor" text-anchor="middle" x="842.5" y="-89.6" font-family="inherit" font-size="13.00">numerical code</text>
+</a>
+</g>
+</g>
+<g id="edge21" class="edge">
+<path fill="none" d="M661.56,-224.74C676.32,-199.62 702.82,-155.4 709.5,-150 734.53,-129.75 747.29,-136.13 777.5,-125 781.4,-123.56 785.44,-122.07 789.5,-120.58" style="stroke:var(--sup)"/>
+<polygon points="790.62,-122.77 796.34,-118.05 788.93,-118.18 790.62,-122.77" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node8" class="node">
+<g id="a_node8"><a xlink:href="02-how-ode-solvers-work-and-how-to-use-them.html" xlink:title="Stability and stiffness">
+<path d="M278,-118C278,-118 185,-118 185,-118 179,-118 173,-112 173,-106 173,-106 173,-94 173,-94 173,-88 179,-82 185,-82 185,-82 278,-82 278,-82 284,-82 290,-88 290,-94 290,-94 290,-106 290,-106 290,-112 284,-118 278,-118" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="231.5" y="-103.6" font-family="inherit" font-size="13.00">10. Stability and</text>
+<text fill="currentColor" text-anchor="middle" x="231.5" y="-89.6" font-family="inherit" font-size="13.00">stiffness</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" d="M177.47,-149.69C187.09,-141.02 197.86,-131.32 207.23,-122.87" style="stroke:var(--sup)"/>
+<polygon points="209.01,-124.56 212.57,-118.06 205.73,-120.92 209.01,-124.56" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node9" class="node">
+<g id="a_node9"><a xlink:href="03-the-rest-of-the-toolkit.html" xlink:title="Roots and minima">
+<path d="M91,-118C91,-118 12,-118 12,-118 6,-118 0,-112 0,-106 0,-106 0,-94 0,-94 0,-88 6,-82 12,-82 12,-82 91,-82 91,-82 97,-82 103,-88 103,-94 103,-94 103,-106 103,-106 103,-112 97,-118 91,-118" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="51.5" y="-103.6" font-family="inherit" font-size="13.00">16. Roots and</text>
+<text fill="currentColor" text-anchor="middle" x="51.5" y="-89.6" font-family="inherit" font-size="13.00">minima</text>
+</a>
+</g>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" d="M117.81,-149.89C105.82,-141.05 92.34,-131.11 80.67,-122.51" style="stroke:var(--sup)"/>
+<polygon points="81.85,-120.33 74.76,-118.15 78.94,-124.28 81.85,-120.33" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node10" class="node">
+<g id="a_node10"><a xlink:href="03-the-rest-of-the-toolkit.html" xlink:title="Two algorithms that changed the scale: the FFT and random sampling">
+<path d="M177,-50C177,-50 62,-50 62,-50 56,-50 50,-44 50,-38 50,-38 50,-12 50,-12 50,-6 56,0 62,0 62,0 177,0 177,0 183,0 189,-6 189,-12 189,-12 189,-38 189,-38 189,-44 183,-50 177,-50" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="119.5" y="-35.6" font-family="inherit" font-size="13.00">17. Two algorithms</text>
+<text fill="currentColor" text-anchor="middle" x="119.5" y="-21.6" font-family="inherit" font-size="13.00">that changed the</text>
+<text fill="currentColor" text-anchor="middle" x="119.5" y="-7.6" font-family="inherit" font-size="13.00">scale: the FFT and…</text>
+</a>
+</g>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" d="M145.45,-149.89C140.16,-124.63 131.82,-84.84 126.03,-57.2" style="stroke:var(--sup)"/>
+<polygon points="128.38,-56.45 124.55,-50.1 123.58,-57.45 128.38,-56.45" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge14" class="edge">
+<path fill="none" d="M463.16,-159.32C415.14,-147.23 347.09,-130.1 297.16,-117.53" style="stroke:var(--sup)"/>
+<polygon points="297.63,-115.12 290.24,-115.79 296.43,-119.87 297.63,-115.12" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node13" class="node">
+<g id="a_node13"><a xlink:href="03-the-rest-of-the-toolkit.html" xlink:title="Sparse matrices and iterative solvers">
+<path d="M576.5,-125C576.5,-125 486.5,-125 486.5,-125 480.5,-125 474.5,-119 474.5,-113 474.5,-113 474.5,-87 474.5,-87 474.5,-81 480.5,-75 486.5,-75 486.5,-75 576.5,-75 576.5,-75 582.5,-75 588.5,-81 588.5,-87 588.5,-87 588.5,-113 588.5,-113 588.5,-119 582.5,-125 576.5,-125" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="531.5" y="-110.6" font-family="inherit" font-size="13.00">14. Sparse</text>
+<text fill="currentColor" text-anchor="middle" x="531.5" y="-96.6" font-family="inherit" font-size="13.00">matrices and</text>
+<text fill="currentColor" text-anchor="middle" x="531.5" y="-82.6" font-family="inherit" font-size="13.00">iterative solvers</text>
+</a>
+</g>
+</g>
+<g id="edge15" class="edge">
+<path fill="none" d="M523.87,-156.7C524.88,-149.32 526.09,-140.48 527.25,-132.04" style="stroke:var(--sup)"/>
+<polygon points="529.68,-132.35 528.2,-125.08 524.82,-131.68 529.68,-132.35" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node14" class="node">
+<g id="a_node14"><a xlink:href="04-going-deeper-with-linear-algebra.html" xlink:title="How accurate is LU in practice?">
+<path d="M667,-43C667,-43 566,-43 566,-43 560,-43 554,-37 554,-31 554,-31 554,-19 554,-19 554,-13 560,-7 566,-7 566,-7 667,-7 667,-7 673,-7 679,-13 679,-19 679,-19 679,-31 679,-31 679,-37 673,-43 667,-43" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="616.5" y="-28.6" font-family="inherit" font-size="13.00">21. How accurate</text>
+<text fill="currentColor" text-anchor="middle" x="616.5" y="-14.6" font-family="inherit" font-size="13.00">is LU in practice?</text>
+</a>
+</g>
+</g>
+<g id="edge16" class="edge">
+<path fill="none" d="M560.8,-156.77C574.38,-148.95 588.45,-138.4 597.5,-125 612.48,-102.81 616.34,-71.79 617.02,-50.42" style="stroke:var(--sup)"/>
+<polygon points="619.48,-50.33 617.15,-43.29 614.58,-50.25 619.48,-50.33" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node15" class="node">
+<g id="a_node15"><a xlink:href="04-going-deeper-with-linear-algebra.html" xlink:title="Computing eigenvalues">
+<path d="M444,-118C444,-118 359,-118 359,-118 353,-118 347,-112 347,-106 347,-106 347,-94 347,-94 347,-88 353,-82 359,-82 359,-82 444,-82 444,-82 450,-82 456,-88 456,-94 456,-94 456,-106 456,-106 456,-112 450,-118 444,-118" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="401.5" y="-103.6" font-family="inherit" font-size="13.00">22. Computing</text>
+<text fill="currentColor" text-anchor="middle" x="401.5" y="-89.6" font-family="inherit" font-size="13.00">eigenvalues</text>
+</a>
+</g>
+</g>
+<g id="edge17" class="edge">
+<path fill="none" d="M493.37,-156.88C476.06,-146.36 453.78,-132.8 435.49,-121.68" style="stroke:var(--sup)"/>
+<polygon points="436.71,-119.55 429.46,-118.01 434.17,-123.74 436.71,-119.55" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node21" class="node">
+<g id="a_node21"><a xlink:href="02-how-ode-solvers-work-and-how-to-use-them.html" xlink:title="Using the solvers in MATLAB">
+<path d="M325.5,-43C325.5,-43 219.5,-43 219.5,-43 213.5,-43 207.5,-37 207.5,-31 207.5,-31 207.5,-19 207.5,-19 207.5,-13 213.5,-7 219.5,-7 219.5,-7 325.5,-7 325.5,-7 331.5,-7 337.5,-13 337.5,-19 337.5,-19 337.5,-31 337.5,-31 337.5,-37 331.5,-43 325.5,-43" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="272.5" y="-28.6" font-family="inherit" font-size="13.00">11. Using the</text>
+<text fill="currentColor" text-anchor="middle" x="272.5" y="-14.6" font-family="inherit" font-size="13.00">solvers in MATLAB</text>
+</a>
+</g>
+</g>
+<g id="edge24" class="edge">
+<path fill="none" d="M241.22,-81.7C246.63,-72.06 253.44,-59.93 259.33,-49.45" style="stroke:var(--sup)"/>
+<polygon points="261.56,-50.48 262.85,-43.18 257.29,-48.08 261.56,-50.48" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node16" class="node">
+<g id="a_node16"><a xlink:href="05-numbers-in-compiled-code.html" xlink:title="When the same program gives different numbers">
+<path d="M983.5,-200C983.5,-200 869.5,-200 869.5,-200 863.5,-200 857.5,-194 857.5,-188 857.5,-188 857.5,-162 857.5,-162 857.5,-156 863.5,-150 869.5,-150 869.5,-150 983.5,-150 983.5,-150 989.5,-150 995.5,-156 995.5,-162 995.5,-162 995.5,-188 995.5,-188 995.5,-194 989.5,-200 983.5,-200" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="926.5" y="-185.6" font-family="inherit" font-size="13.00">25. When the same</text>
+<text fill="currentColor" text-anchor="middle" x="926.5" y="-171.6" font-family="inherit" font-size="13.00">program gives</text>
+<text fill="currentColor" text-anchor="middle" x="926.5" y="-157.6" font-family="inherit" font-size="13.00">different numbers</text>
+</a>
+</g>
+</g>
+<g id="edge18" class="edge">
+<path fill="none" d="M904.38,-224.66C906.88,-219.16 909.72,-212.91 912.52,-206.76" style="stroke:var(--sup)"/>
+<polygon points="914.85,-207.56 915.51,-200.17 910.39,-205.53 914.85,-207.56" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node20" class="node">
+<g id="a_node20"><a xlink:href="04-going-deeper-with-linear-algebra.html" xlink:title="When eigenvalues mislead">
+<path d="M435.5,-50C435.5,-50 367.5,-50 367.5,-50 361.5,-50 355.5,-44 355.5,-38 355.5,-38 355.5,-12 355.5,-12 355.5,-6 361.5,0 367.5,0 367.5,0 435.5,0 435.5,0 441.5,0 447.5,-6 447.5,-12 447.5,-12 447.5,-38 447.5,-38 447.5,-44 441.5,-50 435.5,-50" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="401.5" y="-35.6" font-family="inherit" font-size="13.00">24. When</text>
+<text fill="currentColor" text-anchor="middle" x="401.5" y="-21.6" font-family="inherit" font-size="13.00">eigenvalues</text>
+<text fill="currentColor" text-anchor="middle" x="401.5" y="-7.6" font-family="inherit" font-size="13.00">mislead</text>
+</a>
+</g>
+</g>
+<g id="edge26" class="edge">
+<path fill="none" d="M401.5,-81.7C401.5,-74.4 401.5,-65.66 401.5,-57.29" style="stroke:var(--sup)"/>
+<polygon points="403.95,-57.08 401.5,-50.08 399.05,-57.08 403.95,-57.08" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node22" class="node">
+<g id="a_node22"><a xlink:href="05-numbers-in-compiled-code.html" xlink:title="Derivatives of programs">
+<path d="M892.5,-43C892.5,-43 792.5,-43 792.5,-43 786.5,-43 780.5,-37 780.5,-31 780.5,-31 780.5,-19 780.5,-19 780.5,-13 786.5,-7 792.5,-7 792.5,-7 892.5,-7 892.5,-7 898.5,-7 904.5,-13 904.5,-19 904.5,-19 904.5,-31 904.5,-31 904.5,-37 898.5,-43 892.5,-43" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="842.5" y="-28.6" font-family="inherit" font-size="13.00">29. Derivatives of</text>
+<text fill="currentColor" text-anchor="middle" x="842.5" y="-14.6" font-family="inherit" font-size="13.00">programs</text>
+</a>
+</g>
+</g>
+<g id="edge27" class="edge">
+<path fill="none" d="M926.62,-149.85C925.68,-128.65 921.66,-97.73 907.5,-75 900.75,-64.17 890.68,-54.89 880.47,-47.4" style="stroke:var(--sup)"/>
+<polygon points="881.6,-45.21 874.46,-43.21 878.8,-49.22 881.6,-45.21" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge22" class="edge">
+<path fill="none" d="M289.53,-149.69C279.1,-140.94 267.42,-131.14 257.28,-122.63" style="stroke:var(--sup)"/>
+<polygon points="258.76,-120.68 251.83,-118.06 255.61,-124.43 258.76,-120.68" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge23" class="edge">
+<path fill="none" d="M318.42,-149.88C319.39,-128.69 323.42,-97.78 337.5,-75 342.1,-67.56 348.26,-60.83 354.96,-54.91" style="stroke:var(--sup)"/>
+<polygon points="356.88,-56.5 360.69,-50.13 353.74,-52.74 356.88,-56.5" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge25" class="edge">
+<path fill="none" d="M751.41,-74.89C768.48,-65.73 787.76,-55.38 804.18,-46.57" style="stroke:var(--sup)"/>
+<polygon points="805.54,-48.62 810.55,-43.15 803.22,-44.3 805.54,-48.62" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge28" class="edge">
+<path fill="none" d="M842.5,-81.7C842.5,-72.34 842.5,-60.62 842.5,-50.34" style="stroke:var(--sup)"/>
+<polygon points="844.95,-50.18 842.5,-43.18 840.05,-50.18 844.95,-50.18" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+</g>
+</svg>
+<figcaption>An arrow goes from a section to a section that needs it. Click a box to go there. To study one topic, follow its arrows backward. The list below gives what this primer needs from the other primers.</figcaption></figure>
+<ul class="depx"><li>From <a href="../Mathematical_background/index.html">Mathematical background</a>: <a href="../Mathematical_background/02-sizes-logarithms-and-growth.html">2. Sizes, logarithms and growth</a> (for A), <a href="../Mathematical_background/03-calculus-of-one-variable.html">3. Calculus of one variable</a> (for B), <a href="../Mathematical_background/04-the-exponential-and-complex-numbers.html">4. The exponential and complex numbers</a> (for B), <a href="../Mathematical_background/05-linear-algebra.html">5. Linear algebra</a> (for C), <a href="../Mathematical_background/06-calculus-of-many-variables.html">6. Calculus of many variables</a> (for D, 29), <a href="../Mathematical_background/08-probability.html">8. Probability</a> (for D), <a href="../Mathematical_background/09-fourier-analysis.html">9. Fourier analysis</a> (for 17)</li></ul>
+<h3 id="g-cov">What this course covers</h3>
+<p><b>Why it matters.</b> In 1991 a Patriot missile battery kept time by counting tenths of a second and multiplying by 0.1. The stored 0.1 was truncated after 24 bits. After about 100 hours the clock was wrong by 0.34 seconds. The battery failed to intercept an incoming missile, and 28 soldiers died. In 1996, the first Ariane 5 rocket was lost about 40 seconds after its launch. Its software converted a 64-bit floating-point velocity to a 16-bit integer that was too small for it. Douglas Arnold keeps <a href="https://www-users.cse.umn.edu/~arnold/disasters/">an account of both</a>. Sections <a class=xr href="01-numerical-computing.html#fp-1-1">1.1</a> and 1.3 explain the arithmetic behind them.</p><p><b>Choose a track:</b></p><div class=scroll><table><thead><tr><th>Track</th><th>What to read</th><th>For whom</th></tr></thead><tbody><tr><td>Quick</td><td>1, 2, 3, 6, 10, 11, 18</td><td>You need to use the tools safely soon</td></tr><tr><td>Standard</td><td>All main text, with the questions</td><td>You want working understanding</td></tr><tr><td>Compiler</td><td>1, 2, 3, 5, 6, 12, 18, and all of Part 5</td><td>You build or test the tools that compile numerical code</td></tr><tr><td>Course</td><td>Everything except sections marked ◆◆, with the proofs and hard sets</td><td>You want the full upper undergraduate course</td></tr><tr><td>Beyond</td><td>The sections marked ◆◆ as well</td><td>You want a first taste of graduate material</td></tr></tbody></table></div><p><b>A plan for one semester</b> (the course track):</p><div class=scroll><table><thead><tr><th>Week</th><th>Sections</th><th>You should then be able to</th></tr></thead><tbody><tr><td>1</td><td>0, 1</td><td>Bound the rounding error of a short program by hand</td></tr><tr><td>2</td><td>2, 3</td><td>Separate ill conditioning from instability, with proof</td></tr><tr><td>3</td><td>4, 5, 6</td><td>Explain LU's backward error, count cache misses, and set a justified test tolerance</td></tr><tr><td>4</td><td>Hard set 1, 7</td><td>Say when an ODE has exactly one solution</td></tr><tr><td>5</td><td>8, 9</td><td>Prove that a one-step method converges, and derive its order</td></tr><tr><td>6</td><td>10</td><td>Decide stability for Runge–Kutta and multistep methods</td></tr><tr><td>7</td><td>11, 12, hard set 2, <a href="exams.html#mid">midterm exam</a></td><td>Choose and configure a MATLAB solver, and defend the choice</td></tr><tr><td>8</td><td>13, 14</td><td>Solve least squares stably, and predict iteration counts</td></tr><tr><td>9</td><td>15, 16, 17</td><td>Derive error formulas for interpolation, quadrature and Newton's method</td></tr><tr><td>10</td><td>18, hard set 3, 19, 20</td><td>Diagnose a wrong number systematically</td></tr><tr><td>11</td><td>21, 22, 23</td><td>Analyze factorizations and eigenvalue algorithms</td></tr><tr><td>12</td><td>24, hard set 4, capstone</td><td>Do a complete numerical study and write a report</td></tr><tr><td>13</td><td>25, 26, 27</td><td>Explain why two builds disagree, and design a fixed-point format</td></tr><tr><td>14</td><td>28, 29, hard set 5, final self-test, <a href="exams.html#exam">final exam</a></td><td>Verify a method by its order, and differentiate a program</td></tr></tbody></table></div><p><b>What a proof is for here.</b> A theorem tells you when a method can be trusted, and its hypotheses tell you when it cannot. After each theorem, ask which hypothesis your own problem might violate.</p><p><b>Standing conventions.</b> Unless the text says otherwise, arithmetic is IEEE double precision with rounding to nearest, and no overflow or underflow occurs. The symbol \(\|\cdot\|\) is the Euclidean norm or the matrix norm it induces. The symbol ∎ marks the end of a proof.</p><p>A result marked <b>[run]</b> was produced by code executed for this primer. MATLAB listings marked <b>[not run]</b> were not run in MATLAB.</p>
+<p>This is a one-semester, upper undergraduate course.</p><p>Sections 1 to 12 use one small circuit. We use it to compute eigenvalues, and later to simulate a voltage. So you see each idea at work on something that you already know.</p><p>Each result has the same parts in the same order: intuition, statement, proof, example and remarks. The source line names the text that I opened to check the statement. If I found none, the line says so. Where possible, I ran a MATLAB call in GNU Octave 8.4, and the text says so.</p>
+<h3 id="g-labels">The labels, and their order</h3>
+<p>All primers of this series use the same boxes, with the same names, in the same order. A section shows only those that it needs.</p>
+<ol><li><b>The question</b> under the title. The section answers it.</li><li><b>Companion reading</b>: the same topic in other books, notes and videos. One source is enough.</li><li><b>Intuition</b>, then a <b>Definition</b> or a <b>Theorem</b>, then its <b>Proof</b>, which is folded. A <b>Lemma</b> is a small claim on the way to a theorem.</li><li><b>Example</b> and <b>Non-example</b>. The second one shows where an idea ends.</li><li><b>Figures</b>, and <b>New notation</b> just before a new symbol is used.</li><li><b>Steps</b>: a method to copy, with <b>Use it when</b> at the top.</li><li><b>Common misconception</b>: a wrong sentence, and its correction.</li><li><b>Drill</b>: short questions with short answers.</li><li><b>Self-test</b>: exercises with a hint and a full solution.</li></ol>
+<p>Each part opens with <b>Another voice</b> (videos, notes and books) where there is one. It closes with <b>What to carry forward</b> and <b>Confusion pairs in this part</b>.</p>
+<p><b>Difficulty</b> is <span class="r g">● easy</span>, <span class="r b">■ medium</span>, <span class="r k">◆ hard</span> or <span class="r k">◆◆ very hard</span>, on one scale for all primers. <b>Importance</b> is <b>!!</b> very important, <b>!</b> important, no mark for average, and <b>?</b> optional.</p>
+<h3 id="g-books">Books and sources</h3>
+<p><b>The sources, best first.</b> Part 2 leans on Shampine, Gladwell and Thompson, <i>Solving ODEs with MATLAB</i> (2003), cited as <b>Shampine</b>. Its first author also co-designed MATLAB's solvers. Part 1 leans on Goldberg's <a href="https://perso.ens-lyon.fr/jean-michel.muller/goldberg.pdf">What Every Computer Scientist Should Know About Floating-Point Arithmetic</a> (1991) and on Nicholas Higham's <a href="https://nhigham.com/2020/08/04/what-is-numerical-stability/">short articles</a> on conditioning and stability. Part 3 leans on Driscoll and Braun, <i>Fundamentals of Numerical Computation</i>, which is free online. Burden and Faires, <i>Numerical Analysis</i> (9th edition), appears only where it gives a standard result the others do not.</p><p>The <a href="reference.html#books">ranked list of books</a> has the same form in every primer: what each book is best at, its weak side, and the sections that it goes with. Every subsection opens with its own companion reading.</p>
+</div></section>
+<nav class="pager end" aria-label="Parts"><a class=nx href="00-mathematical-background.html">Part 0. Mathematical background →</a></nav></main></div>
+<script src="site.js"></script>
+</body></html>

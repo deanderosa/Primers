@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 14. Linear regression | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555} div.ex{border-color:#3b6ea5;background:#f1f5fa} div.ex span.pat-t{color:#2b5a8a}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a class=pv href="13-corr.html">← Section 13. Correlation</a><a class=up href="index.html">Contents</a><a class=nx href="15-regp.html">Section 15. Regression in practice →</a></nav>
+
+<h2 id="reg">Section 14. Linear regression <a class="hl" href="#reg" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">Fitting a line, and robust standard errors</p>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>3.5–4.5 hours</span></p>
+<nav class="subs"><ul><li><a href="#s14-1">14.1 Least squares as a projection</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">35–50 min</small></li><li><a href="#s14-2">14.2 The variance and the t-test</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s14-3">14.3 Unequal noise: heteroskedasticity and the sandwich estimator</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">35–45 min</small></li><li><a href="#s14-4">14.4 Clustered standard errors</a> <span class="r k" title="hard">◆</span> <small class="time">40–50 min</small></li><li><a href="#s14-5">14.5 Overfitting, the bias–variance tradeoff, and cross-validation</a> <span class="r k" title="hard">◆</span> <span class="imp" title="very important">!!</span> <small class="time">60–80 min</small></li></ul></nav>
+<p>The goal of this section is to fit the linear model \(y=X\beta+\varepsilon\) by least squares, and test its coefficients with the t-test. The section then repairs the standard error when the noise variance differs between observations or when observations come in correlated <span id="fm-cluster"></span><span id="fm-cluster-sampling"></span>clusters.</p>
+<p>Section <a class="xr" href="05-ttests.html">5</a> compares the means of two groups. Section <a class="xr" href="07-mice.html">7</a> handles neurons that share a mouse. Linear regression puts both tasks, and many more, into one model (Source: <a href="https://en.wikipedia.org/wiki/Linear_regression">Wikipedia</a>).</p>
+
+<h3 id="s14-1">14.1 Least squares as a projection <a class="hl" href="#s14-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>35–50 min</span></p><p class="needs">Needs: <a href="00-linalg.html#s0-5">A.5 Maps that keep lengths, and maps that drop a part: orthogonal matrices and projections</a>, <a href="00-linalg.html#s0-2">A.2 Matrices as maps: column space, null space, and rank</a></p>
+<p class="secq">Which line fits the data best, and in what sense?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/">Video: MIT 18.06, Projection matrices and least squares</a>: the geometry of this subsection.</li><li><a href="https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-13-video/">Video: MIT 18.650, lecture 13, Regression</a>: least squares for statisticians.</li><li><a href="https://www.statlearning.com">James and others, An Introduction to Statistical Learning</a>, section 3.1: a first look at the line.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="13-corr.html#s13-6">13.6</a> used a regression line. This subsection constructs such a line for any data.</p>
+<p>Five points have \(x=1,2,3,4,5\) and \(y=2,3,5,4,6\). Which straight line fits them best, and in what sense? Section <a class="xr" href="03-normal.html#s3-4">3.4</a> answers a smaller form of this question. There, the mean is the projection of the data vector \(y\) onto the direction \((1,\dots,1)\), and the residual is perpendicular to that direction. Regression projects onto more directions.</p>
+<p>The line is \(y_i\approx\beta_0+\beta_1x_i\). Stack the five equations as one matrix equation:</p>
+\[ \begin{aligned} \begin{pmatrix}2\\3\\5\\4\\6\end{pmatrix} &= \begin{pmatrix}1&1\\1&2\\1&3\\1&4\\1&5\end{pmatrix} \begin{pmatrix}\beta_0\\\beta_1\end{pmatrix} + \begin{pmatrix}\varepsilon_1\\\vdots\\\varepsilon_5\end{pmatrix} \end{aligned} \]
+<div class="key"><p><span class="lab" id="L14-1">Definition 14.1.</span> <span id="fm-design-matrix"></span>(Linear model.) Let \(n,p\ge1\). A <b>linear model</b> for the data vector \(y\in\mathbb R^n\) is an equation \(y=X\beta+\varepsilon\) with three parts:</p>
+<ul><li>the <b>design matrix</b> \(X\), a known \(n\times p\) matrix. Each row is one observation, and each column is one regressor.</li><li>the vector \(\beta\in\mathbb R^p\) of unknown <b>coefficients</b>.</li><li>the <b>noise</b> \(\varepsilon\), a random vector in \(\mathbb R^n\) with \(E[\varepsilon]=0\).</li></ul>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>Greek letters mark the unknown quantities: \(\beta\) (beta) and \(\varepsilon\) (epsilon).</li></ul>
+<p>In the example, \(n=5\) and \(p=2\). The first column of \(X\) is all ones. It carries the intercept \(\beta_0\). The second column carries the slope \(\beta_1\).</p>
+<p>"Linear" means linear in \(\beta\), not a straight line in \(x\). A column \(x_i^2\) gives a parabola, and the model is still linear. But \(y_i=\beta_0e^{\beta_1x_i}+\varepsilon_i\) is not linear in \(\beta_1\), so it is a non-example. The columns of \(X\) can be any known functions of the data, so a linear model is not limited to straight lines.</p>
+<p>The vector \(X\beta\) is a weighted sum of the columns of \(X\). The set of all such sums is the column space of \(X\), a subspace of \(\mathbb R^n\). The question "which line fits best" becomes "which vector of the column space is closest to \(y\)".</p>
+<div class="key"><p><span class="lab" id="L14-2">Definition 14.2.</span> <span id="fm-ordinary-least-squares"></span>(Ordinary least squares.) Let \(y\in\mathbb R^n\), and let \(X\) be an \(n\times p\) matrix. An <b>ordinary least squares</b> (OLS) estimate is a vector \(\hat\beta\in\mathbb R^p\), at which the function \(S(\beta)=\|y-X\beta\|^2\) of \(\beta\in\mathbb R^p\) has its minimum.</p>
+<p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s2.html">Lecture Notes on Generalized Linear Models</a>, 2.2.1.)</p>
+</div>
+<ul class="vars"><li>\(S(\beta)=\sum_{i=1}^n\big(y_i-\sum_{k=1}^px_{ik}\beta_k\big)^2\) is the sum of the squared residuals. Here \(x_{ik}\) is the entry of \(X\) in row \(i\) and column \(k\).</li></ul>
+<p>At a minimum, each partial derivative is zero. The derivative uses the inner product of two columns, \(a^{\mathsf T}b=\sum_ia_ib_i\), the dot product of <a class="xr" href="03-normal.html#s3-4">3.4</a>. So \(X^{\mathsf T}v\) lists the inner products of each column of \(X\) with \(v\). The chain rule gives the derivative with respect to \(\beta_j\):</p>
+\[ \begin{aligned} \frac{\partial S}{\partial\beta_j} &= \sum_{i=1}^n2\Bigl(y_i-\sum_kx_{ik}\beta_k\Bigr)\cdot(-x_{ij}) \\ &= -2\sum_{i=1}^nx_{ij}\,(y-X\beta)_i \\ &= -2\,\bigl[X^{\mathsf T}(y-X\beta)\bigr]_j \end{aligned} \]
+<p>Set all \(p\) derivatives to zero at \(\beta=\hat\beta\):</p>
+\[ \begin{aligned} X^{\mathsf T}(y-X\hat\beta) &= 0 \\ X^{\mathsf T}y-X^{\mathsf T}X\hat\beta &= 0 \\ X^{\mathsf T}X\,\hat\beta &= X^{\mathsf T}y \end{aligned} \]
+<ul class="vars"><li>\(X^{\mathsf T}X\hat\beta=X^{\mathsf T}y\): the normal equations, \(p\) linear equations in \(p\) unknowns.</li><li>\(e=y-X\hat\beta\): the residual vector. \(\hat y=X\hat\beta\): the fitted values.</li></ul>
+<p>The first line reads \(X^{\mathsf T}e=0\). So the residual is perpendicular to every column of \(X\), which is the meaning of the word "normal". The fit \(\hat y\) is the orthogonal projection of \(y\) onto the column space, as the mean is in <a class="xr" href="03-normal.html#s3-4">3.4</a>.</p>
+<p>The normal equations have one solution only if the columns carry separate information. The rank of \(X\) is the number of linearly independent columns, as in Definition <a class="xr" href="00-linalg.html#L0-4">A.4</a>. Full column rank means rank \(p\).</p>
+<p>The columns \((1,1,1,1,1)\) and \((1,2,3,4,5)\) are independent, so the rank is 2. The columns \(x\) and \(2x\) are a non-example. They are dependent, and the rank is 1. Then no data can separate their two coefficients.</p>
+<p>The matrix \(X^{\mathsf T}X\) is the Gram matrix of the columns, as in <a class="xr" href="00-linalg.html#s0-7">A.7</a>. Its entry \((j,k)\) is the inner product of column \(j\) with column \(k\). By Lemma <a class="xr" href="00-linalg.html#L0-18">A.18</a>, it is invertible if and only if \(X\) has full column rank (Source: Wooldridge, Introductory Econometrics, E.1). Then the solution is unique:</p>
+\[ \hat\beta=(X^{\mathsf T}X)^{-1}X^{\mathsf T}y \]
+<p>A zero gradient alone does not prove a minimum, but Pythagoras does. Write \(y-X\beta=e+X(\hat\beta-\beta)\). The vector \(X(\hat\beta-\beta)\) lies in the column space, so it is perpendicular to \(e\). By Pythagoras of <a class="xr" href="03-normal.html#s3-4">3.4</a>:</p>
+\[ \begin{aligned} S(\beta) &= \|e+X(\hat\beta-\beta)\|^2 \\ &= \|e\|^2+\|X(\hat\beta-\beta)\|^2 \\ &= S(\hat\beta)+\|X(\hat\beta-\beta)\|^2 \\ &\ge S(\hat\beta) \end{aligned} \]
+<p>The equality holds only for \(\beta=\hat\beta\), when \(X\) has full column rank.</p>
+<p>Now the five points. The Gram matrix and the right side are:</p>
+\[ \begin{aligned} X^{\mathsf T}X &= \begin{pmatrix}5&\sum x_i\\\sum x_i&\sum x_i^2\end{pmatrix}=\begin{pmatrix}5&15\\15&55\end{pmatrix} \\ X^{\mathsf T}y &= \begin{pmatrix}\sum y_i\\\sum x_iy_i\end{pmatrix}=\begin{pmatrix}20\\69\end{pmatrix} \end{aligned} \]
+<p>Solve the two normal equations by substitution:</p>
+\[ \begin{aligned} 5\hat\beta_0+15\hat\beta_1 &= 20 \\ \hat\beta_0 &= 4-3\hat\beta_1 \\ 15(4-3\hat\beta_1)+55\hat\beta_1 &= 69 \\ 60+10\hat\beta_1 &= 69 \\ \hat\beta_1 &= 0.9 \\ \hat\beta_0 &= 4-2.7=1.3 \end{aligned} \]
+<p>The fitted values are \(1.3+0.9x_i\), that is 2.2, 3.1, 4.0, 4.9, 5.8. The residuals are \(-0.2,-0.1,1.0,-0.9,0.2\). They sum to 0, so they are perpendicular to the ones column. Their inner product with \(x\) is \(-0.2-0.2+3.0-3.6+1.0=0\). The energy splits as in <a class="xr" href="03-normal.html#s3-4">3.4</a>:</p>
+\[ \begin{aligned} \|y\|^2 &= 4+9+25+16+36=90 \\ \|\hat y\|^2 &= 4.84+9.61+16+24.01+33.64=88.1 \\ \|e\|^2 &= 0.04+0.01+1+0.81+0.04=1.9 \\ 90 &= 88.1+1.9 \end{aligned} \]
+<p>The fit is a linear map of the data. Insert \(\hat\beta\) into \(\hat y=X\hat\beta\) to see the matrix of this map.</p>
+<div class="key"><p><span class="lab" id="L14-2a">Theorem 14.2a</span> (normal equations). Let \(X\) be an \(n\times p\) matrix with the rank \(p\), and let \(y\in\mathbb R^n\). Then:</p>
+<ol><li>\(\hat\beta=(X^{\mathsf T}X)^{-1}X^{\mathsf T}y\) is the only OLS estimate.</li><li>\(\hat\beta\) is the only solution of the <b>normal equations</b> \(X^{\mathsf T}X\hat\beta=X^{\mathsf T}y\).</li><li>The residual \(e=y-X\hat\beta\) obeys \(X^{\mathsf T}e=0\).</li></ol>
+<p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s2.html">Lecture Notes on Generalized Linear Models</a>, 2.2.1, the normal equations.)</p>
+</div>
+<details><summary>Proof: Theorem 14.2a <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show that the sum of squares has exactly one minimum, and find it. By Lemma <a class="xr" href="00-linalg.html#L0-18">A.18</a>, \(X^{\mathsf T}X\) is invertible, because \(X\) has the rank \(p\). So the normal equations have exactly one solution, the vector \(\hat\beta\) of part 1. This proves part 2. They say \(X^{\mathsf T}(y-X\hat\beta)=0\), which is part 3.</p>
+<p><b>1.</b> Let \(\beta\in\mathbb R^p\). The displayed identity of this subsection says \(S(\beta)=S(\hat\beta)+\|X(\hat\beta-\beta)\|^2\), because \(e\perp X(\hat\beta-\beta)\) by part 3. So \(S(\beta)\ge S(\hat\beta)\), and \(\hat\beta\) is an OLS estimate. Now let \(S(\beta)=S(\hat\beta)\). Then \(X(\hat\beta-\beta)=0\). The columns of \(X\) are independent, so \(\hat\beta-\beta=0\). So \(\hat\beta\) is the only OLS estimate. This proves part 1. (Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a> gives the same fact for the vector \(X\hat\beta\).) ∎</p>
+</details>
+
+<div class="key"><p><span class="lab" id="L14-3">Definition 14.3</span> (hat matrix). Let \(X\) be an \(n\times p\) matrix with the rank \(p\). Its <b>hat matrix</b> is the \(n\times n\) matrix \(H=X(X^{\mathsf T}X)^{-1}X^{\mathsf T}\).</p>
+<p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s9.html">Lecture Notes on Generalized Linear Models</a>, 2.9.1.)</p>
+</div>
+<ul class="vars"><li>The vector of the fitted values is \(\hat y=X\hat\beta=Hy\). So \(H\) puts the hat on \(y\).</li></ul>
+<p>\(H\) has four properties, and each follows in one or two lines. The fourth uses the trace with the cyclic rule \(\operatorname{tr}(AB)=\operatorname{tr}(BA)\) of Lemma <a class="xr" href="00-linalg.html#L0-13">A.13</a>.</p>
+\[ \begin{aligned} H^{\mathsf T} &= X\bigl((X^{\mathsf T}X)^{-1}\bigr)^{\mathsf T}X^{\mathsf T}=X(X^{\mathsf T}X)^{-1}X^{\mathsf T}=H \\ HH &= X(X^{\mathsf T}X)^{-1}\,X^{\mathsf T}X\,(X^{\mathsf T}X)^{-1}X^{\mathsf T}=X(X^{\mathsf T}X)^{-1}X^{\mathsf T}=H \\ HX &= X(X^{\mathsf T}X)^{-1}X^{\mathsf T}X=X \\ \operatorname{tr}H &= \operatorname{tr}\bigl((X^{\mathsf T}X)^{-1}X^{\mathsf T}X\bigr)=\operatorname{tr}I_p=p \end{aligned} \]
+<ul class="vars"><li>Line 1: \(H\) is symmetric, because the Gram matrix and its inverse are symmetric.</li><li>Line 2: \(H\) is idempotent, as in Definition <a class="xr" href="00-linalg.html#L0-17">A.17</a>. A second projection changes nothing.</li><li>Line 3: \(H\) keeps every vector of the column space.</li><li>Line 4: the trace rule is applied with \(A=X\). \(I_p\) is the \(p\times p\) identity.</li></ul>
+<p>The residual is \(e=(I-H)y\). The matrix \(I-H\) is also symmetric and idempotent, and its trace is \(n-p\). The proof is short:</p>
+\[ \begin{aligned} (I-H)^{\mathsf T}&=I-H^{\mathsf T}=I-H &&H\text{ is symmetric} \\ (I-H)^2&=I-2H+HH=I-H &&HH=H \\ \operatorname{tr}(I-H)&=\operatorname{tr}I_n-\operatorname{tr}H=n-p &&\text{the trace is linear} \end{aligned} \]
+<p> So the residual lives in a space of \(n-p\) dimensions. This is the residual space of <a class="xr" href="03-normal.html#s3-4">3.4</a>, and the count \(n-p\) is Rule <a class="xr" href="06-anova.html#L6-3">6.3</a>. For the mean alone, \(X\) is the ones column, \(p=1\), and \(n-p=n-1\) as in <a class="xr" href="03-normal.html#s3-4">3.4</a>.</p>
+<p>The diagonal of \(H\) shows how much each observation pulls on its own fit.</p>
+<div class="key"><p><span class="lab" id="L14-4">Definition 14.4.</span> <span id="fm-leverage"></span>(Leverage.) Let \(H\) be the hat matrix of a design matrix with \(n\) rows. The <b>leverage</b> of the observation \(i\in\{1,\dots,n\}\) is the diagonal entry \(h_{ii}\) of \(H\).</p>
+<p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s9.html">Lecture Notes on Generalized Linear Models</a>, 2.9.5.)</p>
+</div>
+<p><b>Remark.</b> \(\hat y_i=\sum_jh_{ij}y_j\), so the leverage is the weight of \(y_i\) in its own fitted value.</p>
+<p>The double subscript \(_{ii}\) reads "row \(i\), column \(i\)", a diagonal entry. The five points give:</p>
+\[ H=\begin{pmatrix}0.6&0.4&0.2&0&-0.2\\0.4&0.3&0.2&0.1&0\\0.2&0.2&0.2&0.2&0.2\\0&0.1&0.2&0.3&0.4\\-0.2&0&0.2&0.4&0.6\end{pmatrix} \]
+<p>The leverages are 0.6, 0.3, 0.2, 0.3, 0.6. They sum to 2, which is \(p\). The end points have the largest leverage, because they decide the slope most. The middle point has \(1/n=0.2\), the leverage of the mean alone. Section <a class="xr" href="#s14-3">14.3</a> uses the leverages to repair a variance estimate.</p>
+<p>The case of one column \(a\) links back to 3.4. Then \(H=aa^{\mathsf T}/(a^{\mathsf T}a)\), and the fit is \(\dfrac{a^{\mathsf T}y}{a^{\mathsf T}a}\,a\), the projection of \(y\) onto \(a\) (Source: <a href="https://en.wikipedia.org/wiki/Vector_projection">Wikipedia</a>). For \(a=(1,\dots,1)\), the coefficient is \(\sum_iy_i/n=\bar y\). A matched filter computes \(a^{\mathsf T}y\) (Source: <a href="https://en.wikipedia.org/wiki/Matched_filter">Wikipedia</a>). Divided by the template energy \(a^{\mathsf T}a\), it is the least squares amplitude.</p>
+<details><summary>MATLAB: Fit the five points with the normal equations, check the hat matrix, and compare with fitlm</summary>
+<pre>x = (1:5)&#x27;; y = [2 3 5 4 6]&#x27;;           % the five points of 14.1
+X = [ones(5, 1) x];                     % design matrix: intercept column and slope column
+b = (X&#x27;*X) \ (X&#x27;*y)                     % normal equations: b = [1.3; 0.9]
+H = X / (X&#x27;*X) * X&#x27;;                    % hat matrix, the projection onto the columns of X
+e = y - H*y;                            % residuals
+[round(X&#x27;*e, 12), [trace(H); norm(H*H - H)]]   % X&#x27;e = 0, trace(H) = p = 2, and H*H = H
+mdl = fitlm(x, y);                      % the same fit with the toolbox
+mdl.Coefficients{:, :}                  % columns: estimate, SE, t, and p with n - p = 3 df</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/fitlm.html"><code>fitlm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.round.html"><code>round</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.trace.html"><code>trace</code></a></p>
+<pre class="out">b =
+    1.3000
+    0.9000
+ans =
+         0    2.0000
+         0    0.0000
+ans =
+    1.3000    0.8347    1.5575    0.2172
+    0.9000    0.2517    3.5762    0.0374</pre>
+</details>
+<p>So least squares is the orthogonal projection of \(y\) onto the column space of \(X\), and the hat matrix computes it. Section <a class="xr" href="#s14-2">14.2</a> adds random noise and asks how far \(\hat\beta\) is from \(\beta\).</p>
+
+<div class="mis"><p class="box-t">Common misconception</p><p>"\((X^{\mathsf T}X)^{-1}\) equals \(X^{-1}(X^{\mathsf T})^{-1}\)." This is false, because \(X\) is not square and has no inverse (Source: Wooldridge, Introductory Econometrics, E.1).</p></div>
+<div class="selftest"><h4>Self-test 14.1</h4>
+<div class="quiz" id="ex-14-1-1"><p><a class="qn" href="#ex-14-1-1">Exercise 14.1.1</a> <span class="r b">■ medium</span> <p>Fit the line \(y_i=\beta_0+\beta_1x_i\) to three points: \(x=0,1,2\) and \(y=1,2,6\). Compute \(X^{\mathsf T}X\), \(X^{\mathsf T}y\), \(\hat\beta\), and the residuals. Then check that \(X^{\mathsf T}e=0\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The first column of \(X\) is all ones. The entries of \(X^{\mathsf T}X\) are \(n\), \(\sum x_i\), and \(\sum x_i^2\). Solve the first normal equation for \(\hat\beta_0\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X\) be the \(3\times2\) design matrix with the rows \((1,x_i)\), and let \(y=(1,2,6)^{\mathsf T}\). The residual vector is \(e=y-X\hat\beta\). Here all entries are fixed numbers.</p><p>The sums are \(\sum x_i=3\), \(\sum x_i^2=5\), \(\sum y_i=9\), and \(\sum x_iy_i=0+2+12=14\):</p>\[ \begin{aligned} X^{\mathsf T}X&=\begin{pmatrix}3&3\\3&5\end{pmatrix},\qquad X^{\mathsf T}y=\begin{pmatrix}9\\14\end{pmatrix} \\ 3\hat\beta_0+3\hat\beta_1&=9 \\ \hat\beta_0&=3-\hat\beta_1 \\ 3(3-\hat\beta_1)+5\hat\beta_1&=14 \\ 2\hat\beta_1&=5 \\ \hat\beta_1&=2.5,\qquad\hat\beta_0=0.5 \end{aligned} \]<p>The fitted values are 0.5, 3, 5.5. The residuals are \(0.5,-1,0.5\). Their sum is 0, and their inner product with \(x\) is \(0-1+1=0\). So \(X^{\mathsf T}e=0\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-14-1-2"><p><a class="qn" href="#ex-14-1-2">Exercise 14.1.2</a> <span class="r k">◆ hard</span> <p>For the three points of the previous exercise, compute the leverages \(h_{ii}\) and check that they sum to \(p\). Then prove that \(\operatorname{tr}(I-H)=n-p\) for any \(X\) of full column rank.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use \(h_{ii}=x_i^{\mathsf T}(X^{\mathsf T}X)^{-1}x_i\), with \(x_i^{\mathsf T}=(1,x_i)\). For the proof, use \(\operatorname{tr}H=p\) from 14.1.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The determinant is \(3\cdot5-3^2=6\). The inverse and the leverages are:</p>\[ \begin{aligned} (X^{\mathsf T}X)^{-1}&=\frac16\begin{pmatrix}5&-3\\-3&3\end{pmatrix} \\ h_{11}&=\tfrac16(5)=0.833 \\ h_{22}&=\tfrac16(5-3-3+3)=0.333 \\ h_{33}&=\tfrac16(5-6-6+12)=0.833 \\ h_{11}+h_{22}+h_{33}&=2=p \end{aligned} \]<p>For the proof, the trace is linear, so:</p>\[ \begin{aligned} \operatorname{tr}(I-H)&=\operatorname{tr}I_n-\operatorname{tr}H \\ &=n-p \end{aligned} \]<p>By <a class="xr" href="#s14-1">14.1</a>, \(\operatorname{tr}H=p\). The residual space has \(n-p=1\) dimension here, the count of Rule <a class="xr" href="06-anova.html#L6-3">6.3</a>.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s14-2">14.2 The variance and the t-test <a class="hl" href="#s14-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>25–35 min</span></p><p class="needs">Needs: <a href="#s14-1">14.1 Least squares as a projection</a>, <a href="03-normal.html#s3-3">3.3 The t distribution</a></p>
+<p class="secq">How uncertain are the fitted coefficients?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://www.statlearning.com">James and others, An Introduction to Statistical Learning</a>, section 3.1: the accuracy of the coefficients.</li><li><a href="https://online.stat.psu.edu/stat415/Lesson12.html">Penn State STAT 415, Lesson 12: Simple Linear Regression</a>: inference for a line, in one lesson.</li></ul></aside>
+<p>The five points give the slope 0.9. Is the slope real, or can noise alone produce it? Section <a class="xr" href="#s14-1">14.1</a> uses no probability, so it cannot answer. The answer needs a model of the noise.</p>
+<p>For a random vector \(y\), \(\operatorname{Var}(y)\) is its covariance matrix, with the entry \(\operatorname{Cov}(y_k,y_l)\) at \((k,l)\) (Source: <a href="https://en.wikipedia.org/wiki/Covariance_matrix">Wikipedia</a>). \(\sigma^2I\) is the diagonal matrix with \(\sigma^2\) at every diagonal entry.</p>
+<div class="key"><p><span class="lab" id="L14-5">Definition 14.5.</span> <span id="fm-homoskedasticity"></span>(Classical assumptions and homoskedasticity.) Let \(y=X\beta+\varepsilon\) be a linear model with \(n\) observations.</p>
+<ol><li>The errors are <b>homoskedastic</b> if there is a number \(\sigma^2\) with \(\operatorname{Var}(\varepsilon_i)=\sigma^2\) for every \(i\).</li><li>The <b>classical assumptions</b> are \(E[\varepsilon]=0\) and \(\operatorname{Var}(\varepsilon)=\sigma^2I\). So the errors are homoskedastic and uncorrelated.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>The estimate is a fixed matrix times the data. This linear form makes its mean and variance easy to find.</p>
+\[ \hat\beta=Ay,\qquad A=(X^{\mathsf T}X)^{-1}X^{\mathsf T} \]
+<ul class="vars"><li>\(A\): the \(p\times n\) matrix that maps the data to the estimate. Row \(j\) of \(A\) holds the weights of the \(y_i\) in \(\hat\beta_j\).</li></ul>
+<p>The estimate is unbiased, because \(AX=I_p\):</p>
+\[ \begin{aligned} E[\hat\beta] &= A\,E[y] \\ &= AX\beta \\ &= (X^{\mathsf T}X)^{-1}X^{\mathsf T}X\beta \\ &= \beta \end{aligned} \]
+<p>The variance needs a matrix form of the rules of <a class="xr" href="01-prob.html#s1-2">1.2</a>. Section <a class="xr" href="01-prob.html#s1-2">1.2</a> shows that covariance is linear in each argument. So entry \((i,j)\) of \(\operatorname{Var}(Ay)\) is:</p>
+\[ \begin{aligned} \operatorname{Cov}\bigl((Ay)_i,(Ay)_j\bigr) &= \operatorname{Cov}\Bigl(\sum_ka_{ik}y_k,\ \sum_la_{jl}y_l\Bigr) \\ &= \sum_k\sum_la_{ik}\operatorname{Cov}(y_k,y_l)\,a_{jl} \\ &= \bigl(A\operatorname{Var}(y)A^{\mathsf T}\bigr)_{ij} \end{aligned} \]
+<p>So \(\operatorname{Var}(Ay)=A\operatorname{Var}(y)A^{\mathsf T}\). Apply it with \(\operatorname{Var}(y)=\operatorname{Var}(\varepsilon)=\sigma^2I\):</p>
+\[ \begin{aligned} \operatorname{Var}(\hat\beta) &= A\,\sigma^2I\,A^{\mathsf T} \\ &= \sigma^2(X^{\mathsf T}X)^{-1}X^{\mathsf T}X(X^{\mathsf T}X)^{-1} \\ &= \sigma^2(X^{\mathsf T}X)^{-1} \end{aligned} \]
+<p>So \(\operatorname{Var}(\hat\beta)=\sigma^2(X^{\mathsf T}X)^{-1}\) (Source: Wooldridge, Introductory Econometrics, Theorem E.2). The variance contains the unknown \(\sigma^2\), so the residuals must estimate it. Their expected energy follows from \(e=(I-H)y=(I-H)\varepsilon\), because \((I-H)X=0\). A scalar equals its own trace, and the trace rule of <a class="xr" href="#s14-1">14.1</a> moves \(\varepsilon\) to the front:</p>
+\[ \begin{aligned} E[e^{\mathsf T}e] &= E\bigl[\varepsilon^{\mathsf T}(I-H)^{\mathsf T}(I-H)\varepsilon\bigr] \\ &= E\bigl[\varepsilon^{\mathsf T}(I-H)\varepsilon\bigr] \\ &= E\bigl[\operatorname{tr}\bigl((I-H)\varepsilon\varepsilon^{\mathsf T}\bigr)\bigr] \\ &= \operatorname{tr}\bigl((I-H)\,\sigma^2I\bigr) \\ &= \sigma^2(n-p) \end{aligned} \]
+<p>So the unbiased estimate divides by \(n-p\), as Rule <a class="xr" href="06-anova.html#L6-3">6.3</a> says. The unbiased estimate gives the standard error and the t statistic:</p>
+\[ s^2=\frac{e^{\mathsf T}e}{n-p},\qquad \mathrm{SE}(\hat\beta_j)=s\sqrt{\bigl[(X^{\mathsf T}X)^{-1}\bigr]_{jj}},\qquad T_j=\frac{\hat\beta_j-\beta_j}{\mathrm{SE}(\hat\beta_j)} \]
+<ul class="vars"><li>\(s^2\): the estimate of \(\sigma^2\). \(\bigl[(X^{\mathsf T}X)^{-1}\bigr]_{jj}\): diagonal entry \(j\) of the inverse Gram matrix.</li><li>\(\mathrm{SE}(\hat\beta_j)\): the standard error of \(\hat\beta_j\), the estimate of its standard deviation.</li><li>\(T_j\): the t statistic for coefficient \(j\). The test of \(H_0:\beta_j=0\) uses \(\beta_j=0\).</li></ul>
+<p>For normal noise, \(T_j\sim t_{n-p}\). Read this as "\(T_j\) is distributed as Student's t with \(n-p\) degrees of freedom". The argument is the one of <a class="xr" href="03-normal.html#s3-2">3.2</a> and <a class="xr" href="03-normal.html#s3-4">3.4</a>. A rotation splits \(\mathbb R^n\) into the column space and the residual space. \(\hat\beta\) depends only on the first part and \(s^2\) only on the second. So they are independent. The next theorem states and proves this.</p>
+<div class="key"><p><span class="lab" id="L14-5a">Theorem 14.5a</span> (the t statistic of a coefficient). Let \(y=X\beta+\varepsilon\), where \(X\) is a fixed \(n\times p\) matrix with the rank \(p\lt n\), and \(\varepsilon\sim N(0,\sigma^2I)\) with \(\sigma\gt0\). Then:</p>
+<ol><li>\(\hat\beta\) and \(s^2\) are independent.</li><li>\((n-p)s^2/\sigma^2\sim\chi^2_{n-p}\).</li><li>\(T_j\sim t_{n-p}\) for every \(j\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 14.5a <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the joint law of \(\hat\beta\) and \(s^2\). Choose an orthonormal basis \(q_1,\dots,q_p\) of the column space of \(X\), and extend it by \(q_{p+1},\dots,q_n\) to an orthonormal basis of \(\mathbb R^n\). The vectors \(q_{p+1},\dots,q_n\) span the residual space, so \(\sum_{j\le p}q_jq_j^{\mathsf T}=H\) and \(\sum_{j\gt p}q_jq_j^{\mathsf T}=I-H\). Let \(c_j=q_j^{\mathsf T}\varepsilon\). By Lemma <a class="xr" href="03-normal.html#L3-6a">3.6a</a>, \(c_1,\dots,c_n\) are iid \(N(0,\sigma^2)\).</p>
+\[ \begin{aligned} \hat\beta-\beta&=A\varepsilon=AH\varepsilon=\sum_{j\le p}A q_j\,c_j &&AX=I_p\text{ and }AH=A\\ e&=(I-H)\varepsilon=\sum_{j\gt p}q_j\,c_j &&e=(I-H)\varepsilon\text{ from }14.2\\ e^{\mathsf T}e&=\sum_{j\gt p}c_j^2 &&q_j\text{ orthonormal} \end{aligned} \]
+<p>Here \(A=(X^{\mathsf T}X)^{-1}X^{\mathsf T}\), and \(AH=A\) because \(X^{\mathsf T}H=X^{\mathsf T}\).</p>
+<p><b>1.</b> \(\hat\beta\) is a function of \(c_1,\dots,c_p\), and \(s^2\) is a function of \(c_{p+1},\dots,c_n\). These are disjoint sets of independent variables. So \(\hat\beta\) and \(s^2\) are independent. This proves part 1.</p>
+<p><b>2.</b> \((n-p)s^2/\sigma^2=\sum_{j\gt p}(c_j/\sigma)^2\) is a sum of \(n-p\) squares of independent \(N(0,1)\) variables. So it has the \(\chi^2_{n-p}\) distribution. This proves part 2.</p>
+<p><b>3.</b> \(\hat\beta_j-\beta_j\) is a linear function of the normal vector \(\varepsilon\), with the mean 0 and the variance \(\sigma^2[(X^{\mathsf T}X)^{-1}]_{jj}\) by <a class="xr" href="#s14-2">14.2</a>. Write \(V=(n-p)s^2/\sigma^2\). Then:</p>
+\[ \begin{aligned} T_j&=\frac{\hat\beta_j-\beta_j}{s\sqrt{[(X^{\mathsf T}X)^{-1}]_{jj}}} \\ &=\frac{(\hat\beta_j-\beta_j)\big/\big(\sigma\sqrt{[(X^{\mathsf T}X)^{-1}]_{jj}}\big)}{\sqrt{V/(n-p)}} &&\text{divide top and bottom by }\sigma \end{aligned} \]
+<p>The numerator is \(N(0,1)\). It is independent of \(V\sim\chi^2_{n-p}\) by parts 1 and 2. So \(T_j\sim t_{n-p}\) by Definition <a class="xr" href="03-normal.html#L3-3">3.3</a>. This proves part 3. ∎</p>
+</details>
+<p>Now the question about the five points can be answered. The inverse Gram matrix follows from the \(2\times2\) inverse rule, with the determinant \(5\cdot55-15^2=50\) (Source: <a href="https://en.wikipedia.org/wiki/Invertible_matrix">Wikipedia</a>):</p>
+\[ \begin{aligned} (X^{\mathsf T}X)^{-1} &= \frac1{50}\begin{pmatrix}55&-15\\-15&5\end{pmatrix} \\ s^2 &= \frac{1.9}{5-2}=0.6333 \\ \operatorname{Var}(\hat\beta_1) &\approx 0.6333\cdot\frac5{50}=0.06333 \\ \mathrm{SE}(\hat\beta_1) &= 0.2517 \\ T_1 &= \frac{0.9}{0.2517}=3.576 \end{aligned} \]
+<p>With 3 df, the two-sided p-value is 0.0374, and the 5% critical value is 3.182. So the slope differs from 0 at the 5% level. The intercept has the SE \(\sqrt{0.6333\cdot55/50}=0.8347\), the t statistic 1.5575, and the p-value 0.2172.</p>
+<p>The test answers a narrow question. A small p-value for the slope does not show that the model is right. The five points fit a line with \(p=0.0374\), but a curve can fit them as well. The t-test compares only \(\beta_1\) with 0 inside the assumed model.</p>
+<p>The same machinery contains the two-sample test of Section 5. Let \(d_i=1\) for the \(n_1\) values of group 1 and \(d_i=0\) for the \(n_2\) values of group 2. Fit \(y_i=\beta_0+\beta_1d_i+\varepsilon_i\). Such a column is a <span id="fm-dummy-variable"></span>dummy variable (Source: Wooldridge, Introductory Econometrics, 7.2). Count the entries of the Gram matrix and the right side:</p>
+\[ \begin{aligned} X^{\mathsf T}X &= \begin{pmatrix}n&n_1\\n_1&n_1\end{pmatrix},\qquad n=n_1+n_2 \\ (X^{\mathsf T}X)^{-1} &= \frac1{n_1n_2}\begin{pmatrix}n_1&-n_1\\-n_1&n\end{pmatrix} \\ X^{\mathsf T}y &= \begin{pmatrix}n_1\bar y_1+n_2\bar y_2\\n_1\bar y_1\end{pmatrix} \end{aligned} \]
+<ul class="vars"><li>\(\bar y_1,\bar y_2\): the two group means. The bar means "the average". The determinant is \(nn_1-n_1^2=n_1n_2\).</li></ul>
+<p>Multiply to get the estimate:</p>
+\[ \begin{aligned} \hat\beta_0 &= \frac{n_1(n_1\bar y_1+n_2\bar y_2)-n_1\cdot n_1\bar y_1}{n_1n_2}=\bar y_2 \\ \hat\beta_1 &= \frac{-n_1(n_1\bar y_1+n_2\bar y_2)+(n_1+n_2)n_1\bar y_1}{n_1n_2} \\ &= \frac{n_1n_2\bar y_1-n_1n_2\bar y_2}{n_1n_2}=\bar y_1-\bar y_2 \end{aligned} \]
+<p>So the slope is the difference of the means. Each fitted value is its group mean, so the residual energy is \((n_1-1)s_1^2+(n_2-1)s_2^2\). With \(n-p=n_1+n_2-2\), \(s^2\) is the pooled \(s_p^2\) of <a class="xr" href="05-ttests.html#s5-2">5.2</a>. The variance is \(\sigma^2n/(n_1n_2)=\sigma^2(1/n_1+1/n_2)\). So \(T_1\) is exactly Student's pooled statistic of <a class="xr" href="05-ttests.html#s5-2">5.2</a>.</p>
+<p>Example: the data of <a class="xr" href="05-ttests.html#s5-7">5.7</a>, with \(n_1=5\) and \(n_2=8\). The fit gives \(\hat\beta_0=18\) and \(\hat\beta_1=6\). The residual energy is 204, and \(s^2=204/11=18.545=s_p^2\). The SE is 2.455, \(T_1=2.444\) with 11 df, and \(p=0.0326\), as in <a class="xr" href="05-ttests.html#s5-7">5.7</a>.</p>
+<details><summary>MATLAB: Show that a 0/1 regressor in fitlm gives Student's pooled t-test</summary>
+<pre>a = [20 22 24 26 28]&#x27;; b = [10 15 18 21 22 25 14 19]&#x27;;   % the data of 5.7
+y = [a; b]; d = [ones(5, 1); zeros(8, 1)];               % d = 1 marks group 1
+mdl = fitlm(d, y);                                        % y = b0 + b1*d + error
+c = mdl.Coefficients{2, :}                                % b1 = 6 = difference of the means, SE, t, p
+[~, p, ~, st] = ttest2(a, b);                             % Student&#x27;s pooled test of 5.2
+[st.tstat, st.df, p; c(3), mdl.DFE, c(4)]                 % the same t, df, and p</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/fitlm.html"><code>fitlm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/stats/ttest2.html"><code>ttest2</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">c =
+    6.0000    2.4551    2.4439    0.0326
+ans =
+    2.4439   11.0000    0.0326
+    2.4439   11.0000    0.0326</pre>
+</details>
+<p>So the regression t-test has \(n-p\) df, and with a 0/1 regressor it is Student's test. Like Student's test, it rests on \(\operatorname{Var}(\varepsilon)=\sigma^2I\). Section <a class="xr" href="#s14-3">14.3</a> asks what happens when this assumption fails.</p>
+
+<div class="mis"><p class="box-t">Common misconception</p><p>"The df of a regression t-test is \(n-1\)." The df is \(n-p\), by Rule <a class="xr" href="06-anova.html#L6-3">6.3</a>. Here \(n-1=4\) gives the critical value 2.776, which is too small. The 3 df give 3.182.</p></div>
+<div class="selftest"><h4>Self-test 14.2</h4>
+<div class="quiz" id="ex-14-2-1"><p><a class="qn" href="#ex-14-2-1">Exercise 14.2.1</a> <span class="r b">■ medium</span> <p>For the three points \(x=0,1,2\), \(y=1,2,6\), the residual energy is 1.5 and \(\bigl[(X^{\mathsf T}X)^{-1}\bigr]_{22}=1/2\). Compute \(s^2\), \(\mathrm{SE}(\hat\beta_1)\), and the t statistic for \(H_0:\beta_1=0\), with its df. Is the slope significant at 5%?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Divide the residual energy by \(n-p\). The 5% two-sided critical value of \(t_1\) is 12.706.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Assume the model \(Y_i=\beta_0+\beta_1x_i+\varepsilon_i\) for \(i=1,2,3\). The \(x_i\) are fixed numbers, and the errors \(\varepsilon_i\) are independent \(N(0,\sigma^2)\). The parameter \(\sigma^2\) is unknown, and the statistic \(s^2\) estimates it.</p>\[ \begin{aligned} s^2&=\frac{1.5}{3-2}=1.5 \\ \mathrm{SE}(\hat\beta_1)&=\sqrt{1.5\cdot0.5}=0.866 \\ T_1&=\frac{2.5}{0.866}=2.887 \end{aligned} \]<p>Under \(H_0\), the statistic \(T_1\) has the \(t\) distribution with \(n-p=1\) df, and 2.887 is its observed value. The p-value is 0.212, and 2.887 is far below 12.706. So the slope is not significant. With one residual df, \(s^2\) is very imprecise, and the critical value is large.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-14-2-2"><p><a class="qn" href="#ex-14-2-2">Exercise 14.2.2</a> <span class="r b">■ medium</span> <p>Group 1 has \(n_1=6\) values with \(s_1^2=4\). Group 2 has \(n_2=4\) values with \(s_2^2=9\). The means differ by \(\bar y_1-\bar y_2=3\). A regression of \(y\) on a 0/1 regressor \(d\) (1 for group 1) is fitted. Give \(\hat\beta_1\), \(s^2\), \(\mathrm{SE}(\hat\beta_1)\), \(T_1\), and its df.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>By <a class="xr" href="#s14-2">14.2</a>, the slope is the difference of the means, \(s^2\) is the pooled variance, and the variance factor is \(1/n_1+1/n_2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write \(Y_i=\beta_0+\beta_1d_i+\varepsilon_i\) for unit \(i=1,\dots,10\). The regressor \(d_i\) is a fixed number, 1 in group 1 and 0 in group 2. The errors \(\varepsilon_i\) are independent \(N(0,\sigma^2)\). So \(\beta_0\) is the mean of group 2, and \(\beta_0+\beta_1\) is the mean of group 1.</p><p>By <a class="xr" href="#s14-2">14.2</a>, \(\hat\beta_1=3\). The residual energy is \((n_1-1)s_1^2+(n_2-1)s_2^2\):</p>\[ \begin{aligned} s^2&=\frac{5\cdot4+3\cdot9}{10-2}=\frac{47}8=5.875 \\ \mathrm{SE}(\hat\beta_1)&=\sqrt{5.875\Bigl(\frac16+\frac14\Bigr)} \\ &=\sqrt{2.448}=1.5646 \\ T_1&=\frac3{1.5646}=1.917 \end{aligned} \]<p>The df is 8, and the p-value is 0.0915. This is Student's pooled test of <a class="xr" href="05-ttests.html#s5-2">5.2</a>.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-14-2-3"><p><a class="qn" href="#ex-14-2-3">Exercise 14.2.3</a> <span class="r k">◆ hard</span> <span class="tag">Short answer</span> <p>Explain why the t-test of a regression coefficient uses \(n-p\) degrees of freedom and not \(n-1\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compute the expected residual energy \(E[e^{\mathsf T}e]\) with the trace of \(I-H\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write the model as \(y=X\beta+\varepsilon\), with a fixed \(n\times p\) design \(X\) of full rank, a fixed unknown \(\beta\), and random noise \(\varepsilon\sim N(0,\sigma^2I)\). Let \(H=X(X^{\mathsf T}X)^{-1}X^{\mathsf T}\) be the hat matrix. The residual is \(e=(I-H)\varepsilon\), and it lies in the space perpendicular to the \(p\) columns of \(X\) (by <a class="xr" href="#s14-1">14.1</a>).</p><p>The matrix \(I-H\) is symmetric and idempotent, with the trace \(n-p\). So the expected residual energy is (by <a class="xr" href="#s14-2">14.2</a>):</p>\[ \begin{aligned} E[e^{\mathsf T}e]&=E\big[\varepsilon^{\mathsf T}(I-H)\varepsilon\big] &&(I-H)^{\mathsf T}(I-H)=I-H\\ &=\sigma^2\operatorname{tr}(I-H) &&E[\varepsilon\varepsilon^{\mathsf T}]=\sigma^2I\\ &=\sigma^2(n-p) \end{aligned} \]<p>So \(s^2=e^{\mathsf T}e/(n-p)\) is unbiased, and \((n-p)s^2/\sigma^2\sim\chi^2_{n-p}\) for normal noise (Theorem <a class="xr" href="#L14-5a">14.5a</a>). The unbiasedness fixes the mean of \(s^2\), and the chi-square law fixes the df. The t statistic of a coefficient divides by \(s\), so it has \(n-p\) df.</p><p>With \(n-1\), the critical value is too small, for example 2.776 in place of 3.182 for the five points. Then the test rejects too often.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s14-3">14.3 Unequal noise: heteroskedasticity and the sandwich estimator <a class="hl" href="#s14-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>35–45 min</span></p><p class="needs">Needs: <a href="#s14-2">14.2 The variance and the t-test</a>, <a href="05-ttests.html#s5-3">5.3 Unequal variances: Welch's statistic and the Behrens–Fisher problem</a></p>
+<p class="secq">What if the noise variance differs between rows?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://en.wikipedia.org/wiki/Heteroskedasticity-consistent_standard_errors">Wikipedia: Heteroskedasticity-consistent standard errors</a>: the versions HC0 to HC3.</li><li><a href="https://doi.org/10.2307/1912934">White, 1980</a>: the original sandwich estimator. ◆&nbsp;hard</li></ul></aside>
+<p>What happens to the t-test of <a class="xr" href="#s14-2">14.2</a> when the noise variance differs between observations? Section <a class="xr" href="05-ttests.html#s5-6">5.6</a> shows the answer for two groups. Student's test then rejects a true null far too often. Regression needs the repair that Welch's test gives in Section 5.</p>
+<div class="key"><p><span class="lab" id="L14-6">Definition 14.6.</span> <span id="fm-heteroskedasticity"></span>(Heteroskedasticity.) The errors of a linear model are <b>heteroskedastic</b> if there are two observations \(i\) and \(j\) with \(\operatorname{Var}(\varepsilon_i)\ne\operatorname{Var}(\varepsilon_j)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>For example, group 1 has \(\sigma=3\) and group 2 has \(\sigma=1\), as in the bad row of the table in <a class="xr" href="05-ttests.html#s5-6">5.6</a>. Two groups with \(\sigma=1\) each are a non-example.</p>
+<p>The estimate itself survives. The proof of unbiasedness in <a class="xr" href="#s14-2">14.2</a> uses only \(E[\varepsilon]=0\), so OLS stays unbiased (Source: Wooldridge, Introductory Econometrics, 8.1). Only the variance formula fails.</p>
+<p>Each \(\hat\beta_j\) is a weighted sum \(a^{\mathsf T}y\) of the samples, with \(a^{\mathsf T}\) the row \(j\) of \(A\). So it is like a combination of noisy sensor readings. For readings with the noise covariance \(\Omega\), its noise power is \(a^{\mathsf T}\Omega a\). In the same way, the rule \(\operatorname{Var}(Ay)=A\operatorname{Var}(y)A^{\mathsf T}\) of <a class="xr" href="#s14-2">14.2</a> does not need equal variances. Insert a general covariance matrix \(\Omega\):</p>
+\[ \begin{aligned} \operatorname{Var}(\hat\beta) &= A\,\Omega\,A^{\mathsf T} \\ &= (X^{\mathsf T}X)^{-1}X^{\mathsf T}\,\Omega\,X(X^{\mathsf T}X)^{-1} \end{aligned} \]
+<ul class="vars"><li>\(\Omega\) (capital omega) \(=\operatorname{Var}(\varepsilon)\): the \(n\times n\) covariance matrix of the errors. For independent errors it is diagonal, with the entries \(\sigma_i^2\).</li></ul>
+<p>The two lines above prove the next theorem.</p>
+<div class="key"><p><span class="lab" id="L14-7">Theorem 14.7</span> (mean and variance of OLS). Let \(y=X\beta+\varepsilon\), where \(X\) is a fixed \(n\times p\) matrix with the rank \(p\), \(E[\varepsilon]=0\), and \(\operatorname{Var}(\varepsilon)=\Omega\) is finite. Let \(\hat\beta\) be the OLS estimate. Then:</p>
+<ol><li>\(E[\hat\beta]=\beta\).</li><li>\(\operatorname{Var}(\hat\beta)=(X^{\mathsf T}X)^{-1}\,\bigl(X^{\mathsf T}\Omega X\bigr)\,(X^{\mathsf T}X)^{-1}\).</li><li>If \(\Omega=\sigma^2I\), then \(\operatorname{Var}(\hat\beta)=\sigma^2(X^{\mathsf T}X)^{-1}\).</li></ol>
+<p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s2.html">Lecture Notes on Generalized Linear Models</a>, 2.2.2, equations 2.8 and 2.9.)</p>
+</div>
+<details><summary>Proof: Theorem 14.7 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find the mean vector and the covariance matrix of \(\hat\beta\). Let \(A=(X^{\mathsf T}X)^{-1}X^{\mathsf T}\), a constant matrix with \(AX=I\). By Theorem <a class="xr" href="#L14-2a">14.2a</a>, \(\hat\beta=Ay=\beta+A\varepsilon\). Apply Theorem <a class="xr" href="01-prob.html#L1-7">1.7</a> on linear maps.</p>
+<p><b>1.</b> \(E[\hat\beta]=\beta+A\cdot0=\beta\). This proves part 1.</p>
+<p><b>2.</b> \(\operatorname{Var}(\hat\beta)=A\Omega A^{\mathsf T}\). The matrix \((X^{\mathsf T}X)^{-1}\) is symmetric, so \(A^{\mathsf T}=X(X^{\mathsf T}X)^{-1}\). This proves part 2.</p>
+<p><b>3.</b> With \(\Omega=\sigma^2I\), the middle factor is \(\sigma^2X^{\mathsf T}X\), and it cancels one inverse. This proves part 3. ∎</p>
+</details>
+<p><b>Remark.</b> For a diagonal \(\Omega\) with the entries \(\sigma_i^2\), the middle factor is \(X^{\mathsf T}\Omega X=\sum_i\sigma_i^2x_ix_i^{\mathsf T}\), where \(x_i^{\mathsf T}\) is row \(i\) of \(X\). The \(p\times p\) matrix \(x_ix_i^{\mathsf T}\) is an outer product.</p>
+<p>The two outer factors are the bread and the middle factor is the meat. So the formula is called the sandwich.</p>
+<p>The sandwich still contains the unknown \(\sigma_i^2\). White's idea is to insert the squared residuals (Source: <a href="https://doi.org/10.2307/1912934">White 1980</a>). One \(e_i^2\) is a poor estimate of one \(\sigma_i^2\). But the meat is a sum over all \(n\) observations, so the errors cancel when \(n\) is large.</p>
+<div class="key"><p><span class="lab" id="L14-8">Definition 14.8</span> (HC0 and the robust SE). Let \(\hat\beta\) be the OLS estimate for \(y\) and an \(n\times p\) matrix \(X\) with the rank \(p\) and the rows \(x_i^{\mathsf T}\). Let \(e_1,\dots,e_n\) be the residuals.</p>
+<ol><li>The <b>HC0 estimate</b> of \(\operatorname{Var}(\hat\beta)\) is the matrix \[ \widehat V_{\mathrm{HC0}}=(X^{\mathsf T}X)^{-1}\Bigl(\sum_{i=1}^ne_i^2\,x_ix_i^{\mathsf T}\Bigr)(X^{\mathsf T}X)^{-1} \]</li><li>The <b>robust SE</b> of \(\hat\beta_j\) is the square root of the diagonal entry \(j\) of this matrix.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>"HC" means heteroskedasticity-consistent. HC0 inserts \(e_i^2\) for the unknown \(\sigma_i^2\) in Theorem <a class="xr" href="#L14-7">14.7</a>.</li></ul>
+<p>In small samples, HC0 is too small, because residuals are smaller than errors. Under \(\Omega=\sigma^2I\), the residual \(e=(I-H)\varepsilon\) has the variance:</p>
+\[ \begin{aligned} \operatorname{Var}(e) &= (I-H)\,\sigma^2I\,(I-H)^{\mathsf T} \\ &= \sigma^2(I-H)(I-H) \\ &= \sigma^2(I-H) \\ E[e_i^2] &= \sigma^2(1-h_{ii}) \end{aligned} \]
+<p>So each \(e_i^2\) is too small by the factor \(1-h_{ii}\), the leverage of <a class="xr" href="#s14-1">14.1</a>. Two repairs are common (Source: <a href="https://doi.org/10.1016/0304-4076(85)90158-7">MacKinnon and White 1985</a>). HC1 multiplies HC0 by \(n/(n-p)\), as in Rule <a class="xr" href="06-anova.html#L6-3">6.3</a> (Source: Wooldridge, Introductory Econometrics, 8.2). HC2 divides each \(e_i^2\) by \(1-h_{ii}\):</p>
+\[ \widehat V_{\mathrm{HC2}}=(X^{\mathsf T}X)^{-1}\Bigl(\sum_i\frac{e_i^2}{1-h_{ii}}\,x_ix_i^{\mathsf T}\Bigr)(X^{\mathsf T}X)^{-1} \]
+<p>HC2 is unbiased when the errors are in fact homoskedastic. For a 0/1 regressor, it gives the Welch test of Section 5.</p>
+<div class="key"><p><span class="lab" id="L14-9">Theorem 14.9</span> (HC2 is Welch's variance). Let two groups have the sizes \(n_1,n_2\ge2\) and the sample variances \(s_1^2,s_2^2\). Fit \(y_i=\beta_0+\beta_1d_i+\varepsilon_i\) by OLS, where \(d_i=1\) in group 1 and \(d_i=0\) in group 2. Let HC2 be the estimate that inserts \(e_i^2/(1-h_{ii})\) for \(e_i^2\) in HC0, with the leverages \(h_{ii}\). Then:</p>
+<ol><li>The HC2 variance of \(\hat\beta_1\) is \(\dfrac{s_1^2}{n_1}+\dfrac{s_2^2}{n_2}\).</li><li>If this is not 0, the t statistic \(\hat\beta_1\) divided by its HC2 standard error equals Welch's statistic \(T_W\) of 5.3.</li><li>The HC0 variance of \(\hat\beta_1\) is \(\dfrac{n_1-1}{n_1}\,\dfrac{s_1^2}{n_1}+\dfrac{n_2-1}{n_2}\,\dfrac{s_2^2}{n_2}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 14.9 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the two variance estimates of \(\hat\beta_1\), the difference of the two group means. Let \(n=n_1+n_2\).</p>
+<p>Row 2 of \(A=(X^{\mathsf T}X)^{-1}X^{\mathsf T}\) holds the weights of \(\hat\beta_1\). Use the inverse of <a class="xr" href="#s14-2">14.2</a> and the row \(x_i^{\mathsf T}=(1,d_i)\):</p>
+\[ \begin{aligned} a_{2i} &= \frac1{n_1n_2}\begin{pmatrix}-n_1&n\end{pmatrix}\begin{pmatrix}1\\d_i\end{pmatrix} \\ &= \frac{-n_1+n\,d_i}{n_1n_2} \\ d_i=1:\quad a_{2i} &= \frac{n-n_1}{n_1n_2}=\frac1{n_1} \\ d_i=0:\quad a_{2i} &= \frac{-n_1}{n_1n_2}=-\frac1{n_2} \end{aligned} \]
+<p>The leverage is \(h_{ii}=x_i^{\mathsf T}(X^{\mathsf T}X)^{-1}x_i\). For \(d_i=1\), the row \((1,1)\) adds all four entries of the inverse. For \(d_i=0\), the row \((1,0)\) picks the entry \((1,1)\):</p>
+\[ \begin{aligned} d_i=1:\quad h_{ii} &= \frac{n_1-n_1-n_1+n}{n_1n_2}=\frac{n_2}{n_1n_2}=\frac1{n_1} \\ d_i=0:\quad h_{ii} &= \frac{n_1}{n_1n_2}=\frac1{n_2} \end{aligned} \]
+<p>Each sandwich of this section has the meat \(\sum_iw_ix_ix_i^{\mathsf T}\), where \(w_i\) is the weight of observation \(i\). Write \(c_i=(X^{\mathsf T}X)^{-1}x_i\) for column \(i\) of \(A\). Its entry 2 is \(a_{2i}\). The bread is symmetric, so each outer product moves inside the bread:</p>
+\[ \begin{aligned} (X^{\mathsf T}X)^{-1}\Bigl(\sum_iw_ix_ix_i^{\mathsf T}\Bigr)(X^{\mathsf T}X)^{-1} &= \sum_iw_i\,(X^{\mathsf T}X)^{-1}x_i\,\bigl((X^{\mathsf T}X)^{-1}x_i\bigr)^{\mathsf T} \\ &= \sum_iw_i\,c_ic_i^{\mathsf T} \end{aligned} \]
+<p>Entry \((2,2)\) of \(c_ic_i^{\mathsf T}\) is \(a_{2i}^2\). So entry \((2,2)\) of the sandwich is \(\sum_ia_{2i}^2\,w_i\). By <a class="xr" href="#s14-2">14.2</a>, each fitted value is its group mean. So the residuals are \(e_i=y_i-\bar y_g\) in group \(g\), and \(\sum_{i\in g}e_i^2=(n_g-1)s_g^2\). The sum \(\sum_{i\in g}\) means "add over the observations \(i\) in group \(g\)". For HC2, \(w_i=e_i^2/(1-1/n_g)\):</p>
+\[ \begin{aligned} \widehat V_{\mathrm{HC2},22} &= \sum_{g=1}^2\sum_{i\in g}\frac1{n_g^2}\cdot\frac{e_i^2}{1-1/n_g} &&a_{2i}^2=1/n_g^2\text{ and }h_{ii}=1/n_g\text{ in group }g \\ &= \sum_g\frac1{n_g^2}\cdot\frac{n_g}{n_g-1}\cdot(n_g-1)s_g^2 \\ &= \frac{s_1^2}{n_1}+\frac{s_2^2}{n_2} \end{aligned} \]
+<p>For HC0, \(w_i=e_i^2\), and the factor \(n_g/(n_g-1)\) is absent:</p>
+\[ \begin{aligned} \widehat V_{\mathrm{HC0},22} &= \sum_g\frac1{n_g^2}(n_g-1)s_g^2 \\ &= \sum_g\frac{n_g-1}{n_g}\cdot\frac{s_g^2}{n_g} \end{aligned} \]
+<p>The numerator \(\hat\beta_1=\bar y_1-\bar y_2\) is the numerator of \(T_W\). The denominator is the Welch SE. So the two statistics are equal.</p>
+<p>The three displays prove the three parts. ∎</p>
+</details>
+
+<p>Example: the data of <a class="xr" href="05-ttests.html#s5-7">5.7</a>, with \(s_1^2=10\) and \(s_2^2=23.43\):</p>
+\[ \begin{aligned} \widehat V_{\mathrm{HC2},22} &= \frac{10}5+\frac{23.43}8=2+2.9286=4.9286 \\ \mathrm{SE}_{\mathrm{HC2}} &= 2.220,\qquad T=\frac6{2.220}=2.703 \\ \widehat V_{\mathrm{HC0},22} &= \frac45\cdot2+\frac78\cdot2.9286=4.1625 \\ \mathrm{SE}_{\mathrm{HC0}} &= 2.040,\qquad T=2.941 \end{aligned} \]
+<p>The HC2 statistic 2.703 is the Welch \(T_W\) of <a class="xr" href="05-ttests.html#s5-7">5.7</a>. The classical SE is 2.455. A robust SE still needs a df. With \(n-p=11\) df, the HC2 test gives \(p=0.0206\). With the Welch df 10.92 of <a class="xr" href="05-ttests.html#s5-7">5.7</a>, it gives 0.0207.</p>
+<p>Does HC2 repair the failure of <a class="xr" href="05-ttests.html#s5-6">5.6</a>? A simulation measures the size, that is the rejection rate of a true null at \(\alpha=0.05\). The simulation uses 200,000 runs of two normal groups with equal means. All tests use \(t_{n-2}\), except the last column, which uses the Welch df of <a class="xr" href="05-ttests.html#s5-4">5.4</a>.</p>
+<table><tr><th>\(n_1,n_2\)</th><th>\(\sigma_1,\sigma_2\)</th><th>OLS</th><th>HC0</th><th>HC2</th><th>HC2, Welch df</th></tr>
+<tr><td>10, 40</td><td>3, 1</td><td>0.2576</td><td>0.0874</td><td>0.0738</td><td>0.0510</td></tr>
+<tr><td>10, 10</td><td>1, 1</td><td>0.0503</td><td>0.0620</td><td>0.0503</td><td>0.0490</td></tr>
+<tr><td>5, 5</td><td>1, 1</td><td>0.0501</td><td>0.0730</td><td>0.0501</td><td>0.0441</td></tr></table>
+<p>The first row repeats the failure of Student's test in <a class="xr" href="05-ttests.html#s5-6">5.6</a>. HC2 repairs most of it, and the Welch df repair the rest. With equal group sizes, HC2 equals the classical SE exactly. HC0 over-rejects in small samples, as the factor \(1-h_{ii}\) predicts.</p>
+<details><summary>MATLAB: Compute HC0 and HC2 for the data of 5.7, and compare HC2 with Welch's test and with hac</summary>
+<pre>a = [20 22 24 26 28]&#x27;; b = [10 15 18 21 22 25 14 19]&#x27;;   % the data of 5.7
+y = [a; b]; X = [ones(13, 1), [ones(5, 1); zeros(8, 1)]];
+mdl = fitlm(X(:, 2), y);
+e = mdl.Residuals.Raw; h = mdl.Diagnostics.Leverage;     % residuals and leverages h_ii
+A = (X&#x27;*X) \ X&#x27;;                                          % beta-hat = A*y
+V0 = A*diag(e.^2)*A&#x27;;                                     % HC0 sandwich
+V2 = A*diag(e.^2 ./ (1 - h))*A&#x27;;                          % HC2 sandwich
+[~, ~, ~, st] = ttest2(a, b, &#x27;Vartype&#x27;, &#x27;unequal&#x27;);       % Welch&#x27;s test of 5.3
+se = [mdl.Coefficients.SE(2), sqrt(V0(2, 2)), sqrt(V2(2, 2)), 6/st.tstat]   % OLS, HC0, HC2, Welch
+V2hac = hac(mdl, &#x27;Type&#x27;, &#x27;HC&#x27;, &#x27;Weights&#x27;, &#x27;HC2&#x27;, &#x27;Display&#x27;, &#x27;off&#x27;);         % Econometrics Toolbox
+sqrt(V2hac(2, 2))                                         % the same HC2 standard error</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/diag.html"><code>diag</code></a>, <a href="https://www.mathworks.com/help/stats/fitlm.html"><code>fitlm</code></a>, <a href="https://www.mathworks.com/help/econ/hac.html"><code>hac</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/stats/ttest2.html"><code>ttest2</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">se =
+    2.4551    2.0402    2.2200    2.2200
+ans =
+    2.2200</pre>
+</details>
+<p>So unequal variances leave \(\hat\beta\) unbiased but break the classical SE. The sandwich with HC2 repairs it, and for two groups it is Welch's test. Section <a class="xr" href="#s14-4">14.4</a> drops the independence of the errors as well.</p>
+
+<div class="mis"><p class="box-t">Common misconception</p><p>"A robust SE is always larger than the classical SE." The five points of <a class="xr" href="#s14-1">14.1</a> are a counterexample. The slope SE is 0.2517 by the classical formula, 0.1068 by HC0, and 0.1404 by HC2. The slope weights \(a_{2i}=(x_i-3)/10\) are small near the center. The large residuals sit there, at \(x=3\) and 4, so they add little to the meat.</p><p>"Unequal noise variances bias the OLS estimate." The proof of unbiasedness uses only \(E[\varepsilon]=0\). Only the classical variance formula fails.</p><p>"HC0 needs no small-sample repair." Each \(e_i^2\) is too small on average, because \(E[e_i^2]=\sigma^2(1-h_{ii})\). With groups of 5 and 5, HC0 rejects in 7.3% of the runs at the level 5%.</p></div>
+<div class="selftest"><h4>Self-test 14.3</h4>
+<div class="quiz" id="ex-14-3-1"><p><a class="qn" href="#ex-14-3-1">Exercise 14.3.1</a> <span class="r k">◆ hard</span> <p>Show that for one regressor with an intercept, Theorem <a class="xr" href="#L14-7">14.7</a> gives \(\operatorname{Var}(\hat\beta_1)=\sum_i(x_i-\bar x)^2\sigma_i^2/S_{xx}^2\), with \(S_{xx}=\sum_i(x_i-\bar x)^2\). Show that it reduces to \(\sigma^2/S_{xx}\) when all \(\sigma_i^2=\sigma^2\). Then state what HC0 inserts.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Write \(\hat\beta_1\) as a weighted sum of the \(y_i\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write the model as \(y_i=\beta_0+\beta_1x_i+\varepsilon_i\), with fixed \(x_i\) and uncorrelated errors with the mean 0 and \(\operatorname{Var}(\varepsilon_i)=\sigma_i^2\). So \(y_i\) is random, and \(x_i\) is a fixed number.</p><p>The OLS slope is a linear combination of the \(y_i\), with the weights \(c_i=(x_i-\bar x)/S_{xx}\):</p>\[ \hat\beta_1=\sum_ic_iy_i \]<p>The errors are uncorrelated, so the variance of the sum is the sum of the variances:</p>\[ \begin{aligned} \operatorname{Var}(\hat\beta_1)&=\sum_ic_i^2\sigma_i^2\\ &=\frac{\sum_i(x_i-\bar x)^2\sigma_i^2}{S_{xx}^2} \end{aligned} \]<p>With \(\sigma_i^2=\sigma^2\), the numerator is \(\sigma^2S_{xx}\), so the variance is \(\sigma^2/S_{xx}\), the classical value of <a class="xr" href="#s14-2">14.2</a>.</p><p>HC0 inserts \(e_i^2\) for \(\sigma_i^2\) (Definition <a class="xr" href="#L14-8">14.8</a>). So each squared residual counts with the weight \((x_i-\bar x)^2\). Points far from \(\bar x\) have the largest influence on the robust SE.</p><p class="src">(Source: Wasserman, All of Statistics)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-14-3-2"><p><a class="qn" href="#ex-14-3-2">Exercise 14.3.2</a> <span class="r k">◆ hard</span> <p>Take \(x=1,\dots,5\) and OLS of \(y\) on 1 and \(x\). The hat values are \(h_{ii}=0.6,0.3,0.2,0.3,0.6\). In case A, \(\sigma_i^2=1,4,9,16,25\).</p>
+<p>In case B, \(\sigma_i^2=1,7,9,7,1\). For each case, find the true \(\operatorname{Var}(\hat\beta_1)\) and the mean of the classical estimate \(s^2/S_{xx}\), with \(E[s^2]=\sum_i(1-h_{ii})\sigma_i^2/(n-2)\). In which case is the classical SE too small? State the rule.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the formula of the previous exercise, with \(S_{xx}=10\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The deviations \(x_i-\bar x\) are \(-2,-1,0,1,2\), so the weights \((x_i-\bar x)^2\) are 4, 1, 0, 1, 4.</p><p>Case A:</p>\[ \begin{aligned} \operatorname{Var}(\hat\beta_1)&=\frac{4\cdot1+1\cdot4+0\cdot9+1\cdot16+4\cdot25}{100}\\ &=1.24\\ E[s^2]&=\frac{0.4+2.8+7.2+11.2+10}{3}=10.53 \end{aligned} \]<p>The classical estimate has the mean \(10.53/10=1.053\). It is too small, and the variance ratio is 1.18.</p><p>Case B:</p>\[ \begin{aligned} \operatorname{Var}(\hat\beta_1)&=\frac{4\cdot1+1\cdot7+0\cdot9+1\cdot7+4\cdot1}{100}\\ &=0.22\\ E[s^2]&=\frac{0.4+4.9+7.2+4.9+0.4}{3}=5.93 \end{aligned} \]<p>The classical estimate has the mean 0.593. It is too large by a factor of <a class="xr" href="02-est.html#s2-8">2.8</a>.</p><p>The rule: the classical formula weights all \(\sigma_i^2\) about equally. The true variance weights them by \((x_i-\bar x)^2\). Noise that is large at the far values of \(x\) makes the classical SE too small. Noise that is large near \(\bar x\) makes it too large. So the robust SE is not always the larger one.</p><p class="src">(Source: Angrist and Pischke, Mostly Harmless Econometrics)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-14-3-3"><p><a class="qn" href="#ex-14-3-3">Exercise 14.3.3</a> <span class="r b">■ medium</span> <p>Use the two groups of the previous exercise (\(n_1=6\), \(s_1^2=4\), \(n_2=4\), \(s_2^2=9\), difference 3). Compute the HC0 and the HC2 SE of \(\hat\beta_1\) and the two t statistics. Which classical test does HC2 reproduce?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L14-9">14.9</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Keep the model of the previous exercise, but let the error variance depend on the group. So \(\operatorname{Var}(\varepsilon_i)=\sigma_1^2\) in group 1 and \(\sigma_2^2\) in group 2. The HC estimators do not assume \(\sigma_1^2=\sigma_2^2\).</p><p>By Theorem <a class="xr" href="#L14-9">14.9</a>:</p>\[ \begin{aligned} \widehat V_{\mathrm{HC2},22}&=\frac46+\frac94=0.6667+2.25=2.9167 \\ \mathrm{SE}_{\mathrm{HC2}}&=1.7078,\qquad T=\frac3{1.7078}=1.757 \\ \widehat V_{\mathrm{HC0},22}&=\frac56\cdot\frac46+\frac34\cdot\frac94=0.5556+1.6875=2.2431 \\ \mathrm{SE}_{\mathrm{HC0}}&=1.4977,\qquad T=2.003 \end{aligned} \]<p>HC2 reproduces Welch's test of <a class="xr" href="05-ttests.html#s5-3">5.3</a>. The Welch df of <a class="xr" href="05-ttests.html#s5-4">5.4</a> is 4.79, and the p-value is 0.142. HC0 is smaller than HC2, because each group factor \((n_g-1)/n_g\) is below 1. The classical SE 1.5646 is too small here, because the small group has the larger variance.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-14-3-4"><p><a class="qn" href="#ex-14-3-4">Exercise 14.3.4</a> <span class="r k">◆ hard</span> <span class="tag">MATLAB</span> <p>Write a MATLAB script that fits the five points \(x=1,\dots,5\), \(y=2,3,5,4,6\) of <a class="xr" href="#s14-1">14.1</a> with fitlm. Print the classical, HC0, and HC2 SE of the slope, with hac. Also print the leverages and the residuals. Explain why the robust SEs are smaller.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Call hac with the options 'Type','HC' and 'Weights','HC0' or 'HC2'. The leverages are in mdl.Diagnostics.Leverage, and the residuals in mdl.Residuals.Raw.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><pre><code>x = (1:5)'; y = [2 3 5 4 6]';
+mdl = fitlm(x, y);
+V0 = hac(mdl, 'Type', 'HC', 'Weights', 'HC0', 'Display', 'off');
+V2 = hac(mdl, 'Type', 'HC', 'Weights', 'HC2', 'Display', 'off');
+h = mdl.Diagnostics.Leverage';
+e = mdl.Residuals.Raw';
+fprintf('slope SE: OLS %.4f, HC0 %.4f, HC2 %.4f\n', mdl.Coefficients.SE(2), sqrt(V0(2, 2)), sqrt(V2(2, 2)))
+fprintf('leverage: %s\n', num2str(h, '%.2f '))
+fprintf('residual: %s\n', num2str(e, '%.2f '))</code></pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/fitlm.html"><code>fitlm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/econ/hac.html"><code>hac</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/num2str.html"><code>num2str</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a></p><p>Output:</p><pre><code>slope SE: OLS 0.2517, HC0 0.1068, HC2 0.1404
+leverage: 0.60 0.30 0.20 0.30 0.60
+residual: -0.20 -0.10  1.00 -0.90  0.20</code></pre><p>The slope weights are \((x_i-3)/10\). The two large residuals sit at \(x=3\) and \(x=4\), where the weights are 0 and 0.1. So the meat of the sandwich is small, and both robust SEs are below the classical 0.2517. HC2 is larger than HC0, because it divides each \(e_i^2\) by \(1-h_{ii}\).</p><p class="src">(Source: MATLAB <a href="https://www.mathworks.com/help/econ/hac.html">hac</a> documentation)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-14-3-5"><p><a class="qn" href="#ex-14-3-5">Exercise 14.3.5</a> <span class="r g">● easy</span> <span class="tag">True or false</span> <p>True or false: under heteroskedasticity, the OLS estimate \(\hat\beta\) stays unbiased, and only the classical variance formula fails.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Which assumption does the proof of unbiasedness in <a class="xr" href="#s14-2">14.2</a> use? Does it mention the variance of the noise?</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>True.</p><p>The proof of unbiasedness uses only \(E[\varepsilon]=0\) (by <a class="xr" href="#s14-2">14.2</a>). A change in the noise variance leaves that proof intact (by <a class="xr" href="#s14-3">14.3</a>).</p><p>The classical formula \(\sigma^2(X^{\mathsf T}X)^{-1}\) assumes one common variance, so it fails. The sandwich formula replaces it, and \(\hat\beta\) itself does not change.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s14-4">14.4 Clustered standard errors <a class="hl" href="#s14-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>40–50 min</span></p><p class="needs">Needs: <a href="#s14-3">14.3 Unequal noise: heteroskedasticity and the sandwich estimator</a>, <a href="07-mice.html#s7-3">7.3 What goes wrong when each neuron counts as independent</a></p>
+<p class="secq">What if the rows come in correlated groups?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015_February.pdf">Cameron and Miller, 2015</a>: a practical guide to cluster-robust inference.</li></ul></aside>
+<p>Section <a class="xr" href="07-mice.html">7</a> has neurons inside mice. Two neurons of one mouse share the mouse offset, so their errors are correlated. What SE does a regression on all neurons need?</p>
+<p>The shared offset acts like common-mode noise, which appears equally on all channels of one sensor (Source: <a href="https://en.wikipedia.org/wiki/Common-mode_signal">Wikipedia</a>). An average over the channels, or over the neurons of one mouse, does not reduce it.</p>
+<div class="key"><p><span class="lab" id="L14-10">Definition 14.10</span> (cluster). Let the observations be split into groups. The groups are <b>clusters</b> if the errors of observations in different groups are independent. The errors inside one group can be correlated.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>Here a mouse is a cluster. Classes of pupils, or patients of one clinic, are other examples. Independent neurons from different mice, with no shared offset, are a non-example.</p>
+<p>The sandwich of <a class="xr" href="#s14-3">14.3</a> extends to clusters. Sort the rows by cluster. Then \(\Omega\) is block diagonal, with one block \(\Omega_c\) for each cluster. Theorem <a class="xr" href="#L14-7">14.7</a> still holds, and the meat splits into a sum over clusters:</p>
+\[ \begin{aligned} X^{\mathsf T}\Omega X &= \sum_{c=1}^CX_c^{\mathsf T}\Omega_cX_c \\ \operatorname{Var}(\hat\beta) &= \sum_{c=1}^CA_c\,\Omega_c\,A_c^{\mathsf T} \end{aligned} \]
+<ul class="vars"><li>\(C\): the number of clusters. \(c\): the cluster index. (The letter \(G\) of section 7 counts the treatment groups.)</li><li>\(X_c\), \(y_c\), \(e_c\): the rows of cluster \(c\). \(A_c\): the columns of \(A\) for cluster \(c\), so \(A=(A_1,\dots,A_C)\).</li><li>\(\Omega_c\): the covariance matrix of the errors in cluster \(c\).</li></ul>
+<p>As in <a class="xr" href="#s14-3">14.3</a>, the residuals replace the unknown covariance. The product \(A_ce_c\) is one vector per cluster, the cluster sum.</p>
+<div class="key"><p><span class="lab" id="L14-11">Definition 14.11.</span> <span id="fm-cluster-robust-standard-error"></span>(Cluster-robust variance.) Let \(\hat\beta\) be the OLS estimate for \(y\) and an \(n\times p\) matrix \(X\) with the rank \(p\). Let the rows be split into the clusters \(c=1,\dots,C\). Let \(e_c\) be the vector of the residuals of cluster \(c\), and \(A_c\) the columns of \(A=(X^{\mathsf T}X)^{-1}X^{\mathsf T}\) that belong to cluster \(c\). The <b>cluster-robust estimate</b> CR0 of \(\operatorname{Var}(\hat\beta)\) is the \(p\times p\) matrix</p>
+\[ \widehat V_{\mathrm{CR0}}=\sum_{c=1}^C(A_ce_c)(A_ce_c)^{\mathsf T} \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>For clusters of the size 1, CR0 is HC0.</li></ul>
+<p>CR0 is too small for the reason that HC0 is. CR2 is the cluster version of HC2. It replaces \(e_c\) by \((I-H_{cc})^{-1/2}e_c\), where \(H_{cc}\) is the block of \(H\) for cluster \(c\) (Cameron and Miller 2015, VI.B, after Bell and McCaffrey). The power \(-1/2\) is the inverse of a symmetric square root (Source: <a href="https://en.wikipedia.org/wiki/Square_root_of_a_matrix">Wikipedia</a>).</p>
+<p>The mouse design of section 7 has a regressor that is constant within each cluster, because each mouse gets one drug. Then the clustered regression reduces to the mouse-means analysis of <a class="xr" href="07-mice.html#s7-5">7.5</a>.</p>
+<div class="key"><p><span class="lab" id="L14-12">Theorem 14.12</span> (cluster-robust regression is a t-test on the cluster means). Let two groups have \(n\ge2\) clusters each, with \(m\ge1\) observations in each cluster. Fit \(y_i=\beta_0+\beta_1d_i+\varepsilon_i\) by OLS, where \(d_i=1\) in group 1 and \(d_i=0\) in group 2. Let \(Z_c\) be the mean of cluster \(c\), and \(s_{Z1}^2,s_{Z2}^2\) the sample variances of the \(Z_c\) in the two groups. Let CR2 be the estimate that replaces \(e_c\) by \((I-H_{cc})^{-1/2}e_c\) in CR0, where \(H_{cc}\) is the block of the hat matrix for cluster \(c\). Then:</p>
+<ol><li>\(\hat\beta_1\) is the difference of the group means of the \(Z_c\).</li><li>The CR2 variance of \(\hat\beta_1\) is \((s_{Z1}^2+s_{Z2}^2)/n\), the squared SE of Student's t-test on the cluster means. The CR0 variance is \((n-1)/n\) times this value.</li><li>Let the values follow the model of Theorem <a class="xr" href="07-mice.html#L7-4">7.4</a> in each group, with the same \(\sigma^2\) and \(\rho\). Then \(\operatorname{Var}(\hat\beta_1)=\dfrac{2\sigma^2}{nm}\,\big[1+(m-1)\rho\big]\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 14.12 <span class="r k" title="Proof: hard">◆</span></summary>
+<p>We must show the three claims.</p>
+<p><b>1.</b> All clusters have \(m\) observations, so the group mean of the \(y\) values is the mean of the \(n\) cluster means. By <a class="xr" href="#s14-2">14.2</a>, \(\hat\beta_1\) is the difference of the group means.</p>
+<p>This proves part 1.</p>
+<p><b>2.</b> By the proof of Theorem <a class="xr" href="#L14-9">14.9</a> with \(n_1=n_2=nm\), the weight of each observation in \(\hat\beta_1\) is \(\pm1/(nm)\). It is \(+\) in group 1 and \(-\) in group 2. Write \(\bar Z_g\) for the mean of the \(Z_c\) in group \(g\). The fitted value is the group mean, which equals \(\bar Z_g\) by part 1. So the residual is \(e_i=y_i-\bar Z_g\). So the cluster sum for \(\hat\beta_1\) is:</p>
+\[ \begin{aligned} (A_ce_c)_2 &= \pm\frac1{nm}\sum_{i\in c}(y_i-\bar Z_g) \\ &= \pm\frac1{nm}\,m\,(Z_c-\bar Z_g) \\ &= \pm\frac{Z_c-\bar Z_g}n \end{aligned} \]
+<p>Square and add over the clusters. Each group has \(\sum_c(Z_c-\bar Z_g)^2=(n-1)s_{Zg}^2\):</p>
+\[ \begin{aligned} \widehat V_{\mathrm{CR0},22} &= \sum_g\sum_{c\in g}\frac{(Z_c-\bar Z_g)^2}{n^2} \\ &= \frac{(n-1)(s_{Z1}^2+s_{Z2}^2)}{n^2} \\ &= \frac{n-1}n\cdot\frac{s_{Z1}^2+s_{Z2}^2}n \end{aligned} \]
+<p>For CR2, find \(H_{cc}\). Its entry for the rows \(i\) and \(j\) of cluster \(c\) is \(x_i^{\mathsf T}(X^{\mathsf T}X)^{-1}x_j\). All rows of one cluster are equal, so \(x_j=x_i\), and the entry equals the leverage \(h_{ii}\).</p>
+<p>By the proof of Theorem <a class="xr" href="#L14-9">14.9</a> with \(n_g=nm\), every entry of \(H_{cc}\) is \(1/(nm)\). Write \(J\) for the \(m\times m\) matrix of ones and \(P=J/m\). \(P\) is the projection onto the ones vector, so \(P^2=P\). Then:</p>
+\[ \begin{aligned} H_{cc} &= \frac1{nm}J=\frac1nP \\ I-H_{cc} &= (I-P)+\Bigl(1-\frac1n\Bigr)P \\ (I-H_{cc})^{-1/2} &= (I-P)+\Bigl(1-\frac1n\Bigr)^{-1/2}P \end{aligned} \]
+<p>The last line holds because \(I-P\) and \(P\) are perpendicular projections that sum to \(I\). Squaring the right side and multiplying by \(I-H_{cc}\) gives \(I\). The row of \(A_c\) for \(\beta_1\) is constant over the cluster. So it is a multiple of the row of ones \(\mathbf 1^{\mathsf T}\), and \(\mathbf 1^{\mathsf T}(I-P)=0\). So:</p>
+\[ \begin{aligned} \Bigl(A_c(I-H_{cc})^{-1/2}e_c\Bigr)_2 &= \Bigl(1-\frac1n\Bigr)^{-1/2}(A_ce_c)_2 \\ \widehat V_{\mathrm{CR2},22} &= \frac n{n-1}\,\widehat V_{\mathrm{CR0},22} \\ &= \frac{s_{Z1}^2+s_{Z2}^2}n \end{aligned} \]
+<p>The pooled t-test of <a class="xr" href="05-ttests.html#s5-2">5.2</a> on the \(2n\) mouse means has \(s_p^2=(s_{Z1}^2+s_{Z2}^2)/2\) and the squared SE \(s_p^2(1/n+1/n)=(s_{Z1}^2+s_{Z2}^2)/n\). This equals the CR2 value.</p>
+<p>This proves part 2.</p>
+<p><b>3.</b> The two groups are independent, so the variances of their means add. By Theorem <a class="xr" href="07-mice.html#L7-4">7.4</a>, each group mean has the variance \(\sigma^2\mathrm{deff}/(nm)\):</p>
+\[ \begin{aligned} \operatorname{Var}(\hat\beta_1) &= \operatorname{Var}(\bar Y_1)+\operatorname{Var}(\bar Y_2) \\ &= 2\cdot\frac{\sigma^2}{nm}\,\mathrm{deff} \end{aligned} \]
+
+<p>This proves part 3. ∎</p>
+</details>
+<p><b>Remark.</b> The classical formula assumes the variance \(2\sigma^2/(nm)\). So the classical SE is too small by about the factor \(\sqrt{1+(m-1)\rho}\). The word "about" is there because the classical \(s^2\) is itself biased under clustering.</p>
+
+<p>Example: the mouse data of <a class="xr" href="07-mice.html#s7-3">7.3</a>, with \(n=3\) mice per group, \(m=20\) neurons, and \(\sigma_b=\sigma_w=1\). The fit gives \(\hat\beta_1=-0.9178\). The four SEs are:</p>
+<table><tr><th>Method</th><th>SE</th><th>t</th><th>df</th><th>p</th></tr>
+<tr><td>Classical OLS</td><td>0.3030</td><td>−3.029</td><td>118</td><td>0.0030</td></tr>
+<tr><td>CR0</td><td>0.9795</td><td>−0.937</td><td>5</td><td>0.392</td></tr>
+<tr><td>CR2</td><td>1.1997</td><td>−0.765</td><td>4</td><td>0.4869</td></tr>
+<tr><td>t-test on mouse means</td><td>1.1997</td><td>−0.765</td><td>4</td><td>0.4869</td></tr></table>
+<p>CR2 equals the mouse-means SE, as Theorem <a class="xr" href="#L14-12">14.12</a>, part 2 says. The ratio CR0/CR2 is 0.8165, which is \(\sqrt{2/3}=\sqrt{(n-1)/n}\). The squared t statistic is 0.585, the F statistic of the mixed model in <a class="xr" href="07-mice.html#s7-5">7.5</a>. The classical analysis gives \(p=0.0030\). This is the false positive of <a class="xr" href="07-mice.html#s7-3">7.3</a>.</p>
+<p>Theorem <a class="xr" href="#L14-12">14.12</a>, part 3 also predicts the size of the inflation. With \(\sigma_b=\sigma_w=1\), Definition <a class="xr" href="07-mice.html#L7-3">7.3</a> gives \(\rho=0.5\), and Theorem <a class="xr" href="07-mice.html#L7-4">7.4</a> gives \(\mathrm{deff}=1+19\cdot0.5=10.5\), so \(\sqrt{\mathrm{deff}}=3.24\). The classical \(s^2\) has the mean 1.678 here, not \(\sigma^2=2\). With this bias, the expected variance ratio is:</p>
+\[ \begin{aligned} \frac{2\cdot2\cdot10.5/60}{2\cdot1.678/60} &= \frac{0.7}{0.05593}=12.52 \\ \sqrt{12.52} &= 3.54 \end{aligned} \]
+<p>The observed ratio of the CR2 SE to the classical SE is 3.96, near the expected 3.54.</p>
+<p>The df also matter. The cluster-robust variance is a sum of \(C\) cluster terms. So its precision depends on \(C\), not on the number of observations.</p>
+<p>The usual choice is \(t_{C-1}\), not \(t_{n-p}\). The mouse-means test has \(C-2=4\) df, by Rule <a class="xr" href="06-anova.html#L6-3">6.3</a> with 6 units and 2 means. With few clusters, CR0 is too small, and even \(t_{C-1}\) over-rejects (Source: <a href="https://doi.org/10.3368/jhr.50.2.317">Cameron and Miller 2015</a>, Section VI). Their <a href="https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015_February.pdf">preprint</a> names about 50 clusters as a common rule.</p>
+<p>How many clusters are enough? A simulation with \(m=20\), \(\sigma_b=\sigma_w=1\), and 20,000 runs per row gives the size at \(\alpha=0.05\). In the table, CR1 multiplies CR0 by \(\frac C{C-1}\frac{N-1}{N-p}\), with \(N\) the number of observations.</p>
+<table><tr><th>\(C\)</th><th>OLS, \(t_{N-2}\)</th><th>CR0, z</th><th>CR0, \(t_{C-1}\)</th><th>CR1, \(t_{C-1}\)</th><th>CR2, \(t_{C-2}\)</th></tr>
+<tr><td>6</td><td>0.583</td><td>0.189</td><td>0.106</td><td>0.085</td><td>0.051</td></tr>
+<tr><td>20</td><td>0.557</td><td>0.080</td><td>0.063</td><td>0.058</td><td>0.051</td></tr>
+<tr><td>50</td><td>0.551</td><td>0.059</td><td>0.054</td><td>0.051</td><td>0.050</td></tr></table>
+<p>The classical test fails at every \(C\), because more mice do not reduce deff. CR0 with z improves slowly as \(C\) grows. In this <span id="fm-balanced-design"></span>balanced design, CR2 with \(C-2\) df is the exact mouse-means test, so its size is 0.05.</p>
+<p>So pooled OLS on cluster samples needs cluster-robust SEs (Source: Wooldridge, Introductory Econometrics, 14.4). A design with \(\rho=0\) is a non-example. Then \(\mathrm{deff}=1\) by Theorem <a class="xr" href="07-mice.html#L7-4">7.4</a>, and the clustered and the classical SEs agree on average.</p>
+<p>Robust SEs have a limit. They do not change \(\hat\beta\) at all. So a biased \(\hat\beta\) stays biased. <span id="fm-omitted-variable-bias"></span>Omitted-variable bias is an example (Source: <a href="https://en.wikipedia.org/wiki/Omitted-variable_bias">Wikipedia</a>). Let the truth be \(y=X\beta+\beta_2z+\varepsilon\), but fit \(X\) alone. By <a class="xr" href="#s14-2">14.2</a>:</p>
+\[ \begin{aligned} E[\hat\beta] &= A\,(X\beta+\beta_2z) \\ &= \beta+\beta_2\,Az \end{aligned} \]
+<ul class="vars"><li>\(z\): the omitted column. \(Az\): the coefficients of the regression of \(z\) on \(X\).</li></ul>
+<p>For the five points of <a class="xr" href="#s14-1">14.1</a> with \(z=x^2\), the slope of \(z\) on \(x\) is 6. With \(\beta_2=0.5\), the slope estimate is biased by \(0.5\cdot6=3\) (Source: Wooldridge, Introductory Econometrics, 3.3). More data with the same \(x\) pattern leaves this bias at 3. No SE, robust or not, sees it.</p>
+<details><summary>MATLAB: Compute CR0 and CR2 for the mouse data of 7.3, and compare them with the mouse-means t-test</summary>
+<pre>rng(0)
+G = 2; n = 3; m = 20;
+u = randn(G, n); y = repmat(u, 1, 1, m) + randn(G, n, m);   % the data of 7.3
+[g, i, ~] = ndgrid(1:G, 1:n, 1:m); y = y(:); c = (g(:) - 1)*n + i(:);   % c: mouse (cluster) number 1 to 6
+X = [ones(G*n*m, 1), double(g(:) == 1)];                     % the drug is constant within a mouse
+mdl = fitlm(X(:, 2), y); A = (X&#x27;*X) \ X&#x27;; e = mdl.Residuals.Raw;
+V0 = zeros(2); V2 = zeros(2);
+for k = 1:G*n
+    j = (c == k); s0 = A(:, j)*e(j);                         % the cluster sum of mouse k
+    s2 = A(:, j)*(sqrtm(eye(m) - X(j, :)*A(:, j)) \ e(j));   % the same sum with the CR2 correction
+    V0 = V0 + s0*s0&#x27;; V2 = V2 + s2*s2&#x27;;                      % add the outer products: CR0 and CR2
+end
+mice = reshape(accumarray(c, y)/m, n, G);                    % 6 mouse means, one column per group
+[~, ~, ~, st] = ttest2(mice(:, 1), mice(:, 2));              % the mouse-means t-test of 7.5
+[mdl.Coefficients.Estimate(2), mdl.Coefficients.SE(2), sqrt(V0(2, 2)), sqrt(V2(2, 2)), mdl.Coefficients.Estimate(2)/st.tstat]   % b1, then SE: naive, CR0, CR2, mouse means</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/accumarray.html"><code>accumarray</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/eye.html"><code>eye</code></a>, <a href="https://www.mathworks.com/help/stats/fitlm.html"><code>fitlm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ndgrid.html"><code>ndgrid</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/repmat.html"><code>repmat</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.reshape.html"><code>reshape</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/sqrtm.html"><code>sqrtm</code></a>, <a href="https://www.mathworks.com/help/stats/ttest2.html"><code>ttest2</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">ans =
+   -0.9178    0.3030    0.9795    1.1997    1.1997</pre>
+</details>
+<p>So correlated errors inside clusters leave \(\hat\beta\) unbiased, but the classical SE is too small by about \(\sqrt{\mathrm{deff}}\). CR2 with \(C-2\) df repairs it, and for a treatment constant within clusters it is the mouse-means test.</p>
+<p class="tie">Section <a class="xr" href="#s14-5">14.5</a> leaves the standard errors, and asks which model to fit.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"The precision of a cluster-robust variance depends on the number of observations." The variance is a sum of \(C\) cluster terms, so its precision depends on \(C\). The usual reference is \(t_{C-1}\), by <a class="xr" href="#s14-4">14.4</a>.</p><p>"More clusters repair the classical SE for clustered data." At the level 5%, the classical test rejects in 58.3%, 55.7%, and 55.1% of the runs for 6, 20, and 50 mice.</p></div>
+<div class="selftest"><h4>Self-test 14.4</h4>
+<div class="quiz" id="ex-14-4-1"><p><a class="qn" href="#ex-14-4-1">Exercise 14.4.1</a> <span class="r k">◆ hard</span> <p>A study has 2 mice per group and 20 neurons per mouse, so \(N=80\). The CR2 t statistic of the drug effect is 3.0. Compute the two-sided p-value with \(t_{N-p}=t_{78}\), and with the df of the t-test on the mouse means. Which p-value is right, and why?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L14-12">14.12</a>, part 2, and count the units and the means as in Rule <a class="xr" href="06-anova.html#L6-3">6.3</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>With \(t_{78}\), the threshold is 1.99, and \(p=0.0036\).</p><p>By Theorem <a class="xr" href="#L14-12">14.12</a>, part 2, the CR2 variance equals the squared SE of the t-test on the 4 mouse means. That t-test has \(4-2=2\) df by Rule <a class="xr" href="06-anova.html#L6-3">6.3</a>. With \(t_2\), the threshold is 4.30, and \(p=0.095\).</p><p>The value 0.095 is right. The CR2 variance is a sum of only \(C=4\) cluster terms, so its precision depends on \(C\), not on \(N\). The reference \(t_{78}\) treats the 80 neurons as independent units. So the data give no evidence at the 5% level.</p><p class="src">(Source: Cameron and Miller 2015, Journal of Human Resources 50, 317–372)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-14-4-2"><p><a class="qn" href="#ex-14-4-2">Exercise 14.4.2</a> <span class="r k">◆ hard</span> <span class="tag">Short answer</span> <p>Neurons are nested in mice, with the error correlation \(\rho=0.5\) inside a mouse and \(m=20\) neurons per mouse. In design A, each mouse gets one drug. In design B, each neuron gets the drug at random, independent of its mouse. The Moulton factor \(1+(m-1)\rho_x\rho\) gives the ratio of the true to the classical variance. Here \(\rho_x\) is the within-cluster correlation of the regressor. Find the factor for each design, and explain the difference.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>In design A, the regressor is the same for all neurons of a mouse. In design B, it is not correlated inside a mouse.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write \(y_{cj}=\beta_0+\beta_1x_{cj}+b_c+\varepsilon_{cj}\) for neuron \(j\) of mouse \(c\). The mouse effect \(b_c\) and the neuron noise \(\varepsilon_{cj}\) are random and independent, and \(\rho=\operatorname{Var}(b_c)/\big(\operatorname{Var}(b_c)+\operatorname{Var}(\varepsilon_{cj})\big)\).</p><p>Design A has \(\rho_x=1\). The factor is \(1+19\cdot0.5=10.5\), the deff of Theorem <a class="xr" href="07-mice.html#L7-4">7.4</a>. The classical SE is too small by \(\sqrt{10.5}=3.24\), as in Theorem <a class="xr" href="#L14-12">14.12</a>, part 3.</p><p>Design B has \(\rho_x\approx0\). The factor is about 1, so the classical SE is about right.</p><p>The mouse effect \(b_c\) adds the same amount to every neuron of mouse \(c\). In design A, that amount moves the whole group mean, so it does not cancel. In design B, each mouse holds both treatments. Then \(b_c\) cancels inside the treatment comparison, as a block does in a block design. Correlated errors inflate the SE only if the regressor is also correlated inside the clusters.</p><p class="src">(Source: Cameron and Miller 2015, Journal of Human Resources 50, 317–372)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-14-4-3"><p><a class="qn" href="#ex-14-4-3">Exercise 14.4.3</a> <span class="r b">■ medium</span> <p>A study has 4 clusters per group and \(m=10\) observations per cluster, so 80 observations. The intracluster correlation is \(\rho=0.2\). The classical SE of the group difference is 0.5. Estimate the correct SE. Give the df and the 5% critical value of the cluster-means test, and compare with the classical test.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="07-mice.html#L7-4">7.4</a> for deff, and Theorem <a class="xr" href="#L14-12">14.12</a>, part 3 for the inflation. The cluster-means test has \(C-2\) df.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body">\[ \begin{aligned} \mathrm{deff}&=1+(10-1)\cdot0.2=2.8 \\ \sqrt{\mathrm{deff}}&=1.673 \\ \mathrm{SE}&\approx0.5\cdot1.673=0.837 \end{aligned} \]<p>There are \(C=8\) clusters. The cluster-means test has \(C-2=6\) df, by Rule <a class="xr" href="06-anova.html#L6-3">6.3</a>, with the critical value 2.447. The classical test uses \(80-2=78\) df and the critical value 1.991. So the classical test has both a too small SE and a too small critical value.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-14-4-4"><p><a class="qn" href="#ex-14-4-4">Exercise 14.4.4</a> <span class="r k">◆ hard</span> <p>Prove that CR0 equals HC0 and CR2 equals HC2 when every cluster has one observation.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>For a cluster of size 1, \(e_c\) is the scalar \(e_i\), \(A_c\) is column \(i\) of \(A\), and \(H_{cc}\) is \(h_{ii}\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Column \(i\) of \(A=(X^{\mathsf T}X)^{-1}X^{\mathsf T}\) is \((X^{\mathsf T}X)^{-1}x_i\). So:</p>\[ \begin{aligned} \widehat V_{\mathrm{CR0}}&=\sum_i\bigl((X^{\mathsf T}X)^{-1}x_ie_i\bigr)\bigl((X^{\mathsf T}X)^{-1}x_ie_i\bigr)^{\mathsf T} \\ &=(X^{\mathsf T}X)^{-1}\Bigl(\sum_ie_i^2x_ix_i^{\mathsf T}\Bigr)(X^{\mathsf T}X)^{-1} \\ &=\widehat V_{\mathrm{HC0}} \end{aligned} \]<p>For CR2, the corrected residual is \((1-h_{ii})^{-1/2}e_i\). Its square is \(e_i^2/(1-h_{ii})\), the weight of HC2. The same lines then give \(\widehat V_{\mathrm{HC2}}\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s14-5">14.5 Overfitting, the bias–variance tradeoff, and cross-validation <a class="hl" href="#s14-5" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>!! very important</span><span>60–80 min</span></p><p class="needs">Needs: <a href="#s14-2">14.2 The variance and the t-test</a>, <a href="02-est.html#s2-2">2.2 Estimators, bias, and mean squared error</a></p>
+<p class="secq">Does a better fit predict better?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://www.statlearning.com">James and others, An Introduction to Statistical Learning</a>, chapter 5: cross-validation at a gentle pace.</li><li><a href="https://youtu.be/fSytzGwwBVw">Video: StatQuest, Cross validation</a>: the idea in six minutes.</li><li><a href="https://web.stanford.edu/~hastie/CASI_files/PDF/casi_corrected_11102017.pdf">Efron and Hastie, Computer Age Statistical Inference</a>, chapter 12: cross-validation and estimates of the prediction error.</li></ul></aside>
+<p>Sections <a class="xr" href="#s14-1">14.1</a> to <a class="xr" href="#s14-4">14.4</a> fit one fixed model. But which model is right? A polynomial with more terms always fits the sample at least as well. The extra terms also follow the noise of this sample, and that noise does not come back in new data.</p>
+<p>The five points of <a class="xr" href="#s14-1">14.1</a> show the problem. The line through them leaves the mean squared residual \(1.9/5=0.38\). A polynomial of degree 4 has 5 coefficients and passes through all five points. Its residual energy is 0, but the fit only copies the noise.</p>
+<div class="key"><p><span class="lab" id="L14-13">Definition 14.13.</span> <span id="fm-overfitting"></span>(Overfitting.) A model <b>overfits</b> in comparison with a simpler model if two things hold. Its error on the sample is smaller. Its expected error on new data from the same source is larger.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> The larger model learned part of the noise as if it were signal.</p>
+<p>The quartic through the five points overfits. The line is a non-example, because it leaves 3 residual df (<a class="xr" href="#s14-2">14.2</a>) for the noise. To detect overfitting, compare two errors, one on the data of the fit and one on new data.</p>
+<div class="key"><p><span class="lab" id="L14-14">Definition 14.14</span> (training error and prediction error). Let \(\hat y=Hy\) be the least squares fit of \(y\in\mathbb R^n\) with the hat matrix \(H\) of \(X\). Let \(y^*\in\mathbb R^n\) be new data at the same rows of \(X\), with noise that is independent of \(y\).</p>
+<ol><li>The <b>training error</b> is \(\mathrm{Err}_{\mathrm{train}}=\frac1n\|y-\hat y\|^2\).</li><li>The <b>prediction error</b> is \(\mathrm{Err}_{\mathrm{pred}}=\frac1n\|y^*-\hat y\|^2\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>Read the star as "a fresh copy of the measurement".</li></ul>
+<h4>The gap between the two errors <span class="r b">■ medium</span></h4>
+<p>How far apart are the two errors on average? First assume that the model is right, so \(E[y]=X\beta\) as in <a class="xr" href="#s14-2">14.2</a>. Section <a class="xr" href="#s14-2">14.2</a> shows \(E[e^{\mathsf T}e]=\sigma^2(n-p)\), the count of Rule <a class="xr" href="06-anova.html#L6-3">6.3</a>. For the mean alone, \(p=1\), and this is the division by \(n\) that 2.3 calls too small.</p>
+<div class="key"><p><span class="lab" id="L14-15">Theorem 14.15</span> (optimism of the training error). Let \(X\) be an \(n\times p\) matrix with the rank \(p\). Let \(y=X\beta+\varepsilon\) and \(y^*=X\beta+\varepsilon^*\), where \(\varepsilon\) and \(\varepsilon^*\) are independent, each with the mean 0 and the covariance matrix \(\sigma^2I\). Then:</p>
+<ol><li>\(E[\mathrm{Err}_{\mathrm{train}}]=\sigma^2\,\dfrac{n-p}{n}\).</li><li>\(E[\mathrm{Err}_{\mathrm{pred}}]=\sigma^2\,\dfrac{n+p}{n}\).</li><li>\(E[\mathrm{Err}_{\mathrm{pred}}-\mathrm{Err}_{\mathrm{train}}]=\dfrac{2\sigma^2p}{n}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 14.15 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the two expected errors. Let \(H\) be the hat matrix of \(X\). By Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>, \(H\) is symmetric, \(H^2=H\), \(HX=X\) and \(\operatorname{tr}H=p\). So \(\hat y=X\beta+H\varepsilon\). For a constant \(n\times n\) matrix \(B\), \(E[\varepsilon^{\mathsf T}B\varepsilon]=\sum_{ij}B_{ij}E[\varepsilon_i\varepsilon_j]=\sigma^2\operatorname{tr}B\). Call this equation (∗).</p>
+<p><b>1.</b> \(y-\hat y=(I-H)\varepsilon\), and \((I-H)^{\mathsf T}(I-H)=I-H\). By (∗), \(E\|y-\hat y\|^2=\sigma^2\operatorname{tr}(I-H)=\sigma^2(n-p)\). Divide by \(n\). This proves part 1.</p>
+<p><b>2.</b> \(y^*-\hat y=\varepsilon^*-H\varepsilon\). The cross term \(E[\varepsilon^{*\mathsf T}H\varepsilon]\) is 0, because \(\varepsilon^*\) and \(\varepsilon\) are independent with the mean 0. By (∗),</p>
+\[ E\|y^*-\hat y\|^2=E[\varepsilon^{*\mathsf T}\varepsilon^*]+E[\varepsilon^{\mathsf T}H\varepsilon]=\sigma^2n+\sigma^2p \]
+<p>Divide by \(n\). This proves part 2.</p>
+<p><b>3.</b> Subtract part 1 from part 2. ∎</p>
+</details>
+
+<p>The picture is the projection of <a class="xr" href="#s14-1">14.1</a>. The fit absorbs the noise of the \(p\) model directions. The training error loses this part, \(\sigma^2p\) in expectation. The prediction error gains it, because the absorbed noise in \(\hat y\) does not match the fresh noise of \(y^*\). Mallows' \(C_p\) adds the gap \(2\hat\sigma^2p/n\) to the training error to estimate the prediction error. The number \(\hat\sigma^2\) replaces the unknown \(\sigma^2\). It comes from the largest model, which has small bias, so that \(s^2\) of <a class="xr" href="#s14-2">14.2</a> is close to unbiased for \(\sigma^2\). A small model would give a \(\hat\sigma^2\) that is too large, because its bias adds to the residual energy (Sources: <a href="https://en.wikipedia.org/wiki/Mallows%27s_Cp">Wikipedia</a>, Hastie and others, The Elements of Statistical Learning, 7.5).</p>
+<h4>The bias–variance decomposition <span class="r b">■ medium</span></h4>
+<p>By Theorem <a class="xr" href="#L14-15">14.15</a> alone, more coefficients always predict worse. But the theorem assumes that the model is right. A polynomial of low degree is usually wrong, and then the fit has a bias. Section <a class="xr" href="02-est.html#s2-2">2.2</a> splits the MSE of one estimator into variance and squared bias. The same split works for each fitted value \(\hat y_i\), as an estimator of the true mean \(\mu_i=E[y_i]\).</p>
+<div class="key"><p><span class="lab" id="L14-16">Theorem 14.16</span> (bias–variance decomposition). Let \(X\) be an \(n\times p\) matrix with the rank \(p\), the hat matrix \(H\) and the leverages \(h_{ii}\) (Definition <a class="xr" href="#L14-4">14.4</a>). Let \(\mu\in\mathbb R^n\) be any vector. Let \(y=\mu+\varepsilon\) and \(y^*=\mu+\varepsilon^*\), where \(\varepsilon\) and \(\varepsilon^*\) are independent, each with the mean 0 and the covariance matrix \(\sigma^2I\). Let \(\hat y=Hy\). Then:</p>
+<ol><li>For each observation \(i\), \(E\big[(y_i^*-\hat y_i)^2\big]=\sigma^2+\big(\mu_i-E[\hat y_i]\big)^2+\sigma^2h_{ii}\).</li><li>The average over the \(n\) observations is \(\sigma^2+\frac1n\|(I-H)\mu\|^2+\sigma^2\dfrac pn\).</li><li>\(E[\mathrm{Err}_{\mathrm{train}}]=\dfrac1n\|(I-H)\mu\|^2+\sigma^2\dfrac{n-p}n\).</li><li>\(E[\mathrm{Err}_{\mathrm{pred}}-\mathrm{Err}_{\mathrm{train}}]=\dfrac{2\sigma^2p}n\), for every \(\mu\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The three terms are the noise, the squared bias, and the variance of the fit. The vector \(\mu\) need not lie in the column space of \(X\).</li></ul>
+<details><summary>Proof: Theorem 14.16 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must split the expected squared prediction error into three terms.</p>
+<p><b>1.</b> By definition, \(y_i^*-\hat y_i=\varepsilon_i^*+(\mu_i-\hat y_i)\). The new noise \(\varepsilon_i^*\) has mean 0 and is independent of \(\hat y_i\). So the cross term has mean 0:</p>
+\[ \begin{aligned} E\big[(y_i^*-\hat y_i)^2\big]&=E[\varepsilon_i^{*2}]+2E[\varepsilon_i^*]\,E[\mu_i-\hat y_i]+E\big[(\hat y_i-\mu_i)^2\big]\\ &=\sigma^2+0+\operatorname{MSE}(\hat y_i)\\ &=\sigma^2+\operatorname{Bias}(\hat y_i)^2+\operatorname{Var}(\hat y_i) \end{aligned} \]
+<p>The last line is the MSE split of <a class="xr" href="02-est.html#s2-2">2.2</a>. The variance follows from the rule \(\operatorname{Var}(Ay)=A\operatorname{Var}(y)A^{\mathsf T}\) of <a class="xr" href="#s14-2">14.2</a> with \(A=H\):</p>
+\[ \begin{aligned} \operatorname{Var}(\hat y)&=H\,\sigma^2I\,H^{\mathsf T}\\ &=\sigma^2H \end{aligned} \]
+<p>Its diagonal entry \(i\) is \(\sigma^2h_{ii}\). This proves part 1.</p>
+<p><b>2.</b> The leverages sum to \(\operatorname{tr}H=p\) (Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>), so the average is \(\sigma^2p/n\). The mean of the fit is \(E[\hat y]=H\mu\), so the bias vector is \(\mu-H\mu=(I-H)\mu\).</p>
+<p>This proves part 2.</p>
+<p><b>3.</b> Now \(\mu\) is not in the column space, so \((I-H)\mu\ne0\) in general. The residual is \(y-\hat y=(I-H)y=(I-H)\mu+(I-H)\varepsilon\). Let \(B=(I-H)^{\mathsf T}(I-H)=I-H\). The vector \((I-H)\mu\) is fixed and \(E[\varepsilon]=0\), so the cross term has mean 0. Equation (∗) of the proof of Theorem <a class="xr" href="#L14-15">14.15</a>, \(E[\varepsilon^{\mathsf T}B\varepsilon]=\sigma^2\operatorname{tr}B\), gives:</p>
+\[ \begin{aligned} E\|y-\hat y\|^2&=\|(I-H)\mu\|^2+2\,\mu^{\mathsf T}(I-H)\,E[\varepsilon]+E[\varepsilon^{\mathsf T}(I-H)\varepsilon]\\ &=\|(I-H)\mu\|^2+0+\sigma^2(n-p) \end{aligned} \]
+<p>Divide by \(n\). This proves part 3. For \(\mu=X\beta\), \((I-H)\mu=0\), and this is part 1 of Theorem <a class="xr" href="#L14-15">14.15</a>.</p>
+<p><b>4.</b> The average in part 2 is \(E[\mathrm{Err}_{\mathrm{pred}}]\). Subtract part 3 from it:</p>
+\[ \begin{aligned} E[\mathrm{Err}_{\mathrm{pred}}]-E[\mathrm{Err}_{\mathrm{train}}]&=\Big(\sigma^2+\tfrac1n\|(I-H)\mu\|^2+\sigma^2\tfrac pn\Big)-\Big(\tfrac1n\|(I-H)\mu\|^2+\sigma^2\tfrac{n-p}n\Big)\\ &=\sigma^2+\sigma^2\tfrac pn-\sigma^2+\sigma^2\tfrac pn\\ &=\tfrac{2\sigma^2p}n \end{aligned} \]
+<p>The bias term cancels. This proves part 4. ∎</p>
+</details>
+
+<p>Now follow the three parts as the degree grows. The noise \(\sigma^2\) stays fixed. The squared bias falls, because a larger column space comes closer to \(\mu\). The variance \(\sigma^2p/n\) rises. So the prediction error first falls and then rises. The balance of the two moving parts is the bias–variance tradeoff.</p>
+<p>Part 3 of Theorem <a class="xr" href="#L14-16">14.16</a> gives the training error with bias, \(\|(I-H)\mu\|^2/n+\sigma^2(n-p)/n\). The bias term is the same in both errors. So the gap \(2\sigma^2p/n\) of Theorem <a class="xr" href="#L14-15">14.15</a> holds even for a wrong model, by part 4.</p>
+<h4>Cross-validation <span class="r b">■ medium</span></h4>
+<p>The decomposition explains the tradeoff, but it needs the unknown \(\mu\) and \(\sigma^2\). So the prediction error must be estimated from the data. Section <a class="xr" href="09-bh.html#s9-5">9.5</a> confirms a result on a holdout part of the data. A single holdout wastes data. <span id="fm-cross-validation"></span>Cross-validation repeats the holdout so that each value is held out once.</p>
+<div class="key"><p><span class="lab" id="L14-17">Definition 14.17</span> (k-fold cross-validation). Let \(2\le K\le n\). Split \(n\) observations into \(K\) groups (<b>folds</b>) of about equal size. For each \(i\) in the fold \(k\), let \(\hat y_i^{(-k)}\) be the prediction of \(y_i\) by the model that is fitted to the other \(K-1\) folds. The <b>cross-validation error</b> is the number</p>
+\[ \mathrm{CV}_K=\frac1n\sum_{k=1}^K\ \sum_{i\in\text{fold }k}\big(y_i-\hat y_i^{(-k)}\big)^2 \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(K\): the number of folds. Common choices are 5 and 10.</li><li>\(\hat y_i^{(-k)}\): the prediction for value \(i\) from the fit without fold \(k\). Read the superscript \((-k)\) as "with fold \(k\) omitted".</li><li>\(\mathrm{CV}_K\): the cross-validation error. It estimates the prediction error of a fit to about \(n(K-1)/K\) values.</li></ul>
+<p><b>Remark.</b> Common choices of \(K\) are 5 and 10. \(\mathrm{CV}_K\) estimates the prediction error of a fit to about \(n(K-1)/K\) values.</p>
+<p>For \(K=n\), each fold holds one value. This case is leave-one-out cross-validation (LOO). It seems to need \(n\) refits, but for least squares it needs none.</p>
+<div class="key"><p><span class="lab" id="L14-18">Theorem 14.18.</span> <span id="fm-leave-one-out-residual"></span>(Leave-one-out shortcut, the PRESS residual.) Let \(X\) be an \(n\times p\) matrix with the rank \(p\), let \(y\in\mathbb R^n\), and let \(i\) be an observation with the leverage \(h_{ii}\lt1\). Let \(e_i\) be its OLS residual. Let \(\hat y_{(i)}\) be the OLS prediction for row \(i\) from the other \(n-1\) rows. Then</p>
+\[ y_i-\hat y_{(i)}=\frac{e_i}{1-h_{ii}} \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 14.18 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the error of the prediction from the other rows. The matrix of the other rows has the Gram matrix \(X^{\mathsf T}X-x_ix_i^{\mathsf T}\). It still has the rank \(p\): if \(x_j^{\mathsf T}b=0\) for all \(j\ne i\) and \(x_i^{\mathsf T}b\ne0\), then \(Xb\) is a multiple of the unit vector \(e^{(i)}\). So \(He^{(i)}=e^{(i)}\) and \(h_{ii}=1\), which the hypothesis excludes. So the fit without row \(i\) exists and is unique.</p>
+<p>Let \(\tilde y\) be the data vector \(y\) with entry \(i\) replaced by \(\hat y_{(i)}\). Let \(\hat\beta_{(i)}\) be the coefficients of the fit without row \(i\), so \(\hat y_{(i)}=x_i^{\mathsf T}\hat\beta_{(i)}\). Write \(Q(b)\) for the residual energy of the other \(n-1\) rows at the coefficients \(b\). For every \(b\), the residual energy on \(\tilde y\) is at least its value at \(\hat\beta_{(i)}\):</p>
+\[ \begin{aligned} \|\tilde y-Xb\|^2&=Q(b)+\big(\hat y_{(i)}-x_i^{\mathsf T}b\big)^2\\ &\ge Q(b) &&\text{a square is at least 0}\\ &\ge Q(\hat\beta_{(i)}) &&\hat\beta_{(i)}\text{ minimizes }Q\\ &=\|\tilde y-X\hat\beta_{(i)}\|^2 &&\text{the residual at row }i\text{ is 0} \end{aligned} \]
+<p>So \(\hat\beta_{(i)}\) minimizes the residual energy on \(\tilde y\). \(X\) has full column rank, so the minimizer is unique. So the fit to \(\tilde y\) is the fit without row \(i\), and its value at row \(i\) is \(\hat y_{(i)}\).</p>
+<p>The fit to \(\tilde y\) is \(H\tilde y\) by <a class="xr" href="#s14-1">14.1</a>. Its entry \(i\) is a weighted sum with the weights \(h_{ij}\). Only entry \(i\) of \(\tilde y\) differs from \(y\):</p>
+\[ \begin{aligned} \hat y_{(i)}&=(H\tilde y)_i\\ &=\sum_jh_{ij}y_j-h_{ii}y_i+h_{ii}\hat y_{(i)}\\ &=\hat y_i-h_{ii}y_i+h_{ii}\hat y_{(i)} \end{aligned} \]
+<p>Subtract both sides from \(y_i\), and collect the terms in \(y_i-\hat y_{(i)}\):</p>
+\[ \begin{aligned} y_i-\hat y_{(i)}&=(y_i-\hat y_i)+h_{ii}y_i-h_{ii}\hat y_{(i)}\\ &=e_i+h_{ii}\big(y_i-\hat y_{(i)}\big)\\ (1-h_{ii})\big(y_i-\hat y_{(i)}\big)&=e_i &&\text{move the last term to the left}\\ y_i-\hat y_{(i)}&=\frac{e_i}{1-h_{ii}} \end{aligned} \]
+
+<p>This proves Theorem 14.18. ∎</p>
+</details>
+
+<p>Example: the five points of <a class="xr" href="#s14-1">14.1</a> have the residuals \(-0.2,-0.1,1.0,-0.9,0.2\) and the leverages 0.6, 0.3, 0.2, 0.3, 0.6. Divide each residual by \(1-h_{ii}\):</p>
+\[ \begin{aligned} \frac{-0.2}{0.4}=-0.5,\quad \frac{-0.1}{0.7}=-0.1429,\quad \frac{1.0}{0.8}=1.25,\quad \frac{-0.9}{0.7}=-1.2857,\quad \frac{0.2}{0.4}=0.5 \end{aligned} \]
+<p>The LOO error is the mean of their squares, 0.7472, about twice the training error 0.38. The end points, with the largest leverage, gain most. The factor \(1-h_{ii}\) is the factor of <a class="xr" href="#s14-3">14.3</a> that makes residuals smaller than errors.</p>
+<h4>A simulation over the polynomial degree <span class="r b">■ medium</span></h4>
+<p>Do the theorems and cross-validation pick the right degree in practice? The simulation uses \(n=20\) equally spaced points on \([-1,1]\), the true curve \(\sin(\pi x)\), and the noise \(\sigma=0.3\), so \(\sigma^2=0.09\). The simulation fits polynomials of degree 0 to 12, with \(p\) equal to the degree plus 1. It averages 5000 data sets. "Training" is \(\mathrm{Err}_{\mathrm{train}}\) of Definition <a class="xr" href="#L14-14">14.14</a>. "Test, same \(x\)" is \(\mathrm{Err}_{\mathrm{pred}}\) of Definition <a class="xr" href="#L14-14">14.14</a>, with new noise at the 20 fixed \(x\) values. "Test, new \(x\)" draws 20 fresh \(x\) values uniformly on \([-1,1]\) and fresh noise. "Theory" is the two expected errors, the training error and the prediction error, with the true \(\mu\). They are \(\|(I-H)\mu\|^2/n+\sigma^2(n-p)/n\) and \(\sigma^2+\|(I-H)\mu\|^2/n+\sigma^2p/n\), the parts 3 and 2 of Theorem <a class="xr" href="#L14-16">14.16</a>.</p>
+<table>
+<tr><th>Degree</th><th>Training</th><th>Theory</th><th>Test, same \(x\)</th><th>Theory</th><th>Test, new \(x\)</th><th>LOO</th><th>5-fold</th><th>\(R^2\)</th></tr>
+<tr><td>0</td><td class="n">0.5593</td><td class="n">0.5605</td><td class="n">0.5705</td><td class="n">0.5695</td><td class="n">0.5960</td><td class="n">0.6197</td><td class="n">0.5698</td><td class="n">0.000</td></tr>
+<tr><td>1</td><td class="n">0.3121</td><td class="n">0.3123</td><td class="n">0.3300</td><td class="n">0.3303</td><td class="n">0.3008</td><td class="n">0.3970</td><td class="n">0.3496</td><td class="n">0.441</td></tr>
+<tr><td>3</td><td class="n">0.0780</td><td class="n">0.0780</td><td class="n">0.1149</td><td class="n">0.1140</td><td class="n">0.1113</td><td class="n">0.1307</td><td class="n">0.1312</td><td class="n">0.859</td></tr>
+<tr><td>5</td><td class="n">0.0629</td><td class="n">0.0630</td><td class="n">0.1180</td><td class="n">0.1170</td><td class="n">0.1137</td><td class="n">0.1656</td><td class="n">0.1684</td><td class="n">0.886</td></tr>
+<tr><td>8</td><td class="n">0.0493</td><td class="n">0.0495</td><td class="n">0.1318</td><td class="n">0.1305</td><td class="n">0.1257</td><td class="n">0.8356</td><td class="n">0.9123</td><td class="n">0.910</td></tr>
+<tr><td>12</td><td class="n">0.0313</td><td class="n">0.0315</td><td class="n">0.1495</td><td class="n">0.1485</td><td class="n">0.1652</td><td class="n">111.4</td><td class="n">128.2</td><td class="n">0.943</td></tr>
+</table>
+<p>The training error falls at every step and matches the theory. The test error is smallest at degree 3, as the tradeoff predicts. At degree 12 the bias is near 0, and Theorem <a class="xr" href="#L14-15">14.15</a> gives \(0.09\cdot7/20=0.0315\) and \(0.09\cdot33/20=0.1485\).</p>
+<p>LOO and 5-fold cross-validation also pick degree 3. At high degree they grow much faster than the test error. A fit without an end point must extrapolate to it, and a polynomial of degree 12 swings wildly there. So cross-validation ranks models well, but it does not give an exact value of the error.</p>
+<details><summary>MATLAB: Training, test, and cross-validation error against the polynomial degree</summary>
+<pre>x = (1:5)&#x27;; y = [2 3 5 4 6]&#x27;;               % the five points of 14.1
+X = [ones(5, 1) x]; H = X / (X&#x27;*X) * X&#x27;;    % design matrix and hat matrix
+e = y - H*y; h = diag(H);                   % residuals and leverages
+looShortcut = (e ./ (1 - h))&#x27;               % leave-one-out residuals by the shortcut
+looRefit = zeros(1, 5);                     % the same residuals by five refits
+for i = 1:5, k = setdiff(1:5, i); b = X(k, :) \ y(k); looRefit(i) = y(i) - X(i, :)*b; end
+looRefit
+trainMSE = mean(e.^2)                       % training error of the line
+looMSE = mean((e ./ (1 - h)).^2)            % leave-one-out cross-validation error
+rng(108); n = 20; sigma = 0.3; R = 5000;    % points per data set, noise SD, runs
+xs = linspace(-1, 1, n)&#x27;; mu = sin(pi*xs);  % fixed x values and the true curve
+degs = 0:12; nd = numel(degs);              % polynomial degrees, p = degree + 1
+[tr, te, tx, lo, kf, r2] = deal(zeros(R, nd));  % training, test, new-x test, LOO, 5-fold errors, R^2
+fold = mod((0:n-1)&#x27;, 5) + 1;                % 5 folds of 4 points, spread over x
+for r = 1:R
+  yr = mu + sigma*randn(n, 1);              % training data
+  yn = mu + sigma*randn(n, 1);              % new data at the same x values
+  for j = 1:nd
+    Xd = xs.^(0:degs(j));                   % columns 1, x, ..., x^degree
+    Hd = Xd / (Xd&#x27;*Xd) * Xd&#x27;;               % hat matrix of this degree
+    ed = yr - Hd*yr;                        % training residuals
+    tr(r, j) = mean(ed.^2);                 % training error
+    te(r, j) = mean((yn - Hd*yr).^2);       % test error at the same x values
+    xq = 2*rand(n, 1) - 1;                  % new random x values in [-1, 1]
+    tx(r, j) = mean((sin(pi*xq) + sigma*randn(n, 1) - xq.^(0:degs(j))*(Xd \ yr)).^2);  % test error at new x
+    lo(r, j) = mean((ed ./ (1 - diag(Hd))).^2);  % LOO error by the shortcut
+    r2(r, j) = 1 - sum(ed.^2)/sum((yr - mean(yr)).^2);  % R^2 on the training data
+    s = 0;
+    for f = 1:5                             % 5-fold cross-validation
+      in = fold ~= f; b = Xd(in, :) \ yr(in);
+      s = s + sum((yr(~in) - Xd(~in, :)*b).^2);
+    end
+    kf(r, j) = s/n;
+  end
+end
+p = degs + 1;                               % number of coefficients
+bias2 = zeros(1, nd);                       % average squared bias of the fit
+for j = 1:nd, Xd = xs.^(0:degs(j)); Hd = Xd / (Xd&#x27;*Xd) * Xd&#x27;; bias2(j) = mean((mu - Hd*mu).^2); end
+theoryTrain = bias2 + sigma^2*(n - p)/n;    % expected training error
+theoryTest = sigma^2 + bias2 + sigma^2*p/n; % noise + bias^2 + variance
+table(degs&#x27;, mean(tr)&#x27;, theoryTrain&#x27;, mean(te)&#x27;, theoryTest&#x27;, mean(tx)&#x27;, mean(lo)&#x27;, mean(kf)&#x27;, mean(r2)&#x27;, ...
+  &#x27;VariableNames&#x27;, {&#x27;deg&#x27;, &#x27;train&#x27;, &#x27;trainTheory&#x27;, &#x27;test&#x27;, &#x27;testTheory&#x27;, &#x27;testNewX&#x27;, &#x27;loo&#x27;, &#x27;kfold&#x27;, &#x27;R2&#x27;})
+[~, iTest] = min(mean(te)); [~, iLoo] = min(mean(lo));
+bestDegreeTest = degs(iTest)                % degree with the smallest test error
+bestDegreeLoo = degs(iLoo)                  % degree with the smallest LOO error
+rng(1108); C = 20; m = 10; R = 2000;        % 20 mice, 10 neurons each, runs
+g = kron((1:C)&#x27;, ones(m, 1));               % mouse label of each neuron
+fm = mod(g - 1, 10) + 1;                    % folds of whole mice, 2 mice per fold
+cv = zeros(R, 3, 2);                        % random folds, mouse folds, new-mouse error
+for r = 1:R
+  xm = 2*rand(C, 1) - 1; xc = xm(g);        % one regressor value per mouse, no true effect
+  yc = randn(C, 1); yc = yc(g) + randn(C*m, 1);  % mouse offset plus neuron noise, both variance 1
+  fr = mod(randperm(C*m)&#x27;, 10) + 1;         % random 10 folds of neurons
+  xn = 2*rand(1000, 1) - 1; yn = randn(1000, 1) + randn(1000, 1);  % 1000 new mice, one neuron each
+  for j = 1:2
+    d = 3*(j - 1); Xc = xc.^(0:d);          % degree 0 (mean only) or 3 (cubic)
+    [s1, s2] = deal(0);
+    for f = 1:10
+      in = fr ~= f; b = Xc(in, :) \ yc(in); s1 = s1 + sum((yc(~in) - Xc(~in, :)*b).^2);
+      in = fm ~= f; b = Xc(in, :) \ yc(in); s2 = s2 + sum((yc(~in) - Xc(~in, :)*b).^2);
+    end
+    b = Xc \ yc;                            % fit on all neurons
+    cv(r, :, j) = [s1/(C*m), s2/(C*m), mean((yn - xn.^(0:d)*b).^2)];
+  end
+end
+mouseCV = array2table(squeeze(mean(cv))&#x27;, &#x27;RowNames&#x27;, {&#x27;deg0&#x27;, &#x27;deg3&#x27;}, ...
+  &#x27;VariableNames&#x27;, {&#x27;randomFolds&#x27;, &#x27;mouseFolds&#x27;, &#x27;newMouse&#x27;})</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/diag.html"><code>diag</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.linspace.html"><code>linspace</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.min.html"><code>min</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.numel.html"><code>numel</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/pi.html"><code>pi</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sin.html"><code>sin</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/squeeze.html"><code>squeeze</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/table.html"><code>table</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">looShortcut =
+   -0.5000   -0.1429    1.2500   -1.2857    0.5000
+looRefit =
+   -0.5000   -0.1429    1.2500   -1.2857    0.5000
+trainMSE =
+    0.3800
+looMSE =
+    0.7472
+ans =
+  13×9 table
+    deg     train      trainTheory     test      testTheory    testNewX      loo       kfold         R2
+    ___    ________    ___________    _______    __________    ________    _______    _______    ___________
+     0      0.55927       0.5605      0.57052      0.5695      0.59595     0.61969    0.56984    -8.3933e-18
+     1      0.31209      0.31231      0.33001     0.33031      0.30079       0.397    0.34958        0.44066
+     2      0.30752      0.30781      0.33466     0.33481      0.30482     0.48507    0.41835        0.44899
+     3     0.077981     0.078027      0.11486     0.11403      0.11125     0.13073    0.13119        0.85876
+     4     0.073351     0.073527      0.11956     0.11853      0.11479     0.15908    0.16026        0.86716
+     5     0.062869     0.063026      0.11795     0.11703      0.11367     0.16559    0.16843          0.886
+     6     0.058374     0.058526      0.12266     0.12153      0.11747       0.233     0.2449        0.89414
+     7     0.053772        0.054      0.12729       0.126      0.12158     0.38948    0.42881        0.90245
+     8      0.04934       0.0495      0.13179      0.1305      0.12572     0.83562    0.91232        0.91047
+     9     0.044725        0.045      0.13637       0.135       0.1314      2.1208     2.2614        0.91886
+    10     0.040308       0.0405      0.14071      0.1395      0.13906      6.8338     9.0797        0.92693
+    11     0.035751        0.036      0.14511       0.144      0.14952      25.603     31.718        0.93518
+    12     0.031269       0.0315      0.14954      0.1485      0.16517      111.42     128.22        0.94331
+bestDegreeTest =
+     3
+bestDegreeLoo =
+     3
+mouseCV =
+  2×3 table
+            randomFolds    mouseFolds    newMouse
+            ___________    __________    ________
+    deg0      1.9632         2.0591       2.0569
+    deg3      1.8539         2.4949       2.3837</pre>
+</details>
+<h4>Ridge regression <span class="r b">■ medium</span></h4>
+<p>The degree is a coarse dial: each step adds a whole coefficient. A finer dial keeps all coefficients but pulls them toward 0.</p>
+<div class="key"><p><span class="lab" id="L14-19">Definition 14.19.</span> <span id="fm-ridge-regression"></span>(Ridge regression.) Let \(y\in\mathbb R^n\), let \(X\) be an \(n\times p\) matrix, and let \(\lambda\ge0\). A <b>ridge estimate</b> \(\hat\beta_\lambda\) is a vector \(\beta\in\mathbb R^p\), at which \(\|y-X\beta\|^2+\lambda\|\beta\|^2\) has its minimum.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The penalty weight \(\lambda=0\) gives OLS.</li></ul>
+<div class="key"><p><span class="lab" id="L14-19a">Lemma 14.19a</span> (closed form of the ridge estimate). Let \(y\in\mathbb R^n\), let \(X\) be an \(n\times p\) matrix, and let \(\lambda\gt0\). Then there is exactly one ridge estimate, \(\hat\beta_\lambda=(X^{\mathsf T}X+\lambda I)^{-1}X^{\mathsf T}y\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 14.19a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show that the penalized sum of squares has exactly one minimum, at this vector. Let \(M=X^{\mathsf T}X+\lambda I\). For \(v\ne0\), \(v^{\mathsf T}Mv=\|Xv\|^2+\lambda\|v\|^2\gt0\), so \(M\) is positive definite and invertible. Let \(b=M^{-1}X^{\mathsf T}y\). Expand the function, and use \(X^{\mathsf T}y=Mb\):</p>
+\[ \begin{aligned} \|y-X\beta\|^2+\lambda\|\beta\|^2&=y^{\mathsf T}y-2\beta^{\mathsf T}X^{\mathsf T}y+\beta^{\mathsf T}M\beta\\ &=y^{\mathsf T}y-2\beta^{\mathsf T}Mb+\beta^{\mathsf T}M\beta\\ &=(\beta-b)^{\mathsf T}M(\beta-b)+y^{\mathsf T}y-b^{\mathsf T}Mb \end{aligned} \]
+<p>The first term is 0 for \(\beta=b\) and greater than 0 for every other \(\beta\). The other terms do not depend on \(\beta\). So \(b\) is the only minimum. ∎</p>
+</details>
+
+<p>A larger \(\lambda\) adds bias and removes variance. For orthonormal columns, \(X^{\mathsf T}X=I\), and each coefficient becomes \(\hat\beta_j/(1+\lambda)\). This is the <span id="fm-shrinkage"></span>shrinkage of <a class="xr" href="22-multi.html#s22-1">22.1</a>. With \(\lambda=\sigma^2/\tau^2\), the factor \(1/(1+\lambda)=\tau^2/(\tau^2+\sigma^2)\) is the weight of Theorem <a class="xr" href="22-multi.html#L22-3">22.3</a>. Here \(\tau^2\) is the variance of the true coefficients around 0, and \(\sigma^2\) is the variance of \(\hat\beta_j\). Cross-validation chooses \(\lambda\), as it chooses the degree.</p>
+<h4>An EE twin and the limits of cross-validation <span class="r b">■ medium</span></h4>
+<p>The same tradeoff appears in system identification. An engineer measures \(H(j\omega)\) of a circuit with noise and fits a rational function \(B(s)/A(s)\) of order \(k\) (Source: <a href="https://en.wikipedia.org/wiki/System_identification">Wikipedia</a>). Each added order lowers the fit error. A high order places extra poles and zeros on the ripples of the noise, and fails on a second sweep. So the order is checked on a second sweep or on held-out frequencies.</p>
+<p>Cross-validation also has a limit. The proofs above need new noise that is independent of the training noise. Neurons of one mouse share the mouse offset (<a class="xr" href="07-mice.html#s7-1">7.1</a>). If random folds split the neurons of one mouse, the training folds already contain that offset. Does this matter? A simulation uses 20 mice with 10 neurons each, a regressor with one value per mouse, and no true effect.</p>
+<table>
+<tr><th>Model</th><th>CV, random folds of neurons</th><th>CV, folds of whole mice</th><th>Error for new mice</th></tr>
+<tr><td>mean only</td><td class="n">1.963</td><td class="n">2.059</td><td class="n">2.057</td></tr>
+<tr><td>cubic in \(x\)</td><td class="n">1.854</td><td class="n">2.495</td><td class="n">2.384</td></tr>
+</table>
+<p>Random folds prefer the cubic, because it learns the offsets of the mice in its training data. For a new mouse, the mean alone is better, and folds of whole mice show it. A <span id="fm-time-series"></span>time series (Section <a class="xr" href="24-ts.html">24</a>) fails in the same way, because neighbors share their noise. The remedy is folds of whole clusters or of contiguous blocks.</p>
+<p>So a better fit to the sample does not mean a better prediction. The gap is \(2\sigma^2p/n\) on average, and the bias–variance tradeoff sets the best model size. Cross-validation estimates the prediction error from the data, if its folds are independent.</p>
+
+<p class="tie">Section <a class="xr" href="15-regp.html">15</a> applies these tools to models with several predictors.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A high \(R^2\) on the training data shows a good model." \(R^2\) of <a class="xr" href="03-normal.html#s3-4">3.4</a> never falls when a column is added, because the column space only grows. In the table, \(R^2\) rises from 0.859 to 0.943 between degrees 3 and 12, while the test error rises. The quartic through the five points has \(R^2=1\).</p><p>"The cross-validation error estimates the test error well for every model." At degree 12, the LOO error is 111.4, but the test error at new \(x\) is 0.1652.</p><p>"Leave-one-out cross-validation for least squares needs \(n\) refits." The LOO residual is \(e_i/(1-h_{ii})\), from the one fit to all rows.</p></div>
+<div class="selftest"><h4>Self-test 14.5</h4>
+<div class="quiz" id="ex-14-5-1"><p><a class="qn" href="#ex-14-5-1">Exercise 14.5.1</a> <span class="r g">● easy</span> <p>A least squares model with \(p=4\) coefficients is fitted to \(n=30\) values. The model is right, and the noise variance is \(\sigma^2=2\). Find the expected training error, the expected prediction error at the same \(x\) values, and the expected gap.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the three results of Theorem <a class="xr" href="#L14-15">14.15</a>: \(\sigma^2(n-p)/n\), \(\sigma^2(n+p)/n\), and \(2\sigma^2p/n\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write \(Y=X\beta+\varepsilon\), with a fixed \(30\times4\) matrix \(X\) and errors \(\varepsilon_i\) that are independent with the mean 0 and the variance 2. Then \(\mathrm{Err}_{\mathrm{train}}=\frac1n\|Y-X\hat\beta\|^2\). For new data \(Y^*=X\beta+\varepsilon^*\) at the same \(x\) values, with \(\varepsilon^*\) independent of \(\varepsilon\), \(\mathrm{Err}_{\mathrm{pred}}=\frac1n\|Y^*-X\hat\beta\|^2\).</p><p>By Theorem <a class="xr" href="#L14-15">14.15</a> (by <a class="xr" href="#s14-5">14.5</a>):</p>\[ \begin{aligned} E[\mathrm{Err}_{\mathrm{train}}]&=2\cdot\frac{30-4}{30}=\frac{52}{30}=1.733\\ E[\mathrm{Err}_{\mathrm{pred}}]&=2\cdot\frac{30+4}{30}=\frac{68}{30}=2.267\\ \text{gap}&=\frac{2\cdot2\cdot4}{30}=\frac{16}{30}=0.533 \end{aligned} \]<p>Check: \(2.267-1.733=0.533\). Answer: 1.733, 2.267, and 0.533. The training error is below \(\sigma^2=2\) and the prediction error is above it.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-14-5-2"><p><a class="qn" href="#ex-14-5-2">Exercise 14.5.2</a> <span class="r b">■ medium</span> <p>A straight line is fitted to the four points \(x=1,2,3,4\). The residuals are \(e=(0.1,-0.3,0.3,-0.1)\). (a) Find the leverages. (b) Find the four leave-one-out residuals. (c) Compare the LOO error with the training error.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>For a line, \(h_{ii}=1/n+(x_i-\bar x)^2/\sum_j(x_j-\bar x)^2\). This follows from \(H=X(X^{\mathsf T}X)^{-1}X^{\mathsf T}\) of <a class="xr" href="#s14-1">14.1</a>. Then use the shortcut \(e_i/(1-h_{ii})\) of Theorem <a class="xr" href="#L14-18">14.18</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>(a) \(\bar x=2.5\) and \(\sum_j(x_j-\bar x)^2=2.25+0.25+0.25+2.25=5\). So:</p>\[ \begin{aligned} h_{11}=h_{44}&=0.25+\frac{2.25}{5}=0.7\\ h_{22}=h_{33}&=0.25+\frac{0.25}{5}=0.3 \end{aligned} \]<p>They sum to 2, which is \(p\) (by <a class="xr" href="#s14-1">14.1</a>).</p><p>(b) By Theorem <a class="xr" href="#L14-18">14.18</a> (by <a class="xr" href="#s14-5">14.5</a>):</p>\[ \begin{aligned} \frac{0.1}{0.3}=0.3333,\quad \frac{-0.3}{0.7}=-0.4286,\quad \frac{0.3}{0.7}=0.4286,\quad \frac{-0.1}{0.3}=-0.3333 \end{aligned} \]<p>(c) The training error is \((0.01+0.09+0.09+0.01)/4=0.05\). The LOO error is the mean of the squared LOO residuals:</p>\[ \begin{aligned} \mathrm{CV}_n&=\frac{0.1111+0.1837+0.1837+0.1111}{4}\\ &=\frac{0.5896}{4}=0.1474 \end{aligned} \]<p>Answer: the LOO error 0.1474 is about three times the training error 0.05. The end points, with leverage 0.7, gain the most.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-14-5-3"><p><a class="qn" href="#ex-14-5-3">Exercise 14.5.3</a> <span class="r b">■ medium</span> <span class="tag">True or false</span> <p>True or false: when a column is added to \(X\), the training error cannot rise and \(R^2\) cannot fall. So a rise of \(R^2\) from 0.86 to 0.94 shows that the larger model predicts better.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Separate the two claims. The first is about the column space. The second is about new data.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False.</p><p>The first claim is true. The column space only grows, so the projection comes at least as close to \(y\), and \(R^2\) does not fall (by <a class="xr" href="#s14-5">14.5</a>).</p><p>The second claim is false. \(R^2\) is a training quantity. In the simulation of <a class="xr" href="#s14-5">14.5</a>, \(R^2\) rises from 0.859 at degree 3 to 0.943 at degree 12. The test error rises from 0.1149 to 0.1495.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-14-5-4"><p><a class="qn" href="#ex-14-5-4">Exercise 14.5.4</a> <span class="r g">● easy</span> <span class="tag">Multiple choice</span> <p>Neurons come from 20 mice. A study picks a model by 10-fold cross-validation with folds of single neurons, chosen at random. What is the main problem?</p><ol type="A"><li>The folds are too small for the shortcut \(e_i/(1-h_{ii})\).</li><li>The training folds contain other neurons of the same mice, so the CV error is too optimistic for new mice.</li><li>Cross-validation always prefers the smallest model.</li><li>The noise \(\sigma^2\) is counted twice.</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>Which assumption of Theorem <a class="xr" href="#L14-15">14.15</a> needs the new noise to be independent of the training noise?</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>B. The neurons of one mouse share the mouse offset (by <a class="xr" href="07-mice.html#s7-1">7.1</a>), so a held-out neuron is not new data. In the simulation of <a class="xr" href="#s14-5">14.5</a>, random folds give 1.854 for the cubic, but the error for new mice is 2.384. Folds of whole mice give 2.495, close to the truth (by <a class="xr" href="#s14-5">14.5</a>).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>Least squares projects the data on the space of the predictors. The usual standard errors need independent errors with equal variance. If this fails, use robust or clustered ones.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>A robust SE</b></td><td><b>A robust fit</b></td><td>Whether \(\hat\beta\) changes. The first keeps \(\hat\beta\) and changes only its SE. The second, such as <code>'RobustOpts'</code> of <code>fitlm</code>, down-weights outliers and so changes \(\hat\beta\) itself. (<a class="xr" href="#s14-3">14.3</a>)</td></tr><tr><td><b>Bias of the fit</b></td><td><b>Noise</b></td><td>Whether a richer model helps. It reduces the bias, but no model reduces \(\sigma^2\). Both make the fit miss new data. (<a class="xr" href="#s14-5">14.5</a>)</td></tr><tr><td><b>Residual \(e\)</b></td><td><b>error \(\varepsilon\)</b></td><td>Observability: the fit computes \(e\), but \(\varepsilon\) stays unknown. The residuals are smaller on average, with \(E[e_i^2]=\sigma^2(1-h_{ii})\), by <a class="xr" href="#s14-3">14.3</a>.</td></tr><tr><td><b>HC0</b></td><td><b>HC2</b></td><td>The division of each \(e_i^2\) by \(1-h_{ii}\). For the data of <a class="xr" href="05-ttests.html#s5-7">5.7</a>, HC2 gives the Welch SE 2.220, and HC0 gives 2.040 (<a class="xr" href="#s14-3">14.3</a>).</td></tr><tr><td><b>Training error</b></td><td><b>prediction error</b></td><td>The noise: the same noise as the fit, or fresh independent noise. On average the gap is \(2\sigma^2p/n\), by <a class="xr" href="#s14-5">14.5</a>.</td></tr><tr><td><b>Leverage \(h_{ii}\)</b></td><td><b>residual \(e_i\)</b></td><td>The dependence on \(y\): \(h_{ii}\) depends on \(X\) only. In the five points, the middle point has the smallest leverage 0.2 but the largest residual 1.0 (<a class="xr" href="#s14-5">14.5</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a class=pv href="13-corr.html">← Section 13. Correlation</a><a class=up href="index.html">Contents</a><a class=nx href="15-regp.html">Section 15. Regression in practice →</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

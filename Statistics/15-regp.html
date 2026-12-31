@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 15. Regression in practice | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555} div.ex{border-color:#3b6ea5;background:#f1f5fa} div.ex span.pat-t{color:#2b5a8a}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a class=pv href="14-reg.html">← Section 14. Linear regression</a><a class=up href="index.html">Contents</a><a class=nx href="16-glm.html">Section 16. Generalized linear models →</a></nav>
+
+<h2 id="regp">Section 15. Regression in practice <a class="hl" href="#regp" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">How to read, extend, and check a fitted model</p>
+<p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>4–5.5 hours</span></p>
+<nav class="subs"><ul><li><a href="#s15-1">15.1 Dummy coding and partial effects</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">40–50 min</small></li><li><a href="#s15-2">15.2 Interactions</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">30–40 min</small></li><li><a href="#s15-3">15.3 Multicollinearity and the variance inflation factor</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">40–50 min</small></li><li><a href="#s15-4">15.4 Residuals, leverage, and Cook's distance</a> <span class="r k" title="hard">◆</span> <span class="imp" title="very important">!!</span> <small class="time">35–50 min</small></li><li><a href="#s15-5">15.5 Two-way ANOVA and interaction</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">50–70 min</small></li><li><a href="#s15-6">15.6 Blocking and factorial designs</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">40–60 min</small></li></ul></nav>
+<p>The goal of this section is to fit and read regression models with several predictors, factors, and <span id="fm-interaction"></span>interactions. The section also finds the data that distort them.</p>
+
+<h3 id="s15-1">15.1 Dummy coding and partial effects <a class="hl" href="#s15-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>40–50 min</span></p><p class="needs">Needs: <a href="14-reg.html#s14-2">14.2 The variance and the t-test</a></p>
+<p class="secq">What does a coefficient mean when there are several predictors?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://www.statlearning.com">James and others, An Introduction to Statistical Learning</a>, section 3.3: qualitative predictors.</li><li><a href="https://youtu.be/CqLGvwi-5Pc">Video: StatQuest, Design matrices</a>: what the columns of zeros and ones do.</li></ul></aside>
+<p>Section <a class="xr" href="14-reg.html#s14-1">14.1</a> fits one predictor. Real models have several, and some of them are categories, not numbers. This section shows how a category enters the design matrix, and what a coefficient means when other columns sit next to it.</p>
+<p>A running data set serves both this section and Section <a class="xr" href="#s15-2">15.2</a>. Three machines A, B, and C run a job at several loads. The response is the run time.</p>
+<table><tr><th>Machine</th><th>Load \(x\) (GB)</th><th>Run time \(y\) (s)</th><th>Mean run time (s)</th></tr>
+<tr><td>A</td><td>1, 2, 3, 4</td><td>2.1, 3.0, 4.2, 4.9</td><td>3.55</td></tr>
+<tr><td>B</td><td>3, 4, 5, 6</td><td>5.0, 6.1, 6.9, 8.0</td><td>6.50</td></tr>
+<tr><td>C</td><td>5, 6, 7, 8</td><td>3.0, 4.6, 5.9, 7.5</td><td>5.25</td></tr></table>
+<p>Machine C gets the large jobs. So its mean run time mixes two things, the speed of the machine and the size of its jobs. A regression with both the load and the machine separates them.</p>
+<h4>Dummy coding <span class="r b">■ medium</span></h4>
+<p>A design matrix holds numbers. A category with \(K\) levels enters it as \(K-1\) columns of zeros and ones.</p>
+<div class="key"><p><span class="lab" id="L15-1">Definition 15.1.</span> <span id="fm-dummy-coding"></span><span id="fm-reference-level"></span>(Dummy coding.) Let a factor have the levels \(1,\ldots,K\) with \(K\ge2\), and let each of \(n\) observations have one level. Choose one level as the <b>reference level</b>. For each other level \(k\), the <b>dummy variable</b> \(d_k\in\mathbb R^n\) is the vector with 1 for the observations at level \(k\) and 0 for all others. <b>Dummy coding</b> puts the column of ones and the \(K-1\) dummies into the design matrix.</p>
+<p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s6.html">Lecture Notes on Generalized Linear Models</a>, 2.6.2, the reference cell.)</p>
+</div>
+<ul class="vars"><li>A factor is a predictor whose values are names of groups, for example a machine or a treatment arm.</li></ul>
+<p>A column with the codes 1, 2, and 3 for A, B, and C is a non-example. It forces the step from A to B to equal the step from B to C, because one slope multiplies both steps. The order and the spacing of the codes are arbitrary, so the fit is arbitrary too. Dummy coding gives each level its own free coefficient.</p>
+<p>Why not one dummy per level? The next theorem shows the problem.</p>
+<div class="key"><p><span class="lab" id="L15-2">Theorem 15.2.</span> <span id="fm-dummy-trap"></span>(Dummy trap.) Let the \(n\times(K+1)\) design matrix \(X\) hold the column of ones and a dummy for every one of the \(K\) levels of a factor. Let \(y\in\mathbb R^n\). Then:</p>
+<ol><li>The columns of \(X\) are linearly dependent.</li><li>\(X^{\mathsf T}X\) is not invertible.</li><li>The normal equations \(X^{\mathsf T}X\hat\beta=X^{\mathsf T}y\) have infinitely many solutions.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.2 <span class="r k" title="Proof: hard">◆</span></summary>
+<p>We must show the three claims.</p>
+<p><b>1 and 2.</b> Each observation is at exactly one level. So at each row, exactly one dummy is 1, and the dummies sum to the column of ones:</p>
+\[ d_1+d_2+\cdots+d_K-\mathbf 1=0 \]
+<p>Let \(v\) hold the weights of this combination: \(-1\) for the column of ones and 1 for each dummy. Then \(v\ne0\) and \(Xv=0\). So the rank of \(X\) is less than its number of columns. Also \(X^{\mathsf T}Xv=X^{\mathsf T}0=0\), so \(X^{\mathsf T}X\) is singular.</p>
+<p>This proves parts 1 and 2.</p>
+<p><b>3.</b> The normal equations have at least one solution. The projection of \(y\) onto the column space of \(X\) has the form \(Xb\) for some \(b\). Its residual is orthogonal to every column, so \(X^{\mathsf T}(y-Xb)=0\). If \(\hat\beta\) is a solution, then so is \(\hat\beta+cv\) for every number \(c\):</p>
+\[ \begin{aligned} X^{\mathsf T}X(\hat\beta+cv)&=X^{\mathsf T}X\hat\beta+c\,X^{\mathsf T}Xv\\ &=X^{\mathsf T}y+0 \end{aligned} \]
+<p class="src"></p>
+<p>The vectors \(\hat\beta+cv\) are different for different \(c\), because \(v\ne0\). This proves part 3. ∎</p>
+<p><b>Shorter proof of part 3.</b> Let \(X^{\mathsf T}Xw=0\). Then \(0=w^{\mathsf T}X^{\mathsf T}Xw=\|Xw\|^2\), so \(Xw=0\). So \(X^{\mathsf T}X\) and \(X\) have the same null space. By rank-nullity, \(X^{\mathsf T}X\) and \(X\) have the same rank. The range of \(X^{\mathsf T}X\) lies in the range of \(X^{\mathsf T}\), and both ranges have the same dimension. So the two ranges are equal. So \(X^{\mathsf T}y\) is in the range of \(X^{\mathsf T}X\), and the normal equations have a solution \(\hat\beta\). The solution set is \(\hat\beta+\operatorname{null}(X^{\mathsf T}X)\), which contains the line \(\hat\beta+cv\).</p>
+</details>
+
+<p>For the machines, the matrix \([\mathbf 1, d_A, d_B, d_C]\) has 4 columns but rank 3. Software either reports an error or silently drops one column. With \(K-1\) dummies, the rank is full, and each coefficient has one meaning.</p>
+<div class="key"><p><span class="lab" id="L15-3">Theorem 15.3</span> (dummies alone give group means). Let each of \(n\) observations have one of the levels \(1,\dots,K\), with at least one observation at each level. Let \(\bar y_k\) be the mean of the responses at level \(k\). Fit \(y=\beta_0\mathbf 1+\sum_{k=2}^K\gamma_kd_k+\varepsilon\) by OLS, with level 1 as the reference. Then:</p>
+<ol><li>The fitted value of each observation is the mean of its group.</li><li>\(\hat\beta_0=\bar y_1\), and \(\hat\gamma_k=\bar y_k-\bar y_1\) for \(k=2,\dots,K\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.3 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the fitted values and the coefficients.</p>
+<p>The columns \(\mathbf 1,d_2,\ldots,d_K\) span the same space as the \(K\) indicators \(d_1,\ldots,d_K\), because \(d_1=\mathbf 1-d_2-\cdots-d_K\). So both sets give the same projection of \(y\). The indicators are orthogonal, since no row has two ones. The projection onto orthogonal columns adds the projections onto each column:</p>
+\[ \begin{aligned} \hat y&=\sum_{k=1}^K\frac{d_k^{\mathsf T}y}{d_k^{\mathsf T}d_k}\,d_k\\ &=\sum_{k=1}^K\bar y_k\,d_k \end{aligned} \]
+<p>Here \(d_k^{\mathsf T}y\) is the sum of the responses at level \(k\), and \(d_k^{\mathsf T}d_k\) is their count. So each fitted value is the mean of its group. At level 1, all dummies are 0, so the fit is \(\hat\beta_0=\bar y_1\). At level \(k\), the fit is \(\hat\beta_0+\hat\gamma_k=\bar y_k\), so \(\hat\gamma_k=\bar y_k-\bar y_1\). The rank is full, so these coefficients are the only solution.</p>
+<p class="src"></p>
+<p>This proves Theorem 15.3. ∎</p>
+</details>
+
+<p>For the machines, the fit gives \(\hat\beta_0=3.55\), \(\hat\gamma_B=2.95\), and \(\hat\gamma_C=1.70\). These are the mean of A and the two differences from A. A t-test of \(\gamma_k\) with the method of Section <a class="xr" href="14-reg.html#s14-2">14.2</a> is a two-sample comparison with the pooled variance of all groups. Section <a class="xr" href="06-anova.html#s6-3">6.3</a> gives the test of all \(\gamma_k\) at once.</p>
+<h4>What "held fixed" means <span class="r b">■ medium</span></h4>
+<p>Now add the load. The model is \(y=\beta_0+\beta_1x+\gamma_Bd_B+\gamma_Cd_C+\varepsilon\). The least squares fit of the twelve runs is</p>
+\[ \hat y=0.70+1.14\,x+0.67\,d_B-2.86\,d_C \]
+<p>The coefficient of \(d_C\) changed from \(+1.70\) to \(-2.86\). Without the load, machine C looks slower than A. With the load, machine C is 2.86 s faster than A at the same load. Both numbers are correct, but they answer different questions. The next theorem gives the exact meaning of a coefficient in a model with several columns.</p>
+<div class="key"><p><span class="lab" id="L15-4">Theorem 15.4.</span> <span id="fm-frisch-waugh-lovell-theorem"></span>(Frisch–Waugh–Lovell.) Let \(X=[X_1\ X_2]\) be a design matrix with linearly independent columns, split into two blocks. Let \(\hat\beta=(\hat\beta_1,\hat\beta_2)\) be the OLS estimate for \(y\), and \(e\) its residual vector. Let \(H_2\) be the hat matrix of \(X_2\), and \(M_2=I-H_2\). Then:</p>
+<ol><li>\(\hat\beta_1=\big((M_2X_1)^{\mathsf T}M_2X_1\big)^{-1}(M_2X_1)^{\mathsf T}M_2y\). This is the OLS coefficient of the residuals \(M_2y\) on the residuals \(M_2X_1\).</li><li>The residual vector of this short regression is \(e\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The product \(M_2v\) is the part of a vector \(v\) that the columns of \(X_2\) do not explain.</li></ul>
+<details><summary>Proof: Theorem 15.4 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show the formula for \(\hat\beta_1\), and that the two regressions have the same residuals.</p>
+<p>The hat matrix \(H_2=X_2(X_2^{\mathsf T}X_2)^{-1}X_2^{\mathsf T}\) of the block \(X_2\) is as in Definition <a class="xr" href="14-reg.html#L14-3">14.3</a>. It is symmetric and idempotent (Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>), so \(M_2=I-H_2\) is too, as in <a class="xr" href="14-reg.html#s14-1">14.1</a>. Also \(M_2X_2=X_2-X_2=0\).</p>
+<p>Write the full fit as \(y=X_1\hat\beta_1+X_2\hat\beta_2+e\). The normal equations of Section <a class="xr" href="14-reg.html#s14-1">14.1</a> say that \(e\) is orthogonal to every column of \(X\), so \(X_1^{\mathsf T}e=0\) and \(X_2^{\mathsf T}e=0\). The second equation gives \(H_2e=X_2(X_2^{\mathsf T}X_2)^{-1}X_2^{\mathsf T}e=0\), so \(M_2e=e\). Also \(M_2X_2=0\). Multiply the fit by \(M_2\):</p>
+\[ \begin{aligned} M_2y&=M_2X_1\hat\beta_1+M_2X_2\hat\beta_2+M_2e\\ &=M_2X_1\hat\beta_1+e \end{aligned} \]
+<p>Multiply by \((M_2X_1)^{\mathsf T}=X_1^{\mathsf T}M_2\), which holds because \(M_2\) is symmetric. Then use \(X_1^{\mathsf T}M_2e=X_1^{\mathsf T}e=0\):</p>
+\[ \begin{aligned} (M_2X_1)^{\mathsf T}M_2y&=(M_2X_1)^{\mathsf T}M_2X_1\hat\beta_1+X_1^{\mathsf T}e\\ &=(M_2X_1)^{\mathsf T}M_2X_1\hat\beta_1 \end{aligned} \]
+<p>The matrix \((M_2X_1)^{\mathsf T}M_2X_1\) is invertible. If \(M_2X_1v=0\), then \(X_1v=H_2X_1v\) lies in the column space of \(X_2\), and full rank forces \(v=0\). Solving gives the formula. This proves part 1. The residual of the short regression is \(M_2y-M_2X_1\hat\beta_1=e\) by the first display.</p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>So a coefficient measures the link between \(y\) and \(x\) after both lose the part that the other columns explain. That is the exact sense of "with the other predictors held fixed". The phrase is a statement about the fitted plane, not about an experiment that changes \(x\) alone.</p>
+<p>For dummies, the residual maker has a simple form, and the theorem gives a simple corollary.</p>
+<div class="key"><p><span class="lab" id="L15-5">Corollary 15.5</span> (within-group slope). Let a regression have the intercept, one numerical predictor \(x\), and the dummies of one factor with the levels \(1,\dots,K\). Let \(\bar x_k\) be the mean of \(x\) at level \(k\), and \(S_k=\sum_{i\text{ at level }k}(x_i-\bar x_k)^2\gt0\) for every \(k\). Let \(b_k\) be the OLS slope of \(y\) on \(x\) within level \(k\) alone. Then the coefficient of \(x\) is the weighted mean</p>
+\[ \hat\beta_1=\frac{\sum_{k=1}^KS_kb_k}{\sum_{k=1}^KS_k} \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Corollary 15.5 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show that the common slope is a weighted mean of the slopes \(b_k\).</p>
+<p>By Theorem <a class="xr" href="#L15-3">15.3</a>, the hat matrix of the intercept and the dummies replaces each value by the mean of its group. So \(M_2x\) has the entries \(x_i-\bar x_k\), and \(M_2y\) has the entries \(y_i-\bar y_k\). By Theorem <a class="xr" href="#L15-4">15.4</a> and the slope formula of Section <a class="xr" href="14-reg.html#s14-1">14.1</a>,</p>
+\[ \begin{aligned} \hat\beta_1&=\frac{\sum_k\sum_{i\in k}(x_i-\bar x_k)(y_i-\bar y_k)}{\sum_k\sum_{i\in k}(x_i-\bar x_k)^2}\\ &=\frac{\sum_kS_kb_k}{\sum_kS_k} \end{aligned} \]
+<p>The second line uses \(\sum_{i\in k}(x_i-\bar x_k)(y_i-\bar y_k)=S_kb_k\), the slope formula within group \(k\).</p>
+<p>This proves Corollary 15.5. ∎</p>
+</details>
+
+<p>For the machines, each group has the loads \(-1.5,-0.5,0.5,1.5\) about its mean, so \(S_A=S_B=S_C=5\). The group slopes are 0.96, 0.98, and 1.48. Their plain mean is 1.14, the coefficient of the load. The load coefficient uses only the variation of the load inside each machine. The difference in load between machines goes to the dummies.</p>
+<h4>Omitted variable bias <span class="r g">● easy</span></h4>
+<p>What happens to the load coefficient if you omit the machine? The fit of \(y\) on the load alone gives the slope 0.653, about half of 1.14. The next theorem gives the gap exactly.</p>
+<div class="key"><p><span class="lab" id="L15-6">Theorem 15.6</span> (omitted variable bias). Let \([X_1\ X_2]\) be a design matrix with linearly independent columns. Let the long regression of \(y\) on \([X_1\ X_2]\) give \(\hat\beta_1,\hat\beta_2\), and the short regression of \(y\) on \(X_1\) alone give \(\tilde\beta_1\). Let \(D=(X_1^{\mathsf T}X_1)^{-1}X_1^{\mathsf T}X_2\). Then:</p>
+<ol><li>\(\tilde\beta_1=\hat\beta_1+D\hat\beta_2\).</li><li>If \(X_1\) and \(X_2\) are fixed and \(y=X_1\beta_1+X_2\beta_2+\varepsilon\) with \(E[\varepsilon]=0\), then \(E[\tilde\beta_1]=\beta_1+D\beta_2\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>Column \(j\) of \(D\) holds the coefficients of the regression of column \(j\) of \(X_2\) on \(X_1\). The term \(D\beta_2\) is the omitted variable bias.</li></ul>
+<details><summary>Proof: Theorem 15.6 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must compare the short with the long regression.</p>
+<p><b>1.</b> Let \(A_1=(X_1^{\mathsf T}X_1)^{-1}X_1^{\mathsf T}\), so \(\tilde\beta_1=A_1y\) and \(A_1X_1=I\). Insert the long fit \(y=X_1\hat\beta_1+X_2\hat\beta_2+e\), and use \(X_1^{\mathsf T}e=0\):</p>
+\[ \begin{aligned} \tilde\beta_1&=A_1X_1\hat\beta_1+A_1X_2\hat\beta_2+A_1e\\ &=\hat\beta_1+D\hat\beta_2 \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> For the expectation, \(E[y]=X_1\beta_1+X_2\beta_2\) under the long model. So \(E[\tilde\beta_1]=A_1X_1\beta_1+A_1X_2\beta_2=\beta_1+D\beta_2\).</p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>In the example, \(X_1=[\mathbf 1, x]\) and the omitted columns are \(d_B\) and \(d_C\). The regression of \(d_B\) on the load has the slope 0, because the loads of B center on the overall mean 4.5. The regression of \(d_C\) on the load has the slope 0.170. So the bias of the slope is \(0\cdot0.67+0.170\cdot(-2.86)=-0.487\), and \(1.14-0.487=0.653\). This bias matches the short fit.</p>
+<p>The formula has two factors. The bias is zero when the omitted variable has no effect, \(\beta_2=0\). The bias is also zero when the omitted variable is unrelated to the kept ones, \(D=0\). Here both factors are large.</p>
+<p>The fast machine C gets the large jobs, with the correlation 0.71 between the load and \(d_C\). The sign of the bias is the sign of the product. A sign flip of this kind is <span id="fm-simpson-s-paradox"></span>Simpson's paradox (Source: <a href="https://en.wikipedia.org/wiki/Simpson%27s_paradox">Wikipedia, Simpson's paradox</a>).</p>
+<h4>Common misconceptions and a confusion pair <span class="r g">● easy</span></h4>
+<p>A common misconception is that the coefficient of \(d_C\) is the difference between machine C and machine A. It is the difference at equal values of the other columns. The raw difference is \(+1.70\) s, and the difference at equal load is \(-2.86\) s.</p>
+<p>A second misconception is that "held fixed" makes a coefficient causal. Theorem <a class="xr" href="#L15-4">15.4</a> is pure algebra. A causal reading needs a model in which no omitted variable affects both \(x\) and \(y\), as Section <a class="xr" href="23-causal.html#s23-1">23.1</a> explains.</p>
+<p>A third misconception is that adding a column can only refine the other coefficients a little. Theorem <a class="xr" href="#L15-6">15.6</a> shows that the change equals \(D\hat\beta_2\), which can be larger than the coefficient itself.</p>
+<p>The partial slope and the marginal slope are a confused pair. <span class="pat-s">Separating attribute:</span> whether the other predictors stay in the model. The partial slope 1.14 comes from the long regression and uses variation within machines. The marginal slope 0.653 comes from the short regression and mixes in the differences between machines.</p>
+<details><summary>MATLAB: Fit the machine data with dummies, check the dummy trap, the Frisch–Waugh–Lovell slope, and the omitted variable bias</summary>
+<pre>format shortG
+x = [1 2 3 4 3 4 5 6 5 6 7 8]&#x27;;                       % load in GB, machines A, B, C
+y = [2.1 3.0 4.2 4.9 5.0 6.1 6.9 8.0 3.0 4.6 5.9 7.5]&#x27;; % run time in s
+g = [1 1 1 1 2 2 2 2 3 3 3 3]&#x27;; o = ones(12, 1);
+dA = double(g == 1); dB = double(g == 2); dC = double(g == 3);
+trap = [rank([o dA dB dC]) size([o dA dB dC], 2)]     % rank 3 of 4 columns
+means = [mean(y(g == 1)) mean(y(g == 2)) mean(y(g == 3))]
+dummies_only = [o dB dC] \ y                          % mean of A, then B - A and C - A
+X = [o x dB dC]; b = X \ y                            % intercept, load, B, C
+e = y - X*b; se = sqrt(e&#x27;*e/8*diag(inv(X&#x27;*X)));
+t = b ./ se
+Z = [o dB dC]; M = eye(12) - Z*((Z&#x27;*Z) \ Z&#x27;);         % residual maker of the dummies
+xt = (M*x)&#x27;                                           % load minus its machine mean
+fwl = (M*x)&#x27;*(M*y) / ((M*x)&#x27;*(M*x))                   % equals b(2)
+short = [o x] \ y                                     % load only
+D = [o x] \ [dB dC]                                   % regress the dummies on [1 x]
+ovb = [b(2) + D(2, :)*b(3:4) D(2, 2)*b(4)]            % short slope, and the bias
+r = corr(x, dC)</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/corr.html"><code>corr</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/eye.html"><code>eye</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rank.html"><code>rank</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.size.html"><code>size</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a></p>
+<pre class="out">trap =
+     3     4
+means =
+         3.55          6.5         5.25
+dummies_only =
+         3.55
+         2.95
+          1.7
+b =
+          0.7
+         1.14
+         0.67
+        -2.86
+t =
+       2.4931
+        12.84
+       2.2252
+      -6.6447
+xt =
+  Columns 1 through 6
+         -1.5         -0.5          0.5          1.5         -1.5         -0.5
+  Columns 7 through 12
+          0.5          1.5         -1.5         -0.5          0.5          1.5
+fwl =
+         1.14
+short =
+       2.1606
+      0.65319
+D =
+      0.33333     -0.43262
+            0      0.17021
+ovb =
+      0.65319     -0.48681
+r =
+      0.71459</pre>
+</details>
+
+<p class="tie">Section <a class="xr" href="#s15-2">15.2</a> lets the slope differ between the machines.</p>
+<div class="selftest"><h4>Self-test 15.1</h4>
+<div class="quiz" id="ex-15-1-1"><p><a class="qn" href="#ex-15-1-1">Exercise 15.1.1</a> <span class="r g">● easy</span> <p>A factor has four levels. A model holds the intercept and dummy columns for the factor. How many dummy columns does it need? What happens with a dummy for every level?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Definition <a class="xr" href="#L15-1">15.1</a> and Theorem <a class="xr" href="#L15-2">15.2</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Definition <a class="xr" href="#L15-1">15.1</a>, the model holds \(K-1=3\) dummies next to the intercept, so 4 columns in all. With 4 dummies, the dummies sum to the column of ones. By Theorem <a class="xr" href="#L15-2">15.2</a>, the 5 columns have rank 4, and \(X^{\mathsf T}X\) is singular.</p><p>Answer: three dummies. Four dummies give the dummy trap, with infinitely many least squares solutions.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-1-2"><p><a class="qn" href="#ex-15-1-2">Exercise 15.1.2</a> <span class="r g">● easy</span> <p>Three groups have the mean responses 10, 12, and 15. A model holds the intercept and dummies with group 1 as the reference. Give the coefficients. Then give them with group 3 as the reference.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L15-3">15.3</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Theorem <a class="xr" href="#L15-3">15.3</a>, the intercept is the mean of the reference group, and each dummy coefficient is a difference from it. With group 1 as the reference, \(\hat\beta_0=10\), \(\hat\gamma_2=2\), and \(\hat\gamma_3=5\). With group 3 as the reference, \(\hat\beta_0=15\), \(\hat\gamma_1=-5\), and \(\hat\gamma_2=-3\). The fitted values are the group means in both codings.</p><p>Answer: 10, 2, 5, and then 15, −5, −3, with the same fit.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-1-3"><p><a class="qn" href="#ex-15-1-3">Exercise 15.1.3</a> <span class="r b">■ medium</span> <p>A long regression of \(y\) on \(x\) and \(z\) gives the coefficient 2.0 for \(x\) and 3.0 for \(z\). The regression of \(z\) on \(x\), with an intercept, has the slope 0.5. What slope does the regression of \(y\) on \(x\) alone give?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L15-6">15.6</a> with \(X_1=[\mathbf 1, x]\) and \(X_2=z\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Theorem <a class="xr" href="#L15-6">15.6</a>, the short slope is the long slope plus the slope of \(z\) on \(x\) times the coefficient of \(z\):</p>\[ \tilde\beta_1=2.0+0.5\cdot3.0=3.5 \]<p>The bias 1.5 is positive, because both factors are positive.</p><p>Answer: 3.5.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-1-4"><p><a class="qn" href="#ex-15-1-4">Exercise 15.1.4</a> <span class="r b">■ medium</span> <p>Two groups have the within-group slopes 1.0 and 2.0. The loads have the sums of squares \(S_1=4\) and \(S_2=12\) about the group means. What is the coefficient of the load in the model with the intercept, the load, and the group dummy?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Corollary <a class="xr" href="#L15-5">15.5</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Corollary <a class="xr" href="#L15-5">15.5</a>, the coefficient is the mean of the group slopes, weighted by \(S_k\):</p>\[ \hat\beta_1=\frac{4\cdot1.0+12\cdot2.0}{4+12}=\frac{28}{16}=1.75 \]<p>The group with the larger spread of the load gets the larger weight.</p><p>Answer: 1.75.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-1-5"><p><a class="qn" href="#ex-15-1-5">Exercise 15.1.5</a> <span class="r k">◆ hard</span> <p>Suppose that the load has the same mean in every group. True or false: the coefficient of the load is the same with and without the group dummies.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Find the slope of each dummy on the load, and use Theorem <a class="xr" href="#L15-6">15.6</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>True. The slope of \(d_k\) on \(x\) is a covariance divided by a variance. Its numerator is</p>\[ \begin{aligned} \sum_id_{k,i}(x_i-\bar x)&=n_k(\bar x_k-\bar x)\\ &=0 \end{aligned} \]<p>So the load row of \(D\) in Theorem <a class="xr" href="#L15-6">15.6</a> is zero. Then the short slope equals the long slope. The intercept still changes, because the dummies do not average to zero. In Section <a class="xr" href="#s15-1">15.1</a>, machine B has this property and adds nothing to the bias.</p><p>Answer: true, because the omitted dummies are uncorrelated with the load.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s15-2">15.2 Interactions <a class="hl" href="#s15-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>30–40 min</span></p><p class="needs">Needs: <a href="#s15-1">15.1 Dummy coding and partial effects</a></p>
+<p class="secq">When does the effect of one predictor depend on another?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://www.statlearning.com">James and others, An Introduction to Statistical Learning</a>, section 3.3: interactions, with plots.</li></ul></aside>
+<p>Corollary <a class="xr" href="#L15-5">15.5</a> shows that the load coefficient 1.14 averages three slopes, 0.96, 0.98, and 1.48. The model of Section <a class="xr" href="#s15-1">15.1</a> gives all machines one common slope. Machine C has a much steeper line. A model with an interaction gives each machine its own slope.</p>
+<div class="key"><p><span class="lab" id="L15-7">Definition 15.7</span> (interaction). Two predictors <b>interact</b> if the effect of a change of one predictor on the mean response depends on the value of the other predictor.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> A linear model represents an interaction by a product column, for example \(x\,d_k\), with its own coefficient.</p>
+<p>For the machines, the model with interactions is</p>
+\[ y=\beta_0+\beta_1x+\gamma_Bd_B+\gamma_Cd_C+\theta_B\,x\,d_B+\theta_C\,x\,d_C+\varepsilon \]
+<ul class="vars"><li>\(\theta_k\) (theta): the interaction coefficient of level \(k\), the coefficient of the product column \(x\,d_k\).</li><li>\(\beta_1\) and \(\gamma_k\): the <span id="fm-main-effect"></span>main effects, the coefficients of the columns that are not products.</li></ul>
+<p>The model is still linear in its coefficients, as Section <a class="xr" href="14-reg.html#s14-1">14.1</a> requires. The product \(x\,d_k\) is one more known column.</p>
+<h4>What the coefficients mean <span class="r b">■ medium</span></h4>
+<div class="key"><p><span class="lab" id="L15-8">Theorem 15.8</span> (slopes and gaps under interaction). Let the mean response at the value \(x\) and the level \(k\in\{1,\dots,K\}\) of a factor be \(\beta_0+\beta_1x+\gamma_k+\theta_kx\), with \(\gamma_1=\theta_1=0\) for the reference level 1. Then:</p>
+<ol><li>The slope of the mean response in \(x\) is \(\beta_1+\theta_k\) at level \(k\). At the reference level, it is \(\beta_1\).</li><li>At the value \(x\), the mean response at level \(k\) minus that at level 1 is \(\gamma_k+\theta_kx\). At \(x=0\), it is \(\gamma_k\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.8 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find the slope of each line and the gap between two lines.</p>
+<p>At level \(k\), the dummy \(d_k\) is 1 and the other dummies are 0. So the mean response is</p>
+\[ \begin{aligned} E[y\mid x,k]&=\beta_0+\beta_1x+\gamma_k+\theta_kx\\ &=(\beta_0+\gamma_k)+(\beta_1+\theta_k)\,x \end{aligned} \]
+<p>At the reference level, the mean response is \(\beta_0+\beta_1x\). The slopes are the coefficients of \(x\) in the two lines. Their difference at the value \(x\) is \(\gamma_k+\theta_kx\), which equals \(\gamma_k\) at \(x=0\).</p>
+<p>This proves Theorem 15.8. ∎</p>
+</details>
+
+<p>So the main effect \(\gamma_k\) loses its meaning "the effect of level \(k\)". The main effect becomes the effect at one particular load, \(x=0\). The next theorem makes this exact for the full model.</p>
+<div class="key"><p><span class="lab" id="L15-9">Theorem 15.9</span> (a full interaction equals separate fits). Let each of \(n\) observations have a number \(x_i\) and a level in \(\{1,\dots,K\}\). Let each level have at least two different values of \(x\). Fit \(y=\beta_0+\beta_1x+\sum_{k=2}^K(\gamma_kd_k+\theta_k\,x\,d_k)+\varepsilon\) by OLS. Let \(a_k\) and \(c_k\) be the intercept and the slope of the separate OLS line of level \(k\). Then:</p>
+<ol><li>The fitted values are those of the separate lines.</li><li>\(\hat\beta_0=a_1\) and \(\hat\beta_1=c_1\). For \(k=2,\dots,K\), \(\hat\gamma_k=a_k-a_1\) and \(\hat\theta_k=c_k-c_1\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.9 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show that the model has the same fit as the \(K\) separate lines, and find its coefficients.</p>
+<p>Let level 1 be the reference, with the indicator \(d_1\). The model columns \(\mathbf 1\), \(x\), \(d_k\), and \(x\,d_k\) for \(k\ne1\) span the same space as the \(2K\) columns \(d_k\) and \(x\,d_k\) for \(k=1,\ldots,K\). Each row is at exactly one level, so each set is a combination of the other:</p>
+\[ \mathbf 1=\sum_{k=1}^Kd_k,\qquad x=\sum_{k=1}^Kx\,d_k,\qquad d_1=\mathbf 1-\sum_{k\ne1}d_k,\qquad x\,d_1=x-\sum_{k\ne1}x\,d_k \]
+<p>So both sets give the same fitted values. In the second set, the columns of group \(k\) are zero outside group \(k\). Write the fit as \(a_k+c_kx\) in group \(k\). Then the residual energy splits into one sum per group:</p>
+\[ \|y-\hat y\|^2=\sum_{k=1}^K\sum_{i\in k}\big(y_i-a_k-c_kx_i\big)^2 \]
+<p>Each pair \((a_k,c_k)\) appears in only one inner sum. So the minimum takes each pair as the least squares line of its own group. Two distinct values of \(x\) make each line unique. So the fitted values are the separate fits. This proves part 1.</p>
+<p>The coefficients of the model are unique, too. The \(2K\) columns \(d_k\) and \(x\,d_k\) are linearly independent. Columns of different groups have no common nonzero row. In one group, two distinct values of \(x\) make \(x\,d_k\) not a multiple of \(d_k\). So the \(2K\) model columns span a space of dimension \(2K\), and the design has full rank.</p>
+<p>By Theorem <a class="xr" href="#L15-8">15.8</a>, the fitted line of group \(k\) has the intercept \(\hat\beta_0+\hat\gamma_k\) and the slope \(\hat\beta_1+\hat\theta_k\). The reference line has the intercept \(\hat\beta_0\) and the slope \(\hat\beta_1\). Match these with the separate fits:</p>
+\[ \begin{aligned} \hat\beta_0&=a_1\\ \hat\beta_1&=c_1\\ \hat\gamma_k&=a_k-a_1\\ \hat\theta_k&=c_k-c_1 \end{aligned} \]
+
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>For the machines, the separate fits give the lines \(1.15+0.96x\), \(2.09+0.98x\), and \(-4.37+1.48x\). The interaction model reproduces them:</p>
+\[ \hat y=1.15+0.96\,x+0.94\,d_B-5.52\,d_C+0.02\,x\,d_B+0.52\,x\,d_C \]
+<p>The coefficient \(-5.52\) is the gap between C and A at zero load. Machine C never ran below 5 GB. So \(-5.52\) is an extrapolation far outside the data, and it is not "the effect of machine C".</p>
+<h4>Centering <span class="r b">■ medium</span></h4>
+<p>A shift of the load moves the point at which the main effect speaks. Replace \(x\) by \(x-c\) in every column.</p>
+<div class="key"><p><span class="lab" id="L15-10">Theorem 15.10</span> (centering). Take the regression of Theorem <a class="xr" href="#L15-9">15.9</a>, and replace \(x\) by \(x-c\) in all columns, for a constant \(c\). Mark the new coefficients with a prime. Then:</p>
+<ol><li>The fitted values and the residuals stay the same.</li><li>\(\hat\beta_1'=\hat\beta_1\), and \(\hat\theta_k'=\hat\theta_k\) for \(k=2,\dots,K\).</li><li>\(\hat\gamma_k'=\hat\gamma_k+\hat\theta_kc\), the gap between the lines of level \(k\) and level 1 at \(x=c\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.10 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must compare the old with the new fit.</p>
+<p>The new columns are \(\mathbf 1\), \(x-c\mathbf 1\), \(d_k\), and \(x\,d_k-c\,d_k\). Each new column is a combination of the old columns. Each old column is a combination of the new ones:</p>
+\[ x=(x-c\mathbf 1)+c\,\mathbf 1,\qquad x\,d_k=(x\,d_k-c\,d_k)+c\,d_k \]
+<p>So the column space and the projection of \(y\) stay the same. So the fitted values and the residuals stay the same. This proves part 1.</p>
+<p>Let \(X\) be the old design and \(X'\) the new one. Take any old coefficients \(b=(\beta_0,\beta_1,\gamma_k,\theta_k)\). Insert the two combinations above:</p>
+\[ \begin{aligned} Xb&=\beta_0\mathbf 1+\beta_1x+\sum_k\big(\gamma_kd_k+\theta_kx\,d_k\big)\\ &=\beta_0\mathbf 1+\beta_1\big[(x-c\mathbf 1)+c\mathbf 1\big]+\sum_k\Big(\gamma_kd_k+\theta_k\big[(x\,d_k-c\,d_k)+c\,d_k\big]\Big)\\ &=(\beta_0+\beta_1c)\,\mathbf 1+\beta_1(x-c\mathbf 1)+\sum_k\big((\gamma_k+\theta_kc)\,d_k+\theta_k(x\,d_k-c\,d_k)\big)\\ &=X'\,Tb \end{aligned} \]
+<p>Here \(Tb=(\beta_0+\beta_1c,\ \beta_1,\ \gamma_k+\theta_kc,\ \theta_k)\). The map \(T\) is linear and invertible, and \(T^{-1}\) is the same map with \(-c\) in place of \(c\). So \(X'\) has the same rank as \(X\), which is full by Theorem <a class="xr" href="#L15-9">15.9</a>, and \(\{Xb\}=\{X'b'\}\). The OLS fit is unique, so \(X'\hat\beta'=X\hat\beta=X'T\hat\beta\), and \(\hat\beta'=T\hat\beta\). Read the four entries of \(T\hat\beta\):</p>
+\[ \begin{aligned} \hat\beta_0'&=\hat\beta_0+\hat\beta_1c\\ \hat\beta_1'&=\hat\beta_1\\ \hat\gamma_k'&=\hat\gamma_k+\hat\theta_kc\\ \hat\theta_k'&=\hat\theta_k \end{aligned} \]
+<p>The second and fourth lines prove part 2. The third line proves part 3. By Theorem <a class="xr" href="#L15-8">15.8</a>, \(\hat\gamma_k'\) is the gap between the lines of level \(k\) and level 1 at \(x-c=0\), that is, at \(x=c\).</p>
+<p>This proves part 3. ∎</p>
+</details>
+
+<p>With the load centered at 6 GB, the main effect of C is \(-5.52+0.52\cdot6=-2.40\) s. Machine C is 2.4 s faster than A at 6 GB. The interaction 0.52 and all the fitted values do not change. Centering at a value inside the data gives the main effects a useful meaning. It changes no test of the interaction.</p>
+<h4>Testing an interaction <span class="r b">■ medium</span></h4>
+<p>Is the extra slope of machine C real, or noise? The t-test of Section <a class="xr" href="14-reg.html#s14-2">14.2</a> applies to one coefficient. The interaction model has \(n-p=12-6=6\) residual degrees of freedom and the residual energy 0.078. The standard error of \(\hat\theta_C\) is 0.0721, so</p>
+\[ t=\frac{0.52}{0.0721}=7.21 \]
+<p>With 6 degrees of freedom, the two-sided p-value is 0.00036. The extra slope of C is not noise. For \(\theta_B\), \(t=0.02/0.0721=0.28\), and the data show no difference between the slopes of A and B.</p>
+<p>The question "does the slope depend on the machine at all" involves two coefficients at once. A test of several coefficients compares the residual energies of two nested models.</p>
+<div class="key"><p><span class="lab" id="L15-11">Definition 15.11.</span> <span id="fm-extra-sum-of-squares-f-test"></span>(Extra sum of squares F statistic.) Let a full linear model have \(n\) observations and \(p\lt n\) linearly independent columns, with the sum of squared residuals \(\mathrm{RSS}_1\gt0\). Let a reduced model omit \(q\ge1\) of these columns, with the sum of squared residuals \(\mathrm{RSS}_0\). The <b>extra sum of squares F statistic</b> is</p>
+\[ F=\frac{(\mathrm{RSS}_0-\mathrm{RSS}_1)/q}{\mathrm{RSS}_1/(n-p)} \]
+<p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s3.html">Lecture Notes on Generalized Linear Models</a>, 2.3.3, equation 2.13.)</p>
+</div>
+<div class="key"><p><span class="lab" id="L15-11a">Theorem 15.11a</span> (null distribution of the extra sum of squares F). Let \(y=X\beta+\varepsilon\), where the \(n\times p\) matrix \(X\) has the rank \(p\lt n\), and the entries of \(\varepsilon\) are iid \(N(0,\sigma^2)\) with \(\sigma\gt0\). Let the \(q\) coefficients of the omitted columns be 0. Then the statistic \(F\) of Definition <a class="xr" href="#L15-11">15.11</a> has the distribution \(F_{q,\,n-p}\).</p>
+<p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s3.html">Lecture Notes on Generalized Linear Models</a>, 2.3.3, equation 2.13.)</p>
+</div>
+<details><summary>Proof: Theorem 15.11a <span class="r k" title="Proof: hard">◆</span></summary>
+<p>We must show that \(F\) is a ratio of two independent chi-square variables, each divided by its df. Let \(H_1\) and \(H_0\) be the hat matrices of the full and the reduced model. They are orthogonal projections with the traces \(p\) and \(p-q\) (Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>). The column space of the reduced model lies in that of the full model, so \(H_1H_0=H_0H_1=H_0\).</p>
+<p>The omitted coefficients are 0, so \(X\beta\) lies in both column spaces. So the residuals are \((I-H_1)\varepsilon\) and \((I-H_0)\varepsilon\). By Pythagoras, because \((I-H_1)(H_1-H_0)=0\),</p>
+\[ \mathrm{RSS}_1=\|(I-H_1)\varepsilon\|^2,\qquad\mathrm{RSS}_0-\mathrm{RSS}_1=\|(H_1-H_0)\varepsilon\|^2 \]
+<p>Put \(Z=\varepsilon/\sigma\). Then \(Z\) has independent \(N(0,1)\) entries, and \(\mathrm{RSS}_1/\sigma^2=Z^{\mathsf T}(I-H_1)Z\) and \((\mathrm{RSS}_0-\mathrm{RSS}_1)/\sigma^2=Z^{\mathsf T}(H_1-H_0)Z\). The matrices \(I-H_1\) and \(H_1-H_0\) are symmetric and idempotent, with the traces \(n-p\) and \(q\). Both traces are at least 1, because \(p\lt n\) and \(q\ge1\). By Lemma <a class="xr" href="02-est.html#L2-41">2.41</a> (a projection with the trace \(r\) gives \(\chi^2_r\)) applied to \(Z\), \(\mathrm{RSS}_1/\sigma^2\sim\chi^2_{n-p}\) and \((\mathrm{RSS}_0-\mathrm{RSS}_1)/\sigma^2\sim\chi^2_q\).</p>
+<p>The two vectors are jointly normal with the covariance matrix \(\sigma^2(I-H_1)(H_1-H_0)=0\). So they are independent (Theorem <a class="xr" href="01-prob.html#L1-22b">1.22b</a>). Definition <a class="xr" href="06-anova.html#L6-1">6.1</a> gives \(F\sim F_{q,n-p}\). ∎</p>
+</details>
+
+<p>The one-way ANOVA F of Section <a class="xr" href="06-anova.html#s6-3">6.3</a> is the case in which the reduced model holds only the intercept. Here the reduced model is the model of Section <a class="xr" href="#s15-1">15.1</a>, with \(\mathrm{RSS}_0=0.946\). So \(F=((0.946-0.078)/2)/(0.078/6)=33.4\), with 2 and 6 degrees of freedom and the p-value 0.00056.</p>
+<h4>An interaction of scale only <span class="r b">■ medium</span></h4>
+<p>An interaction depends on the scale of the response. Suppose that a new machine takes exactly 1.5 times as long as an old one at every load. The run times are \(v=2u\) and \(v=3u\) for the loads \(u=1,2,3,4\).</p>
+<div class="key"><p><span class="lab" id="L15-12">Theorem 15.12</span> (multiplicative effects). Let \(a\gt0\) and \(c\gt0\). For each observation, let \(u\gt0\) be a load, \(d\in\{0,1\}\) a group, and \(v=a\,u\,c^d\) the response, without noise. Let each group have at least two different loads. Fit the interaction model of Theorem <a class="xr" href="#L15-9">15.9</a> with \(K=2\) and the dummy \(d\).</p>
+<ol><li>For the response \(v\) and the predictor \(u\), \(\hat\theta=a(c-1)\).</li><li>For the response \(\log v\) and the predictor \(\log u\), \(\hat\theta=0\) and \(\hat\gamma=\log c\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.12 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the coefficients on both scales.</p>
+<p>Each group has two distinct loads, so Theorem <a class="xr" href="#L15-9">15.9</a> applies to both models. The least squares fit equals the separate lines of the two groups. The data have no noise, so each separate line passes through all points of its group.</p>
+<p><b>1.</b> On the raw scale, the interaction model is \(v=\beta_0+\beta_1u+\gamma d+\theta\,u\,d\). Match the two lines with the coefficients:</p>
+\[ \begin{aligned} d=0:\quad v&=au &&\text{so }\hat\beta_0=0\text{ and }\hat\beta_1=a\\ d=1:\quad v&=acu &&\text{so }\hat\beta_0+\hat\gamma=0\text{ and }\hat\beta_1+\hat\theta=ac\\ \hat\theta&=ac-a=a(c-1) &&\text{subtract }\hat\beta_1=a \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> On the log scale, the logarithm turns the product into a sum:</p>
+\[ \log v=\log a+\log u+d\log c \]
+<p>So the line of each group in \(\log u\) has the slope 1. The intercept is \(\log a\) for \(d=0\) and \(\log a+\log c\) for \(d=1\). By Theorem <a class="xr" href="#L15-9">15.9</a>, \(\hat\theta\) is the slope difference \(1-1=0\), and \(\hat\gamma\) is the intercept difference \(\log c\).</p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>With \(a=2\) and \(c=1.5\), the raw interaction is 1, and the log-scale interaction is 0, with the gap \(\log1.5=0.405\). This is a non-example of a real interaction. One constant factor describes the whole difference between the machines. On the log scale, the factor becomes a constant gap. The log scale suits responses such as run times, where effects act as factors (Source: <a href="https://en.wikipedia.org/wiki/Log-linear_model">Wikipedia, Log-linear model</a>).</p>
+<h4>Common misconceptions and a confusion pair <span class="r g">● easy</span></h4>
+<p>A common misconception is that \(\gamma_C\) in the interaction model is the effect of machine C. By Theorem <a class="xr" href="#L15-8">15.8</a>, it is the gap at \(x=0\), here \(-5.52\) s at a load that C never ran. Report the gap at a stated load, such as \(-2.40\) s at 6 GB.</p>
+<p>A second misconception is that a main effect with a large p-value can be dropped while its interaction stays. Without \(\gamma_C\), the lines of A and C must meet at \(x=0\). The fit then depends on where the zero of \(x\) lies, which is an arbitrary choice. So the main effects stay in every model that holds their products.</p>
+<p>A third misconception is that an interaction found on one scale is a property of the process. Theorem <a class="xr" href="#L15-12">15.12</a> shows that a change of scale can create or remove it. A claim of interaction names its scale.</p>
+<p>Interaction and correlation between predictors are a confused pair. <span class="pat-s">Separating attribute:</span> whether the response takes part. An interaction is a property of the mean response, in which the effect of \(x\) depends on the machine. A correlation is a property of the predictors alone.</p>
+<p>In the data, the load and \(d_C\) have the correlation 0.71. That fact caused the bias of Section <a class="xr" href="#s15-1">15.1</a>. The interaction \(\theta_C=0.52\) is a separate fact. Section <a class="xr" href="#s15-3">15.3</a> treats strong correlation between predictors.</p>
+<details><summary>MATLAB: Fit the interaction model, compare it with the separate fits, center the load, test the interactions, and fit the multiplicative example on two scales</summary>
+<pre>format shortG
+x = [1 2 3 4 3 4 5 6 5 6 7 8]&#x27;;                       % the data of 15.1
+y = [2.1 3.0 4.2 4.9 5.0 6.1 6.9 8.0 3.0 4.6 5.9 7.5]&#x27;;
+g = [1 1 1 1 2 2 2 2 3 3 3 3]&#x27;; o = ones(12, 1);
+dB = double(g == 2); dC = double(g == 3);
+slopes = [polyfit(x(g == 1), y(g == 1), 1); polyfit(x(g == 2), y(g == 2), 1); polyfit(x(g == 3), y(g == 3), 1)]
+XI = [o x dB dC x.*dB x.*dC]; bi = XI \ y             % with interactions
+ei = y - XI*bi; rssi = ei&#x27;*ei
+sei = sqrt(rssi/6*diag(inv(XI&#x27;*XI)));
+[bi sei bi./sei]
+p_int = 2*tcdf(-abs(bi(6)/sei(6)), 6)                 % t test of the C interaction
+X = [o x dB dC]; e = y - X*(X \ y); rss = e&#x27;*e
+F = ((rss - rssi)/2) / (rssi/6), pF = 1 - fcdf(F, 2, 6)
+xc = x - 6; bc = [o xc dB dC xc.*dB xc.*dC] \ y       % load centered at 6 GB
+fits_equal = max(abs([o xc dB dC xc.*dB xc.*dC]*bc - XI*bi))
+check = bi(4) + 6*bi(6)                               % C effect at 6 GB
+u = [1 2 3 4 1 2 3 4]&#x27;; d = [0 0 0 0 1 1 1 1]&#x27;; v = 2*u.*(1 + 0.5*d);   % 2x and 3x
+raw = [ones(8, 1) u d u.*d] \ v                       % interaction 1 on the raw scale
+logs = [ones(8, 1) log(u) d log(u).*d] \ log(v)       % interaction 0 on the log scale
+log(1.5)</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/diag.html"><code>diag</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/inv.html"><code>inv</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.log.html"><code>log</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/polyfit.html"><code>polyfit</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/stats/tcdf.html"><code>tcdf</code></a></p>
+<pre class="out">slopes =
+         0.96         1.15
+         0.98         2.09
+         1.48        -4.37
+bi =
+         1.15
+         0.96
+         0.94
+        -5.52
+         0.02
+         0.52
+rssi =
+        0.078
+ans =
+         1.15      0.13964       8.2353
+         0.96      0.05099       18.827
+         0.94      0.27459       3.4233
+        -5.52      0.36414      -15.159
+         0.02     0.072111      0.27735
+         0.52     0.072111       7.2111
+p_int =
+   0.00036027
+rss =
+        0.946
+F =
+       33.385
+pF =
+   0.00056054
+bc =
+         6.91
+         0.96
+         1.06
+         -2.4
+         0.02
+         0.52
+fits_equal =
+   5.7732e-15
+check =
+         -2.4
+raw =
+   4.9305e-15
+            2
+  -4.9305e-15
+            1
+logs =
+      0.69315
+            1
+      0.40547
+  -4.3484e-16
+ans =
+      0.40547</pre>
+</details>
+
+<div class="selftest"><h4>Self-test 15.2</h4>
+<div class="quiz" id="ex-15-2-1"><p><a class="qn" href="#ex-15-2-1">Exercise 15.2.1</a> <span class="r g">● easy</span> <p>A fit gives \(\hat y=1+2x+3d+0.5\,x\,d\) for a 0/1 indicator \(d\). Give the slope in \(x\) for \(d=1\), and the gap between the two groups at \(x=4\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L15-8">15.8</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Theorem <a class="xr" href="#L15-8">15.8</a>, the slope for \(d=1\) is \(2+0.5=2.5\). The gap at \(x\) is \(3+0.5x\), so at \(x=4\) it is \(3+2=5\).</p><p>Answer: the slope is 2.5, and the gap is 5.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-2-2"><p><a class="qn" href="#ex-15-2-2">Exercise 15.2.2</a> <span class="r g">● easy</span> <p>The fit \(\hat y=1+2x+3d+0.5\,x\,d\) is refit with \(x-4\) in place of \(x\). Give the new coefficient of \(d\) and the new interaction coefficient.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L15-10">15.10</a> with \(c=4\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Theorem <a class="xr" href="#L15-10">15.10</a>, the interaction stays 0.5. The new main effect of \(d\) is the gap at \(x=4\), that is, \(3+0.5\cdot4=5\). The fitted values do not change.</p><p>Answer: 5 and 0.5.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-2-3"><p><a class="qn" href="#ex-15-2-3">Exercise 15.2.3</a> <span class="r b">■ medium</span> <p>A full model with \(p=6\) coefficients and \(n=30\) observations has the residual energy 12. A reduced model without two interaction columns has the residual energy 20. Compute the F statistic, its degrees of freedom, and the p-value.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Definition <a class="xr" href="#L15-11">15.11</a> with \(q=2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Definition <a class="xr" href="#L15-11">15.11</a>,</p>\[ \begin{aligned} F&=\frac{(20-12)/2}{12/(30-6)}\\ &=\frac{4}{0.5}=8 \end{aligned} \]<p>The degrees of freedom are 2 and 24. The p-value is \(P(F_{2,24}\gt8)=0.0022\).</p><p>Answer: \(F=8\) with 2 and 24 degrees of freedom, and \(p=0.0022\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-2-4"><p><a class="qn" href="#ex-15-2-4">Exercise 15.2.4</a> <span class="r b">■ medium</span> <p>An old machine has the run time \(v=5u\), and a new machine has \(v=10u\), at the loads \(u=1,\ldots,6\). Give the interaction coefficient of the model in \(u\), and of the model of \(\log v\) in \(\log u\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L15-12">15.12</a> with \(a=5\) and \(c=2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Theorem <a class="xr" href="#L15-12">15.12</a>, the raw interaction is \(a(c-1)=5\). On the log scale, the interaction is 0, and the gap is \(\log2=0.693\). The new machine is twice as slow at every load, and one factor describes the whole difference.</p><p>Answer: 5 on the raw scale, and 0 on the log scale.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-2-5"><p><a class="qn" href="#ex-15-2-5">Exercise 15.2.5</a> <span class="r k">◆ hard</span> <p>In the full interaction model of two groups, let \(S_k\) be the sum of squares of \(x\) about the mean of group \(k\). Show that \(\operatorname{SE}(\hat\theta)=s\sqrt{1/S_1+1/S_2}\). Check the value 0.0721 of Section <a class="xr" href="#s15-2">15.2</a> for machines A and C.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>By Theorem <a class="xr" href="#L15-9">15.9</a>, \(\hat\theta\) is the difference of two slopes from separate fits. Use the variance of a slope from Section <a class="xr" href="14-reg.html#s14-2">14.2</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Assume \(Y_i=\mu_i+\varepsilon_i\), where \(\mu_i\) is the mean of the full interaction model at the fixed regressor values of unit \(i\). The errors \(\varepsilon_i\) are independent, with the mean 0 and the variance \(\sigma^2\). The slopes \(b_1\) and \(b_2\) are random, because they are functions of the \(Y_i\).</p><p>By Theorem <a class="xr" href="#L15-9">15.9</a>, \(\hat\theta=b_2-b_1\), the difference of the slopes of the two groups. The slope of group \(k\) has the variance \(\sigma^2/S_k\) by Section <a class="xr" href="14-reg.html#s14-2">14.2</a>. The groups share no observations, so the slopes are independent:</p>\[ \begin{aligned} \operatorname{Var}(\hat\theta)&=\operatorname{Var}(b_2)+\operatorname{Var}(b_1)\\ &=\sigma^2\Big(\frac1{S_1}+\frac1{S_2}\Big) \end{aligned} \]<p>Replace \(\sigma^2\) by \(s^2=\mathrm{RSS}/(n-p)\) of the full model. For the machines, \(s^2=0.078/6=0.013\) and \(S_A=S_C=5\). So \(\operatorname{SE}=\sqrt{0.013\cdot0.4}=0.0721\).</p><p>Answer: the formula holds, and it gives 0.0721.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s15-3">15.3 Multicollinearity and the variance inflation factor <a class="hl" href="#s15-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>40–50 min</span></p><p class="needs">Needs: <a href="14-reg.html#s14-2">14.2 The variance and the t-test</a>, <a href="00-linalg.html#s0-3">A.3 Inverses, determinants, and the invertible matrix theorem</a></p>
+<p class="secq">Why do the standard errors explode when predictors move together?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://www.statlearning.com">James and others, An Introduction to Statistical Learning</a>, section 3.3.3: collinearity among other problems of a fit.</li><li><a href="https://en.wikipedia.org/wiki/Variance_inflation_factor">Wikipedia: Variance inflation factor</a>: the formula in several forms.</li><li><a href="https://web.stanford.edu/~hastie/CASI_files/PDF/casi_corrected_11102017.pdf">Efron and Hastie, Computer Age Statistical Inference</a>, section 7.3: ridge regression, one possible repair.</li></ul></aside>
+<p>Section <a class="xr" href="14-reg.html#s14-2">14.2</a> gives \(\operatorname{Var}(\hat\beta)=\sigma^2(X^{\mathsf T}X)^{-1}\). The formula holds for every design, but it hides the role of the other predictors. This section opens one diagonal entry of \((X^{\mathsf T}X)^{-1}\). A predictor that the other predictors nearly reproduce gets a large standard error.</p>
+<p>One small data set runs through the section. Eight units have \(x_1=1,2,\ldots,8\). A second predictor equals \(x_1\) plus a small wobble, \(x_2=x_1+d\) with \(d=(0.2,-0.2,0.1,-0.1,-0.2,0.2,-0.1,0.1)\). The correlation of \(x_1\) and \(x_2\) is 0.9976. The true model is \(y=2+x_1+x_2+\varepsilon\) with \(\sigma=1\).</p>
+<h4>Two fits that disagree <span class="r g">● easy</span></h4>
+<p>Two draws of the noise give two least squares fits. The first gives \(\hat\beta=(1.72,\ 1.99,\ -0.01)\). The second gives \(\hat\beta=(1.09,\ -2.12,\ 4.21)\).</p>
+<p>The slope of \(x_1\) changes by 4 units and even changes its sign. The sum of the two slopes stays close to the true 2, with 1.98 and 2.09. The data show that \(x_1+x_2\) matters. They cannot show how to split the effect between \(x_1\) and \(x_2\).</p>
+<div class="key"><p><span class="lab" id="L15-13">Definition 15.13.</span> <span id="fm-multicollinearity"></span>(Multicollinearity.) The predictors of a regression are <b>multicollinear</b> if one of them is close to a linear combination of the others and the constant. "Close" means that the \(R^2\) of its regression on them is near 1.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> The exact case, \(R^2=1\), is a design matrix with linearly dependent columns.</p>
+<p>The pair \(x_1,x_2\) above is an example. The columns \(x\) and \(2x\) of Section <a class="xr" href="14-reg.html#s14-1">14.1</a> are the exact case, where the normal equations have no unique solution. The pair \(x_1\) and \(x_3=(3,1,4,2,6,8,5,7)\) is a non-example, as the <span id="fm-variance-inflation-factor"></span>variance inflation factor below shows.</p>
+<h4>The diagonal of the inverse Gram matrix <span class="r b">■ medium</span></h4>
+<p>The next lemma isolates one column of \(X\). It shows that only the part of the column that the other columns do not explain enters the variance.</p>
+<div class="key"><p><span class="lab" id="L15-14">Lemma 15.14</span> (diagonal of the inverse Gram matrix). Let \(X=[Z\ \ x]\) be an \(n\times p\) matrix with the rank \(p\ge2\), with the last column \(x\) and the other columns \(Z\). Let \(H_Z=Z(Z^{\mathsf T}Z)^{-1}Z^{\mathsf T}\). Then the last diagonal entry of \((X^{\mathsf T}X)^{-1}\) is \(\dfrac{1}{\|(I-H_Z)x\|^2}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\((I-H_Z)x\) is the residual vector of the regression of \(x\) on \(Z\).</li></ul>
+<details><summary>Proof: Lemma 15.14 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the last column of the inverse.</p>
+<p>Put \(c=x^{\mathsf T}(I-H_Z)x\). The matrix \(I-H_Z\) is symmetric and idempotent, so it is an orthogonal projection by Definition <a class="xr" href="00-linalg.html#L0-17">A.17</a>. So \(c=x^{\mathsf T}(I-H_Z)^{\mathsf T}(I-H_Z)x=\|(I-H_Z)x\|^2\). Full column rank keeps \(x\) out of the column space of \(Z\), so \((I-H_Z)x\ne0\) and \(c\gt0\).</p>
+<p>Write the Gram matrix in blocks and try the vector \(v\) below:</p>
+\[ X^{\mathsf T}X=\begin{pmatrix}Z^{\mathsf T}Z&Z^{\mathsf T}x\\x^{\mathsf T}Z&x^{\mathsf T}x\end{pmatrix},\qquad v=\frac1c\begin{pmatrix}-(Z^{\mathsf T}Z)^{-1}Z^{\mathsf T}x\\1\end{pmatrix} \]
+<p>The upper block of \(X^{\mathsf T}Xv\) is</p>
+\[ \begin{aligned} \frac1c\Big(-Z^{\mathsf T}Z(Z^{\mathsf T}Z)^{-1}Z^{\mathsf T}x+Z^{\mathsf T}x\Big)&=\frac1c\big(-Z^{\mathsf T}x+Z^{\mathsf T}x\big)\\ &=0 \end{aligned} \]
+<p>The last entry of \(X^{\mathsf T}Xv\) is</p>
+\[ \begin{aligned} \frac1c\Big(-x^{\mathsf T}Z(Z^{\mathsf T}Z)^{-1}Z^{\mathsf T}x+x^{\mathsf T}x\Big)&=\frac1c\,x^{\mathsf T}(I-H_Z)x\\ &=\frac cc=1 \end{aligned} \]
+<p>So \(X^{\mathsf T}Xv=e_p\), the last unit vector. By Lemma <a class="xr" href="00-linalg.html#L0-18">A.18</a>, \(X^{\mathsf T}X\) is invertible, so \(v=(X^{\mathsf T}X)^{-1}e_p\) is the last column of the inverse. Its last entry is \(1/c\).</p>
+<p>This proves Lemma 15.14. ∎</p>
+</details>
+
+<p>The lemma names the last column, but every column can be moved to the last place. A permutation of the columns of \(X\) permutes the rows and the columns of \((X^{\mathsf T}X)^{-1}\) alike. So each diagonal entry keeps its value.</p>
+<div class="key"><p><span class="lab" id="L15-15">Definition 15.15</span> (coefficient of determination and variance inflation factor).</p>
+<ol><li>Let a vector \(u\in\mathbb R^n\) with entries that are not all equal be regressed on columns that include the constant column, with the residual vector \(e\). The <b>coefficient of determination</b> is \(R^2=1-\|e\|^2\big/\sum_{i=1}^n(u_i-\bar u)^2\in[0,1]\).</li><li>Let \(R_j^2\) be the \(R^2\) of predictor \(j\) regressed on the constant and the other predictors, with \(R_j^2\lt1\). The <b>variance inflation factor</b> of predictor \(j\) is \(\mathrm{VIF}_j=1/(1-R_j^2)\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>\(R^2\) is the share of the variation of \(u\) that the columns explain. It is 0 when the columns explain nothing beyond the mean, and 1 when they reproduce \(u\) exactly. For one predictor and the constant, \(R^2\) is the squared correlation of the two variables (Source: <a href="https://en.wikipedia.org/wiki/Coefficient_of_determination">Wikipedia, Coefficient of determination</a>).</p>
+<div class="key"><p><span class="lab" id="L15-16">Theorem 15.16</span> (variance of one coefficient). Let \(y=X\beta+\varepsilon\) with \(E[\varepsilon]=0\) and \(\operatorname{Var}(\varepsilon)=\sigma^2I\). Let the \(n\times p\) matrix \(X\) have the rank \(p\) and contain the constant column. Let \(S_j^2\) be the sample variance of predictor \(j\) (with the divisor \(n-1\)). Then</p>
+\[ \operatorname{Var}(\hat\beta_j)=\frac{\sigma^2}{(n-1)S_j^2}\cdot\mathrm{VIF}_j \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The first factor is the variance of the slope in the regression of \(y\) on the constant and predictor \(j\) alone.</li></ul>
+<details><summary>Proof: Theorem 15.16 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find the diagonal entry \(j\) of the covariance matrix of \(\hat\beta\).</p>
+<p>By Section <a class="xr" href="14-reg.html#s14-2">14.2</a>, \(\operatorname{Var}(\hat\beta_j)=\sigma^2\big[(X^{\mathsf T}X)^{-1}\big]_{jj}\). Let \(Z\) hold the other columns, with the constant among them. Lemma <a class="xr" href="#L15-14">15.14</a> gives \(\big[(X^{\mathsf T}X)^{-1}\big]_{jj}=1/\|(I-H_Z)x_j\|^2\). The squared length is the residual energy of \(x_j\) on \(Z\). By Definition <a class="xr" href="#L15-15">15.15</a>, it is a share of the total variation:</p>
+\[ \begin{aligned} \|(I-H_Z)x_j\|^2&=(1-R_j^2)\sum_i(x_{ij}-\bar x_j)^2\\ &=(1-R_j^2)(n-1)S_j^2 \end{aligned} \]
+<p>The second line is the definition of \(S_j^2\) in Section <a class="xr" href="02-est.html#s2-3">2.3</a>. Insert the result into the variance.</p>
+<p>This proves Theorem 15.16. ∎</p>
+</details>
+
+<p>The theorem splits the variance into three parts. A larger sample and a wider spread of \(x_j\) reduce the variance. The VIF increases it. The VIF is 1 exactly when \(x_j\) is uncorrelated with the other predictors, and it grows without limit as \(R_j^2\) approaches 1.</p>
+<p>For the data above, \(R_1^2=0.9976^2=0.9953\) and \(\mathrm{VIF}_1=211\). The variance of \(x_1\) is \(S_1^2=6\), so \((n-1)S_1^2=42\). The standard error is \(\sigma\sqrt{211/42}=2.24\,\sigma\). Without \(x_2\) in the model, it is \(\sigma/\sqrt{42}=0.154\,\sigma\). The ratio is \(\sqrt{211}=14.5\). The noise has to be 14.5 times smaller, or the sample 211 times larger, to win back the precision of the model with \(x_1\) alone.</p>
+<p>A common rule of thumb calls a VIF above 10 high, and a cutoff of 5 is also used (Source: <a href="https://en.wikipedia.org/wiki/Variance_inflation_factor">Wikipedia, Variance inflation factor</a>). The pair \(x_1\) and \(x_3\) is the non-example. Their correlation is 0.762, which looks large. But \(\mathrm{VIF}=1/(1-0.762^2)=2.38\), and the standard error grows only by \(\sqrt{2.38}=1.54\).</p>
+<h4>The geometry: eigenvalues of the Gram matrix <span class="r b">■ medium</span></h4>
+<p>The VIF looks at one coefficient at a time. The eigenvalues of section A show the whole picture. They show which combinations of the slopes the data measure well and which they barely measure.</p>
+<div class="key"><p><span class="lab" id="L15-17">Definition 15.17</span> (condition number). Let \(X_c\) be the \(n\times k\) matrix of the predictors minus their column means, and let its columns be linearly independent. Let \(\lambda_{\max}\) and \(\lambda_{\min}\gt0\) be the largest and the smallest eigenvalue of \(X_c^{\mathsf T}X_c\). The <b>condition number</b> is \(\kappa=\lambda_{\max}/\lambda_{\min}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> Many books use \(\sqrt{\lambda_{\max}/\lambda_{\min}}\), the ratio of the singular values of \(X_c\), as the condition number.</p>
+<p>The eigenvalues are real and positive by Theorem <a class="xr" href="00-linalg.html#L0-22">A.22</a> and Theorem <a class="xr" href="00-linalg.html#L0-26">A.26</a>, because \(X_c^{\mathsf T}X_c\) is a Gram matrix of full rank. For uncorrelated predictors with equal spread, \(\kappa=1\). A large \(\kappa\) means that some direction of the predictor space has almost no spread in the data.</p>
+<div class="key"><p><span class="lab" id="L15-18">Theorem 15.18</span> (variances along the principal axes). Let \(X=[\mathbf 1\ \ X_s]\) be an \(n\times(k+1)\) matrix with the rank \(k+1\), and let \(X_c\) be \(X_s\) minus its column means. Let \(X_c^{\mathsf T}X_c=V\Lambda V^{\mathsf T}\) as in the spectral theorem <a class="xr" href="00-linalg.html#L0-22">A.22</a>, with the eigenvectors \(v_1,\ldots,v_k\) and the eigenvalues \(\lambda_1,\dots,\lambda_k\). Let \(y=X\beta+\varepsilon\) with \(E[\varepsilon]=0\) and \(\operatorname{Var}(\varepsilon)=\sigma^2I\), and let \(\hat\beta_s\in\mathbb R^k\) be the OLS slopes without the intercept. Then:</p>
+<ol><li>\(\operatorname{Var}(\hat\beta_s)=\sigma^2(X_c^{\mathsf T}X_c)^{-1}=\sigma^2V\Lambda^{-1}V^{\mathsf T}\).</li><li>\(\operatorname{Var}(v_i^{\mathsf T}\hat\beta_s)=\sigma^2/\lambda_i\) for \(i=1,\dots,k\).</li><li>\(v_i^{\mathsf T}\hat\beta_s\) and \(v_j^{\mathsf T}\hat\beta_s\) are uncorrelated for \(i\ne j\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.18 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the covariance matrix of the slopes, and that of their combinations.</p>
+<p><b>1.</b> Centering leaves the slopes unchanged. For any intercept \(\gamma_0\) and slopes \(\gamma_s\),</p>
+\[ \begin{aligned} \mathbf 1\gamma_0+X_c\gamma_s&=\mathbf 1\gamma_0+(X_s-\mathbf 1\bar x^{\mathsf T})\gamma_s\\ &=\mathbf 1(\gamma_0-\bar x^{\mathsf T}\gamma_s)+X_s\gamma_s \end{aligned} \]
+<p>So the design \([\mathbf 1\ \ X_c]\) has the same column space as \(X\), and the same fit by Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>. The fit has unique coefficients, so the centered fit has the slopes \(\hat\beta_s\) and the intercept \(\hat\beta_0+\bar x^{\mathsf T}\hat\beta_s\).</p>
+<p>Next, \(\mathbf 1^{\mathsf T}X_c=0\), because each centered column sums to 0. So the Gram matrix of the centered design is block diagonal:</p>
+\[ \begin{aligned} \begin{pmatrix}\mathbf 1^{\mathsf T}\\X_c^{\mathsf T}\end{pmatrix}\begin{pmatrix}\mathbf 1&X_c\end{pmatrix}&=\begin{pmatrix}n&0\\0&X_c^{\mathsf T}X_c\end{pmatrix} \end{aligned} \]
+<p>The inverse of a block diagonal matrix inverts each block. Section <a class="xr" href="14-reg.html#s14-2">14.2</a> then gives \(\operatorname{Var}(\hat\beta_s)=\sigma^2(X_c^{\mathsf T}X_c)^{-1}\). The spectral form inverts as \(V\Lambda^{-1}V^{\mathsf T}\), because \(V^{\mathsf T}V=I\):</p>
+\[ \begin{aligned} V\Lambda^{-1}V^{\mathsf T}\,V\Lambda V^{\mathsf T}&=V\Lambda^{-1}\Lambda V^{\mathsf T}\\ &=VV^{\mathsf T}=I \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2 and 3.</b> Apply the rule \(\operatorname{Var}(Ay)=A\operatorname{Var}(y)A^{\mathsf T}\) of Section <a class="xr" href="14-reg.html#s14-2">14.2</a> with \(A=V^{\mathsf T}\):</p>
+\[ \begin{aligned} \operatorname{Var}(V^{\mathsf T}\hat\beta_s)&=V^{\mathsf T}\,\sigma^2V\Lambda^{-1}V^{\mathsf T}\,V\\ &=\sigma^2\Lambda^{-1} \end{aligned} \]
+<p>The matrix is diagonal, so the combinations are uncorrelated, and entry \(i\) is \(\sigma^2/\lambda_i\).</p>
+<p>This proves parts 2 and 3. ∎</p>
+</details>
+
+<p>For the data above, the eigenvalues are 84.1 and 0.0999, so \(\kappa=842\). The large eigenvalue has the eigenvector \((0.706,\ 0.708)\), close to the sum direction. The small one has \((-0.708,\ 0.706)\), close to the difference direction. The standard deviation of \((\hat\beta_1+\hat\beta_2)/\sqrt2\) is \(\sigma/\sqrt{84.1}=0.109\,\sigma\), and that of \((\hat\beta_2-\hat\beta_1)/\sqrt2\) is \(\sigma/\sqrt{0.0999}=3.16\,\sigma\). So \(\hat\beta_1+\hat\beta_2\) has the standard deviation \(0.154\,\sigma\), and \(\hat\beta_1-\hat\beta_2\) has \(4.47\,\sigma\). This is the picture of the two fits. The sum of the slopes is pinned down, and the difference floats.</p>
+<h4>What collinearity does not harm <span class="r g">● easy</span></h4>
+<div class="key"><p><span class="lab" id="L15-19">Theorem 15.19</span> (collinearity leaves the fit alone). Let \(y=X\beta+\varepsilon\), where \(X\) is an \(n\times p\) matrix with the rank \(p\) and the hat matrix \(H\), \(E[\varepsilon]=0\) and \(\operatorname{Var}(\varepsilon)=\sigma^2I\). Then:</p>
+<ol><li>\(\operatorname{Var}(\hat y)=\sigma^2H\).</li><li>\(\frac1n\sum_{i=1}^n\operatorname{Var}(\hat y_i)=\sigma^2p/n\), whatever the correlations of the predictors are.</li><li>For a constant vector \(x_0\in\mathbb R^p\), \(\operatorname{Var}(x_0^{\mathsf T}\hat\beta)=\sigma^2x_0^{\mathsf T}(X^{\mathsf T}X)^{-1}x_0\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.19 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find three variances.</p>
+<p><b>1.</b> The fit is \(\hat y=Hy\), with \(H\) symmetric and idempotent by Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>. The rule of Section <a class="xr" href="14-reg.html#s14-2">14.2</a> gives</p>
+\[ \begin{aligned} \operatorname{Var}(\hat y)&=H\,\sigma^2I\,H^{\mathsf T}\\ &=\sigma^2H^2=\sigma^2H \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> The diagonal entries of \(\sigma^2H\) sum to \(\sigma^2\operatorname{tr}H=\sigma^2p\) by Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>. Divide by \(n\). This proves part 2.</p>
+<p><b>3.</b> For the new row, the same rule with the \(1\times p\) matrix \(A=x_0^{\mathsf T}\) gives \(x_0^{\mathsf T}\operatorname{Var}(\hat\beta)x_0=\sigma^2x_0^{\mathsf T}(X^{\mathsf T}X)^{-1}x_0\). This proves part 3. ∎</p>
+</details>
+
+<p>For the data above, the average variance of the fitted values is \(3/8=0.375\,\sigma^2\). This average is the same for any design with three columns and eight rows. A new unit with \(x_1=x_2=4.5\) follows the pattern of the data, and its prediction has the variance \(0.125\,\sigma^2\). A new unit with \(x_1=4.5\) and \(x_2=6.5\) breaks the pattern, and the variance is \(20.1\,\sigma^2\). Collinearity makes prediction unreliable only in a direction where the data never varied.</p>
+<h4>Misconceptions and remedies <span class="r g">● easy</span></h4>
+<p>A common misconception is that collinearity biases the coefficients. It does not. Section <a class="xr" href="14-reg.html#s14-2">14.2</a> shows \(E[\hat\beta]=\beta\) for every design of full rank. Collinearity only inflates the variance. A typical symptom is a significant F test of all slopes together, with no significant t test for any single slope.</p>
+<p>A second misconception is that the pairwise correlations reveal every case of collinearity. A predictor can be close to a combination of three others, with a moderate correlation to each one. The VIF uses the \(R_j^2\) of all the other predictors together, so it detects that case.</p>
+<p>A third misconception concerns powers of one variable. For \(x=1,\ldots,10\), the correlation of \(x\) and \(x^2\) is 0.975, and the VIF is 19.9. After centering, the correlation of \(x-\bar x\) and \((x-\bar x)^2\) is 0, because the centered values are symmetric. The column space and the coefficient of the square term do not change. Here the collinearity comes from the parametrization, not from a lack of information.</p>
+<p>Four remedies exist, in order of preference. New data, in which the predictors move apart, add spread in the weak direction. A combination, such as the sum \(x_1+x_2\), answers the question that the data can answer. A predictor can be dropped when the question does not need it. Ridge regression replaces \((X^{\mathsf T}X)^{-1}\) by \((X^{\mathsf T}X+kI)^{-1}\) with a constant \(k\gt0\) (Source: <a href="https://en.wikipedia.org/wiki/Ridge_regression">Wikipedia, Ridge regression</a>). It raises every eigenvalue by \(k\) and trades a bias for a smaller variance, as in Section <a class="xr" href="14-reg.html#s14-5">14.5</a>.</p>
+<div class="pat pair"><p><span class="pat-t">Confusion pair.</span> Multicollinearity and confounding. Both make the coefficient of one predictor hard to read when another predictor is related to it. <span class="pat-s">Separating attribute:</span> multicollinearity is a property of \(X\) alone and inflates the variance without a bias. Confounding concerns the causal links to \(y\) and creates a bias when you omit the confounder. Adding a confounder to the model removes the bias but can raise the VIF.</p></div>
+<details><summary>MATLAB: Compute the VIF, the standard errors, and the eigenvalues for two collinear predictors, two noisy fits, and two predictions</summary>
+<pre>format shortG
+x1 = (1:8)&#x27;; d = [0.2 -0.2 0.1 -0.1 -0.2 0.2 -0.1 0.1]&#x27;;
+x2 = x1 + d; n = 8;                             % two predictors that move together
+X = [ones(n,1) x1 x2]; Wi = inv(X&#x27;*X);
+r12 = corr(x1, x2)                              % correlation of the predictors
+R2 = r12^2, VIF = 1/(1 - R2)                    % R^2 of x1 on x2, and the VIF
+se = sqrt(diag(Wi))&#x27;                            % SE / sigma of b0, b1, b2
+se1 = sqrt(1/((n-1)*var(x1)*(1 - R2)))          % Theorem 15.16 for b1
+X1 = [ones(n,1) x1]; seAlone = sqrt(diag(inv(X1&#x27;*X1)))&#x27;   % x1 alone
+inflation = [se(2)/seAlone(2) sqrt(VIF)]
+Xc = [x1-mean(x1) x2-mean(x2)];
+[V, L] = eig(Xc&#x27;*Xc)                            % eigenvalues and directions
+kappa = L(2,2)/L(1,1)                           % condition number
+sdDirections = sqrt(1./diag(L))&#x27;                % SD / sigma along each direction
+for s = [1 2]                                   % two noise draws, true b = (2, 1, 1)
+    rng(s); y = 2 + x1 + x2 + randn(n,1); b = (X\y)&#x27;;
+    disp([b b(2)+b(3)])
+end
+newPoint = [[1 4.5 4.5]*Wi*[1 4.5 4.5]&#x27; [1 4.5 6.5]*Wi*[1 4.5 6.5]&#x27;]   % Var(yhat0)/sigma^2
+avgVar = trace(X*Wi*X&#x27;)/n                       % average Var(yhat_i)/sigma^2 = p/n
+x3 = [3 1 4 2 6 8 5 7]&#x27;; r13 = corr(x1, x3)     % non-example
+VIF3 = 1/(1 - r13^2), sqrtVIF3 = sqrt(VIF3)
+x = (1:10)&#x27;; rq = corr(x, x.^2), VIFq = 1/(1 - rq^2)
+xc = x - mean(x); rqc = corr(xc, xc.^2)         % centering removes it</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/corr.html"><code>corr</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/diag.html"><code>diag</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/disp.html"><code>disp</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/eig.html"><code>eig</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/inv.html"><code>inv</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.trace.html"><code>trace</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.var.html"><code>var</code></a></p>
+<pre class="out">r12 =
+      0.99763
+R2 =
+      0.99526
+VIF =
+          211
+se =
+      0.77919       2.2414       2.2361
+se1 =
+       2.2414
+seAlone =
+      0.77919       0.1543
+inflation =
+       14.526       14.526
+V =
+     -0.70795      0.70626
+      0.70626      0.70795
+L =
+     0.099881            0
+            0         84.1
+kappa =
+          842
+sdDirections =
+       3.1642      0.10904
+       1.7199       1.9883    -0.013183       1.9752
+       1.0933      -2.1162        4.206       2.0898
+newPoint =
+        0.125       20.125
+avgVar =
+        0.375
+r13 =
+       0.7619
+VIF3 =
+       2.3838
+sqrtVIF3 =
+        1.544
+rq =
+      0.97456
+VIFq =
+       19.906
+rqc =
+     0</pre>
+</details>
+
+<p class="tie">Section <a class="xr" href="#s15-4">15.4</a> turns from the predictors to single observations that control the fit.</p>
+<div class="selftest"><h4>Self-test 15.3</h4>
+<div class="quiz" id="ex-15-3-1"><p><a class="qn" href="#ex-15-3-1">Exercise 15.3.1</a> <span class="r g">● easy</span> <p>A predictor has \(R_j^2=0.9\) on the other predictors. Find its VIF and the factor by which its standard error grows. How much larger a sample gives the precision of an uncorrelated design?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Definition <a class="xr" href="#L15-15">15.15</a> and Theorem <a class="xr" href="#L15-16">15.16</a>. The variance falls like \(1/n\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(\mathrm{VIF}=1/(1-0.9)=10\). The variance grows by 10, so the standard error grows by \(\sqrt{10}=3.16\). The variance is proportional to \(1/n\), so a sample 10 times larger gives the same precision.</p><p>Answer: VIF 10, SE factor 3.16, a sample 10 times larger.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-3-2"><p><a class="qn" href="#ex-15-3-2">Exercise 15.3.2</a> <span class="r b">■ medium</span> <p>A model has the constant and two predictors with the correlation 0.8. There are \(n=51\) units, predictor 1 has \(S_1^2=4\), and \(\sigma=2\). Find \(\operatorname{SE}(\hat\beta_1)\). Compare it with the model without predictor 2.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>With two predictors, \(R_1^2\) is the squared correlation. Use Theorem <a class="xr" href="#L15-16">15.16</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(R_1^2=0.64\), so</p>\[ \begin{aligned} \operatorname{Var}(\hat\beta_1)&=\frac{4}{50\cdot4\cdot(1-0.64)}=\frac{4}{72}=0.0556\\ \operatorname{SE}(\hat\beta_1)&=0.236 \end{aligned} \]<p>Without predictor 2, \(R_1^2=0\), so the variance is \(4/200=0.02\) and the SE is 0.141. The ratio is \(\sqrt{\mathrm{VIF}}=\sqrt{2.78}=1.67\).</p><p>Answer: 0.236 with both predictors, 0.141 with predictor 1 alone.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-3-3"><p><a class="qn" href="#ex-15-3-3">Exercise 15.3.3</a> <span class="r g">● easy</span> <p>True or false: two predictors with the correlation 0.99 make the least squares coefficients biased.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Look at the mean of \(\hat\beta\) in Section <a class="xr" href="14-reg.html#s14-2">14.2</a>. Which assumptions does it use?</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False. Section <a class="xr" href="14-reg.html#s14-2">14.2</a> shows \(E[\hat\beta]=\beta\) for every design of full column rank. Collinearity only inflates the variance, by the VIF of Theorem <a class="xr" href="#L15-16">15.16</a>. A single fit can still land far from \(\beta\), as the two fits of Section <a class="xr" href="#s15-3">15.3</a> show. But the average over many samples is \(\beta\).</p><p>Answer: false. The coefficients stay unbiased and become noisy.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-3-4"><p><a class="qn" href="#ex-15-3-4">Exercise 15.3.4</a> <span class="r k">◆ hard</span> <p>Two centered predictors have \(X_c^{\mathsf T}X_c\) with the eigenvalues 50 and 0.5, at the eigenvectors \((1,1)/\sqrt2\) and \((1,-1)/\sqrt2\). Let \(\sigma=1\). Find the condition number and the standard deviations of \(\hat\beta_1+\hat\beta_2\) and of \(\hat\beta_1-\hat\beta_2\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Write the sum as \(\sqrt2\,v_1^{\mathsf T}\hat\beta_s\) and use Theorem <a class="xr" href="#L15-18">15.18</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(\kappa=50/0.5=100\). The sum is \(\sqrt2\,v_1^{\mathsf T}\hat\beta_s\) and the difference is \(\sqrt2\,v_2^{\mathsf T}\hat\beta_s\). By Theorem <a class="xr" href="#L15-18">15.18</a>,</p>\[ \begin{aligned} \operatorname{Var}(\hat\beta_1+\hat\beta_2)&=2\cdot\frac{1}{50}=0.04\\ \operatorname{Var}(\hat\beta_1-\hat\beta_2)&=2\cdot\frac{1}{0.5}=4 \end{aligned} \]<p>Answer: \(\kappa=100\). The sum has the SD 0.2, and the difference has the SD 2.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-3-5"><p><a class="qn" href="#ex-15-3-5">Exercise 15.3.5</a> <span class="r b">■ medium</span> <p>The values are \(x=1,2,3,4,5\). Find the correlation of \(x\) and \(x^2\) and the VIF of the model with both. Then repeat with \(u=x-3\) and \(u^2\). Does the fit change?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Subtract the means. The values of \(u\) are symmetric about 0.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The deviations of \(x\) are \(-2,-1,0,1,2\), and those of \(x^2\) are \(-10,-7,-2,5,14\). The sums are \(\sum dx\,dy=60\), \(\sum dx^2=10\), and \(\sum dy^2=374\). So \(r=60/\sqrt{3740}=0.981\), and \(\mathrm{VIF}=1/(1-0.981^2)=26.7\). For \(u\), the products \(u\cdot(u^2-2)\) are \(-4,1,0,-1,4\), with the sum 0. So the correlation is 0 and the VIF is 1. The columns \(1,u,u^2\) span the same space as \(1,x,x^2\), so the fit and the coefficient of the square term stay the same.</p><p>Answer: 0.981 and VIF 26.7 before centering, 0 and VIF 1 after, with the same fit.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s15-4">15.4 Residuals, leverage, and Cook's distance <a class="hl" href="#s15-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>!! very important</span><span>35–50 min</span></p><p class="needs">Needs: <a href="14-reg.html#s14-1">14.1 Least squares as a projection</a>, <a href="14-reg.html#s14-2">14.2 The variance and the t-test</a></p>
+<p class="secq">Which points drive the fit?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://www.statlearning.com">James and others, An Introduction to Statistical Learning</a>, section 3.3.3: outliers and leverage points.</li><li><a href="https://grodri.github.io/glms/notes/c2s9.html">Rodríguez, Generalized Linear Models, section 2.9</a>: regression diagnostics with formulas.</li></ul></aside>
+<p>Section <a class="xr" href="14-reg.html#s14-1">14.1</a> defines the leverage \(h_{ii}\), the weight of \(y_i\) in its own fitted value. Section <a class="xr" href="14-reg.html#s14-3">14.3</a> shows \(E[e_i^2]=\sigma^2(1-h_{ii})\). This section uses both facts to find two kinds of points. Some points do not fit the model. Other points decide the fit.</p>
+<h4>Residual plots <span class="r b">■ medium</span></h4>
+<p>The first check of a fit plots the residuals \(e_i\) against the fitted values \(\hat y_i\). The plot uses \(\hat y\) and not \(y\) for a reason. The residual vector is orthogonal to the fit, because \((I-H)H=0\):</p>
+\[ \begin{aligned} e^{\mathsf T}\hat y&=y^{\mathsf T}(I-H)Hy=0,\qquad e^{\mathsf T}y=y^{\mathsf T}(I-H)y=e^{\mathsf T}e\gt0 \end{aligned} \]
+<p>With the constant in the model, the residuals have the mean 0. So their sample correlation with \(\hat y\) is exactly 0 for every data set. Their correlation with \(y\) is positive even for a correct model. A plot against \(y\) always shows a rising trend that means nothing.</p>
+<p>Three patterns in the plot against \(\hat y\) carry meaning (Source: <a href="https://en.wikipedia.org/wiki/Errors_and_residuals">Wikipedia, Errors and residuals</a>). A curve shows a missing term. For example, a line fit to \(y=x^2\) at \(x=1,\ldots,5\) leaves the residuals \(2,-1,-2,-1,2\), a U shape.</p>
+<p>A funnel shows a noise variance that grows with the mean, the heteroskedasticity of Section <a class="xr" href="14-reg.html#s14-3">14.3</a>. A single point far from the others is a candidate outlier. A plot in time order adds a fourth check, because runs of equal signs show serial correlation (Section <a class="xr" href="24-ts.html#s24-1">24.1</a>). A normal Q-Q plot of the residuals checks the normal shape (Section <a class="xr" href="08-mw.html#s8-5">8.5</a>).</p>
+<h4>The range of the leverages <span class="r b">■ medium</span></h4>
+<div class="key"><p><span class="lab" id="L15-20">Lemma 15.20</span> (range of the leverages). Let \(X\) be an \(n\times p\) matrix with the rank \(p\), the hat matrix \(H\) and the leverages \(h_{11},\dots,h_{nn}\). Then:</p>
+<ol><li>\(0\le h_{ii}\le1\) for every \(i\).</li><li>\(\sum_{i=1}^nh_{ii}=p\).</li><li>If \(X\) contains the constant column, then \(h_{ii}\ge1/n\) for every \(i\).</li><li>For the columns \(\mathbf 1\) and \(x\) of a straight line, \(h_{ii}=\dfrac1n+\dfrac{(x_i-\bar x)^2}{\sum_k(x_k-\bar x)^2}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 15.20 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show the four claims.</p>
+<p><b>1.</b> \(H\) is symmetric and idempotent by Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>. Entry \((i,i)\) of \(H=H^2=HH^{\mathsf T}\) is a sum of squares:</p>
+\[ \begin{aligned} h_{ii}&=\sum_jh_{ij}^2\\ &=h_{ii}^2+\sum_{j\ne i}h_{ij}^2\\ &\ge h_{ii}^2 \end{aligned} \]
+<p>The first line shows \(h_{ii}\ge0\). The last line gives \(h_{ii}(1-h_{ii})\ge0\), so \(h_{ii}\le1\).</p>
+<p><b>2.</b> \(\operatorname{tr}H=p\) by Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>.</p>
+<p><b>3.</b> Let \(J=\mathbf 1\mathbf 1^{\mathsf T}/n\). The constant column lies in the column space, so \(H\mathbf 1=\mathbf 1\). So \(HJ=J\), and by symmetry \(JH=J\). Also \(J^2=J\). Then \(H-J\) is symmetric and idempotent:</p>
+\[ \begin{aligned} (H-J)^2&=H^2-HJ-JH+J^2\\ &=H-J-J+J\\ &=H-J \end{aligned} \]
+<p>By part 1, applied to the projection \(H-J\), its diagonal entries \(h_{ii}-1/n\) are at least 0.</p>
+<p><b>4.</b> The columns \(\mathbf 1\) and \(c=x-\bar x\mathbf 1\) span the same space as \(\mathbf 1\) and \(x\). So they give the same \(H\) by Theorem <a class="xr" href="00-linalg.html#L0-19">A.19</a>. They are orthogonal, so the Gram matrix is \(\operatorname{diag}(n,\ c^{\mathsf T}c)\), and</p>
+\[ \begin{aligned} H&=\begin{pmatrix}\mathbf 1&c\end{pmatrix}\begin{pmatrix}1/n&0\\0&1/c^{\mathsf T}c\end{pmatrix}\begin{pmatrix}\mathbf 1^{\mathsf T}\\c^{\mathsf T}\end{pmatrix}\\ &=\frac{\mathbf 1\mathbf 1^{\mathsf T}}n+\frac{cc^{\mathsf T}}{c^{\mathsf T}c} \end{aligned} \]
+<p>Entry \((i,i)\) is \(1/n+c_i^2/c^{\mathsf T}c\).</p>
+<p>This proves part 4. ∎</p>
+</details>
+
+<p>For the five points of Section <a class="xr" href="14-reg.html#s14-1">14.1</a>, \(\bar x=3\) and \(\sum_k(x_k-\bar x)^2=10\). Part (d) gives \(h_{11}=0.2+4/10=0.6\), the value of Section <a class="xr" href="14-reg.html#s14-1">14.1</a>. Add a sixth point at \(x=12\). The mean becomes 4.5, the sum of squares becomes 77.5, and the new point has \(h_{66}=1/6+56.25/77.5=0.893\). A common flag for high leverage is \(h_{ii}\gt2p/n\), here \(0.667\) (Source: <a href="https://en.wikipedia.org/wiki/Leverage_(statistics)">Wikipedia, Leverage</a>).</p>
+<p>A leverage close to 1 forces the fit through the point. By Section <a class="xr" href="14-reg.html#s14-3">14.3</a>, \(\operatorname{Var}(e_i)=\sigma^2(1-h_{ii})\), so the residual is close to 0 whatever the value of \(y_i\). So the raw residual of a high-leverage point says little about its fit.</p>
+<h4>Omitting one point <span class="r b">■ medium</span></h4>
+<p>The direct test of a point refits the model without it. The fit without observation \(i\) has the coefficients \(\hat\beta_{(i)}\) and the noise estimate \(s_{(i)}^2\), with \(n-1-p\) degrees of freedom. Two residuals scale \(e_i\) by its standard deviation.</p>
+<div class="key"><p><span class="lab" id="L15-21">Definition 15.21.</span> <span id="fm-internally-studentized-residual"></span><span id="fm-externally-studentized-residual"></span>(Studentized residuals.) Let an OLS fit have \(n\) observations, \(p\) coefficients with \(n\gt p+1\), the residuals \(e_i\) and the leverages \(h_{ii}\lt1\). Let \(s^2=\sum_je_j^2/(n-p)\gt0\), and let \(s_{(i)}^2\gt0\) be the same estimate from the fit without observation \(i\).</p>
+<ol><li>The <b>internally studentized residual</b> (standardized residual) is \(r_i=e_i\big/\big(s\sqrt{1-h_{ii}}\big)\).</li><li>The <b>externally studentized residual</b> is \(t_i=e_i\big/\big(s_{(i)}\sqrt{1-h_{ii}}\big)\).</li></ol>
+<p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s9.html">Lecture Notes on Generalized Linear Models</a>, 2.9.2 and 2.9.3, equations 2.25 and 2.26.)</p>
+</div>
+<ul class="vars"><li>Read the subscript \((i)\) as "without observation \(i\)".</li></ul>
+<p>Under the normal model, \(t_i\) has the \(t_{n-p-1}\) distribution (Source: <a href="https://en.wikipedia.org/wiki/Studentized_residual">Wikipedia, Studentized residual</a>). The proof follows Theorem <a class="xr" href="#L15-23">15.23</a>. The names differ between programs. MATLAB's <code>fitlm</code> lists \(r_i\) as "Standardized" and \(t_i\) as "Studentized".</p>
+<p>A refit for each \(i\) costs \(n\) regressions. The next lemma and theorem give all \(n\) refits from the one full fit.</p>
+<div class="key"><p><span class="lab" id="L15-22">Lemma 15.22.</span> <span id="fm-sherman-morrison-formula"></span>(Sherman–Morrison formula for a removed row.) Let \(A\) be an invertible \(p\times p\) matrix, and let \(u\in\mathbb R^p\) with \(q=u^{\mathsf T}A^{-1}u\ne1\). Then \(A-uu^{\mathsf T}\) is invertible, and</p>
+\[ (A-uu^{\mathsf T})^{-1}=A^{-1}+\frac{A^{-1}uu^{\mathsf T}A^{-1}}{1-q} \]
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Sherman%E2%80%93Morrison_formula">Wikipedia, Sherman–Morrison formula</a>.)</p>
+</div>
+<details><summary>Proof: Lemma 15.22 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show that the product of \(A-uu^{\mathsf T}\) and the right side is \(I\). For square matrices, this is enough (Theorem <a class="xr" href="00-linalg.html#L0-8">A.8</a>).</p>
+<p>Multiply \(A-uu^{\mathsf T}\) by the claimed inverse. The term \(u(u^{\mathsf T}A^{-1}u)u^{\mathsf T}A^{-1}\) equals \(q\,uu^{\mathsf T}A^{-1}\), because \(q\) is a number:</p>
+\[ \begin{aligned} (A-uu^{\mathsf T})\Big(A^{-1}+\frac{A^{-1}uu^{\mathsf T}A^{-1}}{1-q}\Big)&=I+\frac{uu^{\mathsf T}A^{-1}}{1-q}-uu^{\mathsf T}A^{-1}-\frac{q\,uu^{\mathsf T}A^{-1}}{1-q}\\ &=I+uu^{\mathsf T}A^{-1}\Big(\frac{1}{1-q}-1-\frac{q}{1-q}\Big)\\ &=I+uu^{\mathsf T}A^{-1}\cdot\frac{1-(1-q)-q}{1-q}\\ &=I \end{aligned} \]
+
+<p>This proves Lemma 15.22. ∎</p>
+</details>
+
+<div class="key"><p><span class="lab" id="L15-23">Theorem 15.23.</span> <span id="fm-deleted-residual"></span>(Deletion of one observation.) Let \(X\) be an \(n\times p\) matrix with the rank \(p\lt n-1\) and the rows \(x_1^{\mathsf T},\dots,x_n^{\mathsf T}\). Let \(\hat\beta\), \(e_i\), \(h_{ii}\) and \(s^2\) belong to the OLS fit of \(y\), and let \(\hat\beta_{(i)}\) and \(s_{(i)}^2\) belong to the fit without observation \(i\). If \(h_{ii}\lt1\), then:</p>
+<ol><li>\(\hat\beta-\hat\beta_{(i)}=\dfrac{(X^{\mathsf T}X)^{-1}x_i\,e_i}{1-h_{ii}}\).</li><li>\(y_i-x_i^{\mathsf T}\hat\beta_{(i)}=\dfrac{e_i}{1-h_{ii}}\).</li><li>\((n-p-1)\,s_{(i)}^2=(n-p)\,s^2-\dfrac{e_i^2}{1-h_{ii}}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.23 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show how the fit changes when row \(i\) is removed.</p>
+<p><b>1.</b> Let \(A=X^{\mathsf T}X\) and \(h=h_{ii}=x_i^{\mathsf T}A^{-1}x_i\). Without row \(i\), the Gram matrix is \(A-x_ix_i^{\mathsf T}\), and the right side is \(X^{\mathsf T}y-x_iy_i\). Lemma <a class="xr" href="#L15-22">15.22</a> with \(u=x_i\) and \(q=h\) gives the inverse. Use \(x_i^{\mathsf T}\hat\beta=\hat y_i\) and \(x_i^{\mathsf T}A^{-1}x_i=h\) to expand:</p>
+\[ \begin{aligned} \hat\beta_{(i)}&=\Big(A^{-1}+\frac{A^{-1}x_ix_i^{\mathsf T}A^{-1}}{1-h}\Big)\big(X^{\mathsf T}y-x_iy_i\big)\\ &=\hat\beta+\frac{A^{-1}x_i\,\hat y_i}{1-h}-A^{-1}x_iy_i-\frac{A^{-1}x_i\,h\,y_i}{1-h}\\ &=\hat\beta+A^{-1}x_i\,\frac{\hat y_i-(1-h)y_i-hy_i}{1-h}\\ &=\hat\beta-\frac{A^{-1}x_i\,e_i}{1-h} \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> Multiply part 1 by \(x_i^{\mathsf T}\):</p>
+\[ \begin{aligned} y_i-x_i^{\mathsf T}\hat\beta_{(i)}&=y_i-\hat y_i+\frac{h\,e_i}{1-h}\\ &=e_i\Big(1+\frac{h}{1-h}\Big)=\frac{e_i}{1-h} \end{aligned} \]
+<p>This proves part 2.</p>
+<p><b>3.</b> The residual of row \(j\ne i\) in the deleted fit is \(e_j+x_j^{\mathsf T}(\hat\beta-\hat\beta_{(i)})=e_j+h_{ji}e_i/(1-h)\). Two facts simplify its square. First, \(He=H(I-H)y=0\), so \(\sum_jh_{ij}e_j=0\) and \(\sum_{j\ne i}h_{ij}e_j=-h\,e_i\). Second, the proof of Lemma <a class="xr" href="#L15-20">15.20</a> gives \(\sum_{j\ne i}h_{ij}^2=h-h^2\). Then</p>
+\[ \begin{aligned} (n-p-1)s_{(i)}^2&=\sum_{j\ne i}\Big(e_j+\frac{h_{ji}e_i}{1-h}\Big)^2\\ &=\sum_{j\ne i}e_j^2+\frac{2e_i}{1-h}\sum_{j\ne i}h_{ij}e_j+\frac{e_i^2}{(1-h)^2}\sum_{j\ne i}h_{ij}^2\\ &=\big(e^{\mathsf T}e-e_i^2\big)-\frac{2h\,e_i^2}{1-h}+\frac{h\,e_i^2}{1-h}\\ &=e^{\mathsf T}e-e_i^2\Big(1+\frac{h}{1-h}\Big)\\ &=(n-p)s^2-\frac{e_i^2}{1-h} \end{aligned} \]
+
+<p>This proves part 3. ∎</p>
+</details>
+
+<details><summary>Proof that \(t_i\sim t_{n-p-1}\) under the normal model <span class="r b" title="Proof: medium">■</span></summary>
+<p>Let \(y=X\beta+\varepsilon\) with \(\varepsilon\sim N(0,\sigma^2I)\) and \(h=h_{ii}\lt1\), as in Definition <a class="xr" href="#L15-21">15.21</a>. We must show that \(t_i\) is a standard normal variable divided by the root of an independent chi-square variable over its df. Let \(X_{(i)}\) be \(X\) without row \(i\), and \(A=X^{\mathsf T}X\). \(X_{(i)}\) has the rank \(p\), because \(h\lt1\) (proof of Theorem <a class="xr" href="14-reg.html#L14-18">14.18</a>). Let \(d=y_i-x_i^{\mathsf T}\hat\beta_{(i)}\).</p>
+<p>The estimates \(\hat\beta_{(i)}\) and \(s_{(i)}^2\) use only the \(n-1\) other rows. The noise of row \(i\) is independent of them. So \(y_i\) is independent of \((\hat\beta_{(i)},s_{(i)}^2)\). By Theorem <a class="xr" href="14-reg.html#L14-5a">14.5a</a> for the \(n-1\) other rows, \((n-p-1)s_{(i)}^2/\sigma^2\sim\chi^2_{n-p-1}\), and \(s_{(i)}^2\) is independent of \(\hat\beta_{(i)}\). So \(s_{(i)}^2\) is independent of \(d\).</p>
+<p>The variable \(d\) is normal with the mean \(x_i^{\mathsf T}\beta-x_i^{\mathsf T}\beta=0\). Its variance follows from Lemma <a class="xr" href="#L15-22">15.22</a> with \(u=x_i\):</p>
+\[ \begin{aligned} \operatorname{Var}(d)&=\sigma^2+\sigma^2x_i^{\mathsf T}(A-x_ix_i^{\mathsf T})^{-1}x_i &&y_i\text{ and }\hat\beta_{(i)}\text{ independent}\\ &=\sigma^2+\sigma^2\Big(h+\frac{h^2}{1-h}\Big) &&\text{Lemma 15.22, }q=h\\ &=\sigma^2\Big(1+\frac h{1-h}\Big)=\frac{\sigma^2}{1-h} \end{aligned} \]
+<p>So \(Z=d\sqrt{1-h}/\sigma\sim N(0,1)\). By part 2 of Theorem <a class="xr" href="#L15-23">15.23</a>, \(d=e_i/(1-h)\). So:</p>
+\[ \begin{aligned} t_i&=\frac{e_i}{s_{(i)}\sqrt{1-h}}=\frac{d\sqrt{1-h}}{s_{(i)}}\\ &=\frac{Z}{\sqrt{\dfrac{(n-p-1)s_{(i)}^2/\sigma^2}{n-p-1}}} \end{aligned} \]
+<p>The numerator and the chi-square variable in the denominator are independent. So \(t_i\sim t_{n-p-1}\) by Definition <a class="xr" href="03-normal.html#L3-3">3.3</a>. ∎</p>
+</details>
+
+<div class="key"><p><span class="lab" id="L15-24">Corollary 15.24</span> (bound on the internally studentized residual). Let \(r_i\) be as in Definition <a class="xr" href="#L15-21">15.21</a>, with \(h_{ii}\lt1\). Then \(r_i^2\le n-p\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Corollary 15.24 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show the upper bound of \(r_i^2\).</p>
+<p>The left side of the identity in part 3 of Theorem <a class="xr" href="#L15-23">15.23</a> is at least 0. Divide by \((n-p)s^2\):</p>
+\[ \begin{aligned} 0&\le1-\frac{e_i^2}{(n-p)\,s^2(1-h_{ii})}\\ &=1-\frac{r_i^2}{n-p} \end{aligned} \]
+
+<p>This proves Corollary 15.24. ∎</p>
+</details>
+
+<p>The bound shows why \(r_i\) hides outliers in small samples. An outlier inflates \(s\) itself, and \(r_i\) can never pass \(\sqrt{n-p}\). The externally studentized residual has no such bound.</p>
+<p>The six points with the outlier \((3,10)\) show the effect. The outlier has \(h_{66}=1/6\) and \(e_6=5\). The deleted residual is \(5/(5/6)=6\), the distance of \(y_6=10\) from the line \(1.3+0.9x\) of the other five points. With \(s=2.82\), \(r_6=1.94\), close to its bound \(\sqrt{4}=2\). Without the outlier, \(s_{(6)}=0.80\), and \(t_6=6.88\). The \(t_3\) distribution puts the probability 0.006 beyond \(\pm6.88\), so the point is a clear outlier.</p>
+<h4>Cook's distance <span class="r b">■ medium</span></h4>
+<div class="key"><p><span class="lab" id="L15-25">Definition 15.25.</span> <span id="fm-cook-s-distance"></span>(Cook's distance.) Let \(\hat\beta\) be the OLS estimate of a fit with \(n\) observations, the \(n\times p\) design matrix \(X\) and \(s^2\gt0\). Let \(\hat\beta_{(i)}\) be the estimate without observation \(i\). The <b>Cook's distance</b> of observation \(i\) is the number \(D_i=\dfrac{\|X\hat\beta-X\hat\beta_{(i)}\|^2}{p\,s^2}\).</p>
+<p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s9.html">Lecture Notes on Generalized Linear Models</a>, 2.9.6, equation 2.28.)</p>
+</div>
+<div class="key"><p><span class="lab" id="L15-26">Theorem 15.26</span> (Cook's distance from leverage and residual). Let \(D_i\) be the Cook's distance, \(r_i\) the internally studentized residual, and \(h_{ii}\lt1\) the leverage of observation \(i\) in a fit with \(p\) coefficients. Then \(D_i=\dfrac{r_i^2}{p}\cdot\dfrac{h_{ii}}{1-h_{ii}}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.26 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must express the change of the fit by \(r_i\) and \(h_{ii}\).</p>
+<p>By Theorem <a class="xr" href="#L15-23">15.23</a>, \(X(\hat\beta-\hat\beta_{(i)})=X(X^{\mathsf T}X)^{-1}x_i\,e_i/(1-h_{ii})\). The vector \(X(X^{\mathsf T}X)^{-1}x_i\) is column \(i\) of \(H\). Its squared length is entry \((i,i)\) of \(H^{\mathsf T}H=H\), that is, \(h_{ii}\). So</p>
+\[ \begin{aligned} D_i&=\frac{e_i^2\,h_{ii}}{(1-h_{ii})^2\,p\,s^2}\\ &=\frac1p\cdot\frac{e_i^2}{s^2(1-h_{ii})}\cdot\frac{h_{ii}}{1-h_{ii}}\\ &=\frac{r_i^2}{p}\cdot\frac{h_{ii}}{1-h_{ii}} \end{aligned} \]
+
+<p>This proves Theorem 15.26. ∎</p>
+</details>
+
+<p>The formula is a product of two factors. The factor \(r_i^2\) measures how badly the point fits. The factor \(h_{ii}/(1-h_{ii})\) measures how strongly the point can pull. A point needs both to be influential. A common reference is the median of the \(F_{p,n-p}\) distribution (Source: <a href="https://en.wikipedia.org/wiki/Cook%27s_distance">Wikipedia, Cook's distance</a>). For \(p=2\) and \(n=6\), the median is 0.83. For large \(n\), it tends to the median of \(\chi^2_p/p\), which is 0.69 for \(p=2\). Many texts also use \(D_i\gt1\) or \(D_i\gt4/n\).</p>
+<p>The table adds three different sixth points to the five points of Section <a class="xr" href="14-reg.html#s14-1">14.1</a>. Without the sixth point, the line is \(1.3+0.9x\).</p>
+<table>
+<thead><tr><th>Sixth point</th><th>\(h_{66}\)</th><th>\(e_6\)</th><th>\(r_6\)</th><th>\(t_6\)</th><th>\(D_6\)</th><th>Fitted line</th></tr></thead>
+<tbody>
+<tr><td>\((3,10)\), outlier</td><td>0.167</td><td>5.00</td><td>1.94</td><td>6.88</td><td>0.38</td><td>\(2.30+0.900x\)</td></tr>
+<tr><td>\((12,12.4)\), good leverage</td><td>0.893</td><td>0.03</td><td>0.14</td><td>0.12</td><td>0.08</td><td>\(1.22+0.929x\)</td></tr>
+<tr><td>\((12,6)\), bad leverage</td><td>0.893</td><td>−0.66</td><td>−1.65</td><td>−2.51</td><td>11.26</td><td>\(2.94+0.310x\)</td></tr>
+</tbody></table>
+<p>The outlier has the largest residual but a small Cook's distance. It sits at the mean of \(x\), so it moves only the intercept, and the slope stays 0.9. The point \((12,12.4)\) has a high leverage but agrees with the other points. It is a non-example of influence, and it shrinks the standard error of the slope, because it widens the spread of \(x\).</p>
+<p>The point \((12,6)\) has a raw residual of only \(-0.66\), smaller than three other residuals of its own fit. Its deleted residual is \(-0.66/(1-0.893)=-6.1\), and its Cook's distance is 11.3. It drags the slope from 0.9 to 0.31.</p>
+<h4>Misconceptions <span class="r b">■ medium</span></h4>
+<p>A common misconception is that the point with the largest residual is the most influential. The outlier of the table is a counterexample. The bad leverage point is the reverse case, with a small raw residual and a large influence.</p>
+<p>A second misconception is that a high-leverage point is a bad point. Leverage depends only on \(x\). A point far out in \(x\) that agrees with the model improves the estimate of the slope.</p>
+<p>A third misconception is that a flagged point is to be deleted. A flag is a reason to look at the point. The value can be a typing error, a unit from another population, or a sign of a missing term in the model. Deletion after a look at the data changes the rule of the analysis, and the t tests of Section <a class="xr" href="14-reg.html#s14-2">14.2</a> assume a fixed rule. An honest report gives the fit with and without the point, or uses a robust fit (Source: <a href="https://en.wikipedia.org/wiki/Robust_regression">Wikipedia, Robust regression</a>).</p>
+<div class="pat pair"><p><span class="pat-t">Confusion pair.</span> Outlier and <span id="fm-influential-point"></span>influential point. The diagnostics show both. <span class="pat-s">Separating attribute:</span> the quantity that is large. An outlier has a large studentized residual \(t_i\), so its \(y\) value disagrees with the other points. An influential point has a large \(D_i\), so its removal changes the fit, and that needs leverage as well.</p></div>
+<div class="pat pair"><p><span class="pat-t">Confusion pair.</span> Leverage and influence. <span class="pat-s">Separating attribute:</span> the use of \(y\). Leverage \(h_{ii}\) uses only the predictors. Influence \(D_i\) also uses the response, through \(r_i\).</p></div>
+<details><summary>MATLAB: Find the leverage, the studentized residuals, and Cook's distance for an outlier, a good leverage point, and a bad leverage point</summary>
+<pre>format shortG
+xs = [1 2 3 4 5]; ys = [2 3 5 4 6];             % the five points of Section 14.1
+x = (1:5)&#x27;; e = (x.^2 - [ones(5,1) x]*([ones(5,1) x]\x.^2))&#x27;   % line fit to a parabola
+extra = {[3 10], [12 12.4], [12 6]};            % outlier, good leverage, bad leverage
+for k = 1:3
+    x = [xs extra{k}(1)]&#x27;; y = [ys extra{k}(2)]&#x27;; n = 6; p = 2;
+    X = [ones(n,1) x]; H = X/(X&#x27;*X)*X&#x27;; h = diag(H);
+    b = (X\y)&#x27;; e = y - X*b&#x27;; s = sqrt(e&#x27;*e/(n-p));
+    r = e./(s*sqrt(1-h));                       % standardized residuals
+    si = sqrt(((n-p)*s^2 - e.^2./(1-h))/(n-p-1));   % s without point i
+    t = e./(si.*sqrt(1-h));                     % externally studentized residuals
+    D = r.^2/p.*h./(1-h);                       % Cook&#x27;s distance by Theorem 15.26
+    bd = (X(1:5,:)\y(1:5))&#x27;;                    % fit without point 6
+    Ddirect = norm(X*(b - bd)&#x27;)^2/(p*s^2);
+    fprintf(&#x27;case %d: b = %.4f %.4f, s = %.4f, sum h = %.4f\n&#x27;, k, b, s, sum(h));
+    fprintf(&#x27;  point 6: h = %.4f, e = %.4f, r = %.4f, t = %.4f, D = %.4f, D direct = %.4f\n&#x27;, h(6), e(6), r(6), t(6), D(6), Ddirect);
+    fprintf(&#x27;  deleted residual %.4f = e/(1-h) %.4f\n&#x27;, y(6) - X(6,:)*bd&#x27;, e(6)/(1-h(6)));
+end
+Fmedian = finv(0.5, 2, 4)                       % a common reference value for D
+x = [xs 3]&#x27;; y = [ys 10]&#x27;; mdl = fitlm(x, y);  % fitlm names for case 1
+fitlmPoint6 = [mdl.Residuals.Standardized(6) mdl.Residuals.Studentized(6)]
+s6 = sqrt((4*mdl.MSE - 25/(5/6))/3)             % s without the outlier
+pOutlier = 2*tcdf(-6.8825, 3)                   % two-sided t_3 probability
+seSlope = [sqrt(1/10) sqrt(1/77.5)]             % SE(slope)/sigma: five points, with x = 12 added</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/diag.html"><code>diag</code></a>, <a href="https://www.mathworks.com/help/stats/fitlm.html"><code>fitlm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/norm.html"><code>norm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/stats/tcdf.html"><code>tcdf</code></a></p>
+<pre class="out">e =
+            2           -1           -2           -1            2
+case 1: b = 2.3000 0.9000, s = 2.8240, sum h = 2.0000
+  point 6: h = 0.1667, e = 5.0000, r = 1.9395, t = 6.8825, D = 0.3762, D direct = 0.3762
+  deleted residual 6.0000 = e/(1-h) 6.0000
+case 2: b = 1.2194 0.9290, s = 0.6910, sum h = 2.0000
+  point 6: h = 0.8925, e = 0.0323, r = 0.1424, t = 0.1236, D = 0.0841, D direct = 0.0841
+  deleted residual 0.3000 = e/(1-h) 0.3000
+case 3: b = 2.9398 0.3097, s = 1.2146, sum h = 2.0000
+  point 6: h = 0.8925, e = -0.6559, r = -1.6468, t = -2.5135, D = 11.2552, D direct = 11.2552
+  deleted residual -6.1000 = e/(1-h) -6.1000
+Fmedian =
+      0.82843
+fitlmPoint6 =
+       1.9395       6.8825
+s6 =
+      0.79582
+pOutlier =
+    0.0062831
+seSlope =
+      0.31623      0.11359</pre>
+</details>
+
+<details class="steps" id="m-regcheck"><summary>Steps: checking a fitted regression</summary>
+<p><b>Use it when</b> you finish the fit of a linear model, and before you report it.</p>
+<ol><li>Plot the residuals against the fitted values. A curve means a missing term. A funnel means unequal noise.</li><li>For a funnel, keep the coefficients, and use HC2 standard errors (<a class="xr" href="14-reg.html#s14-3">14.3</a>).</li><li>Were the values collected in clusters or in time order? Then use clustered errors (<a class="xr" href="14-reg.html#s14-4">14.4</a>), or see <a class="xr" href="24-ts.html#s24-1">24.1</a>.</li><li>Look at leverage and Cook’s distance. Refit without the most influential point, and report if the conclusion changes.</li><li>Look at the variance inflation factors (<a class="xr" href="15-regp.html#s15-3">15.3</a>) before you interpret single coefficients.</li><li>Compare the coefficient with its interval, in the unit of the problem.</li></ol>
+<p><b>Example.</b> The machine data of <a class="xr" href="#s15-1">15.1</a> and the six points of <a class="xr" href="#s15-4">15.4</a>.</p>
+<p><b>The usual slip:</b> plotting the residuals against \(y\). That plot always shows a trend.</p>
+<p><b>In MATLAB:</b> <code>plotResiduals(mdl,'fitted')</code></p>
+</details>
+
+<p class="tie">Section <a class="xr" href="#s15-5">15.5</a> uses the same model when every predictor is a factor.</p>
+<div class="selftest"><h4>Self-test 15.4</h4>
+<div class="quiz" id="ex-15-4-1"><p><a class="qn" href="#ex-15-4-1">Exercise 15.4.1</a> <span class="r g">● easy</span> <p>A line is fit to \(x=1,2,3,4,10\). Find the leverage of the point at \(x=10\). Does it pass the flag \(2p/n\)?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use part (d) of Lemma <a class="xr" href="#L15-20">15.20</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The mean is 4, and the deviations are \(-3,-2,-1,0,6\), with the sum of squares 50. So \(h_{55}=1/5+36/50=0.92\). The flag is \(2\cdot2/5=0.8\), so the point has high leverage.</p><p>Answer: 0.92, above the flag 0.8.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-4-2"><p><a class="qn" href="#ex-15-4-2">Exercise 15.4.2</a> <span class="r b">■ medium</span> <p>A fit with \(n=12\) and \(p=2\) has \(s=1\). One point has \(e_i=2\) and \(h_{ii}=0.5\). Find its deleted residual, \(r_i\), \(s_{(i)}\), \(t_i\), and \(D_i\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L15-23">15.23</a> for the deleted residual and for \(s_{(i)}\), and Theorem <a class="xr" href="#L15-26">15.26</a> for \(D_i\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body">\[ \begin{aligned} y_i-x_i^{\mathsf T}\hat\beta_{(i)}&=\frac{2}{0.5}=4\\ r_i&=\frac{2}{1\cdot\sqrt{0.5}}=2.83\\ 9\,s_{(i)}^2&=10\cdot1-\frac{4}{0.5}=2,\quad s_{(i)}=0.471\\ t_i&=\frac{2}{0.471\cdot\sqrt{0.5}}=6.0\\ D_i&=\frac{8}{2}\cdot\frac{0.5}{0.5}=4 \end{aligned} \]<p>Answer: the deleted residual is 4, \(r_i=2.83\), \(s_{(i)}=0.471\), \(t_i=6.0\), and \(D_i=4\). The point is an outlier and influential.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-4-3"><p><a class="qn" href="#ex-15-4-3">Exercise 15.4.3</a> <span class="r g">● easy</span> <p>True or false: a plot of the residuals against the observed \(y\) rises from left to right, so the model misses a term.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compare \(e^{\mathsf T}\hat y\) and \(e^{\mathsf T}y\) at the start of Section <a class="xr" href="#s15-4">15.4</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False. The residuals always correlate positively with \(y\), because \(e^{\mathsf T}y=e^{\mathsf T}e\gt0\), even for a correct model. The plot against \(\hat y\) has no such built-in trend, because \(e^{\mathsf T}\hat y=0\).</p><p>Answer: false. Plot the residuals against \(\hat y\) instead.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-4-4"><p><a class="qn" href="#ex-15-4-4">Exercise 15.4.4</a> <span class="r k">◆ hard</span> <p>Take the model with only the constant, \(y_i=\beta_0+\varepsilon_i\). Find \(h_{ii}\). Show directly that the deleted residual is \(y_i-\bar y_{(i)}=\frac{n}{n-1}(y_i-\bar y)\), and check it against Theorem <a class="xr" href="#L15-23">15.23</a>.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Here \(H=\mathbf 1\mathbf 1^{\mathsf T}/n\). Write \(\bar y_{(i)}=(n\bar y-y_i)/(n-1)\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Every entry of \(H\) is \(1/n\), so \(h_{ii}=1/n\). Directly,</p>\[ \begin{aligned} y_i-\bar y_{(i)}&=y_i-\frac{n\bar y-y_i}{n-1}\\ &=\frac{(n-1)y_i-n\bar y+y_i}{n-1}\\ &=\frac{n}{n-1}(y_i-\bar y) \end{aligned} \]<p>Theorem <a class="xr" href="#L15-23">15.23</a> gives \(e_i/(1-h_{ii})=(y_i-\bar y)/(1-1/n)\), the same value.</p><p>Answer: \(h_{ii}=1/n\), and both routes give \(\frac{n}{n-1}(y_i-\bar y)\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-4-5"><p><a class="qn" href="#ex-15-4-5">Exercise 15.4.5</a> <span class="r b">■ medium</span> <p>A line is fit to \(n=5\) points. Can an internally studentized residual reach 2? Give the largest possible \(|r_i|\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Corollary <a class="xr" href="#L15-24">15.24</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Corollary <a class="xr" href="#L15-24">15.24</a>, \(r_i^2\le n-p=3\), so \(|r_i|\le\sqrt3=1.73\). A value of 2 is impossible. In small samples, \(r_i\) cannot flag a gross outlier, and \(t_i\) is the better tool.</p><p>Answer: no. The largest possible value is 1.73.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s15-5">15.5 Two-way ANOVA and interaction <a class="hl" href="#s15-5" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>50–70 min</span></p><p class="needs">Needs: <a href="#s15-2">15.2 Interactions</a>, <a href="06-anova.html#s6-3">6.3 The F test and expected mean squares</a></p>
+<p class="secq">Do two factors act together?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://users.stat.umn.edu/~gary/book/fcdae.pdf">Oehlert, Design and Analysis of Experiments</a>, chapter 8: factorial treatment structure.</li><li><a href="https://grodri.github.io/glms/notes/c2s7.html">Rodríguez, Generalized Linear Models, section 2.7</a>: two-way ANOVA as a linear model.</li><li><a href="https://www.itl.nist.gov/div898/handbook/prc/section4/prc437.htm">NIST/SEMATECH e-Handbook, 7.4.3.7</a>: the two-way ANOVA in one page.</li></ul></aside>
+<p>Section <a class="xr" href="06-anova.html#s6-2">6.2</a> splits the variation of \(k\) groups into a part between the groups and a part within them. Many experiments set two factors at once, for example a solder alloy and a reflow temperature. Two questions then arise. Does each factor matter on average? Does the effect of one factor depend on the level of the other?</p>
+<h4>The two-way model <span class="r b">■ medium</span></h4>
+<p>Factor A has \(a\) levels and factor B has \(b\) levels. Each pair of levels is a cell, so there are \(ab\) cells. Two factors are crossed when every level of A is run with every level of B. Level \(j\) of B then means the same thing under every level of A (Source: <a href="https://www.itl.nist.gov/div898/handbook/prc/section4/prc437.htm">NIST/SEMATECH e-Handbook of Statistical Methods, 7.4.3.7</a>).</p>
+<div class="key"><p><span class="lab" id="L15-27">Definition 15.27</span> (two-way model with interaction). Let factor A have the levels \(i=1,\dots,a\), factor B the levels \(j=1,\dots,b\), and let each cell \((i,j)\) have the values \(k=1,\dots,n\). The <b>two-way model</b> is \(y_{ijk}=\mu_{ij}+\varepsilon_{ijk}\), with iid errors of the mean 0 and the variance \(\sigma^2\). Let \(\bar\mu\) be the mean of all \(\mu_{ij}\), \(\bar\mu_{i\cdot}\) the mean of row \(i\), and \(\bar\mu_{\cdot j}\) the mean of column \(j\).</p>
+<ol><li>The <b>main effect</b> of level \(i\) of A is \(\alpha_i=\bar\mu_{i\cdot}-\bar\mu\). That of level \(j\) of B is \(\beta_j=\bar\mu_{\cdot j}-\bar\mu\).</li><li>The <b>interaction</b> of the cell \((i,j)\) is \(\gamma_{ij}=\mu_{ij}-\bar\mu_{i\cdot}-\bar\mu_{\cdot j}+\bar\mu\).</li></ol>
+<p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/glms/notes/c2s7.html">Lecture Notes on Generalized Linear Models</a>, 2.7.8, equation 2.20.)</p>
+</div>
+<ul class="vars"><li>A dot in a subscript means "average over this index with equal weights".</li></ul>
+<p><b>Remark.</b> So \(\mu_{ij}=\bar\mu+\alpha_i+\beta_j+\gamma_{ij}\).</p>
+<p>The definitions make the effects add to zero: \(\sum_i\alpha_i=0\), \(\sum_j\beta_j=0\), and each row and each column of \(\gamma\) adds to zero. Here is the reason. \(\bar\mu\) is the mean of the \(a\) row means, so \(\sum_i\alpha_i=\sum_i\bar\mu_{i\cdot}-a\bar\mu=0\), and \(\beta\) is the same. For \(\gamma\), \(\sum_j\gamma_{ij}=b\bar\mu_{i\cdot}-b\bar\mu_{i\cdot}-b\bar\mu+b\bar\mu=0\), and the sum over \(i\) is the same. Lemma <a class="xr" href="#L15-28">15.28</a> shows the same for the estimates. A model without interaction sets every \(\gamma_{ij}=0\). Then the difference between two rows, \(\mu_{ij}-\mu_{i'j}=\alpha_i-\alpha_{i'}\), is the same at every level \(j\) of B.</p>
+<p>Example. Joints made with two alloys at three temperatures, two joints per cell, give the strengths in the table, in MPa.</p>
+<table>
+<tr><th></th><th>200 °C</th><th>230 °C</th><th>260 °C</th><th>Row mean</th></tr>
+<tr><td>Alloy 1</td><td class="n">10.5, 11.5</td><td class="n">14.5, 15.5</td><td class="n">18.5, 19.5</td><td class="n">15</td></tr>
+<tr><td>Alloy 2</td><td class="n">12.5, 13.5</td><td class="n">15.5, 16.5</td><td class="n">15.5, 16.5</td><td class="n">15</td></tr>
+<tr><td>Column mean</td><td class="n">12</td><td class="n">15.5</td><td class="n">17.5</td><td class="n">15</td></tr>
+</table>
+<p>The cell means are 11, 15, 19 for alloy 1 and 13, 16, 16 for alloy 2. The estimates replace each \(\mu\) by the matching sample mean. So \(\hat\alpha_1=\hat\alpha_2=0\), and \(\hat\beta=(-3,\,0.5,\,2.5)\). The interaction estimates are \(-1,\,-0.5,\,1.5\) in row 1 and \(1,\,0.5,\,-1.5\) in row 2.</p>
+<h4>Reading an interaction plot <span class="r b">■ medium</span></h4>
+<p>An <span id="fm-interaction-plot"></span>interaction plot draws the cell means against the levels of B, with one line for each level of A. Parallel lines mean no interaction, by the last formula of the model (Source: <a href="https://en.wikipedia.org/wiki/Interaction_(statistics)">Wikipedia, Interaction (statistics)</a>).</p>
+<svg width="300" height="170" viewBox="0 0 300 170" role="img" aria-label="Interaction plot of the joint strength example">
+<line x1="40" y1="150" x2="230" y2="150" stroke="#444"/><line x1="40" y1="20" x2="40" y2="150" stroke="#444"/>
+<text x="60" y="165" font-size="11" text-anchor="middle">200 °C</text><text x="135" y="165" font-size="11" text-anchor="middle">230 °C</text><text x="210" y="165" font-size="11" text-anchor="middle">260 °C</text>
+<text x="34" y="144" font-size="11" text-anchor="end">10</text><text x="34" y="84" font-size="11" text-anchor="end">15</text><text x="34" y="24" font-size="11" text-anchor="end">20</text>
+<polyline points="60,128 135,80 210,32" fill="none" stroke="#1f5fbf" stroke-width="2"/><polyline points="60,104 135,68 210,68" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="216" y="34" font-size="11" fill="#1f5fbf">alloy 1</text><text x="216" y="72" font-size="11" fill="#c62828">alloy 2</text>
+</svg>
+<p>The two lines cross. Alloy 2 is stronger at 200 °C and weaker at 260 °C. The interaction is the change in the gap between the lines: the gap is 2, 1, and −3 MPa.</p>
+<h4>Splitting the variation in a balanced design <span class="r b">■ medium</span></h4>
+<p>A design is balanced when every cell has the same number \(n\) of values. Then the split of Section <a class="xr" href="06-anova.html#s6-2">6.2</a> extends to four parts. The proof needs one property of the interaction estimates.</p>
+<div class="key"><p><span class="lab" id="L15-28">Lemma 15.28</span> (zero sums of the interaction table). Let \(y_{ijk}\) be numbers with \(i\le a\), \(j\le b\), \(k\le n\) (a balanced design). Let \(\bar y_{ij\cdot}\), \(\bar y_{i\cdot\cdot}\), \(\bar y_{\cdot j\cdot}\) and \(\bar y\) be the means of the cells, the rows, the columns, and all values. Let \(d_{ij}=\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y\). Then:</p>
+<ol><li>\(\sum_{j=1}^bd_{ij}=0\) for every \(i\).</li><li>\(\sum_{i=1}^ad_{ij}=0\) for every \(j\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(d_{ij}\) is the estimate of \(\gamma_{ij}\).</li></ul>
+<details><summary>Proof: Lemma 15.28 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show that the rows and the columns of the table \(d_{ij}\) sum to 0.</p>
+<p>With \(n\) values in every cell, the row mean is the plain average of the \(b\) cell means of its row:</p>
+\[ \begin{aligned} \bar y_{i\cdot\cdot}&=\frac1{bn}\sum_j\sum_ky_{ijk}\\ &=\frac1b\sum_j\Big(\frac1n\sum_ky_{ijk}\Big)\\ &=\frac1b\sum_j\bar y_{ij\cdot} \end{aligned} \]
+<p>Each column holds \(an\) values, so the same steps make the grand mean the plain average of the \(b\) column means. So \(\sum_j\bar y_{ij\cdot}=b\,\bar y_{i\cdot\cdot}\) and \(\sum_j\bar y_{\cdot j\cdot}=b\,\bar y\). Add \(d_{ij}\) over \(j\):</p>
+\[ \begin{aligned} \sum_j d_{ij}&=\sum_j\bar y_{ij\cdot}-b\,\bar y_{i\cdot\cdot}-\sum_j\bar y_{\cdot j\cdot}+b\,\bar y\\ &=b\,\bar y_{i\cdot\cdot}-b\,\bar y_{i\cdot\cdot}-b\,\bar y+b\,\bar y\\ &=0 \end{aligned} \]
+<p>The sum over \(i\) is zero by the same steps with the roles of rows and columns swapped.</p>
+<p>This proves Lemma 15.28. ∎</p>
+</details>
+
+<div class="key"><p><span class="lab" id="L15-29">Theorem 15.29</span> (two-way decomposition). Let \(y_{ijk}\), the means and \(d_{ij}\) be as in Lemma <a class="xr" href="#L15-28">15.28</a>, and \(N=abn\). Then the total sum of squares splits into four parts. The name and the df of each part are below its brace:</p>
+\[ \underbrace{\sum_{i,j,k}(y_{ijk}-\bar y)^2}_{SS_T,\ N-1}=\underbrace{bn\sum_i(\bar y_{i\cdot\cdot}-\bar y)^2}_{SS_A,\ a-1}+\underbrace{an\sum_j(\bar y_{\cdot j\cdot}-\bar y)^2}_{SS_B,\ b-1}+\underbrace{n\sum_{i,j}d_{ij}^2}_{SS_{AB},\ (a-1)(b-1)}+\underbrace{\sum_{i,j,k}(y_{ijk}-\bar y_{ij\cdot})^2}_{SS_E,\ ab(n-1)} \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.29 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show the split of the sum of squares, and count the free entries of each part.</p>
+<p>Write each deviation from the grand mean as a sum of four pieces:</p>
+\[ y_{ijk}-\bar y=\underbrace{(\bar y_{i\cdot\cdot}-\bar y)}_{u_i}+\underbrace{(\bar y_{\cdot j\cdot}-\bar y)}_{v_j}+d_{ij}+\underbrace{(y_{ijk}-\bar y_{ij\cdot})}_{e_{ijk}} \]
+<p>The row, column, and cell means cancel in the sum of the four pieces:</p>
+\[ \begin{aligned} u_i+v_j+d_{ij}+e_{ijk}&=(\bar y_{i\cdot\cdot}-\bar y)+(\bar y_{\cdot j\cdot}-\bar y)+(\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y)+(y_{ijk}-\bar y_{ij\cdot})\\ &=y_{ijk}-\bar y \end{aligned} \]
+<p>Square and add over \(i\), \(j\), and \(k\). The four squared pieces give the four parts of the theorem. For example, \(u_i\) does not depend on \(j\) or \(k\), so \(\sum_{i,j,k}u_i^2=bn\sum_iu_i^2\).</p>
+<p>Six cross terms remain. Each one is zero. Balance gives \(\sum_iu_i=0\) and \(\sum_jv_j=0\), because a row mean is an equal-weight average:</p>
+\[ \begin{aligned} \sum_{i,j,k}u_iv_j&=n\Big(\sum_iu_i\Big)\Big(\sum_jv_j\Big)=0\\ \sum_{i,j,k}u_id_{ij}&=n\sum_iu_i\Big(\sum_jd_{ij}\Big)=0\\ \sum_{i,j,k}v_jd_{ij}&=n\sum_jv_j\Big(\sum_id_{ij}\Big)=0 \end{aligned} \]
+<p>The second and third lines use Lemma <a class="xr" href="#L15-28">15.28</a>. The three cross terms with \(e_{ijk}\) vanish inside each cell. The other factor is constant in the cell, and \(\sum_ke_{ijk}=0\) because the deviations from a cell mean add to zero.</p>
+<p>The df of each part counts the free entries of its piece. The piece \(u\) has \(a\) values with the one constraint \(\sum_iu_i=0\), so it has \(a-1\) free values. In the same way, \(v\) has \(b-1\).</p>
+<p>The table of \(d_{ij}\) has \(ab\) entries with zero row and column sums, by Lemma <a class="xr" href="#L15-28">15.28</a>. Choose the entries with \(i\lt a\) and \(j\lt b\) freely. The zero row sums fix \(d_{ib}\) for \(i\lt a\). The zero column sums fix \(d_{aj}\) for \(j\lt b\). The zero sum of row \(a\) fixes \(d_{ab}\). The last column then sums to zero as well:</p>
+\[ \begin{aligned} \sum_{i\lt a}d_{ib}+d_{ab}&=-\sum_{i\lt a}\sum_{j\lt b}d_{ij}-\sum_{j\lt b}d_{aj} &&\text{zero row sums}\\ &=-\sum_{i\lt a}\sum_{j\lt b}d_{ij}+\sum_{j\lt b}\sum_{i\lt a}d_{ij} &&\text{zero column sums}\\ &=0 \end{aligned} \]
+<p>So the table has \((a-1)(b-1)\) free entries. \(SS_E\) has \(N\) values and \(ab\) estimated cell means, so. Its piece \(e\) has one zero sum in each cell, which leaves \(N-ab=ab(n-1)\) free entries.</p>
+<p>This proves Theorem 15.29. ∎</p>
+</details>
+
+<p>In the example, \(SS_A=0\), \(SS_B=62\), \(SS_{AB}=14\), \(SS_E=3\), and \(SS_T=79\). The df are 1, 2, 2, and 6. Each replicate is 0.5 from its cell mean, so \(SS_E=12\cdot0.25=3\).</p>
+<h4>The F tests <span class="r k">◆ hard</span></h4>
+<p>Each part of Theorem <a class="xr" href="#L15-29">15.29</a> is the squared length of a projection of the data vector. The expected mean squares of Section <a class="xr" href="06-anova.html#s6-3">6.3</a> then follow from one lemma on projections.</p>
+<div class="key"><p><span class="lab" id="L15-30">Lemma 15.30</span> (mean squared length of a projection). Let \(y\) be a random vector in \(\mathbb R^N\) with the mean \(\mu\) and the covariance matrix \(\sigma^2I\). Let \(P\) be an orthogonal projection matrix with the rank \(r\). Then \(E\|Py\|^2=\|P\mu\|^2+\sigma^2r\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 15.30 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the average of \(\|Py\|^2\).</p>
+<p>Write \(y=\mu+\varepsilon\). Then \(\|Py\|^2=y^{\mathsf T}P^{\mathsf T}Py=y^{\mathsf T}Py\). Expand, and use \(E[\varepsilon]=0\) for the cross term:</p>
+\[ \begin{aligned} E\big[y^{\mathsf T}Py\big]&=\mu^{\mathsf T}P\mu+2\mu^{\mathsf T}P\,E[\varepsilon]+E\big[\varepsilon^{\mathsf T}P\varepsilon\big]\\ &=\|P\mu\|^2+0+\operatorname{tr}(P\,\sigma^2I)\\ &=\|P\mu\|^2+\sigma^2r \end{aligned} \]
+<p>The second line is the trace step of Section <a class="xr" href="14-reg.html#s14-2">14.2</a>. The last line uses \(\operatorname{tr}P=r\) for a projection, as \(\operatorname{tr}H=p\) in Section <a class="xr" href="14-reg.html#s14-1">14.1</a>.</p>
+<p>This proves Lemma 15.30. ∎</p>
+</details>
+
+<div class="key"><p><span class="lab" id="L15-31">Theorem 15.31.</span> <span id="fm-two-way-anova"></span>(F tests of the two-way ANOVA.) Let the data follow the two-way model of Definition <a class="xr" href="#L15-27">15.27</a> with \(a,b,n\ge2\). Let \(MS_A\), \(MS_B\), \(MS_{AB}\) and \(MS_E\) be the sums of squares of Theorem <a class="xr" href="#L15-29">15.29</a>, each divided by its df. Then:</p>
+<ol><li>\(E[MS_E]=\sigma^2\).</li><li>\(E[MS_{AB}]=\sigma^2+\dfrac{n\sum_{i,j}\gamma_{ij}^2}{(a-1)(b-1)}\).</li><li>\(E[MS_A]=\sigma^2+\dfrac{bn\sum_i\alpha_i^2}{a-1}\), and \(E[MS_B]=\sigma^2+\dfrac{an\sum_j\beta_j^2}{b-1}\).</li><li>If the errors are normal and all \(\gamma_{ij}=0\), then \(MS_{AB}/MS_E\sim F_{(a-1)(b-1),\,ab(n-1)}\).</li><li>If the errors are normal and all \(\alpha_i=0\), then \(MS_A/MS_E\sim F_{a-1,\,ab(n-1)}\). The same holds for B with \(\beta_j\) and \(F_{b-1,\,ab(n-1)}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.31 <span class="r k" title="Proof: hard">◆</span></summary>
+<p>We must find the expected mean squares and the null distributions. The proof writes each sum of squares as the squared length of a projection.</p>
+<p>Stack the \(N\) values in a vector \(y\). Each piece of the proof of Theorem <a class="xr" href="#L15-29">15.29</a> is then a vector of length \(N\), and \(y=\bar y\mathbf 1+u+v+d+e\). Each piece lies in one of five subspaces of vectors of length \(N\):</p>
+<ul><li>\(S_0\): the constant vectors. It holds \(\bar y\mathbf 1\).</li><li>\(S_A\): the vectors whose entry depends only on \(i\) and adds to zero over \(i\). It holds \(u\).</li><li>\(S_B\): the vectors whose entry depends only on \(j\) and adds to zero over \(j\). It holds \(v\).</li><li>\(S_{AB}\): the vectors that are constant in each cell, with zero row and column sums. It holds \(d\), by Lemma <a class="xr" href="#L15-28">15.28</a>.</li><li>\(S_E\): the vectors that add to zero in each cell. It holds \(e\).</li></ul>
+<p>The five subspaces are mutually orthogonal. The cross-term steps of the proof of Theorem <a class="xr" href="#L15-29">15.29</a> use only the zero sums that define \(S_A\), \(S_B\), \(S_{AB}\), and \(S_E\). So they hold for any members of these four subspaces. A constant vector is orthogonal to each member of the other four, because the entries of such a member add to zero. For example, a member \(w\) of \(S_A\) with the values \(w_i\) gives \(\mathbf 1^{\mathsf T}w=bn\sum_iw_i=0\).</p>
+<p>So each piece is the orthogonal projection of \(y\) onto its subspace. For example, let \(P_A\) project onto \(S_A\). It keeps \(u\) and sends the other four pieces to zero, because they are orthogonal to \(S_A\):</p>
+\[ \begin{aligned} P_Ay&=P_A(\bar y\mathbf 1)+P_Au+P_Av+P_Ad+P_Ae\\ &=0+u+0+0+0 \end{aligned} \]
+<p>So \(SS_A=\|u\|^2=\|P_Ay\|^2\), and the same holds for the other parts. The rank of each projection is the dimension of its subspace. Count the dimensions by the free entries. A vector of \(S_A\) is fixed by its \(a\) values \(w_i\), and one condition \(\sum_iw_i=0\) links them, so \(\dim S_A=a-1\). In the same way, \(\dim S_B=b-1\). A vector of \(S_{AB}\) is fixed by an \(a\times b\) table with zero row sums and zero column sums. The first \(a-1\) rows and \(b-1\) columns are free. The last row and the last column then follow from the zero sums, so \(\dim S_{AB}=(a-1)(b-1)\). A vector of \(S_E\) has \(n\) entries in each of the \(ab\) cells, and the \(n\) entries of a cell add to zero. So each cell has \(n-1\) free entries, and \(\dim S_E=ab(n-1)=N-ab\). In each count, the free entries are coordinates, because the other entries are fixed linear functions of them. So the ranks are the df \(a-1\), \(b-1\), \((a-1)(b-1)\), and \(ab(n-1)\).</p>
+<p>The mean vector \(\mu\) splits in the same way. Its entries are \(\mu_{ij}=\bar\mu+\alpha_i+\beta_j+\gamma_{ij}\) by Definition <a class="xr" href="#L15-27">15.27</a>. The effects have the zero sums of the subspaces. So the piece with the entries \(\alpha_i\) lies in \(S_A\), and the piece with the entries \(\gamma_{ij}\) lies in \(S_{AB}\). The mean has no piece in \(S_E\), because it is constant in each cell. By the same argument as for \(y\):</p>
+\[ \begin{aligned} \|P_E\mu\|^2&=0\\ \|P_{AB}\mu\|^2&=n\sum_{i,j}\gamma_{ij}^2 &&\text{each }\gamma_{ij}\text{ is repeated }n\text{ times}\\ \|P_A\mu\|^2&=bn\sum_i\alpha_i^2 &&\text{each }\alpha_i\text{ is repeated }bn\text{ times} \end{aligned} \]
+<p><b>1, 2 and 3.</b> Lemma <a class="xr" href="#L15-30">15.30</a> adds \(\sigma^2\) times the rank to each line. Divide by the df:</p>
+\[ \begin{aligned} E[MS_E]&=\frac{0+\sigma^2ab(n-1)}{ab(n-1)}=\sigma^2\\ E[MS_{AB}]&=\frac{n\sum_{i,j}\gamma_{ij}^2+\sigma^2(a-1)(b-1)}{(a-1)(b-1)}=\sigma^2+\frac{n\sum_{i,j}\gamma_{ij}^2}{(a-1)(b-1)}\\ E[MS_A]&=\frac{bn\sum_i\alpha_i^2+\sigma^2(a-1)}{a-1}=\sigma^2+\frac{bn\sum_i\alpha_i^2}{a-1} \end{aligned} \]
+<p>The steps for B are the same as for A. This proves parts 1, 2 and 3.</p>
+<p><b>4 and 5.</b> Let the errors be normal. The projections \(P_E\varepsilon\), \(P_{AB}\varepsilon\), and \(P_A\varepsilon\) are jointly normal. The rule \(\operatorname{Var}(Ay)=A\operatorname{Var}(y)A^{\mathsf T}\) of Section <a class="xr" href="14-reg.html#s14-2">14.2</a>, applied to the stacked matrix of two projections, gives their covariance \(\sigma^2P_EP_{AB}^{\mathsf T}=\sigma^2P_EP_{AB}\) for the first pair. This is 0, because \(P_E\) sends each vector of \(S_{AB}\) to zero.</p>
+<p>The same holds for the other pairs. Jointly normal vectors with zero covariance are independent. So the sums of squares are independent.</p>
+<p>Let \(P\) be one of the projections, with the rank \(r\) and \(P\mu=0\). Then \(Py=P\varepsilon\). The vector \(\varepsilon/\sigma\) has independent standard normal entries. Write \(z=\varepsilon/\sigma\).</p>
+<p>The projection is symmetric, so the spectral theorem gives \(P=V\Lambda V^{\mathsf T}\) with an orthogonal \(V\). Each eigenvalue \(\lambda\) satisfies \(\lambda^2=\lambda\), because \(P^2=P\). So \(\Lambda\) has \(r\) ones and \(N-r\) zeros on its diagonal. Put \(w=V^{\mathsf T}z\):</p>
+\[ \begin{aligned} \|Py\|^2/\sigma^2&=\|Pz\|^2 &&Py=P\varepsilon\\ &=z^{\mathsf T}P^{\mathsf T}Pz &&\text{squared length}\\ &=z^{\mathsf T}Pz &&P^{\mathsf T}=P,\ P^2=P\\ &=w^{\mathsf T}\Lambda w &&P=V\Lambda V^{\mathsf T}\\ &=\textstyle\sum_{i:\lambda_i=1}w_i^2 \end{aligned} \]
+<p>The vector \(w\) is jointly normal with the covariance \(V^{\mathsf T}IV=I\), so its entries are iid \(N(0,1)\). So \(\|Py\|^2/\sigma^2\) is a sum of \(r\) squared standard normals, which is \(\chi^2_r\). This holds for \(SS_E\) always. It holds for \(SS_{AB}\) when all \(\gamma_{ij}=0\), and for \(SS_A\) when all \(\alpha_i=0\). The ratio of two independent \(\chi^2\) variables over their df is F, by Section <a class="xr" href="06-anova.html#s6-1">6.1</a>.</p>
+<p>This proves parts 4 and 5. ∎</p>
+</details>
+
+<p>In the example, \(MS_E=3/6=0.5\). The interaction gives \(F_{AB}=(14/2)/0.5=14\) with 2 and 6 df, and \(p=0.0055\). Temperature gives \(F_B=31/0.5=62\) and \(p=0.0001\). Alloy gives \(F_A=0\) and \(p=1\).</p>
+<p>The denominator follows the rule of Section <a class="xr" href="06-anova.html#s6-3">6.3</a>. Every expected mean square equals \(\sigma^2\) when its effect is zero, so \(MS_E\) is the right denominator for all three tests. This holds for fixed factors. A random factor, as in Section <a class="xr" href="07-mice.html">7</a>, changes the denominators.</p>
+<p>A common misconception is that \(F_A=0\) shows that the alloy does not matter. At each temperature the alloys differ by 2, 1, or −3 MPa. The main effect averages these gaps to zero over the three chosen temperatures. With a large interaction, compare the levels of A at each level of B, not on average.</p>
+<p>A second misconception is that a main effect test means the same thing with and without an interaction. With an interaction, \(\alpha_i\) depends on which levels of B the experiment uses. A different set of temperatures gives a different main effect of alloy.</p>
+<h4>Two-way ANOVA is a regression <span class="r b">■ medium</span></h4>
+<p>Section <a class="xr" href="#s15-2">15.2</a> builds an interaction from product columns. The two-way model is the same regression. Code A with \(a-1\) dummy columns and B with \(b-1\) dummy columns, and add all their products. With the intercept, the design matrix has</p>
+\[ \begin{aligned} p&=1+(a-1)+(b-1)+(a-1)(b-1)\\ &=ab \end{aligned} \]
+<p>columns, one free mean per cell. So the least squares fit of Section <a class="xr" href="14-reg.html#s14-1">14.1</a> returns the cell means. In the example, the six columns have rank 6, and the fit equals the cell means up to \(10^{-14}\).</p>
+<h4>Unbalanced data: the order matters <span class="r b">■ medium</span></h4>
+<p>Real data often lose values, so the cells have unequal counts \(n_{ij}\). Then the split of Theorem <a class="xr" href="#L15-29">15.29</a> fails, because the row means are no longer equal-weight averages of the cell means. The ANOVA then compares fitted regression models. Let \(\mathrm{RSS}(\cdot)\) be the residual sum of squares of the model with the listed terms, and \(\mathrm{RSS}(1)\) that of the mean alone.</p>
+<div class="key"><p><span class="lab" id="L15-32">Definition 15.32.</span> <span id="fm-adjusted-sum-of-squares"></span>(Sequential and adjusted sums of squares.) Let \(\mathrm{RSS}(M)\) be the sum of squared residuals of the linear model with the constant and the terms \(M\).</p>
+<ol><li>A <b>sequential</b> (Type I) sum of squares adds the terms in a fixed order. Each term gets the drop of the RSS when it enters.</li><li>An <b>adjusted</b> sum of squares gives a term the drop of the RSS when it enters last. Type II puts it last among the terms that do not contain it. Type III puts it last among all terms, with sum-to-zero coding. For two factors A and B, \(SS(A\mid1)=\mathrm{RSS}(1)-\mathrm{RSS}(A)\) and \(SS(A\mid B)=\mathrm{RSS}(B)-\mathrm{RSS}(A,B)\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>Read \(SS(A\mid1)\) as "A given the mean", and \(SS(A\mid B)\) as "A given B".</li></ul>
+<div class="key"><p><span class="lab" id="L15-33">Theorem 15.33</span> (in a balanced design, the order does not matter). In a balanced two-way design, \(SS(A\mid1)=SS(A\mid B)=SS_A\), with \(SS_A\) of Theorem <a class="xr" href="#L15-29">15.29</a>.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.33 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show that A gets the same sum of squares with and without B in the model.</p>
+<p>The column of ones and the dummies of A span the vectors whose entry depends only on \(i\). Each such vector is its average times \(\mathbf 1\) plus a member of \(S_A\). So the model with the mean and A projects \(y\) onto the constants plus \(S_A\). By the proof of Theorem <a class="xr" href="#L15-31">15.31</a>, these subspaces are orthogonal. The RSS of a fit is \(\|y\|^2\) minus the squared length of the projection. So \(SS(A\mid1)=(\|y\|^2-\|P_1y\|^2)-(\|y\|^2-\|P_1y\|^2-\|P_Ay\|^2)=\|P_Ay\|^2=SS_A\).</p>
+<p>The model with the mean, A, and B projects onto the orthogonal sum of the constants, \(S_A\), and \(S_B\). The squared length of a projection onto an orthogonal sum is the sum of the squared lengths of the separate projections. So</p>
+\[ \begin{aligned} SS(A\mid B)&=\mathrm{RSS}(B)-\mathrm{RSS}(A,B)\\ &=\big(\|y\|^2-\|P_1y\|^2-\|P_By\|^2\big)-\big(\|y\|^2-\|P_1y\|^2-\|P_Ay\|^2-\|P_By\|^2\big)\\ &=\|P_Ay\|^2 \end{aligned} \]
+<p>Here \(P_1\) projects onto the constants, and \(P_A\) and \(P_B\) project onto \(S_A\) and \(S_B\).</p>
+<p>This proves Theorem 15.33. ∎</p>
+</details>
+
+<p>Without balance, the dummy columns of A, centered, are no longer orthogonal to those of B. Part of the variation lies in both column spaces, and the term that enters first takes it. This is the overlap of collinear predictors in Section <a class="xr" href="#s15-3">15.3</a>.</p>
+<p>Example. Delete one value of <a class="xr" href="11-tab2.html#s11-5">11.5</a> MPa from cell (1, 200 °C) and one value of 16.5 MPa from cell (2, 260 °C). Alloy 1 now has more of its values at high temperature. The raw alloy means are 15.7 and 14.7.</p>
+<table>
+<tr><th>Sum of squares of A</th><th>Value</th><th>F with 1 and 4 df</th><th>p</th></tr>
+<tr><td>Sequential, A first: \(SS(A\mid 1)\)</td><td class="n">2.5</td><td class="n">5.0</td><td class="n">0.089</td></tr>
+<tr><td>Sequential, A after B, and Type II: \(SS(A\mid B)\)</td><td class="n">0.048</td><td class="n">0.095</td><td class="n">0.77</td></tr>
+<tr><td>Type III</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr>
+</table>
+<p>\(SS_E=2\) with \(10-6=4\) df, so \(MS_E=0.5\). Entered first, A takes the temperature effect that the unequal counts mix into the alloy means. After B, almost nothing is left. Type III compares the unweighted means of the cell means, and both are 14.833. So Type III gives exactly 0 here.</p>
+<p>The three types answer three questions. Type I asks about A while it ignores B. Type II asks about A after B, without the interaction. Type III asks about the unweighted row means, even when an interaction is present. In the example, the interaction has the same sum of squares 13.29 in all three types, because it is the last term in each.</p>
+<p>A misconception is that every program gives the same ANOVA table. The R function <code>anova</code> on a linear model gives <span id="fm-sequential-sum-of-squares"></span>sequential sums of squares. MATLAB <code>anovan</code> uses Type III by default (Source: <a href="https://www.mathworks.com/help/stats/anovan.html">MATLAB documentation, anovan</a>). On unbalanced data, the two tables differ.</p>
+<h4>Example, non-example, and a confused pair <span class="r b">■ medium</span></h4>
+<p>The joint strength experiment is an example of <span id="fm-crossed-factors"></span>crossed factors, because 200 °C means the same temperature for both alloys. The mouse experiment of Section <a class="xr" href="07-mice.html">7</a> is a non-example. Its cages are nested in the treatments, because cage 1 of one treatment and cage 1 of the other are different cages. A nested factor has no interaction with the factor above it.</p>
+<div class="pat pair"><p><span class="pat-t">Confusion pair.</span> An interaction and an unbalanced design. Both make the effect of one factor hard to read without the other. <span class="pat-s">Separating attribute:</span> where each one lives. An interaction is a property of the cell means \(\mu_{ij}\). Unbalance is a property of the counts \(n_{ij}\) of the plan.</p></div>
+<details><summary>MATLAB: Fit the joint strength example and split the four sums of squares. Refit it as a regression with dummy and product columns. Delete two values and compare the three types of sums of squares</summary>
+<pre>format shortG
+y = [10.5 11.5 14.5 15.5 18.5 19.5 12.5 13.5 15.5 16.5 15.5 16.5]&#x27;;   % strength, 2 alloys x 3 temperatures x 2
+A = [1 1 1 1 1 1 2 2 2 2 2 2]&#x27;; B = [1 1 2 2 3 3 1 1 2 2 3 3]&#x27;;
+cellm = reshape(accumarray([A B], y, [], @mean), 2, 3)              % cell means, rows = alloy
+g = mean(y); ra = mean(cellm, 2)&#x27;; cb = mean(cellm, 1);
+ab = cellm - ra&#x27; - cb + g                                           % interaction effects
+SS = [3*2*sum((ra-g).^2) 2*2*sum((cb-g).^2) 2*sum(ab(:).^2) sum((y - cellm(sub2ind([2 3], A, B))).^2) sum((y-g).^2)]   % A B AB E total
+F = [SS(2)/2 SS(3)/2] / (SS(4)/6), p = 1 - fcdf(F, 2, 6)
+p1 = anovan(y, {A, B}, &#x27;model&#x27;, &#x27;interaction&#x27;, &#x27;display&#x27;, &#x27;off&#x27;)&#x27;  % same p-values: A, B, AB
+D = [ones(12,1) A==2 B==2 B==3 (A==2).*(B==2) (A==2).*(B==3)];      % dummies and product terms
+[rank(D) norm(D*(D\y) - cellm(sub2ind([2 3], A, B)))]               % 6 columns, fit = cell means
+k = [1 3:11]; yu = y(k); Au = A(k); Bu = B(k);                     % drop one value of cell (1,1) and one of (2,3)
+rowmean = [mean(yu(Au==1)) mean(yu(Au==2))]                       % raw alloy means
+cu = accumarray([Au Bu], yu, [], @mean); unweighted = mean(cu, 2)&#x27;  % means of the cell means
+SSE = sum((yu - cu(sub2ind([2 3], Au, Bu))).^2)
+[~, t1] = anovan(yu, {Au, Bu}, &#x27;model&#x27;, &#x27;interaction&#x27;, &#x27;sstype&#x27;, 1, &#x27;display&#x27;, &#x27;off&#x27;);
+[~, t1r] = anovan(yu, {Bu, Au}, &#x27;model&#x27;, &#x27;interaction&#x27;, &#x27;sstype&#x27;, 1, &#x27;display&#x27;, &#x27;off&#x27;);
+[~, t2] = anovan(yu, {Au, Bu}, &#x27;model&#x27;, &#x27;interaction&#x27;, &#x27;sstype&#x27;, 2, &#x27;display&#x27;, &#x27;off&#x27;);
+[~, t3] = anovan(yu, {Au, Bu}, &#x27;model&#x27;, &#x27;interaction&#x27;, &#x27;sstype&#x27;, 3, &#x27;display&#x27;, &#x27;off&#x27;);
+seqAfirst = [t1{2,2} t1{3,2} t1{4,2}], seqBfirst = [t1r{3,2} t1r{2,2} t1r{4,2}]   % SS of A, B, AB
+typeII = [t2{2,2} t2{3,2} t2{4,2}], typeIII = [t3{2,2} t3{3,2} t3{4,2}]
+FA = [t1{2,2} t1r{3,2}] / (SSE/4), pA = 1 - fcdf(FA, 1, 4)        % A first, A after B
+[~, b1] = anovan(y, {A, B}, &#x27;model&#x27;, &#x27;interaction&#x27;, &#x27;sstype&#x27;, 1, &#x27;display&#x27;, &#x27;off&#x27;);
+[~, b3] = anovan(y, {B, A}, &#x27;model&#x27;, &#x27;interaction&#x27;, &#x27;sstype&#x27;, 1, &#x27;display&#x27;, &#x27;off&#x27;);
+balancedA = [b1{2,2} b3{3,2}]                                       % balanced: order does not matter</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/accumarray.html"><code>accumarray</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/norm.html"><code>norm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rank.html"><code>rank</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.reshape.html"><code>reshape</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/sub2ind.html"><code>sub2ind</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p>
+<pre class="out">cellm =
+    11    15    19
+    13    16    16
+ab =
+           -1         -0.5          1.5
+            1          0.5         -1.5
+SS =
+     0    62    14     3    79
+F =
+    62    14
+p =
+   9.8316e-05    0.0054956
+p1 =
+            1   9.8316e-05    0.0054956
+ans =
+            6   8.7023e-15
+rowmean =
+         15.7         14.7
+unweighted =
+       14.833       14.833
+SSE =
+     2
+seqAfirst =
+          2.5       46.314       13.286
+seqBfirst =
+     0.047619       48.767       13.286
+typeII =
+     0.047619       46.314       13.286
+typeIII =
+            0       42.619       13.286
+FA =
+            5     0.095238
+pA =
+     0.089009      0.77303
+balancedA =
+   7.5651e-30            0</pre>
+</details>
+
+<p class="tie">Section <a class="xr" href="#s15-6">15.6</a> uses this table before the experiment, to plan it.</p>
+<div class="selftest"><h4>Self-test 15.5</h4>
+<div class="quiz" id="ex-15-5-1"><p><a class="qn" href="#ex-15-5-1">Exercise 15.5.1</a> <span class="r g">● easy</span> <p>A balanced two-way design has \(a=3\), \(b=4\), and \(n=5\) values per cell. Give the df of \(SS_A\), \(SS_B\), \(SS_{AB}\), and \(SS_E\), and check that they add to \(N-1\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the df of Theorem <a class="xr" href="#L15-29">15.29</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(N=3\cdot4\cdot5=60\). The df are \(a-1=2\), \(b-1=3\), \((a-1)(b-1)=6\), and \(ab(n-1)=12\cdot4=48\). The sum is \(2+3+6+48=59=N-1\).</p><p>Answer: 2, 3, 6, and 48, which add to 59.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-5-2"><p><a class="qn" href="#ex-15-5-2">Exercise 15.5.2</a> <span class="r g">● easy</span> <p>The cell means of a \(2\times2\) design are 10 and 14 in row 1, and 12 and 16 in row 2. Is there an interaction? Find the main effects \(\alpha_1\) and \(\beta_1\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compare the gap between the rows in each column, and use Definition <a class="xr" href="#L15-27">15.27</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The gap between the rows is 2 in both columns, so the lines of the interaction plot are parallel, and every \(\gamma_{ij}=0\). The grand mean is 13. The row means are 12 and 14, so \(\alpha_1=12-13=-1\). The column means are 11 and 15, so \(\beta_1=11-13=-2\).</p><p>Answer: no interaction, \(\alpha_1=-1\), and \(\beta_1=-2\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-5-3"><p><a class="qn" href="#ex-15-5-3">Exercise 15.5.3</a> <span class="r b">■ medium</span> <p>A balanced two-way ANOVA has \(SS_{AB}=24\) with 4 df and \(SS_E=45\) with 30 df. Compute \(F_{AB}\). Is the interaction significant at the level 0.05, if \(F_{4,30,0.95}=2.69\)?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Divide each SS by its df, as in Theorem <a class="xr" href="#L15-31">15.31</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(MS_{AB}=24/4=6\) and \(MS_E=45/30=1.5\). So \(F_{AB}=6/1.5=4\). Because \(4\gt2.69\), the test rejects the hypothesis of no interaction.</p><p>Answer: \(F_{AB}=4\), significant at 0.05.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-5-4"><p><a class="qn" href="#ex-15-5-4">Exercise 15.5.4</a> <span class="r b">■ medium</span> <p>True or false: in the joint strength example of <a class="xr" href="#s15-5">15.5</a>, \(SS_A=0\), so the choice of alloy has no effect on the strength.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Look at the gap between the alloys at each temperature.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False. The alloy gaps are 2, 1, and −3 MPa at the three temperatures. The main effect averages them to zero. The interaction, with \(F_{AB}=14\) and \(p=0.0055\), shows that the best alloy depends on the temperature.</p><p>Answer: false. A zero main effect with a large interaction means that the effect changes sign, not that it is absent.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-5-5"><p><a class="qn" href="#ex-15-5-5">Exercise 15.5.5</a> <span class="r k">◆ hard</span> <p>An unbalanced two-way data set gives \(\mathrm{RSS}(1)=50\), \(\mathrm{RSS}(A)=40\), \(\mathrm{RSS}(B)=30\), and \(\mathrm{RSS}(A,B)=28\). Give the sequential SS of A in the order A, B and in the order B, A. Which one is the Type II value of A in the additive model?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the two formulas of Definition <a class="xr" href="#L15-32">15.32</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Entered first, \(SS(A\mid1)=50-40=10\). Entered after B, \(SS(A\mid B)=30-28=2\). Type II puts A after every term that does not contain A, here B. So the Type II value is 2.</p><p>Answer: 10 in the order A, B, and 2 in the order B, A, which is also the Type II value. The gap shows that A and B overlap, so the design is unbalanced.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s15-6">15.6 Blocking and factorial designs <a class="hl" href="#s15-6" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>40–60 min</span></p><p class="needs">Needs: <a href="#s15-5">15.5 Two-way ANOVA and interaction</a></p>
+<p class="secq">How does the plan of an experiment reduce the noise?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://users.stat.umn.edu/~gary/book/fcdae.pdf">Oehlert, Design and Analysis of Experiments</a>, chapters 8 and 9: factorial designs, and how to look at the data.</li></ul></aside>
+<p>Sections <a class="xr" href="06-anova.html">6</a> and <a class="xr" href="#s15-5">15.5</a> analyze data that are already collected. The plan of the experiment decides how much noise the analysis must fight. Two plans help most. Blocking removes a known source of variation. A <span id="fm-factorial-design"></span>factorial design uses every run for every effect.</p>
+<h4>Blocks remove a known source of noise <span class="r b">■ medium</span></h4>
+<p>Three solder pastes are tested for void area, in percent. The boards differ, so a paste on a good board looks better than it is. The plan puts every paste on every board, in a random position on each board.</p>
+<div class="key"><p><span class="lab" id="L15-34">Definition 15.34.</span> <span id="fm-randomized-complete-block-design"></span>(Randomized complete block design.) A <b>block</b> is a group of similar units, known before the experiment. In a <b>randomized complete block design</b> (RCBD), each of \(t\ge2\) treatments is applied once in each of \(b\ge2\) blocks, in a random order inside each block. The additive model for the value of treatment \(i\) in block \(j\) is \(y_{ij}=\mu+\tau_i+\beta_j+\varepsilon_{ij}\). Here \(\tau_i\) are the treatment effects with \(\sum_i\tau_i=0\), \(\beta_j\) are the block effects, and \(\varepsilon_{ij}\) are iid errors with the mean 0 and the variance \(\sigma^2\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>The blocks are the second factor of Section <a class="xr" href="#s15-5">15.5</a>, with \(n=1\) value per cell. One value per cell leaves no variation inside a cell. So the design assumes that the treatments do not interact with the blocks, and the interaction part becomes the error.</p>
+<div class="key"><p><span class="lab" id="L15-35">Theorem 15.35</span> (analysis of an RCBD). Let \(y_{ij}\) be the values of an RCBD with \(t\) treatments and \(b\) blocks, with the means \(\bar y_{i\cdot}\), \(\bar y_{\cdot j}\) and \(\bar y\). Let \(SS_{\mathrm{trt}}=b\sum_i(\bar y_{i\cdot}-\bar y)^2\), \(SS_{\mathrm{blk}}=t\sum_j(\bar y_{\cdot j}-\bar y)^2\) and \(SS_E=\sum_{i,j}(y_{ij}-\bar y_{i\cdot}-\bar y_{\cdot j}+\bar y)^2\). Then:</p>
+<ol><li>\(\sum_{i,j}(y_{ij}-\bar y)^2=SS_{\mathrm{trt}}+SS_{\mathrm{blk}}+SS_E\), with the df \(t-1\), \(b-1\) and \((t-1)(b-1)\) of the three parts.</li><li>Under the additive model, \(MS_E=SS_E/((t-1)(b-1))\) has \(E[MS_E]=\sigma^2\).</li><li>Under the additive model with normal errors and all \(\tau_i=0\), \(F=\dfrac{SS_{\mathrm{trt}}/(t-1)}{MS_E}\sim F_{t-1,\,(t-1)(b-1)}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.35 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show the split, the expected mean square, and the null distribution.</p>
+<p><b>1.</b> Theorem <a class="xr" href="#L15-29">15.29</a> with \(n=1\) has no \(SS_E\) term, because each cell holds one value. Its \(SS_{AB}\) is the \(SS_E\) of this theorem. The df \((a-1)(b-1)\) become \((t-1)(b-1)\).</p>
+<p>This proves part 1.</p>
+<p><b>2.</b> Under the additive model, the mean of cell \((i,j)\) is \(\mu+\tau_i+\beta_j\). Write \(\bar\beta\) for the mean of the \(\beta_j\). The mean vector is the constant \(\mu+\bar\beta\), plus the member of \(S_A\) with the entries \(\tau_i\), plus the member of \(S_B\) with the entries \(\beta_j-\bar\beta\).</p>
+<p>By the proof of Theorem <a class="xr" href="#L15-31">15.31</a>, these three subspaces are orthogonal to \(S_{AB}\). So the projection of the mean vector onto \(S_{AB}\) is zero, and Lemma <a class="xr" href="#L15-30">15.30</a> gives \(E[SS_E]=\sigma^2(t-1)(b-1)\). This proves part 2.</p>
+<p><b>3.</b> If all \(\tau_i=0\), then the projection onto \(S_A\) is zero as well. The F test then follows as in the proof of Theorem <a class="xr" href="#L15-31">15.31</a>.</p>
+<p>This proves part 3. ∎</p>
+</details>
+
+<p>The table gives the void areas. The paste means are 9, 11, and 13, and the board means are 10, 13.33, 7.33, and 13.33.</p>
+<table>
+<tr><th></th><th>Board 1</th><th>Board 2</th><th>Board 3</th><th>Board 4</th></tr>
+<tr><td>Paste 1</td><td class="n">8</td><td class="n">11</td><td class="n">5</td><td class="n">12</td></tr>
+<tr><td>Paste 2</td><td class="n">10</td><td class="n">13</td><td class="n">8</td><td class="n">13</td></tr>
+<tr><td>Paste 3</td><td class="n">12</td><td class="n">16</td><td class="n">9</td><td class="n">15</td></tr>
+</table>
+<p>The parts are \(SS_{\mathrm{trt}}=32\), \(SS_{\mathrm{blk}}=76\), and \(SS_E=2\). So \(F=(32/2)/(2/6)=48\) with 2 and 6 df, and \(p=0.0002\). The one-way ANOVA of Section <a class="xr" href="06-anova.html#s6-3">6.3</a> ignores the boards. It puts the board part into the error, \(MS_W=(76+2)/9=8.67\). Then \(F=1.85\) with 2 and 9 df, and \(p=0.21\).</p>
+<h4>How much does a block remove? <span class="r b">■ medium</span></h4>
+<p>The comparison of two treatments shows the gain. Let the blocks have random effects with variance \(\sigma_B^2\). A completely randomized design (CRD) assigns the same \(tb\) units to the treatments at random, without regard to the blocks.</p>
+<div class="key"><p><span class="lab" id="L15-36">Theorem 15.36</span> (variance removed by blocking). Let the additive model hold, with errors of the variance \(\sigma^2\gt0\). Compare two designs with \(b\) units for each treatment. In the RCBD, each treatment is applied once in each of \(b\) blocks. In the completely randomized design (CRD), each unit has its own effect with the variance \(\sigma_B^2\). All these unit effects are independent of each other and of the errors. Then the variance of the difference \(\bar y_{i\cdot}-\bar y_{k\cdot}\) of two treatment means is:</p>
+<ol><li>\(2\sigma^2/b\) in the RCBD.</li><li>\(2(\sigma^2+\sigma_B^2)/b\) in the CRD, which is \(1+\sigma_B^2/\sigma^2\) times as large.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The factor \(1+\sigma_B^2/\sigma^2\) is the relative efficiency of the block design: the CRD needs this many times more units for the same variance.</li></ul>
+<details><summary>Proof: Theorem 15.36 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the variance of the difference in both designs.</p>
+<p><b>1.</b> In the RCBD, treatment \(i\) appears once in each block. So its mean contains the average of all \(b\) block effects, and the difference of two treatment means cancels it:</p>
+\[ \begin{aligned} \bar y_{i\cdot}-\bar y_{k\cdot}&=(\mu+\tau_i+\bar\beta+\bar\varepsilon_{i\cdot})-(\mu+\tau_k+\bar\beta+\bar\varepsilon_{k\cdot})\\ &=\tau_i-\tau_k+\bar\varepsilon_{i\cdot}-\bar\varepsilon_{k\cdot} \end{aligned} \]
+<p>The two error means are independent averages of \(b\) errors each. So the variance is \(\sigma^2/b+\sigma^2/b=2\sigma^2/b\).</p>
+<p>This proves part 1.</p>
+<p><b>2.</b> In the CRD, treatment \(i\) gets \(b\) units drawn at random, each with its own unit effect. Write \(\bar u_i\) for the average of the \(b\) unit effects of treatment \(i\). The two treatments use different units, so \(\bar u_i\) and \(\bar u_k\) do not cancel:</p>
+\[ \begin{aligned} \bar y_{i\cdot}-\bar y_{k\cdot}&=(\mu+\tau_i+\bar u_i+\bar\varepsilon_{i\cdot})-(\mu+\tau_k+\bar u_k+\bar\varepsilon_{k\cdot})\\ &=\tau_i-\tau_k+(\bar u_i-\bar u_k)+(\bar\varepsilon_{i\cdot}-\bar\varepsilon_{k\cdot}) \end{aligned} \]
+<p>The four averages are independent. Each unit average has the variance \(\sigma_B^2/b\), and each error average has the variance \(\sigma^2/b\). So the variance of the difference is \(2\sigma_B^2/b+2\sigma^2/b\). Divide the two variances to get the ratio:</p>
+\[ \frac{2(\sigma^2+\sigma_B^2)/b}{2\sigma^2/b}=1+\frac{\sigma_B^2}{\sigma^2} \]
+
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>The proof assumes independent unit effects. A random assignment of a fixed set of units draws without replacement, and then the unit effects are not independent. They are weakly negatively correlated, with a correlation of order \(-1/(N-1)\) for \(N\) units. So the CRD result holds approximately, and the error shrinks as \(N\) grows. This page does not give the exact finite-population factor. The board example has \(MS_{\mathrm{blk}}=76/3=25.3\) against \(MS_E=0.33\), so the boards carry almost all of the noise.</p>
+<h4>The paired t-test is a block design <span class="r b">■ medium</span></h4>
+<p>Section <a class="xr" href="08-mw.html#s8-6">8.6</a> measures six resistors before and after a heat soak. Each resistor is a block of size 2, and before and after are the two treatments.</p>
+<div class="key"><p><span class="lab" id="L15-37">Theorem 15.37</span> (with two treatments, the block F is the square of the paired t). Let an RCBD have \(t=2\) treatments and \(b\ge2\) blocks. Let \(D_j=y_{2j}-y_{1j}\), with the mean \(\bar D\) and the sample standard deviation \(s_D\gt0\), and \(T=\bar D/(s_D/\sqrt b)\). Then the statistic \(F\) of Theorem <a class="xr" href="#L15-35">15.35</a> equals \(T^2\), and its df are 1 and \(b-1\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.37 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must express both mean squares by the differences \(D_j\).</p>
+<p>The treatment means are \(\bar y\mp\bar D/2\), so each squared deviation from \(\bar y\) is \(\bar D^2/4\):</p>
+\[ \begin{aligned} SS_{\mathrm{trt}}&=b\Big(\frac{\bar D^2}{4}+\frac{\bar D^2}{4}\Big)\\ &=\frac{b\bar D^2}{2} \end{aligned} \]
+<p>The block mean is \(\bar y_{\cdot j}=(y_{1j}+y_{2j})/2\), so \(y_{2j}-\bar y_{\cdot j}=D_j/2\). The residual of treatment 2 in block \(j\) is then</p>
+\[ \begin{aligned} y_{2j}-\bar y_{2\cdot}-\bar y_{\cdot j}+\bar y&=\frac{D_j}{2}-(\bar y_{2\cdot}-\bar y)\\ &=\frac{D_j-\bar D}{2} \end{aligned} \]
+<p>The residual of treatment 1 is its negative. Add the squares of both residuals over the blocks:</p>
+\[ \begin{aligned} SS_E&=2\sum_j\frac{(D_j-\bar D)^2}{4}\\ &=\frac{(b-1)s_D^2}{2} \end{aligned} \]
+<p>The error df are \((2-1)(b-1)=b-1\), so \(MS_E=s_D^2/2\). Divide:</p>
+\[ \begin{aligned} F&=\frac{b\bar D^2/2}{s_D^2/2}\\ &=\frac{\bar D^2}{s_D^2/b}\\ &=T^2 \end{aligned} \]
+
+<p>This proves Theorem 15.37. ∎</p>
+</details>
+
+<p>For the six resistors, \(T=2.992\) and \(F=8.952=T^2\). The same identity links Section <a class="xr" href="06-anova.html#s6-4">6.4</a> to the two-sample t-test. Pairing is blocking with blocks of size 2.</p>
+<h4>When a block costs more than it gives <span class="r g">● easy</span></h4>
+<p>A block costs \(b-1\) error df. A non-example of a useful block is a grouping that is unrelated to the response, so \(\sigma_B^2=0\). Theorem <a class="xr" href="#L15-36">15.36</a> then gives the same variance for both plans, but the RCBD has fewer error df.</p>
+<p>Take two treatments on 12 units. Six useless blocks of 2 leave 5 error df. The CRD leaves \(12-2=10\) df. The critical values are \(t_{0.975,5}=2.571\) and \(t_{0.975,10}=2.228\). So the block design gives intervals that are 15% wider, for no gain. With few units, block only on a variable that is known to affect the response.</p>
+<p>A common misconception is that a block design can be analyzed as a CRD without harm. The analysis stays valid in the board example. But the noise of the blocks hides a clear paste effect, with p of 0.21 in place of 0.0002.</p>
+<div class="pat pair"><p><span class="pat-t">Confusion pair.</span> A block and a treatment. Both are factors of the model, and both get a sum of squares. <span class="pat-s">Separating attribute:</span> assignment. The experimenter assigns a treatment at random. A block is a property of the units, known before the experiment and never assigned.</p></div>
+<h4>Factorial designs <span class="r b">■ medium</span></h4>
+<p>Many experiments have several factors at two levels each, coded −1 and +1. A full factorial design runs every combination (Source: <a href="https://en.wikipedia.org/wiki/Factorial_experiment">Wikipedia, Factorial experiment</a>).</p>
+<div class="key"><p><span class="lab" id="L15-38">Definition 15.38</span> (two-level factorial design and effect estimate). Let \(k\ge1\) factors have the levels \(+1\) and \(-1\). A <b>\(2^k\) factorial design</b> runs all \(N=2^k\) combinations of the levels.</p>
+<ol><li>The <b>sign column</b> \(x_A\in\{-1,1\}^N\) of a factor A lists its level in each run. The sign column of an interaction is the product, entry by entry, of the columns of its factors.</li><li>The <b>estimate</b> of an effect with the sign column \(x_A\) from the responses \(y\in\mathbb R^N\) is \(\widehat{\mathrm{eff}}_A=\dfrac2N\,x_A^{\mathsf T}y\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>Half of the runs have each sign. So the estimate is the mean at \(+1\) minus the mean at \(-1\).</li></ul>
+<div class="key"><p><span class="lab" id="L15-39">Theorem 15.39</span> (orthogonal effects of a factorial design). Let a \(2^k\) factorial design with \(N=2^k\) runs have responses with independent errors of the variance \(\sigma^2\). Then:</p>
+<ol><li>The \(2^k-1\) sign columns of the main effects and the interactions are orthogonal to each other and to the column of ones.</li><li>Each effect estimate has the variance \(4\sigma^2/N\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.39 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show that the columns are orthogonal, and find the variance of an estimate.</p>
+<p><b>1.</b> Each effect is a nonempty set of factors, and its column is the product of the columns of its factors. Take two different effects, for example AB and AC. The product of their columns is \(x_Ax_Bx_Ax_C=x_Bx_C\), because \(x_A^2=1\) in every run.</p>
+<p>In general, a factor in both effects appears twice and cancels. The factors in exactly one of the two effects remain. The two effects differ, so at least one factor remains. So the product of two different effect columns is a third effect column, never the constant column.</p>
+<p>Every effect column adds to zero. Pick one factor F of the effect. Pair each run with the run that differs from it only in the level of F. The design holds every combination of levels, so this partner exists, and the pairs cover all runs. In the two runs of a pair, the other factor columns of the product are equal, and \(x_F\) changes sign. So the entries of the effect column are \(+1\) and \(-1\), and each pair adds to zero.</p>
+<p>The inner product of two different effect columns is the sum of their product column. That product is an effect column, so the sum is zero.</p>
+<p>This proves part 1.</p>
+<p><b>2.</b> Each entry of \(x_A\) is \(\pm1\), so \(x_A^{\mathsf T}x_A=N\). The rule \(\operatorname{Var}(c^{\mathsf T}y)=\sigma^2c^{\mathsf T}c\) of Section <a class="xr" href="14-reg.html#s14-2">14.2</a> gives</p>
+\[ \begin{aligned} \operatorname{Var}(\widehat{\mathrm{eff}}_A)&=\frac{4}{N^2}\,\sigma^2\,x_A^{\mathsf T}x_A\\ &=\frac{4\sigma^2}{N} \end{aligned} \]
+
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>Example. A control loop has three factors: the gain A, the filter B, and the sample rate C. Its settling time, in µs, is measured at all 8 settings. In the standard order −−−, +−−, −+−, ++−, −−+, +−+, −++, +++, the times are 20, 30, 22, 34, 21, 29, 23, 35. The estimates are \(A=10.5\), \(B=3.5\), \(C=0.5\), \(AB=1.5\), \(AC=-0.5\), \(BC=0.5\), and \(ABC=0.5\). The seven columns are exactly orthogonal.</p>
+<h4>Why not one factor at a time? <span class="r g">● easy</span></h4>
+<p>A <span id="fm-one-factor-at-a-time"></span>one-factor-at-a-time (OFAT) plan starts from a base setting and changes one factor per condition (Source: <a href="https://en.wikipedia.org/wiki/One-factor-at-a-time_method">Wikipedia, One-factor-at-a-time method</a>). Each effect then comes from only two of the conditions.</p>
+<div class="key"><p><span class="lab" id="L15-40">Corollary 15.40</span> (one factor at a time is less efficient). Let a one-factor-at-a-time (OFAT) plan spread \(N\) runs evenly over a base condition and \(k\) conditions that change one factor each. Let the errors be independent with the variance \(\sigma^2\). The estimate of factor A is the mean of its condition minus the mean of the base. Then:</p>
+<ol><li>Its variance is \(2\sigma^2(k+1)/N\).</li><li>This is \((k+1)/2\) times the variance \(4\sigma^2/N\) of a factorial design with \(N\) runs.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Corollary 15.40 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must compare the two variances.</p>
+<p>Each of the \(k+1\) conditions has \(m=N/(k+1)\) runs. The OFAT estimate of A is the mean of the A condition minus the mean of the base condition. So its variance is \(2\sigma^2/m=2\sigma^2(k+1)/N\). Divide by \(4\sigma^2/N\) of Theorem <a class="xr" href="#L15-39">15.39</a>:</p>
+\[ \begin{aligned} \frac{2\sigma^2(k+1)/N}{4\sigma^2/N}&=\frac{k+1}{2} \end{aligned} \]
+
+<p>This proves Corollary 15.40. ∎</p>
+</details>
+
+<p>With \(k=3\) and \(N=8\), the ratio is 2. A simulation with \(\sigma=1\) gives the variances 0.502 for the factorial and 1.009 for OFAT. The OFAT plan has a second flaw. It measures the effect of A only at the base levels of B and C, so an interaction makes it miss the average effect.</p>
+<p>A misconception is that a factorial design needs more runs because it tests more combinations. The 8 runs of the example estimate all three main effects and four interactions. Each main effect uses all 8 runs.</p>
+<h4>Half fractions and aliasing <span class="r b">■ medium</span></h4>
+<p>With many factors, \(2^k\) runs are too many. A fraction runs a chosen subset, and some effects then share a sign column.</p>
+<div class="key"><p><span class="lab" id="L15-41">Definition 15.41.</span> <span id="fm-alias"></span>(Half fraction and alias.)</p>
+<ol><li>A <b>\(2^{k-1}\) half fraction</b> runs only those runs of a \(2^k\) factorial design in which a chosen product of sign columns is \(+1\).</li><li>Two effects are <b>aliases</b> in a fraction if their sign columns are equal on all runs of the fraction.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<div class="pat ex"><p><span class="pat-t">Example.</span> With three factors and the rule \(x_Ax_Bx_C=+1\), every run has \(x_C=x_Ax_B\). So C and AB are aliases.</p></div>
+<div class="key"><p><span class="lab" id="L15-42">Theorem 15.42</span> (a half fraction measures a sum of two effects). Let \(y\in\mathbb R^8\) be the responses of a \(2^3\) factorial design with the factors A, B and C. Take the half fraction of the 4 runs with \(x_C=x_Ax_B\).</p>
+<ol><li>The estimate \(\frac24\sum_{\text{fraction}}x_C\,y\) of C from the fraction equals \(\widehat{\mathrm{eff}}_C+\widehat{\mathrm{eff}}_{AB}\), the sum of the two estimates from all 8 runs.</li><li>Its expectation is the sum of the true effects of C and AB.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 15.42 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show an identity for the data, and take its expectation.</p>
+<p>On the 4 runs of the fraction, \(x_C=x_{AB}\). So the two estimates from the fraction are the same number, \(\frac24\sum_{\text{fraction}}x_C\,y\).</p>
+<p><b>1.</b> Each run of the full design has \(x_Cx_{AB}=\pm1\). On the runs of the fraction, \(x_C=x_{AB}\), so \(x_C+x_{AB}=2x_C\). On the other runs, \(x_C=-x_{AB}\), so \(x_C+x_{AB}=0\). Add the full factorial estimates:</p>
+\[ \begin{aligned} \widehat{\mathrm{eff}}_C+\widehat{\mathrm{eff}}_{AB}&=\frac{2}{8}\,(x_C+x_{AB})^{\mathsf T}y\\ &=\frac{2}{8}\sum_{\text{fraction}}2x_{C}\,y\\ &=\frac{2}{4}\sum_{\text{fraction}}x_C\,y \end{aligned} \]
+<p>The last line is the estimate of C from the 4 runs of the fraction.</p>
+<p>This proves part 1.</p>
+<p><b>2.</b> Let \(\mu\) be the mean vector of the 8 runs. The true effect of C is the same contrast of the means, \(\mathrm{eff}_C=\frac28x_C^{\mathsf T}\mu\), and in the same way for AB. Take the average of both sides of the identity:</p>
+\[ \begin{aligned} E\Big[\frac24\sum_{\text{fraction}}x_C\,y\Big]&=E[\widehat{\mathrm{eff}}_C]+E[\widehat{\mathrm{eff}}_{AB}]\\ &=\frac28x_C^{\mathsf T}\mu+\frac28x_{AB}^{\mathsf T}\mu &&\text{linearity of the average}\\ &=\mathrm{eff}_C+\mathrm{eff}_{AB} \end{aligned} \]
+
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>The fraction of the example keeps the runs −−+, +−−, −+−, and +++, with the times 21, 30, 22, and 35. Its estimate of C is \((21+35-30-22)/2=2\). The full design gives \(C+AB=0.5+1.5=2\). The fraction saves half of the runs, but it attributes the interaction AB to the factor C.</p>
+<p>The same idea assigns the runs to blocks. If 8 runs must go into two batches of 4, the sign of ABC chooses the batch. The batch difference is then aliased with ABC, an effect that is usually small. This is confounding by design (Source: <a href="https://en.wikipedia.org/wiki/Confounding">Wikipedia, Confounding</a>).</p>
+<div class="pat pair"><p><span class="pat-t">Confusion pair.</span> Aliasing and the confounding of Section <a class="xr" href="23-causal.html#s23-1">23.1</a>. Both make two effects inseparable. <span class="pat-s">Separating attribute:</span> control. The plan chooses the aliasing, so the experimenter knows which effects share a column. Confounding in observational data is not chosen and not known in advance.</p></div>
+<details><summary>MATLAB: Analyze the board example with and without blocks, and show F = T² for the resistor data. Estimate the seven effects of the 2³ design and check the alias of the half fraction. Compare factorial and OFAT variances by simulation</summary>
+<pre>format shortG
+Y = [8 10 12; 11 13 16; 5 8 9; 12 13 15];        % 4 boards (blocks) x 3 pastes (treatments)
+[b, t] = size(Y); g = mean(Y(:));
+SSt = b*sum((mean(Y,1)-g).^2); SSb = t*sum((mean(Y,2)-g).^2); SST = sum((Y(:)-g).^2); SSE = SST - SSt - SSb;
+rcbd = [SSt SSb SSE SST], Frcbd = (SSt/2)/(SSE/6), prcbd = 1 - fcdf(Frcbd, 2, 6)
+Fcrd = (SSt/2)/((SSE+SSb)/9), pcrd = 1 - fcdf(Fcrd, 2, 9)     % same data, blocks ignored
+p2 = anova2(Y, 1, &#x27;off&#x27;)                                       % columns = pastes, rows = boards
+D = [1.8 -0.4 2.5 0.9 3.1 1.2];                                 % resistor differences of Section 8.6
+Tpair = mean(D)/(std(D)/sqrt(6))
+X = [101.3 98.2 105.6 99.4 103.9 96.7; 103.1 97.8 108.1 100.3 107.0 97.9]&#x27;;
+[~, tb] = anovan(X(:), {[ones(6,1); 2*ones(6,1)], [1:6 1:6]&#x27;}, &#x27;display&#x27;, &#x27;off&#x27;);
+Fblock = tb{2,6}, Fblock - Tpair^2                              % F of the treatment = T^2
+crit = tinv(0.975, [10 5]), crit(2)/crit(1)                     % df without and with 6 useless blocks
+s = [-1 1 -1 1 -1 1 -1 1; -1 -1 1 1 -1 -1 1 1; -1 -1 -1 -1 1 1 1 1]&#x27;;   % signs of A, B, C, standard order
+y = [20 30 22 34 21 29 23 35]&#x27;;
+C = [s s(:,1).*s(:,2) s(:,1).*s(:,3) s(:,2).*s(:,3) prod(s,2)];       % A B C AB AC BC ABC
+effects = (C&#x27;*y/4)&#x27;
+orth = norm(C&#x27;*C - 8*eye(7))
+h = s(:,3) == s(:,1).*s(:,2);                                   % half fraction with C = AB
+Chalf = (s(h,3)&#x27;*y(h))/2, effects(3) + effects(4)
+rng(1); M = 1e5; e = randn(8, M);                               % sigma = 1, 8 runs
+vf = var((s(:,1)&#x27;*e)/4)                                         % factorial estimate of A: 4/8 = 0.5
+vo = var(mean(e(3:4,:)) - mean(e(1:2,:)))                       % OFAT: 2 runs at base, 2 with A changed: 1</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/eye.html"><code>eye</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/norm.html"><code>norm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.size.html"><code>size</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/stats/tinv.html"><code>tinv</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.var.html"><code>var</code></a></p>
+<pre class="out">rcbd =
+           32           76            2          110
+Frcbd =
+           48
+prcbd =
+   0.00020354
+Fcrd =
+       1.8462
+pcrd =
+      0.21289
+p2 =
+   0.00020354    3.652e-05
+Tpair =
+       2.9921
+Fblock =
+       8.9524
+ans =
+   2.2915e-13
+crit =
+       2.2281       2.5706
+ans =
+       1.1537
+effects =
+  Columns 1 through 6
+         10.5          3.5          0.5          1.5         -0.5          0.5
+  Column 7
+          0.5
+orth =
+     0
+Chalf =
+     2
+ans =
+     2
+vf =
+      0.50185
+vo =
+       1.0092</pre>
+</details>
+<p class="tie">All these models have a numeric response. Section <a class="xr" href="16-glm.html">16</a> models a yes-or-no response.</p>
+<div class="selftest"><h4>Self-test 15.6</h4>
+<div class="quiz" id="ex-15-6-1"><p><a class="qn" href="#ex-15-6-1">Exercise 15.6.1</a> <span class="r g">● easy</span> <p>An RCBD has \(t=4\) treatments and \(b=5\) blocks. Give the error df. How many error df does a CRD on the same 20 units have?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L15-35">15.35</a> and the rule of Section <a class="xr" href="06-anova.html#s6-5">6.5</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The RCBD has \((t-1)(b-1)=3\cdot4=12\) error df. The CRD estimates 4 treatment means from 20 units, so it has \(20-4=16\) df. The blocks cost \(b-1=4\) df.</p><p>Answer: 12 for the RCBD and 16 for the CRD.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-6-2"><p><a class="qn" href="#ex-15-6-2">Exercise 15.6.2</a> <span class="r b">■ medium</span> <p>The block variance is \(\sigma_B^2=3\) and the error variance is \(\sigma^2=1\). How many times more units does a CRD need to estimate a treatment difference with the variance of an RCBD?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the ratio of Theorem <a class="xr" href="#L15-36">15.36</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The ratio is \(1+\sigma_B^2/\sigma^2=1+3=4\). The variance falls as \(1/b\), so the CRD needs 4 times as many units.</p><p>Answer: 4 times.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-6-3"><p><a class="qn" href="#ex-15-6-3">Exercise 15.6.3</a> <span class="r b">■ medium</span> <p>Eight differences of a paired design have the mean 1.2 and the standard deviation 1.6. Give the F statistic of the RCBD analysis with the 8 pairs as blocks, and its df.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L15-37">15.37</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(T=1.2/(1.6/\sqrt8)=2.121\). By Theorem <a class="xr" href="#L15-37">15.37</a>, \(F=T^2=4.5\), with 1 and 7 df.</p><p>Answer: \(F=4.5\) with 1 and 7 df.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-6-4"><p><a class="qn" href="#ex-15-6-4">Exercise 15.6.4</a> <span class="r b">■ medium</span> <p>A \(2^4\) factorial design has \(\sigma=2\). Give the standard error of each effect estimate. An OFAT plan uses the same 16 runs over the base and 4 changed conditions, but 16 is not a multiple of 5. Use 15 runs, 3 per condition. Give its standard error.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L15-39">15.39</a> and the proof of Corollary <a class="xr" href="#L15-40">15.40</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Factorial: \(\operatorname{Var}=4\sigma^2/N=16/16=1\), so the SE is 1. OFAT: each condition has 3 runs, so \(\operatorname{Var}=2\sigma^2/3=8/3\), and the SE is 1.633.</p><p>Answer: 1 for the factorial and 1.63 for OFAT.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-15-6-5"><p><a class="qn" href="#ex-15-6-5">Exercise 15.6.5</a> <span class="r k">◆ hard</span> <p>A \(2^{3-1}\) half fraction uses the generator \(C=AB\). Which effect is aliased with A? Its estimate of A is 6. The full factorial later gives \(BC=1.5\). What is the full factorial estimate of A?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Multiply \(x_B\) by the generator, and use \(x_B^2=1\). Then apply the identity of Theorem <a class="xr" href="#L15-42">15.42</a> to the pair A and BC.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>On the fraction, \(x_C=x_Ax_B\). So \(x_Bx_C=x_B\cdot x_Ax_B=x_Ax_B^2=x_A\). The column of A equals the column of BC, and A is aliased with BC. By the argument of Theorem <a class="xr" href="#L15-42">15.42</a>, the fraction estimate equals \(A+BC\) of the full design. So \(A=6-1.5=4.5\).</p><p>Answer: A is aliased with BC, and the full factorial estimate of A is 4.5.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<div class="keep"><p class="box-t">What to carry forward</p><p>A coefficient compares cases that are equal in all other predictors. Read an interaction before the main effects. Look at the residuals before you trust a fit.</p></div>
+<nav class="pager" aria-label="Sections"><a class=pv href="14-reg.html">← Section 14. Linear regression</a><a class=up href="index.html">Contents</a><a class=nx href="16-glm.html">Section 16. Generalized linear models →</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 27. Fat tails | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555} div.ex{border-color:#3b6ea5;background:#f1f5fa} div.ex span.pat-t{color:#2b5a8a}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a class=pv href="26-bayes.html">← Section 26. Bayesian inference</a><a class=up href="index.html">Contents</a><a class=nx href="28-tailstat.html">Section 28. Statistics under fat tails →</a></nav>
+
+<h2 id="tails">Section 27. Fat tails <a class="hl" href="#tails" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">When one value can outweigh all the others</p>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>2–2.5 hours</span></p>
+<nav class="subs"><ul><li><a href="#s27-1">27.1 Fat tails</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">35–50 min</small></li><li><a href="#s27-2">27.2 Stable laws and the kappa metric</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">30–40 min</small></li><li><a href="#s27-3">27.3 Estimating the tail exponent</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">40–50 min</small></li></ul></nav>
+<p>The CLT of <a class="xr" href="02-est.html#s2-5">2.5</a> needs a finite variance, and its speed depends on the tails. This section measures how heavy a tail is, shows where the CLT fails or is slow, and estimates the tail exponent from data. The next two sections apply these measures to statistics and to decisions.</p>
+<h3 id="s27-1">27.1 Fat tails <a class="hl" href="#s27-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>35–50 min</span></p><p class="needs">Needs: <a href="01-prob.html#s1-9">1.9 The normal distribution</a>, <a href="02-est.html#s2-5">2.5 The law of large numbers and the central limit theorem</a></p>
+<p class="secq">When does the CLT fail?</p>
+<aside class="cue"><p><span class="lab">Companion reading.</span> Read <a href="https://arxiv.org/pdf/2001.10488#page=39">Taleb 3.1</a> to <a href="https://arxiv.org/pdf/2001.10488#page=46">3.4</a> before this section. These pages give the intuition of thin and thick tails with almost no formulas. Then read <a href="https://arxiv.org/pdf/2001.10488#page=83">Chapter 4</a> and <a href="https://arxiv.org/pdf/2001.10488#page=109">5.1</a> to <a href="https://arxiv.org/pdf/2001.10488#page=112">5.2</a> after it. Chapter 4 shows where the body, the shoulders, and the tails of a distribution meet. Sections 5.1 and 5.2 of that book list the properties of power laws.</p><p>Also:</p><ul><li><a href="https://en.wikipedia.org/wiki/Heavy-tailed_distribution">Wikipedia: Heavy-tailed distribution</a>: the classes of tails, with exact definitions.</li><li><a href="https://en.wikipedia.org/wiki/Pareto_distribution">Wikipedia: Pareto distribution</a>: moments and the 80/20 rule.</li></ul></aside>
+<p>The CLT of <a class="xr" href="02-est.html#s2-5">2.5</a> needs a finite variance. The Cauchy distribution of <a class="xr" href="02-est.html#s2-5">2.5</a> has none, and its averages do not settle. Between the normal and the Cauchy lies a range of distributions with heavier and heavier tails. This section sorts them into three levels, after Taleb (Source: <a href="https://arxiv.org/pdf/2001.10488#page=83">Taleb, Statistical Consequences of Fat Tails, Chapter 4, Chapter 5, and 5.1</a>).</p>
+<h4>The survival function <span class="r g">● easy</span></h4>
+<p>Tails are about large values. So the natural tool is the probability of a value above a threshold.</p>
+<div class="key"><p><span class="lab" id="L27-1">Definition 27.1.</span> <span id="fm-survival-function"></span>(Survival function.) The <b>survival function</b> of a random variable \(X\) with the CDF \(F\) is \(\bar F(x)=P(X\gt x)=1-F(x)\) for \(x\in\mathbb R\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>Three distributions show the range. Each has the median near 1 or below, but their tails differ by many orders of magnitude.</p>
+<table><tr><th>\(x\)</th><th>normal \(N(0,1)\)</th><th>exponential, mean 1</th><th>Pareto, \(\alpha=2\), \(x_m=1\)</th></tr>
+<tr><td>5</td><td>\(2.9\times10^{-7}\)</td><td>\(6.7\times10^{-3}\)</td><td>\(4.0\times10^{-2}\)</td></tr>
+<tr><td>10</td><td>\(7.6\times10^{-24}\)</td><td>\(4.5\times10^{-5}\)</td><td>\(1.0\times10^{-2}\)</td></tr>
+<tr><td>20</td><td>\(2.8\times10^{-89}\)</td><td>\(2.1\times10^{-9}\)</td><td>\(2.5\times10^{-3}\)</td></tr></table>
+<p>The normal column uses the erfc of <a class="xr" href="01-prob.html#s1-10">1.10</a>. The exponential tail is \(e^{-x}\). The Pareto tail \(x^{-2}\) is defined in Definition <a class="xr" href="#L27-7">27.7</a> below.</p>
+<h4>Level 1: finite moments, but heavier than normal <span class="r g">● easy</span></h4>
+<p>The first level keeps every moment finite. It measures the tail weight with the fourth moment.</p>
+<div class="key"><p><span class="lab" id="L27-2">Definition 27.2.</span> <span id="fm-kurtosis"></span>(Kurtosis.) Let \(X\) have the mean \(\mu\), the variance \(\sigma^2\gt0\), and a finite \(E[X^4]\). The <b>kurtosis</b> of \(X\) is \(\kappa=E[(X-\mu)^4]/\sigma^4\), and the <b>excess kurtosis</b> is \(\kappa-3\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>The fourth power makes large deviations dominate. A value at \(3\sigma\) adds 81 to the average of \(((X-\mu)/\sigma)^4\), and a value at \(\sigma/2\) adds 0.06. Section <a class="xr" href="03-normal.html#s3-4">3.4</a> uses \(\kappa\) for the variance of \(S^2\).</p>
+<div class="key"><p><span class="lab" id="L27-3">Lemma 27.3</span> (kurtosis of the normal distribution). Let \(Z\sim N(0,1)\). Then:</p>
+<ol><li>\(E[Z^4]=3\).</li><li>Every normal distribution \(N(\mu,\sigma^2)\) with \(\sigma\gt0\) has the kurtosis \(\kappa=3\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 27.3 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must compute a fourth moment. Let \(\varphi\) be the density of \(Z\).</p>
+<p><b>1.</b> Use \(\varphi'(t)=-t\varphi(t)\) and integrate by parts, with \(u=t^3\) and \(dv=t\varphi(t)\,dt=-d\varphi\). The boundary term is 0, because \(t^3\varphi(t)=t^3e^{-t^2/2}/\sqrt{2\pi}\to0\) as \(|t|\to\infty\). The exponential \(e^{-t^2/2}\) falls faster than any power of \(t\) grows. Also \(E[Z^2]=\mathrm{Var}(Z)=1\), because \(E[Z]=0\):</p>
+\[ \begin{aligned} E[Z^4]&=\int_{-\infty}^{\infty}t^3\cdot t\varphi(t)\,dt\\ &=\Big[-t^3\varphi(t)\Big]_{-\infty}^{\infty}+\int_{-\infty}^{\infty}3t^2\varphi(t)\,dt\\ &=0+3E[Z^2]\\ &=3 \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> Let \(X=\mu+\sigma Z\). Then \(X-\mu=\sigma Z\), so \((X-\mu)^4/\sigma^4=Z^4\). Take the mean. The ratio \(E[(X-\mu)^4]/\sigma^4\) equals \(E[Z^4]=3\).</p>
+<p class="src"></p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>Taleb's first way to fatten a tail is a random variance. A process is calm at some times and wild at others, and each value is normal given its own variance.</p>
+<div class="key"><p><span class="lab" id="L27-4">Theorem 27.4</span> (scale mixture). Let \(X=\sigma Z\), where \(Z\sim N(0,1)\) is independent of a random variable \(\sigma\gt0\) with a finite \(E[\sigma^4]\). Then:</p>
+<ol><li>The kurtosis of \(X\) is \(\kappa_X=3\,\dfrac{E[\sigma^4]}{\big(E[\sigma^2]\big)^2}\ge3\).</li><li>\(\kappa_X=3\) if and only if \(\sigma\) is constant with probability 1.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 27.4 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must compute the second and the fourth moment of \(X\).</p>
+<p><b>1.</b> The mean of \(X\) is \(E[\sigma]E[Z]=0\). Independence splits each moment into a product, and Lemma <a class="xr" href="#L27-3">27.3</a> gives \(E[Z^4]=3\):</p>
+\[ \begin{aligned} E[X^2]&=E[\sigma^2]\,E[Z^2]=E[\sigma^2]\\ E[X^4]&=E[\sigma^4]\,E[Z^4]=3E[\sigma^4] \end{aligned} \]
+<p>Divide the second line by the square of the first. The variance of \(\sigma^2\) is \(E[\sigma^4]-(E[\sigma^2])^2\ge0\). So \(E[\sigma^4]/(E[\sigma^2])^2\ge1\). This proves part 1.</p>
+<p><b>2.</b> The ratio is 1 if and only if the variance of \(\sigma^2\) is 0, that is, \(\sigma^2\) is constant with probability 1. The same holds for \(\sigma\gt0\).</p>
+<p class="src"></p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>For example, let \(\sigma^2\) be \(1-a\) or \(1+a\) with probability \(\tfrac12\) each, with \(0\lt a\lt1\). Then \(E[\sigma^2]=1\) and \(E[\sigma^4]=1+a^2\), so \(\kappa=3(1+a^2)\). With \(a=0.8\), \(\kappa=4.92\). The average variance is still 1, but the tails are heavier. The t distribution of <a class="xr" href="03-normal.html#s3-3">3.3</a> is also a scale <span id="fm-mixture-of-normals"></span>mixture of normals, with \(1/\sigma^2\) a scaled \(\chi^2\) value.</p>
+<h4>Level 2: subexponential tails <span class="r b">■ medium</span></h4>
+<p>The second level asks how a large sum arises. For thin tails, a large sum comes from many values that are all a little large. For subexponential tails, it comes from one value that is very large.</p>
+<div class="key"><p><span class="lab" id="L27-5">Definition 27.5.</span> <span id="fm-subexponential-distribution"></span>(Subexponential distribution.) Let \(X_1\) and \(X_2\) be independent with the same distribution on \((0,\infty)\), and let \(P(X_1\gt x)\gt0\) for every \(x\). The distribution is <b>subexponential</b> if</p>
+\[ \lim_{x\to\infty}\frac{P(X_1+X_2\gt x)}{P(X_1\gt x)}=2 \]
+<p class="src">(Source: Taleb, <a href="https://arxiv.org/pdf/2001.10488">Statistical Consequences of Fat Tails</a>, equation 5.1.)</p>
+</div>
+<p>The ratio is always at least about 2, because either value alone can pass \(x\). The definition says that, far out, nothing else contributes.</p>
+<div class="key"><p><span class="lab" id="L27-6">Lemma 27.6</span> (the exponential distribution is not subexponential). Let \(X_1\) and \(X_2\) be independent, both exponential with the mean 1. Then:</p>
+<ol><li>\(P(X_1+X_2\gt x)=(1+x)e^{-x}\) for every \(x\ge0\).</li><li>The exponential distribution with the mean 1 is not subexponential.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 27.6 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must compute the tail of the sum, and compare it with one tail.</p>
+<p><b>1.</b> Condition on \(X_1=t\). If \(t\gt x\), the sum passes \(x\) for sure. Otherwise, \(X_2\) must pass \(x-t\):</p>
+\[ \begin{aligned} P(X_1+X_2\gt x)&=\int_0^x e^{-t}e^{-(x-t)}\,dt+\int_x^\infty e^{-t}\,dt\\ &=x\,e^{-x}+e^{-x} \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> Divide by \(P(X_1\gt x)=e^{-x}\). The ratio \(1+x\) grows without bound, so it does not tend to 2.</p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>So the exponential is the non-example. Its large sums come from two moderately large values: given \(X_1+X_2\gt x\), the split is close to uniform. The <span id="fm-pareto-distribution"></span>Pareto distribution is the main example.</p>
+<div class="key"><p><span class="lab" id="L27-7">Definition 27.7.</span> <span id="fm-tail-index"></span>(Pareto distribution.) Let \(\alpha\gt0\) and \(x_m\gt0\). A random variable \(X\) has the <b>Pareto distribution</b> with the tail index \(\alpha\) and the scale \(x_m\) if \(P(X\gt x)=(x_m/x)^\alpha\) for \(x\ge x_m\), and \(P(X\gt x)=1\) for \(x\lt x_m\). Its density is \(f(x)=\alpha x_m^\alpha x^{-\alpha-1}\) for \(x\ge x_m\), and 0 for \(x\lt x_m\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>A smaller \(\alpha\) means a heavier tail. The scale \(x_m\) is the smallest possible value.</li></ul>
+<div class="key"><p><span class="lab" id="L27-8">Theorem 27.8</span> (Pareto distributions are subexponential). Every Pareto distribution, for every tail index \(\alpha\gt0\) and every scale \(x_m\gt0\), is subexponential.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 27.8 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show that the ratio in Definition <a class="xr" href="#L27-5">27.5</a> tends to 2. The idea is a lower and an upper bound that both tend to 2.</p>
+<p>Take \(x_m=1\). This loses nothing, because the ratio does not change when you divide both values by \(x_m\). Then \(\bar F(x)=x^{-\alpha}\) for \(x\ge1\). The lower bound comes from the union of the two events \(X_1\gt x\) and \(X_2\gt x\). Each one forces the sum past \(x\):</p>
+\[ \begin{aligned} P(X_1+X_2\gt x)&\ge P(X_1\gt x\text{ or }X_2\gt x)\\ &=2\bar F(x)-\bar F(x)^2 &&\text{inclusion and exclusion, independence} \end{aligned} \]
+<p>So the ratio is at least \(2-\bar F(x)\), which tends to 2.</p>
+<p>For the upper bound, fix \(\varepsilon\) in \((0,\tfrac12)\), and let \(x\ge1/\varepsilon\). Then \(\varepsilon x\ge1\) and \((1-\varepsilon)x\ge1\), so the formula for \(\bar F\) applies at both points. Suppose that the sum passes \(x\) and that neither value passes \((1-\varepsilon)x\). Then \(X_1\le(1-\varepsilon)x\), so \(X_2\gt x-X_1\ge\varepsilon x\).</p>
+<p>In the same way, \(X_1\gt\varepsilon x\). So the sum event lies in the union of three events: \(X_1\gt(1-\varepsilon)x\), \(X_2\gt(1-\varepsilon)x\), and both values above \(\varepsilon x\). The probability of a union is at most the sum of the probabilities:</p>
+\[ P(X_1+X_2\gt x)\le2\bar F\big((1-\varepsilon)x\big)+\bar F(\varepsilon x)^2 \]
+<p>The last term uses independence. Divide by \(\bar F(x)=x^{-\alpha}\). Each tail is a power of its argument:</p>
+\[ \begin{aligned} \frac{\bar F\big((1-\varepsilon)x\big)}{\bar F(x)}&=\frac{(1-\varepsilon)^{-\alpha}x^{-\alpha}}{x^{-\alpha}}=(1-\varepsilon)^{-\alpha}\\ \frac{\bar F(\varepsilon x)^2}{\bar F(x)}&=\frac{\varepsilon^{-2\alpha}x^{-2\alpha}}{x^{-\alpha}}=\varepsilon^{-2\alpha}x^{-\alpha}\\ \frac{P(X_1+X_2\gt x)}{\bar F(x)}&\le2(1-\varepsilon)^{-\alpha}+\varepsilon^{-2\alpha}x^{-\alpha} \end{aligned} \]
+<p>Now fix a margin \(\delta\gt0\). Choose \(\varepsilon\) so small that \(2(1-\varepsilon)^{-\alpha}\lt2+\delta/2\). Then choose \(x\) so large that \(\varepsilon^{-2\alpha}x^{-\alpha}\lt\delta/2\). For all larger \(x\), the ratio lies between \(2-\bar F(x)\) and \(2+\delta\). This holds for every \(\delta\), so the ratio tends to 2.</p>
+<p class="src"></p>
+<p>This proves Theorem 27.8. ∎</p>
+</details>
+
+<div class="key"><p><span class="lab" id="L27-9">Corollary 27.9</span> (one big value). Let \(X_1\) and \(X_2\) be independent with the same subexponential distribution. Then</p>
+\[ \frac{P(X_1+X_2\gt x)}{P(\max(X_1,X_2)\gt x)}\to1\quad\text{as }x\to\infty \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Corollary 27.9 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must compare the tail of the sum with the tail of the maximum. Let \(\bar F(x)=P(X_1\gt x)\).</p>
+<p>By independence, \(P(\max(X_1,X_2)\gt x)=1-(1-\bar F(x))^2=2\bar F(x)-\bar F(x)^2\). Divide it by \(\bar F(x)\). The result tends to 2. The numerator over \(\bar F(x)\) also tends to 2, by Definition <a class="xr" href="#L27-5">27.5</a>. So the ratio of the two tends to 1.</p>
+<p>This proves Corollary 27.9. ∎</p>
+</details>
+<p><b>Remark.</b> So a very large sum comes, with a probability near 1, from one very large value. The values are positive, so the event \(\{\max(X_1,X_2)\gt x\}\) lies inside the event \(\{X_1+X_2\gt x\}\). Hence</p>
+\[ P\big(\max(X_1,X_2)\gt x\mid X_1+X_2\gt x\big)=\frac{P(\max(X_1,X_2)\gt x)}{P(X_1+X_2\gt x)}\to1 \]
+<p>The ratio is the inverse of the ratio in Corollary <a class="xr" href="#L27-9">27.9</a>, and that one tends to 1.</p>
+
+<p>The same holds for \(n\) values. With high probability, a large total of a subexponential sample is one large value (Source: <a href="https://arxiv.org/pdf/2001.10488#page=106">Taleb, Statistical Consequences of Fat Tails, 5.0.1</a>). Total insured losses in a year are a standard example, where one catastrophe dominates (Source: Embrechts, Klüppelberg, and Mikosch, Modelling Extremal Events, 1.3).</p>
+<h4>Level 3: power laws <span class="r b">■ medium</span></h4>
+<p>The third level is the Pareto tail itself. Its moments exist only up to the tail index.</p>
+<div class="key"><p><span class="lab" id="L27-10">Theorem 27.10</span> (Pareto moments). Let \(X\) have the Pareto distribution with the tail index \(\alpha\) and the scale \(x_m\), and let \(p\gt0\). Then:</p>
+<ol><li>\(E[X^p]\) is finite if and only if \(p\lt\alpha\).</li><li>For \(p\lt\alpha\), \(E[X^p]=\dfrac{\alpha x_m^p}{\alpha-p}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 27.10 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must integrate \(x^p\) with the density.</p>
+<p><b>1.</b> Integrate with the density:</p>
+\[ \begin{aligned} E[X^p]&=\int_{x_m}^\infty x^p\,\alpha x_m^\alpha x^{-\alpha-1}\,dx\\ &=\alpha x_m^\alpha\int_{x_m}^\infty x^{p-\alpha-1}\,dx \end{aligned} \]
+<p>The integral of \(x^{s}\) from \(x_m\) to \(\infty\) is finite if and only if \(s\lt-1\). Here \(s=p-\alpha-1\), so the condition is \(p\lt\alpha\). This proves part 1.</p>
+<p><b>2.</b> For \(p\lt\alpha\),</p>
+\[ \begin{aligned} \int_{x_m}^\infty x^{p-\alpha-1}\,dx&=\Big[\frac{x^{p-\alpha}}{p-\alpha}\Big]_{x_m}^\infty=\frac{x_m^{p-\alpha}}{\alpha-p} &&x^{p-\alpha}\to0\text{ since }p\lt\alpha\\ E[X^p]&=\alpha x_m^\alpha\cdot\frac{x_m^{p-\alpha}}{\alpha-p}=\frac{\alpha x_m^p}{\alpha-p} \end{aligned} \]
+
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>So a Pareto with \(\alpha\le2\) has an infinite variance, and the CLT of <a class="xr" href="02-est.html#s2-5">2.5</a> does not apply. A Pareto with \(\alpha\le1\) has an infinite mean, and even the law of large numbers fails. With \(2\lt\alpha\le4\), the variance is finite but the kurtosis is infinite, so Level 1 tools fail.</p>
+<p>A power law is scale free. \(\bar F(kx)/\bar F(x)=k^{-\alpha}\) does not depend on \(x\). For \(\alpha=2\), values above 20 are a quarter of the values above 10, and values above 2000 are a quarter of those above 1000. The exponential is a non-example: \(\bar F(kx)/\bar F(x)=e^{-(k-1)x}\) shrinks as \(x\) grows.</p>
+<div class="key"><p><span class="lab" id="L27-11">Theorem 27.11</span> (top share). Let \(X\) have the Pareto distribution with the tail index \(\alpha\gt1\), the scale \(x_m\), and the mean \(\mu\). Let \(0\lt q\le1\), and let \(t\) be the threshold with \(P(X\gt t)=q\). Then the share of the total above \(t\) is \(\dfrac1\mu E\big[X\,\mathbf 1\{X\gt t\}\big]=q^{1-1/\alpha}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 27.11 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the threshold \(t\), and then the part of the mean above it.</p>
+<p>Solve \((x_m/t)^\alpha=q\) for \(t\). This gives \(x_m/t=q^{1/\alpha}\), so \(t=x_m q^{-1/\alpha}\). The part of the mean that comes from the values above \(t\) is the integral of \(x\,f(x)\) above \(t\):</p>
+\[ \begin{aligned} \int_t^\infty x\,\alpha x_m^\alpha x^{-\alpha-1}\,dx&=\alpha x_m^\alpha\int_t^\infty x^{-\alpha}\,dx\\ &=\frac{\alpha x_m^\alpha t^{1-\alpha}}{\alpha-1} &&\alpha\gt1 \end{aligned} \]
+<p>Divide by the total mean \(\alpha x_m/(\alpha-1)\) of Theorem <a class="xr" href="#L27-10">27.10</a>. Then insert \(x_m/t=q^{1/\alpha}\):</p>
+\[ \begin{aligned} \text{share}&=\frac{\alpha x_m^\alpha t^{1-\alpha}}{\alpha-1}\cdot\frac{\alpha-1}{\alpha x_m}\\ &=x_m^{\alpha-1}t^{1-\alpha}=\Big(\frac{x_m}{t}\Big)^{\alpha-1}\\ &=\big(q^{1/\alpha}\big)^{\alpha-1}=q^{(\alpha-1)/\alpha} \end{aligned} \]
+
+<p>This proves Theorem 27.11. ∎</p>
+</details>
+
+<p>The "80/20 rule" says that the top 20% hold 80%. Solve \(0.2^{1-1/\alpha}=0.8\). Then \(1-1/\alpha=\log0.8/\log0.2=0.139\), so \(\alpha=1.16\). An 80/20 world has a finite mean and an infinite variance (Source: <a href="https://arxiv.org/pdf/2001.10488#page=102">Taleb, Statistical Consequences of Fat Tails, 4.4.5 and 8.3.2</a>).</p>
+<h4>Mean deviation against standard deviation <span class="r g">● easy</span></h4>
+<p>The <span id="fm-mean-absolute-deviation"></span>mean absolute deviation, MAD, is \(E|X-\mu|\). It needs only a finite mean, where the standard deviation needs a finite variance.</p>
+<div class="key"><p><span class="lab" id="L27-12">Lemma 27.12</span> (mean absolute deviation of the normal distribution). Let \(X\sim N(\mu,\sigma^2)\) with \(\sigma\gt0\). Then \(E|X-\mu|=\sigma\sqrt{2/\pi}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 27.12 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find a mean absolute value. Let \(Z=(X-\mu)/\sigma\sim N(0,1)\), with the density \(\varphi\).</p>
+<p>Standardize and use the symmetry of \(\varphi\) and \(\varphi'(t)=-t\varphi(t)\):</p>
+\[ \begin{aligned} E|Z|&=2\int_0^\infty t\,\varphi(t)\,dt\\ &=2\Big[-\varphi(t)\Big]_0^\infty\\ &=2\varphi(0)=\sqrt{2/\pi} \end{aligned} \]
+<p>Multiply by \(\sigma\) for \(X=\mu+\sigma Z\).</p>
+<p>This proves Lemma 27.12. ∎</p>
+</details>
+<p><b>Remark.</b> The factor is \(\sqrt{2/\pi}\approx0.798\).</p>
+
+<p>For a Pareto with \(1\lt\alpha\le2\), the MAD is finite and the standard deviation is infinite. A sample standard deviation is still a finite number, but it grows with the sample size and never settles. The sample MAD settles. Taleb recommends the MAD as the scale measure for this reason (Source: <a href="https://arxiv.org/pdf/2001.10488#page=101">Taleb, Statistical Consequences of Fat Tails, 4.4.5</a>).</p>
+<p>A common misconception says that a finite variance makes the normal approximation safe. The Pareto with \(\alpha=3\) has a finite variance, and Section <a class="xr" href="#s27-2">27.2</a> shows that its averages still converge slowly. A second misconception says that a sample kurtosis measures the tail. For \(\alpha\le4\), the true kurtosis is infinite, and the sample kurtosis is set by the single largest value.</p>
+<p>A confused pair is a heavy tail and a large spread. <span class="pat-s">Separating attribute:</span> the rate at which \(\bar F(x)\) shrinks. A heavy tail shrinks like a power of \(x\), and a thin tail shrinks faster than every power. \(N(0,100^2)\) has a large spread and a thin tail. A Pareto with \(x_m=0.01\) has a small spread and a heavy tail.</p>
+<details><summary>MATLAB: Compare tails, fatten a normal by a random variance, and test the subexponential ratio</summary>
+<pre>format shortG
+x = [5 10 20];
+[normcdf(x, &#x27;upper&#x27;); exp(-x); x.^-2]          % tails: normal, exponential, Pareto with alpha = 2
+rng(0); n = 1e6; a = 0.8;
+s = sqrt(1 + a*(2*(rand(n, 1) &lt; 0.5) - 1));     % variance 1 - a or 1 + a
+kurtosis(s.*randn(n, 1))                       % scale mixture: 3(1 + a^2) = 4.92
+p = rand(1e7, 2).^(-1/1.5);                    % Pareto, alpha = 1.5
+e = -log(rand(1e7, 2));                        % exponential, mean 1
+for x = [10 100 1000], fprintf(&#x27;Pareto x = %4d: ratio %.3f\n&#x27;, x, mean(sum(p, 2) &gt; x)/mean(p(:, 1) &gt; x)); end
+for x = [3 5 8], fprintf(&#x27;exponential x = %2d: ratio %.2f, 1 + x = %d\n&#x27;, x, mean(sum(e, 2) &gt; x)/mean(e(:, 1) &gt; x), 1 + x); end
+y = p(:, 1);                                   % mean 3, infinite variance
+for m = 10.^(3:7), fprintf(&#x27;n = %8d  MAD %.3f  STD %7.2f\n&#x27;, m, mean(abs(y(1:m) - mean(y(1:m)))), std(y(1:m))); end
+alpha = 1/(1 - log(0.8)/log(0.2))              % the 80/20 rule gives alpha = 1.16</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.exp.html"><code>exp</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.log.html"><code>log</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/stats/normcdf.html"><code>normcdf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p>
+<pre class="out">ans =
+   2.8665e-07   7.6199e-24   2.7536e-89
+    0.0067379     4.54e-05   2.0612e-09
+         0.04         0.01       0.0025
+ans =
+       4.9224
+Pareto x =   10: ratio 2.778
+Pareto x =  100: ratio 2.074
+Pareto x = 1000: ratio 1.976
+exponential x =  3: ratio 4.00, 1 + x = 4
+exponential x =  5: ratio 5.98, 1 + x = 6
+exponential x =  8: ratio 9.04, 1 + x = 9
+n =     1000  MAD 3.313  STD   19.24
+n =    10000  MAD 2.243  STD   11.22
+n =   100000  MAD 2.202  STD   14.04
+n =  1000000  MAD 2.273  STD   20.31
+n = 10000000  MAD 2.289  STD   27.41
+alpha =
+        1.161</pre>
+</details>
+
+<figure class="lab2"><canvas id="fat" role="img" aria-label="Running means of normal data and of Pareto data against the number of values"></canvas>
+<div class="ctl2"><button class="x" type="button" id="fat-b">New data</button><label for="fat-a">Tail exponent α = <output id="fat-o">1.30</output><input id="fat-a" type="range" min="1.05" max="4" step="0.05" value="1.3"></label></div>
+<p class="say2" id="fat-s" aria-live="polite"></p><figcaption>Two running means. Both distributions have the mean 1. The normal one settles. The Pareto one creeps along below 1, and then a single value lifts it. Press "New data" several times at α = 1.3, and then at α = 4. (The number of values is on a logarithmic scale.)</figcaption></figure>
+
+<p class="tie">Section <a class="xr" href="#s27-2">27.2</a> finds the limits that replace the normal distribution.</p>
+<div class="selftest"><h4>Self-test 27.1</h4>
+<div class="quiz" id="ex-27-1-1"><p><a class="qn" href="#ex-27-1-1">Exercise 27.1.1</a> <span class="r g">● easy</span> <p>A Pareto distribution has \(x_m=1\) and \(\alpha=2.5\). Which moments \(E[X^p]\) for \(p=1,2,3\) are finite? Compute the finite ones.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L27-10">27.10</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Theorem <a class="xr" href="#L27-10">27.10</a>, \(E[X^p]\) is finite if and only if \(p\lt2.5\). So \(E[X]=2.5/1.5=1.667\) and \(E[X^2]=2.5/0.5=5\). The third moment is infinite.</p><p>The variance is \(5-1.667^2=2.22\), finite. The kurtosis needs \(E[X^4]\) and is infinite.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-27-1-2"><p><a class="qn" href="#ex-27-1-2">Exercise 27.1.2</a> <span class="r b">■ medium</span> <span class="tag">True or false</span> <p>True or false: a distribution with a finite variance has light tails, so the sample variance of its data is a reliable estimate.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Take a Pareto with \(\alpha=3\). Which moment does the variance of \(S^2\) need?</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False.</p><p>The Pareto with \(\alpha=3\) has a finite variance, but \(E[X^4]\) is infinite by Theorem <a class="xr" href="#L27-10">27.10</a>. The variance of \(S^2\) needs the fourth moment (as in <a class="xr" href="03-normal.html#s3-4">3.4</a>), so \(S^2\) has an infinite variance and converges slowly and erratically.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-27-1-3"><p><a class="qn" href="#ex-27-1-3">Exercise 27.1.3</a> <span class="r b">■ medium</span> <p>Let \(\sigma^2\) equal 0.5 with probability 0.9 and 5.5 with probability 0.1, and \(X=\sigma Z\), with \(Z\sim N(0,1)\) independent of \(\sigma\). Find \(\operatorname{Var}(X)\) and the kurtosis of \(X\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L27-4">27.4</a>. Compute \(E[\sigma^2]\) and \(E[\sigma^4]\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Here \(\sigma^2\) is a random variable, and \(Z\) is independent of it. So \(E[X^2]=E[\sigma^2]\,E[Z^2]\) and \(E[X^4]=E[\sigma^4]\,E[Z^4]\).</p><p>\(E[\sigma^2]=0.45+0.55=1\), so \(\operatorname{Var}(X)=1\).</p><p>\(E[\sigma^4]=0.9\cdot0.25+0.1\cdot30.25=3.25\). By Theorem <a class="xr" href="#L27-4">27.4</a>, \(\kappa=3\cdot3.25/1=9.75\).</p><p>Answer: variance 1, kurtosis 9.75. One calm regime and one rare wild regime triple the kurtosis.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-27-1-4"><p><a class="qn" href="#ex-27-1-4">Exercise 27.1.4</a> <span class="r k">◆ hard</span> <span class="tag">Short answer</span> <p>Let the insured losses of a year be Pareto with \(\alpha=1.5\). Explain, with Corollary <a class="xr" href="#L27-9">27.9</a>, why the total of the year is a poor guide to the typical loss.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Ask how a large total arises for a subexponential distribution.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Corollary <a class="xr" href="#L27-9">27.9</a>, a large total comes, with high probability, from its single largest loss. So the total reflects one event, not the typical loss.</p><p>The mean is finite (\(\alpha\gt1\)), but the variance is infinite (Theorem <a class="xr" href="#L27-10">27.10</a>). A year without the big event has a total well below the long-run mean, and a year with it has a total far above. The median of the yearly totals is below the mean.</p><p class="src">(Sources: Embrechts, Klüppelberg, and Mikosch, Modelling Extremal Events, 1.3)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-27-1-5"><p><a class="qn" href="#ex-27-1-5">Exercise 27.1.5</a> <span class="r b">■ medium</span> <p>In a Pareto population, the top 1% holds 50% of the total. Find \(\alpha\), and the share of the top 10%.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Solve \(0.01^{1-1/\alpha}=0.5\) with Theorem <a class="xr" href="#L27-11">27.11</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(1-1/\alpha=\log0.5/\log0.01=0.1505\), so \(\alpha=1.177\).</p><p>The top 10% holds \(0.1^{0.1505}=0.707\).</p><p>Answer: \(\alpha=1.18\), and the top 10% holds 71%.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-27-1-6"><p><a class="qn" href="#ex-27-1-6">Exercise 27.1.6</a> <span class="r b">■ medium</span> <span class="tag">Matching</span> <p>Match each distribution with its tail level.</p><ol><li>\(N(0,1)\)</li><li>a scale mixture of two normals</li><li>the exponential</li><li>the Pareto with \(\alpha=1.5\)</li></ol><ol type=\"A\"><li>Level 3: power law, infinite variance.</li><li>Thin: kurtosis 3.</li><li>Level 1: finite moments, kurtosis above 3.</li><li>All moments finite, kurtosis 9, not subexponential.</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Lemma <a class="xr" href="#L27-3">27.3</a>, Theorem <a class="xr" href="#L27-4">27.4</a>, Lemma <a class="xr" href="#L27-6">27.6</a>, and Theorem <a class="xr" href="#L27-10">27.10</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>1–B, 2–C, 3–D, 4–A.</p><p>The exponential has the kurtosis 9 but is not subexponential by Lemma <a class="xr" href="#L27-6">27.6</a>. So the three levels measure different things.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s27-2">27.2 Stable laws and the kappa metric <a class="hl" href="#s27-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>30–40 min</span></p><p class="needs">Needs: <a href="#s27-1">27.1 Fat tails</a></p>
+<p class="secq">How fast do averages settle?</p>
+<aside class="cue"><p><span class="lab">Companion reading.</span> Read <a href="https://arxiv.org/pdf/2001.10488#page=151">Taleb 7.1</a> to <a href="https://arxiv.org/pdf/2001.10488#page=155">7.3</a> now. These pages show the CLT at work for many distributions, with plots of the slow convergence for a Pareto tail. Then read <a href="https://arxiv.org/pdf/2001.10488#page=167">Chapter 8</a> after this section. Chapter 8 derives the kappa metric in full. It also compares its values for Pareto and Student t tails.</p><p>Also:</p><ul><li><a href="https://en.wikipedia.org/wiki/Stable_distribution">Wikipedia: Stable distribution</a>: the four parameters.</li></ul></aside>
+<p>The CLT of <a class="xr" href="02-est.html#s2-5">2.5</a> says where the standardized mean goes. It does not say how large \(n\) must be. This section gives the limits without a finite variance. The section also gives a measure of the speed of averaging (Source: <a href="https://arxiv.org/pdf/2001.10488#page=151">Taleb, Statistical Consequences of Fat Tails, Chapters 7 and 8</a>).</p>
+<h4>Stable laws <span class="r b">■ medium</span></h4>
+<p>The normal has a special property: the sum of normal values is normal again, only wider. A limit of sums must have this property, because a sum of sums is again a sum.</p>
+<div class="key"><p><span class="lab" id="L27-13">Definition 27.13.</span> <span id="fm-stable-distribution"></span>(Stable distribution.) Let \(X_1,X_2,\dots\) be iid and not constant. Their distribution is <b>strictly stable</b> if for every \(n\ge1\) there is a number \(c_n\gt0\) such that \(X_1+\dots+X_n\) has the distribution of \(c_nX_1\). Then \(c_n=n^{1/\alpha}\) for one number \(\alpha\in(0,2]\), the <b>index</b> of the distribution.</p>
+<p>The form of \(c_n\) is a theorem that is stated, not proved here.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>A distribution is <b>stable</b> if for every \(n\ge1\) there are numbers \(c_n\gt0\) and \(d_n\) such that \(X_1+\dots+X_n\) has the distribution of \(c_nX_1+d_n\). A shift \(d_n\) is allowed. It is strictly stable when every \(d_n=0\). Every strictly stable distribution is stable, and the converse fails.</p>
+<div class="pat ex"><p><span class="pat-t">Example.</span> The distribution \(N(0,\sigma^2)\) is strictly stable with the index 2, because the variance of the sum is \(n\sigma^2\).</p></div>
+<p>Then \(c_n=n^{1/\alpha}\) for an index \(\alpha\) in \((0,2]\). This fact is stated and not proved here (Source: Feller, An Introduction to Probability Theory and Its Applications, Vol. 2, VI.1, Theorem 1). The normal \(N(0,1)\) is stable with \(\alpha=2\), since a sum of \(n\) values is \(N(0,n)\), the distribution of \(\sqrt n\,X_1\).</p>
+<div class="key"><p><span class="lab" id="L27-14">Theorem 27.14</span> (stability of the Cauchy distribution). Let \(X_1,\dots,X_n\) be iid with the standard Cauchy distribution. Then:</p>
+<ol><li>\(X_1+\dots+X_n\) has the distribution of \(nX_1\). So the Cauchy distribution is strictly stable with the index 1.</li><li>The mean \(\frac1n(X_1+\dots+X_n)\) has the distribution of \(X_1\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 27.14 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the distribution of the sum. We use characteristic functions.</p>
+<p><b>1.</b> The Cauchy characteristic function is \(E[e^{itX}]=e^{-|t|}\), as in <a class="xr" href="02-est.html#s2-5">2.5</a>. A characteristic function of a sum of independent values is the product of theirs:</p>
+\[ \begin{aligned} E\big[e^{it(X_1+\cdots+X_n)}\big]&=\big(e^{-|t|}\big)^n\\ &=e^{-|nt|}\\ &=E\big[e^{i(nt)X_1}\big] \end{aligned} \]
+<p>The last line is the characteristic function of \(nX_1\). A characteristic function fixes the distribution, so the sum has the distribution of \(n\,X_1\), and \(c_n=n=n^{1/1}\). This proves part 1.</p>
+<p><b>2.</b> Divide by \(n\).</p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>So a Cauchy average of a million values is as uncertain as one value. Averaging gains nothing. The exponential is a non-example of a stable law. The survival function of the sum of two exponential values is \((1+x)e^{-x}\), by Lemma <a class="xr" href="#L27-6">27.6</a>. Its negative derivative is the density \(xe^{-x}\), which is zero at 0. A rescaled exponential \(cX_1\) with \(c\gt0\) has the density \(e^{-x/c}/c\), which is \(1/c\gt0\) at 0. So the sum is no rescaled exponential. A shift \(d_n\ne0\) does not help, because it moves the lower end of the support away from 0, and the sum has the lower end 0.</p>
+<div class="key"><p><span class="lab" id="L27-15">Theorem 27.15.</span> <span id="fm-generalized-clt"></span><span id="fm-centering"></span>(Generalized CLT.) Let \(X_1,X_2,\dots\) be iid. Let \(0\lt\alpha\lt2\), and let \(x^\alpha P(X_1\gt x)\to c_+\) and \(x^\alpha P(X_1\lt-x)\to c_-\) as \(x\to\infty\), with \(c_+,c_-\ge0\) and \(c_++c_-\gt0\). Then there are constants \(b_n\) such that \((X_1+\dots+X_n-b_n)/n^{1/\alpha}\) converges in distribution to a stable law with the index \(\alpha\).</p>
+<p>This theorem is stated, not proved here.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>For \(1\lt\alpha\lt2\), the centering constant is \(b_n=n\mu\) with the mean \(\mu\), and the limit is strictly stable. For \(\alpha\lt1\), the choice \(b_n=0\) works. For \(\alpha=1\), the centering depends on the tails and is not \(n\mu\), because the mean is infinite. For another \(b_n\), the limit is stable and not strictly stable (Source: <a href="https://en.wikipedia.org/wiki/Stable_distribution">Wikipedia: Stable distribution</a>).</li></ul>
+<p>So the mean error of a heavy-tailed sample shrinks like \(n^{1/\alpha-1}\), not \(n^{-1/2}\). For \(\alpha=1.5\), that is \(n^{-1/3}\). Halving the error then takes 8 times the data, where a normal sample needs 4 times.</p>
+<h4>The speed before the limit <span class="r b">■ medium</span></h4>
+<p>A finite variance gives the rate \(n^{-1/2}\) in the limit. But the shape of the distribution of the mean can stay far from normal for a long time. <span id="fm-cumulant"></span>Cumulants measure the shape. The cumulant generating function is \(K(t)=\log E[e^{tX}]\), and the cumulant \(k_r\) is its \(r\)-th derivative at 0 (Source: <a href="https://en.wikipedia.org/wiki/Cumulant">Wikipedia</a>). The first three are the mean, the variance, and \(E[(X-\mu)^3]\).</p>
+<div class="key"><p><span class="lab" id="L27-16">Theorem 27.16</span> (skewness and kurtosis of a mean). Let \(X_1,\dots,X_n\) be iid with the mean \(\mu\), the variance \(\sigma^2\gt0\), a finite \(E[X_1^4]\), the skewness \(\gamma=E[(X_1-\mu)^3]/\sigma^3\), and the kurtosis \(\kappa\). Then their mean \(\bar X\) has:</p>
+<ol><li>the skewness \(\gamma/\sqrt n\).</li><li>the excess kurtosis \((\kappa-3)/n\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 27.16 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the third and the fourth moment of \(\bar X\) about its mean. Let \(Y_i=X_i-\mu\), so \(E[Y_i]=0\) and \(E[Y_i^2]=\sigma^2\). Let \(S=Y_1+\dots+Y_n\), so \(\bar X-\mu=S/n\). The skewness and the kurtosis do not change when we multiply by a positive constant. So it is enough to find them for \(S\), with \(\operatorname{Var}(S)=n\sigma^2\).</p>
+<p><b>1.</b> Expand \(S^3\) into products \(Y_iY_jY_k\). If an index occurs only once, its factor is independent of the others and has the mean 0, so the product has the mean 0. Only the \(n\) products \(Y_i^3\) are left:</p>
+\[ \frac{E[S^3]}{(n\sigma^2)^{3/2}}=\frac{n\,\gamma\sigma^3}{n^{3/2}\sigma^3}=\frac\gamma{\sqrt n} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> Expand \(S^4\) in the same way. Two types of products are left. There are \(n\) products \(Y_i^4\) with the mean \(\kappa\sigma^4\). There are \(3n(n-1)\) products \(Y_i^2Y_j^2\) with \(i\ne j\) and the mean \(\sigma^4\). For each pair \(i\lt j\), there are \(\binom42=6\) places for the two factors \(Y_i\), and there are \(n(n-1)/2\) pairs. So</p>
+\[ \begin{aligned} \frac{E[S^4]}{(n\sigma^2)^2}&=\frac{n\kappa\sigma^4+3n(n-1)\sigma^4}{n^2\sigma^4}\\ &=\frac\kappa n+3-\frac3n\\ &=3+\frac{\kappa-3}n \end{aligned} \]
+<p>Subtract 3. This proves part 2. ∎</p>
+</details>
+<p><b>Remark.</b> In terms of cumulants: every cumulant of a sum of iid values is \(n\) times the cumulant of one value. The skewness is the standardized third cumulant, and the excess kurtosis is the standardized fourth cumulant.</p>
+
+<p>The exponential has \(\gamma=2\). So the mean of 25 values still has the skewness 0.4, and the mean of 100 values has 0.2. A uniform distribution has \(\gamma=0\) and converges fast. A Pareto with \(\alpha=3\) has an infinite \(\kappa\), and the theorem gives no rate at all for the kurtosis.</p>
+<h4>Taleb's kappa metric <span class="r b">■ medium</span></h4>
+<p>Taleb measures the speed with the mean absolute deviation of a sum, which exists whenever the mean does. This book writes the metric as \(k\), because \(\kappa\) already denotes the kurtosis. Taleb writes \(\kappa\).</p>
+<div class="key"><p><span class="lab" id="L27-17">Definition 27.17.</span> <span id="fm-kappa-metric"></span>(Kappa metric.) Let \(X_1,X_2,\dots\) be iid with a finite \(E|X_1|\), and not constant. Let \(S_n=X_1+\dots+X_n\) and \(M(n)=E|S_n-E[S_n]|\). For \(1\le n_0\lt n\) with \(M(n)\gt M(n_0)\), the <b>kappa metric</b> is</p>
+\[ k_{n_0,n}=2-\frac{\log n-\log n_0}{\log\big(M(n)/M(n_0)\big)} \]
+<p class="src">(Source: Taleb, <a href="https://arxiv.org/pdf/2001.10488">Statistical Consequences of Fat Tails</a>, Definition 8.1.)</p>
+</div>
+<ul class="vars"><li>\(M(n)\) is the mean absolute deviation of the sum. The value is \(k=0\) if \(M(n)\) grows like \(\sqrt n\), as for normal values. It is near 1 if a few values dominate the sum.</li></ul>
+<div class="key"><p><span class="lab" id="L27-18">Theorem 27.18</span> (kappa metric of a stable law). Let \(X_1,X_2,\dots\) be iid with a strictly stable law with the index \(\alpha\), \(1\lt\alpha\le2\), and a finite \(E|X_1|\). Then \(k_{n_0,n}=2-\alpha\) for all \(1\le n_0\lt n\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 27.18 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find how \(M(n)\) grows with \(n\).</p>
+<p>By Definition <a class="xr" href="#L27-13">27.13</a>, \(S_n\) has the distribution of \(n^{1/\alpha}X_1\).  So \(S_n-E[S_n]\) has the distribution of \(n^{1/\alpha}(X_1-E[X_1])\), and \(M(n)=n^{1/\alpha}M(1)\). Insert this into Definition <a class="xr" href="#L27-17">27.17</a>:</p>
+\[ \begin{aligned} \frac{M(n)}{M(n_0)}&=\frac{n^{1/\alpha}M(1)}{n_0^{1/\alpha}M(1)}=\Big(\frac{n}{n_0}\Big)^{1/\alpha}\\ \log\frac{M(n)}{M(n_0)}&=\frac1\alpha\big(\log n-\log n_0\big)\\ k_{n_0,n}&=2-\frac{\log n-\log n_0}{\frac1\alpha\big(\log n-\log n_0\big)}=2-\alpha \end{aligned} \]
+<p class="src"></p>
+<p>This proves Theorem 27.18. ∎</p>
+</details>
+<p><b>Remark.</b> For the normal distribution, \(\alpha=2\) and \(k=0\). For \(1\lt\alpha\), the mean of a stable law is always finite, because \(E|X|^p\) is finite for every \(p\lt\alpha\). So the hypothesis of a finite \(E|X_1|\) in the theorem holds for every \(\alpha\gt1\) (Source: Samorodnitsky and Taqqu, Stable Non-Gaussian Random Processes, Property 1.2.16).</p>
+
+<p>For other distributions, \(k\) depends on \(n_0\) and \(n\). Taleb's Table 8.3 gives \(k_{1,30}=0.191\) for the Student t with 3 df and 0.325 for the Pareto with \(\alpha=3\). Both have finite variances. Taleb reads any value above 0.15 as a warning about the normal approximation (Source: <a href="https://arxiv.org/pdf/2001.10488#page=173">Taleb, Statistical Consequences of Fat Tails, 8.3.2</a>).</p>
+<h4>How much data matches 30 normal values? <span class="r b">■ medium</span></h4>
+<p>Compare a normal sample of \(n_g\) values with a sample of \(n\) values from another distribution with the same \(M(1)\). Find the \(n\) that gives the same mean absolute error of the sample mean, \(M(n)/n=M_g(n_g)/n_g\) (Source: <a href="https://arxiv.org/pdf/2001.10488#page=174">Taleb, Statistical Consequences of Fat Tails, eq. 8.7</a>).</p>
+<div class="key"><p><span class="lab" id="L27-19">Theorem 27.19</span> (equal accuracy). Let iid values have \(M(n)=M(1)\,n^{1/(2-k)}\) for all \(n\ge1\), with a constant \(k\lt1\). Let iid normal values have the same mean absolute deviation \(M(1)\) of one value. Let \(n_g\ge1\). Then the mean of \(n\) of the first values has the same mean absolute deviation as the mean of \(n_g\) normal values if and only if \(n=n_g^{\,(2-k)/(2(1-k))}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(M(n)\) is the mean absolute deviation of the sum, so that of the mean is \(M(n)/n\).</li></ul>
+<details><summary>Proof: Theorem 27.19 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must solve one equation for \(n\).</p>
+<p>The normal side has \(M_g(n_g)=M(1)\sqrt{n_g}\), by Theorem <a class="xr" href="#L27-18">27.18</a> with \(\alpha=2\). Set the two errors equal and take logarithms:</p>
+\[ \begin{aligned} \frac{M(1)\,n^{1/(2-k)}}{n}&=\frac{M(1)\sqrt{n_g}}{n_g} &&M(n)/n=M_g(n_g)/n_g\\ n^{1/(2-k)-1}&=n_g^{-1/2} &&\text{divide by }M(1)\\ \frac{k-1}{2-k}\log n&=-\frac12\log n_g &&\text{logarithm, and }\tfrac1{2-k}-1=\tfrac{k-1}{2-k}\\ \log n&=\frac{2-k}{2(1-k)}\log n_g &&\text{multiply by }\tfrac{2-k}{k-1}\\ n&=n_g^{\,(2-k)/(2(1-k))} \end{aligned} \]
+
+<p>This proves Theorem 27.19. ∎</p>
+</details>
+
+<p>For a stable law with \(\alpha=1.5\), \(k=0.5\) and the exponent is 1.5. So \(n=30^{1.5}=164\) values match 30 normal values. For the 80/20 index \(\alpha=1.16\), the exponent is 3.6, and \(n\) is about \(2\times10^5\).</p>
+<p>For the t with 3 df, the theorem with \(k=k_{1,30}=0.191\) gives \(n=45\). A simulation in the snippet below gives 43. For the Pareto with \(\alpha=3\), the theorem gives 68, and a simulation gives about 62.</p>
+<p>Taleb's eq. 8.8 uses the exponent \(1/(1-k)\) in place of \((2-k)/(2(1-k))\), and a different \(k\) for each law. For the Student t with 3 df, \(k_1=0.29\) gives \(30^{1/0.71}=120\), and Taleb reports 120. For the Pareto with \(\alpha=3\), \(k_1=0.465\) gives \(30^{1/0.535}=577\), and Taleb reports 543, which the exponent gives for \(k=0.46\). The factor \((2-k)/2\) in the exponent lowers the Student result from 120 to 60. The rest of the gap to the value 45 above comes from the smaller \(k_{1,30}=0.191\) in place of \(k_1\).</p>
+<p>A common misconception says that \(n=30\) suffices for the CLT. The rule fits only distributions close to the normal. For an exponential, the mean of 30 values still has the skewness 0.37 by Theorem <a class="xr" href="#L27-16">27.16</a>. For a stable law with \(\alpha\lt2\), no \(n\) suffices, because the limit is not normal.</p>
+<p>A confused pair is the convergence of the mean and the convergence of its shape. <span class="pat-s">Separating attribute:</span> the target. The law of large numbers needs only a finite mean, and \(M(n)/n\to0\). The CLT needs a finite variance, and the shape of the standardized mean tends to \(\varphi\). A Pareto with \(\alpha=1.5\) has the first and not the second.</p>
+<details><summary>MATLAB: Average Cauchy and normal values, estimate the kappa metric, and find the equal-accuracy n</summary>
+<pre>rng(3); n = 1e5; k = [10 100 1e3 1e4 1e5];
+c = cumsum(trnd(1, n, 1))./(1:n)&#x27;;             % running mean of Cauchy values
+g = cumsum(randn(n, 1))./(1:n)&#x27;;               % running mean of normal values
+fprintf(&#x27;n = %6d  Cauchy mean %8.3f  normal mean %8.5f\n&#x27;, [k; c(k)&#x27;; g(k)&#x27;]);
+skewness(mean(-log(rand(1e5, 25)), 2))         % skewness of a mean: 2/sqrt(25) = 0.4
+t = trnd(3, 1e6, 30);                          % kappa of t with 3 df, by simulation
+M1 = mean(abs(t(:, 1))); M30 = mean(abs(sum(t, 2)));
+k130 = 2 - log(30)/log(M30/M1)                 % Taleb Table 8.3: 0.191
+nEq = 30^((2 - k130)/(2*(1 - k130)))           % equal accuracy
+s = sqrt(2/pi)/(2*sqrt(3)/pi);                 % scale t to the M(1) of N(0,1)
+target = sqrt(2/pi)/sqrt(30)                   % error of the mean of 30 normal values
+for m = [30 43 60 120], fprintf(&#x27;n = %3d  E|mean| = %.4f\n&#x27;, m, mean(abs(mean(s*trnd(3, 2e5, m), 2)))); end</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.cumsum.html"><code>cumsum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.log.html"><code>log</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/pi.html"><code>pi</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/stats/skewness.html"><code>skewness</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/stats/trnd.html"><code>trnd</code></a></p>
+<pre class="out">n =     10  Cauchy mean   -0.123  normal mean -0.28929
+n =    100  Cauchy mean   -1.113  normal mean  0.08426
+n =   1000  Cauchy mean   -1.548  normal mean -0.01099
+n =  10000  Cauchy mean   -2.256  normal mean  0.00375
+n = 100000  Cauchy mean   -0.502  normal mean  0.00209
+ans =
+        0.401
+k130 =
+       0.1898
+nEq =
+       44.683
+target =
+      0.14567
+n =  30  E|mean| = 0.1736
+n =  43  E|mean| = 0.1466
+n =  60  E|mean| = 0.1247
+n = 120  E|mean| = 0.0893</pre>
+</details>
+
+<p class="tie">Section <a class="xr" href="#s27-3">27.3</a> estimates \(\alpha\) from data.</p>
+<div class="selftest"><h4>Self-test 27.2</h4>
+<div class="quiz" id="ex-27-2-1"><p><a class="qn" href="#ex-27-2-1">Exercise 27.2.1</a> <span class="r g">● easy</span> <span class="tag">Short answer</span> <p>A sensor gives Cauchy noise. Averaging 100 readings does not help. Explain why, with Theorem <a class="xr" href="#L27-14">27.14</a>.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>What is the distribution of the mean of \(n\) Cauchy values?</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Theorem <a class="xr" href="#L27-14">27.14</a>, the mean of \(n\) Cauchy values has the same Cauchy distribution as one value. So the mean of 100 readings is exactly as spread as a single reading.</p><p>A robust estimate helps: the sample median of Cauchy data is consistent, with a standard error near \(\pi/(2\sqrt n)\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-27-2-2"><p><a class="qn" href="#ex-27-2-2">Exercise 27.2.2</a> <span class="r b">■ medium</span> <p>The data come from a stable law with \(\alpha=1.8\). How many values match the accuracy of 100 normal values, with the same \(M(1)\)?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L27-18">27.18</a> for \(k\) and Theorem <a class="xr" href="#L27-19">27.19</a> for \(n\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Theorem <a class="xr" href="#L27-18">27.18</a>, \(k=2-1.8=0.2\). By Theorem <a class="xr" href="#L27-19">27.19</a>, the exponent is \(1.8/(2\cdot0.8)=1.125\). So \(n=100^{1.125}=178\).</p><p>Answer: about 178 values.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-27-2-3"><p><a class="qn" href="#ex-27-2-3">Exercise 27.2.3</a> <span class="r b">■ medium</span> <span class="tag">True or false</span> <p>True or false: for every distribution with a finite variance, the mean of 30 values is close to normal.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L27-16">27.16</a> on the exponential and on a lognormal.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False.</p><p>By Theorem <a class="xr" href="#L27-16">27.16</a>, the skewness of the mean of 30 exponential values is \(2/\sqrt{30}=0.37\). A lognormal with \(\sigma=1\) has the skewness 6.2, so the mean of 30 values has 1.13, far from normal.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-27-2-4"><p><a class="qn" href="#ex-27-2-4">Exercise 27.2.4</a> <span class="r k">◆ hard</span> <span class="tag">Short answer</span> <p>Compare Taleb's eq. 8.8, \(n=n_g^{1/(1-k)}\), with Theorem <a class="xr" href="#L27-19">27.19</a> to first order in \(k\). Find the ratio of their exponents.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Divide the two exponents.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The exponent of eq. 8.8 is \(1/(1-k)\). The exponent of Theorem <a class="xr" href="#L27-19">27.19</a> is \((2-k)/(2(1-k))\). The ratio is \(\dfrac{1/(1-k)}{(2-k)/(2(1-k))}=\dfrac{2}{2-k}\).</p><p>For small \(k\), the two exponents are \(1+k+O(k^2)\) and \(1+k/2+O(k^2)\). So they differ already at first order, by \(k/2\). At \(k=0\), both give \(n=n_g\).</p><p>Answer: the ratio is \(2/(2-k)\). With \(k=0.29\) and \(n_g=30\), the exponents are 1.41 and 1.20, which gives 120 and 60.</p><p class="src">(Source: Taleb, Statistical Consequences of Fat Tails, 8.3.2)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-27-2-5"><p><a class="qn" href="#ex-27-2-5">Exercise 27.2.5</a> <span class="r b">■ medium</span> <span class="tag">MATLAB</span> <p>Write MATLAB code that estimates \(k_{1,2}\) of Definition <a class="xr" href="#L27-17">27.17</a> for the Pareto with \(\alpha=3\) by simulation.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Draw Pareto values as \(U^{-1/\alpha}\), and compute \(M(1)\) and \(M(2)\) with their exact mean 1.5 per value.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><pre><code>rng(0); a = 3; R = 1e7;
+x = rand(R, 2).^(-1/a);
+M1 = mean(abs(x(:, 1) - 1.5));
+M2 = mean(abs(sum(x, 2) - 3));
+k12 = 2 - log(2)/log(M2/M1)     % Taleb Table 8.3: 0.465
+</code></pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.log.html"><code>log</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p><p class="src">(Source: Taleb, Statistical Consequences of Fat Tails, Table 8.3)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s27-3">27.3 Estimating the tail exponent <a class="hl" href="#s27-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>40–50 min</span></p><p class="needs">Needs: <a href="#s27-2">27.2 Stable laws and the kappa metric</a>, <a href="02-est.html#s2-4">2.4 Two ways to build an estimator: moments and maximum likelihood</a></p>
+<p class="secq">How heavy is the tail?</p>
+<aside class="cue"><p><span class="lab">Companion reading.</span> Read <a href="https://arxiv.org/pdf/2001.10488#page=185">Taleb Chapter 9</a> now. It derives the limits of the maximum and the bias of the invisible tail in more detail. Then read <a href="https://arxiv.org/pdf/2001.10488#page=207">Chapter 10</a> after this section. Chapter 10 applies these tools to the S&amp;P 500 as one long worked example.</p><p>Also:</p><ul><li><a href="https://arxiv.org/abs/0706.1062">Clauset, Shalizi and Newman, Power-law distributions in empirical data</a>: how to fit a tail, and how to doubt it.</li><li><a href="https://en.wikipedia.org/wiki/Generalized_Pareto_distribution">Wikipedia: Generalized Pareto distribution</a>: the model above a threshold.</li></ul></aside>
+<p>Sections <a class="xr" href="#s27-1">27.1</a> and <a class="xr" href="#s27-2">27.2</a> take the tail index \(\alpha\) as known. In practice, \(\alpha\) comes from data, and only the few largest values carry information about it. This section studies the largest values. <span id="fm-extreme-value-theory"></span>Extreme value theory, the theory of the maxima and the exceedances of a sample, gives their distributions (Source: <a href="https://en.wikipedia.org/wiki/Extreme_value_theory">Wikipedia, Extreme value theory</a>).</p>
+<h4>The maximum of a sample <span class="r b">■ medium</span></h4>
+<p>Let \(X_1,\ldots,X_n\) be independent with the CDF \(F\), and let \(M_n=\max(X_1,\ldots,X_n)\). The maximum is at most \(x\) exactly when every value is at most \(x\). So independence gives</p>
+\[ P(M_n\le x)=P(X_1\le x)\cdots P(X_n\le x)=F(x)^n \]
+<ul class="vars"><li>\(M_n\): the largest of the \(n\) values, the record of the sample.</li><li>\(F(x)^n\): the product of \(n\) equal factors \(F(x)\).</li></ul>
+<p>This exact formula holds for every \(n\). The next theorem shows its simple limit for a Pareto tail.</p>
+<div class="key"><p><span class="lab" id="L27-20">Theorem 27.20.</span> <span id="fm-fr-chet-distribution"></span>(Maximum of a Pareto sample.) Let \(X_1,X_2,\dots\) be iid with the Pareto distribution with the tail index \(\alpha\) and the scale \(x_m\). Let \(M_n=\max(X_1,\dots,X_n)\). Then for every \(y\gt0\),</p>
+\[ P\Big(\frac{M_n}{x_m n^{1/\alpha}}\le y\Big)\to e^{-y^{-\alpha}}\quad\text{as }n\to\infty \]
+<p class="src">(Source: Taleb, <a href="https://arxiv.org/pdf/2001.10488">Statistical Consequences of Fat Tails</a>, Property 5 (Section 9.1.1).)</p>
+</div>
+<ul class="vars"><li>The limit is the CDF of the <b>Fréchet distribution</b> with the index \(\alpha\), \(\Phi_\alpha(y)=e^{-y^{-\alpha}}\) for \(y\gt0\). It is the GEV of Definition <a class="xr" href="#L27-21">27.21</a> after a shift and a scale change: put \(\xi=1/\alpha\) and \(y=1+\xi x\) in \(G_\xi(x)\). The Fisher–Tippett–Gnedenko theorem below gives a GEV limit only up to such a shift and scale.</li></ul>
+<details><summary>Proof: Theorem 27.20 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find the limit of the CDF of the scaled maximum.</p>
+<p>Put \(x=x_m n^{1/\alpha}y\). For \(n\) large, \(x\ge x_m\), so \(F(x)=1-(x_m/x)^\alpha=1-y^{-\alpha}/n\). Then</p>
+\[ \begin{aligned} P\big(M_n\le x_m n^{1/\alpha}y\big)&=\big(1-y^{-\alpha}/n\big)^n\\ &\to e^{-y^{-\alpha}} \end{aligned} \]
+<p>The last step is the limit \((1+c/n)^n\to e^c\) with \(c=-y^{-\alpha}\).</p>
+<p class="src"></p>
+<p>This proves Theorem 27.20. ∎</p>
+</details>
+<p><b>Remark.</b> So the record grows like the \(\alpha\)-th root of the sample size.</p>
+
+<p>The limit has the survival function \(1-e^{-y^{-\alpha}}\approx y^{-\alpha}\) for large \(y\). So the record has the same tail index \(\alpha\) as the data. For \(\alpha=2\), \(x_m=1\), and \(n=1000\), the exact median of the record is 37.99. The Fréchet limit gives \(n^{1/2}(\ln2)^{-1/2}=37.98\). The limit is accurate already at this \(n\).</p>
+<p>The normal distribution is a non-example. The record of 1000 standard normal values has the median 3.20. The textbook rate \(\sqrt{2\ln n}\) gives 3.72, and the error shrinks very slowly as \(n\) grows. Fisher and Tippett wrote that, from the normal distribution, the limit is approached "with extreme slowness" (Source: <a href="https://arxiv.org/pdf/2001.10488#page=189">Taleb, Statistical Consequences of Fat Tails, 9.1.2</a>). So the exact formula \(F(x)^n\) is the better tool for normal records.</p>
+<h4>Two limit families <span class="r b">■ medium</span></h4>
+<p>Every possible limit of a normalized maximum belongs to one family. Every possible limit of an excess over a high threshold belongs to a second family.</p>
+<div class="key"><p><span class="lab" id="L27-21">Definition 27.21.</span> <span id="fm-generalized-extreme-value-distribution"></span><span id="fm-generalized-pareto-distribution"></span>(Generalized extreme value and generalized Pareto distributions.) Let \(\xi\in\mathbb R\) and \(\sigma\gt0\).</p>
+<ol><li>The <b>generalized extreme value</b> (GEV) distribution has the CDF \(G_\xi(x)=\exp\big(-(1+\xi x)^{-1/\xi}\big)\) for all \(x\) with \(1+\xi x\gt0\). For \(\xi=0\), \(G_0(x)=\exp(-e^{-x})\).</li><li>The <b>generalized Pareto</b> distribution (GPD) has the CDF \(H_{\xi,\sigma}(y)=1-(1+\xi y/\sigma)^{-1/\xi}\) for all \(y\ge0\) with \(1+\xi y/\sigma\gt0\). For \(\xi=0\), \(H_{0,\sigma}(y)=1-e^{-y/\sigma}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(\xi\) is the extreme value index. For \(\xi\gt0\), the tail is a power with \(\alpha=1/\xi\). For \(\xi=0\), it is exponential, and for \(\xi\lt0\), it is bounded. \(\sigma\) is the scale, in the unit of the data.</li></ul>
+<p>The three signs of \(\xi\) give the Fréchet, Gumbel, and Weibull types of the GEV. The Fisher–Tippett–Gnedenko theorem states that a maximum \((M_n-b_n)/a_n\) with a nondegenerate limit has a GEV limit (Source: <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Tippett%E2%80%93Gnedenko_theorem">Wikipedia, Fisher–Tippett–Gnedenko theorem</a>). By the Pickands–Balkema–de Haan theorem, for many \(F\), the excess \(X-u\) given \(X\gt u\) approaches a GPD as \(u\) grows (Source: <a href="https://en.wikipedia.org/wiki/Pickands%E2%80%93Balkema%E2%80%93De_Haan_theorem">Wikipedia, Pickands–Balkema–De Haan theorem</a>). Both theorems are stated here and not proved (Source: <a href="https://arxiv.org/pdf/2001.10488#page=190">Taleb, Statistical Consequences of Fat Tails, 9.1 and 9.1.3</a>).</p>
+<p>The GEV and the GPD are a confused pair. <span class="pat-s">Separating attribute:</span> the question each answers. The GEV gives the distribution of the largest value of a block of data. The GPD gives the distribution of the <span id="fm-overshoot"></span>overshoot of every value above a fixed threshold. The GPD uses more of the data, since a block can hold several large values.</p>
+<p>For a Pareto tail, the GPD is not an approximation but exact.</p>
+<div class="key"><p><span class="lab" id="L27-22">Theorem 27.22</span> (Pareto excesses). Let \(X\) have the Pareto distribution with the tail index \(\alpha\) and the scale \(x_m\), and let \(u\ge x_m\). Then, given \(X\gt u\):</p>
+<ol><li>\(X-u\) has the GPD with \(\xi=1/\alpha\) and \(\sigma=u/\alpha\).</li><li>\(\log(X/u)\) is exponential with the mean \(1/\alpha\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 27.22 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find two conditional survival functions.</p>
+<p><b>1.</b> For \(y\ge0\), the definition of conditional probability gives</p>
+\[ \begin{aligned} P(X-u\gt y\mid X\gt u)&=\frac{\big(x_m/(u+y)\big)^\alpha}{(x_m/u)^\alpha}\\ &=(1+y/u)^{-\alpha}\\ &=(1+\xi y/\sigma)^{-1/\xi} \end{aligned} \]
+<p>The last line uses \(\xi=1/\alpha\) and \(\sigma=\xi u\). This is one minus the GPD CDF of Definition <a class="xr" href="#L27-21">27.21</a>. This proves part 1.</p>
+<p><b>2.</b> For \(t\ge0\), \(P(\log(X/u)\gt t\mid X\gt u)=P(X\gt ue^t\mid X\gt u)=e^{-\alpha t}\). This is the exponential survival function with the rate \(\alpha\) and the mean \(1/\alpha=\xi\).</p>
+<p class="src"></p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>The mean of this GPD is \(\sigma/(1-\xi)=u/(\alpha-1)\) for \(\alpha\gt1\). This is the mean excess of Theorem <a class="xr" href="29-taildec.html#L29-6">29.6</a>, found again by another route.</p>
+<h4>The Hill estimator <span class="r b">■ medium</span></h4>
+<p>Theorem <a class="xr" href="#L27-22">27.22</a> turns the estimation of \(\alpha\) into the estimation of an exponential mean. The average of the log-ratios above a threshold estimates \(\xi\).</p>
+<div class="key"><p><span class="lab" id="L27-23">Definition 27.23.</span> <span id="fm-hill-estimator"></span>(Hill estimator.) Let \(X_{(1)}\ge X_{(2)}\ge\dots\ge X_{(n)}\gt0\) be a sample, sorted from the largest value to the smallest. Let \(1\le k\lt n\) and \(X_{(1)}\gt X_{(k+1)}\). The <b>Hill estimator</b> of the extreme value index \(\xi\) is</p>
+\[ \hat\xi_k=\frac1k\sum_{i=1}^{k}\log\frac{X_{(i)}}{X_{(k+1)}} \]
+<p>The estimate of the tail index is \(\hat\alpha_k=1/\hat\xi_k\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(k\) is the number of tail values in use. The threshold is the next value, \(X_{(k+1)}\).</li></ul>
+<p>The sum reads "add up the log-ratios of the \(k\) largest values to the threshold". Hill introduced the estimator in 1975 (Source: <a href="https://en.wikipedia.org/wiki/Heavy-tailed_distribution">Wikipedia, Heavy-tailed distribution, Hill's tail-index estimator</a>). Taleb applies it to the deaths of pandemics (Source: <a href="https://arxiv.org/pdf/2001.10488#page=366">Taleb, Statistical Consequences of Fat Tails, 19.2</a>).</p>
+<div class="key"><p><span class="lab" id="L27-24">Theorem 27.24</span> (Hill estimator for a Pareto tail). Let \(X_1,\dots,X_k\), \(k\ge1\), be the values of an iid Pareto sample that exceed a fixed threshold \(u\ge x_m\), given their number \(k\). Let \(\alpha\) be the tail index, \(\xi=1/\alpha\), and \(\hat\xi=\frac1k\sum_{i=1}^k\log(X_i/u)\). Then:</p>
+<ol><li>\(E[\hat\xi]=\xi\).</li><li>\(\operatorname{Var}(\hat\xi)=\xi^2/k\).</li><li>\(1/\hat\xi\) is the maximum likelihood estimate of \(\alpha\) from these \(k\) values.</li>
+<li>Let \(X_{(1)}\ge\dots\ge X_{(n)}\) be the sorted values of an iid Pareto sample with the tail index \(\alpha\) and the scale \(x_m\), and let \(1\le k\lt n\). Then the Hill estimator \(\hat\xi_k\) of Definition <a class="xr" href="#L27-23">27.23</a>, which uses the random threshold \(X_{(k+1)}\), also has \(E[\hat\xi_k]=\xi\) and \(\operatorname{Var}(\hat\xi_k)=\xi^2/k\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 27.24 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find two moments and a maximum.</p>
+<p><b>1 and 2.</b> By Theorem <a class="xr" href="#L27-22">27.22</a>, the \(k\) log-ratios are iid exponential with the mean \(\xi\). An exponential value has the variance equal to its squared mean. So the average of \(k\) of them has the mean \(\xi\) and the variance \(\xi^2/k\).</p>
+<p>This proves parts 1 and 2, for a fixed threshold \(u\).</p>
+<p><b>3.</b> Given \(X\gt u\), the density of \(X\) is \(\alpha u^\alpha x^{-\alpha-1}\) for \(x\gt u\). The log-likelihood of the exceedances \(x_1,\ldots,x_k\) and its derivative are</p>
+\[ \begin{aligned} \ell(\alpha)&=k\log\alpha+k\alpha\log u-(\alpha+1)\sum_{i=1}^k\log x_i\\ \ell'(\alpha)&=\frac k\alpha-\sum_{i=1}^k\log\frac{x_i}{u} \end{aligned} \]
+<p>The derivative is zero at \(\alpha=k/\sum\log(x_i/u)=1/\hat\xi\). The derivative is positive below this point and negative above it, so the point is the maximum.</p>
+<p class="src"></p>
+<p>This proves part 3.</p>
+<p><b>4.</b> Condition on the threshold, \(X_{(k+1)}=t\), with \(t\ge x_m\). Given \(X_{(k+1)}=t\), the \(k\) larger values are iid, each with the distribution of \(X\) given \(X\gt t\) (Source: <a href="https://en.wikipedia.org/wiki/Order_statistic">Wikipedia, Order statistic</a>). That distribution is Pareto with the tail index \(\alpha\) and the scale \(t\), because \(P(X\gt x\mid X\gt t)=(t/x)^\alpha\) for \(x\ge t\). By Theorem <a class="xr" href="#L27-22">27.22</a> with \(u=t\), the \(k\) log-ratios \(\log(X_{(i)}/t)\) are iid exponential with the mean \(\xi\). So parts 1 and 2 give</p>
+\[ E[\hat\xi_k\mid X_{(k+1)}=t]=\xi,\qquad \operatorname{Var}(\hat\xi_k\mid X_{(k+1)}=t)=\xi^2/k \]
+<p>Neither value depends on \(t\). By the law of total expectation, \(E[\hat\xi_k]=\xi\). By the law of total variance, \(\operatorname{Var}(\hat\xi_k)=E[\xi^2/k]+\operatorname{Var}(\xi)=\xi^2/k\), because the conditional mean \(\xi\) is a constant and has the variance 0.</p>
+<p>This proves part 4. ∎</p>
+</details>
+
+<p>This is the maximum likelihood method of <a class="xr" href="02-est.html#s2-4">2.4</a> applied to the tail alone. By the CLT of <a class="xr" href="02-est.html#s2-5">2.5</a>, an approximate 95% interval is \(\hat\xi(1\pm1.96/\sqrt k)\). The standard deviation of \(\hat\xi\) is \(\xi/\sqrt k\) and \(\xi\) is unknown, so the interval replaces \(\xi\) by \(\hat\xi\) in it. With \(k=50\) and \(\hat\xi=0.5\), the interval for \(\xi\) is 0.361 to 0.639. So \(\alpha\) lies between 1.57 and 2.77. Fifty tail values cannot decide whether the variance is finite, which needs \(\alpha\gt2\).</p>
+<p>An exact interval exists. Each log-ratio is exponential with the mean \(\xi\), so \(k\hat\xi/\xi\) is the sum of \(k\) iid exponential values with the mean 1. It has the gamma distribution with the shape \(k\) and the scale 1. Let \(g_{p}\) be the \(p\)-quantile of this gamma distribution. Then \(P(g_{0.025}\le k\hat\xi/\xi\le g_{0.975})=0.95\), and the interval for \(\xi\) is \(\big(k\hat\xi/g_{0.975},\,k\hat\xi/g_{0.025}\big)\). For \(k=50\) and \(\hat\xi=0.5\), it is 0.386 to 0.674, and \(\alpha\) lies between 1.48 and 2.59. It is skewed to the right, as it must be. For small \(k\) it is better than the symmetric interval. For \(k=10\), it is 0.293 to 1.043, and the symmetric interval is 0.190 to 0.810.</p>
+<p>The threshold sets a trade-off. A small \(k\) uses only the tail, but the variance \(\xi^2/k\) is large. A large \(k\) reaches into the body of the distribution, where the Pareto form fails, and the estimate is biased. A <span id="fm-hill-plot"></span>Hill plot shows \(\hat\alpha_k\) against \(k\). A flat stretch of the plot supports a power tail.</p>
+<p>Simulated samples of \(n=10^4\) values show the trade-off. The table gives \(\hat\alpha_k\) for \(k=50\), 200, and 1000.</p>
+<table><tr><th>Data</th><th>True tail</th><th>\(k=50\)</th><th>\(k=200\)</th><th>\(k=1000\)</th></tr>
+<tr><td>Pareto, \(\alpha=1.5\)</td><td>\(\alpha=1.5\)</td><td>1.42</td><td>1.65</td><td>1.53</td></tr>
+<tr><td>\(|t_3|\)</td><td>\(\alpha=3\)</td><td>3.45</td><td>2.94</td><td>2.49</td></tr>
+<tr><td>Lognormal</td><td>no power tail</td><td>3.00</td><td>2.68</td><td>2.13</td></tr>
+<tr><td>\(|N(0,1)|\)</td><td>no power tail</td><td>13.4</td><td>7.95</td><td>4.55</td></tr></table>
+<p>The exact Pareto gives estimates near 1.5 at every \(k\). The \(t_3\) estimate drifts down as \(k\) grows, because its body is not Pareto. The lognormal and the normal are non-examples. They have no power tail, but the Hill estimator still returns a finite \(\hat\alpha\) at every \(k\). For the lognormal, the drift is slow, and a short plot looks almost flat.</p>
+<p>A common misconception holds that a straight line on a log-log plot of the survival function proves a power law. The lognormal gives a nearly straight line over several decades. Another misconception reads \(\hat\alpha=1.8\) as proof of an infinite variance. The interval of \(\hat\alpha\), not the point estimate, answers that question.</p>
+<h4>The invisible tail <span class="r b">■ medium</span></h4>
+<p>The record \(M_n\) splits the distribution in two parts. The part below \(M_n\) is visible in the sample. The part above \(M_n\) is invisible, but it still contributes to the mean. Taleb calls its contribution the <span id="fm-hidden-mean"></span>hidden mean (Source: <a href="https://arxiv.org/pdf/2001.10488#page=191">Taleb, Statistical Consequences of Fat Tails, 9.2</a>). A lemma first gives the distribution of the invisible probability.</p>
+<div class="key"><p><span class="lab" id="L27-25">Lemma 27.25</span> (tail probability of the maximum). Let \(X_1,\dots,X_n\) be iid with a continuous CDF \(F\), and \(M_n=\max_iX_i\). Then:</p>
+<ol><li>\(1-F(X_1)\) is uniform on \([0,1]\).</li><li>\(P\big(1-F(M_n)\gt v\big)=(1-v)^n\) for \(0\le v\le1\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 27.25 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find two distributions.</p>
+<p><b>1.</b> For a continuous \(F\), \(P(F(X)\le w)=w\) for \(0\le w\le1\). This is the probability integral transform, proved as Theorem <a class="xr" href="04-tests.html#L4-5">4.5</a>. In short, \(F\) is continuous, so it takes every value in \((0,1)\), and \(F(X)\le w\) holds exactly when \(X\) is below the point where \(F\) reaches \(w\), which has the probability \(w\). So \(F(X)\) is uniform, and so is \(1-F(X)\). This proves part 1.</p>
+<p><b>2.</b> The function \(1-F\) does not increase, so \(1-F(M_n)=\min_i\big(1-F(X_i)\big)\). The minimum exceeds \(v\) exactly when all \(n\) uniform values exceed \(v\), with probability \((1-v)^n\).</p>
+<p class="src"></p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<div class="key"><p><span class="lab" id="L27-26">Theorem 27.26.</span> <span id="fm-invisible-tail"></span>(Invisible tail.) Let \(X_1,\dots,X_n\) be iid with a continuous CDF \(F\), and \(M_n=\max_iX_i\). Then:</p>
+<ol><li>\(E\big[1-F(M_n)\big]=1/(n+1)\).</li><li>If the \(X_i\) are Pareto with \(\alpha\gt1\), the density \(f\) and the mean \(\mu\), then</li></ol>
+\[ E\Big[\frac{1}{\mu}\int_{M_n}^\infty x\,f(x)\,dx\Big]=\frac{\Gamma(2-1/\alpha)\,\Gamma(n+1)}{\Gamma(n+2-1/\alpha)} \]
+<ol><li>The number in part 2, divided by \(\Gamma(2-1/\alpha)\,n^{-(1-1/\alpha)}\), tends to 1 as \(n\to\infty\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The integral is the part of the mean above the record \(M_n\), which the sample cannot show. \(\Gamma\) is the gamma function, with \(\Gamma(m+1)=m!\) for whole numbers \(m\ge0\).</li></ul>
+<details><summary>Proof: Theorem 27.26 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find two expectations and one limit.</p>
+<p><b>1.</b> Let \(U=1-F(M_n)\). By Lemma <a class="xr" href="#L27-25">27.25</a>, \(P(U\gt u)=(1-u)^n\) on \([0,1]\). The derivative of \(1-(1-u)^n\) gives the density \(n(1-u)^{n-1}\) of \(U\). Integrate by parts, with \(dv=n(1-u)^{n-1}du\) and \(v=-(1-u)^n\):</p>
+\[ \begin{aligned} E[U]&=\int_0^1u\,n(1-u)^{n-1}\,du\\ &=\Big[-u(1-u)^n\Big]_0^1+\int_0^1(1-u)^n\,du\\ &=0+\frac1{n+1} \end{aligned} \]
+<p>A shorter route uses \(E[U]=\int_0^1P(U\gt u)\,du\) for a value \(U\ge0\), the area under the survival function. By Lemma <a class="xr" href="#L27-25">27.25</a>,</p>
+\[ E[U]=\int_0^1(1-u)^n\,du=\frac1{n+1} \]
+<p>This needs no density. This proves part 1.</p>
+<p><b>2.</b> For the Pareto, the part of the mean above a level \(K\ge x_m\) is</p>
+\[ \begin{aligned} \int_K^\infty x\cdot\alpha x_m^\alpha x^{-\alpha-1}\,dx&=\frac{\alpha x_m^\alpha K^{1-\alpha}}{\alpha-1}\\ &=\mu\,(x_m/K)^{\alpha-1}\\ &=\mu\,U^{s},\quad s=1-1/\alpha \end{aligned} \]
+<p>The second line uses \(\mu=\alpha x_m/(\alpha-1)\). The last line uses \(U=1-F(M_n)=(x_m/M_n)^\alpha\) at \(K=M_n\), so \((x_m/K)^{\alpha-1}=U^{(\alpha-1)/\alpha}\). So the share of the mean above \(M_n\) is \(U^s\), and its expectation is \(E[U^s]\). With the density of \(U\), this is a Beta integral:</p>
+\[ \begin{aligned} E[U^s]&=n\int_0^1u^{s}(1-u)^{n-1}\,du\\ &=n\,\frac{\Gamma(s+1)\,\Gamma(n)}{\Gamma(n+s+1)} &&\int_0^1u^{a-1}(1-u)^{b-1}du=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)},\ a=s+1,\ b=n\\ &=\frac{\Gamma(s+1)\,\Gamma(n+1)}{\Gamma(n+s+1)} &&n\,\Gamma(n)=\Gamma(n+1) \end{aligned} \]
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Beta_function">Wikipedia, Beta function</a>)</p>
+<p>This proves part 2.</p>
+<p><b>3.</b> We must show that \(n^s\,\Gamma(n+1)/\Gamma(n+1+s)\to1\) as \(n\to\infty\). Stirling's formula says that \(\Gamma(z+1)\) behaves like \(\sqrt{2\pi z}\,(z/e)^z\) for large \(z\), in the sense that the ratio of the two tends to 1. Apply it at \(z=n\) and at \(z=n+s\), and divide:</p>
+\[ \begin{aligned} n^s\,\frac{\Gamma(n+1)}{\Gamma(n+1+s)}&\sim n^s\,\frac{\sqrt{2\pi n}\,n^ne^{-n}}{\sqrt{2\pi(n+s)}\,(n+s)^{n+s}e^{-n-s}}\\ &=\sqrt{\frac{n}{n+s}}\;e^{s}\,\Big(\frac{n}{n+s}\Big)^{n+s}\\ &=\sqrt{\frac{n}{n+s}}\;e^{s}\,\Big(1+\frac sn\Big)^{-n}\Big(1+\frac sn\Big)^{-s} \end{aligned} \]
+<p>As \(n\to\infty\), the square root tends to 1, \((1+s/n)^{-s}\) tends to 1, and \((1+s/n)^{-n}\) tends to \(e^{-s}\). The product tends to \(e^{s}e^{-s}=1\). This proves part 3 (Source: <a href="https://en.wikipedia.org/wiki/Stirling%27s_approximation">Wikipedia, Stirling's approximation</a>). ∎</p>
+</details>
+
+<p>The first part holds for every continuous distribution. A sample of 1000 values leaves the probability \(1/1001\) above its record, whatever the tail. The second part depends on the tail. For the 80/20 tail \(\alpha=1.16\) and \(n=1000\), the expected hidden share of the mean is 36%. At \(n=10^6\), it is still 14%. For \(\alpha=1.5\), the share is 8.9% at \(n=1000\), and for \(\alpha=3\) it is 0.9%.</p>
+<p>The normal distribution is the non-example. Above the record of 1000 standard normal values, the hidden part of the mean is \(E[\varphi(M_n)]=0.0032\) standard deviations on average. The invisible tail of the normal holds almost nothing.</p>
+<p>The hidden share explains a puzzle of the sample mean. The sample mean of a Pareto is unbiased, since \(E[\bar X]=\mu\). But in simulations with \(\alpha=1.16\) and \(n=1000\), the median of \(\bar X\) is 5.11, against the true mean 7.25.</p>
+<p>In 86% of the samples, \(\bar X\) is below \(\mu\). The unbiasedness comes from rare samples that contain one huge value. This is the <span id="fm-shadow-mean"></span>shadow mean of Theorem <a class="xr" href="29-taildec.html#L29-7">29.7</a>, seen from the side of the sample. The same effect is also the <span id="fm-lucretius-fallacy"></span>Lucretius fallacy in numbers, since the record is not the limit of what can happen.</p>
+<h4>The empirical distribution is not empirical <span class="r b">■ medium</span></h4>
+<p>The empirical CDF \(F_n(x)\) is the fraction of the sample at or below \(x\). By Donsker's theorem, \(\sqrt n\,(F_n(x)-F(x))\) approaches \(N\big(0,F(x)(1-F(x))\big)\) for every \(F\) (Source: <a href="https://en.wikipedia.org/wiki/Donsker%27s_theorem">Wikipedia, Donsker's theorem</a>). The variance \(F(1-F)\) is smallest in the tails. So a common misconception holds that the empirical distribution is safe in the tails, whatever their weight.</p>
+<p>Two facts correct it. First, the relative error of a tail probability is large. At the tail probability 0.001 with \(n=1000\), the standard error is \(\sqrt{0.001\cdot0.999/1000}=0.0010\), the size of the probability itself. Second, a tail payoff multiplies the probability by a large value \(x\).</p>
+<p>The empirical distribution puts zero weight above \(M_n\), so it drops the hidden mean of Theorem <a class="xr" href="#L27-26">27.26</a> entirely. A CVaR-style measure is the average loss beyond a level. For the US stock market, the empirical distribution underestimates its deep tail by 5 to 70 times (Source: <a href="https://arxiv.org/pdf/2001.10488#page=195">Taleb, Statistical Consequences of Fat Tails, 9.3</a>). Under fat tails, a tail measure needs a fitted tail, for example a GPD above a threshold with \(\xi\) from a Hill plot.</p>
+<details><summary>MATLAB: Compare Pareto and normal records, compute Hill estimates for four tails, and check the hidden share of the mean</summary>
+<pre>format shortG
+% Maximum of n = 1000 Pareto values, alpha = 2, x_m = 1: exact median and Frechet approximation
+a = 2; n = 1000;
+exact_med   = (1 - 0.5^(1/n))^(-1/a)
+frechet_med = n^(1/a) * log(2)^(-1/a)
+% Maximum of n = 1000 standard normal values: exact median, and sqrt(2 log n)
+normal_med = norminv(0.5^(1/n))
+sqrt_2logn = sqrt(2*log(n))
+
+% Hill interval: k = 50 exceedances, xi_hat = 0.5
+k = 50; xi = 0.5;
+ci_xi    = xi * (1 + [-1 1]*1.96/sqrt(k))
+ci_alpha = fliplr(1 ./ ci_xi)
+
+% Hill estimates alpha_hat = 1/xi_hat with u = X_(k+1), n = 1e4 values
+rng(129); N = 1e4; ks = [50 200 1000];
+hill = @(x, k) 1 / mean(log(x(1:k) / x(k+1)));
+P  = sort((1 - rand(N,1)).^(-1/1.5), &#x27;descend&#x27;);      % Pareto, alpha = 1.5
+T  = sort(abs(trnd(3, N, 1)), &#x27;descend&#x27;);             % |t3|, alpha = 3
+LN = sort(exp(randn(N,1)), &#x27;descend&#x27;);                % lognormal, no power law
+Z  = sort(abs(randn(N,1)), &#x27;descend&#x27;);                % |N(0,1)|
+alpha_hat = [arrayfun(@(k) hill(P,k), ks); arrayfun(@(k) hill(T,k), ks); ...
+             arrayfun(@(k) hill(LN,k), ks); arrayfun(@(k) hill(Z,k), ks)]   % rows: Pareto, t3, lognormal, normal
+
+% Invisible tail: expected share of the mean above the sample maximum
+share = @(a, n) exp(gammaln(2 - 1/a) + gammaln(n + 1) - gammaln(n + 2 - 1/a));
+hidden = [share(1.16, 1e3) share(1.16, 1e6) share(1.5, 1e3) share(3, 1e3)]
+plug_in = 1e3^(-(1.16 - 1)/1.16)                      % (x_m/K)^(alpha-1) at K = n^(1/alpha)
+% the same by simulation, alpha = 1.16, n = 1000
+rng(130); R = 2e4; a = 1.16; n = 1e3;
+K = max((1 - rand(n, R)).^(-1/a));
+sim_hidden = mean(K.^(1 - a))
+% hidden probability: E[1 - F(K_n)] = 1/(n+1)
+sim_prob = mean(K.^(-a)), one_over = 1/(n+1)
+% normal non-example: E[phi(K_n)], the mean of X above the maximum, in units of sigma
+rng(131); Kz = max(randn(n, R));
+normal_hidden = mean(normpdf(Kz))
+
+% Sample mean of n = 1000 Pareto values, alpha = 1.16: median against the true mean
+rng(132); M = mean((1 - rand(n, R)).^(-1/a));
+true_mean = a/(a - 1), median_mean = median(M), below = mean(M &lt; true_mean)
+
+% Empirical CDF at a tail probability p = 0.001 with n = 1000
+se_tail = sqrt(0.001*0.999/1000)</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/arrayfun.html"><code>arrayfun</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.exp.html"><code>exp</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/gammaln.html"><code>gammaln</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.log.html"><code>log</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.median.html"><code>median</code></a>, <a href="https://www.mathworks.com/help/stats/norminv.html"><code>norminv</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sort.html"><code>sort</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/stats/trnd.html"><code>trnd</code></a></p>
+<pre class="out">exact_med =
+       37.989
+frechet_med =
+       37.983
+normal_med =
+       3.1976
+sqrt_2logn =
+       3.7169
+ci_xi =
+      0.36141      0.63859
+ci_alpha =
+       1.5659        2.767
+alpha_hat =
+       1.4157       1.6528       1.5259
+       3.4544       2.9382       2.4929
+       3.0004        2.682       2.1251
+       13.362       7.9471       4.5464
+hidden =
+      0.36139      0.13938     0.089278    0.0090224
+plug_in =
+      0.38566
+sim_hidden =
+      0.36072
+sim_prob =
+   0.00098551
+one_over =
+     0.000999
+normal_hidden =
+    0.0032012
+true_mean =
+         7.25
+median_mean =
+       5.1088
+below =
+       0.8636
+se_tail =
+    0.0009995</pre>
+</details>
+
+<p class="tie">Section <a class="xr" href="28-tailstat.html">28</a> applies these results to the standard tools of the earlier sections.</p>
+<div class="selftest"><h4>Self-test 27.3</h4>
+<div class="quiz" id="ex-27-3-1"><p><a class="qn" href="#ex-27-3-1">Exercise 27.3.1</a> <span class="r g">● easy</span> <p>A sample has \(n=999\) values from a continuous distribution. What is the expected probability above its maximum? Does the answer depend on the tail?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the first part of Theorem <a class="xr" href="#L27-26">27.26</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_1,\dots,X_n\) be iid with a continuous CDF \(F\), and let \(M_n=\max_iX_i\). The probability above the maximum is the random variable \(1-F(M_n)\).</p><p>By Theorem <a class="xr" href="#L27-26">27.26</a>, \(E[1-F(M_n)]=1/(n+1)=0.001\). The answer holds for every continuous \(F\), thin-tailed or fat-tailed.</p><p>Answer: 0.001, the same for every tail. Only the hidden mean depends on the tail.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-27-3-2"><p><a class="qn" href="#ex-27-3-2">Exercise 27.3.2</a> <span class="r b">■ medium</span> <p>The 100 largest log-ratios \(\log(X_{(i)}/X_{(101)})\) of a sample sum to 40. Give the Hill estimate of \(\alpha\) and an approximate 95% interval for \(\alpha\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Definition <a class="xr" href="#L27-23">27.23</a> and the interval \(\hat\xi(1\pm1.96/\sqrt k)\) after Theorem <a class="xr" href="#L27-24">27.24</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(\hat\xi=40/100=0.4\), so \(\hat\alpha=2.5\). The interval for \(\xi\) is \(0.4(1\pm0.196)\), that is, 0.322 to 0.478. Inverting gives \(\alpha\) between 2.09 and 3.11.</p><p>Answer: \(\hat\alpha=2.5\), with the interval 2.09 to 3.11.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-27-3-3"><p><a class="qn" href="#ex-27-3-3">Exercise 27.3.3</a> <span class="r b">■ medium</span> <span class="tag">True or false</span> <p>True or false: a Hill plot of lognormal data with \(\hat\alpha_k\approx3\) at \(k=50\) shows that the data have a power tail with \(\alpha=3\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Look at the table of <a class="xr" href="#s27-3">27.3</a> and at the trend of \(\hat\alpha_k\) as \(k\) grows.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False.</p><p>The Hill estimator returns a finite \(\hat\alpha\) for every sample. For the lognormal, \(\hat\alpha_k\) drifts from 3.00 at \(k=50\) to 2.13 at \(k=1000\), and it keeps growing as the threshold rises. A power tail needs a flat stretch of the plot, not one value.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-27-3-4"><p><a class="qn" href="#ex-27-3-4">Exercise 27.3.4</a> <span class="r k">◆ hard</span> <p>Show that the median of the record of \(n\) Pareto values with the index \(\alpha\) and \(x_m=1\) is \((1-2^{-1/n})^{-1/\alpha}\). Compare it with the Fréchet value \(n^{1/\alpha}(\ln2)^{-1/\alpha}\) for large \(n\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Solve \(F(x)^n=\tfrac12\). Then use \(2^{-1/n}=e^{-\ln2/n}\approx1-\ln2/n\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_1,\dots,X_n\) be iid with \(F(x)=1-x^{-\alpha}\) for \(x\ge1\), and let \(M_n=\max_iX_i\) be the record. The \(X_i\) are independent, so \(P(M_n\le x)=F(x)^n\).</p><p>Then \(P(M_n\le x)=(1-x^{-\alpha})^n=\tfrac12\) gives \(x^{-\alpha}=1-2^{-1/n}\), so \(x=(1-2^{-1/n})^{-1/\alpha}\). For large \(n\), \(1-2^{-1/n}\approx\ln2/n\), so \(x\approx(n/\ln2)^{1/\alpha}=n^{1/\alpha}(\ln2)^{-1/\alpha}\).</p><p>For \(\alpha=2\) and \(n=1000\), the two values are 37.99 and 37.98.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-27-3-5"><p><a class="qn" href="#ex-27-3-5">Exercise 27.3.5</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span> <p>The sample mean of a Pareto with \(\alpha=1.16\) is unbiased. Why is it below the true mean in 86% of samples of size 1000?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the hidden share of Theorem <a class="xr" href="#L27-26">27.26</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>About 36% of the mean lies above the record of a typical sample, by Theorem <a class="xr" href="#L27-26">27.26</a>. A typical sample does not contain this part, so its mean is too low. The rare samples with one huge value are far above the mean, and they balance the average. So the mean of \(\bar X\) is right, but its median is 5.11 against 7.25.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<div class="keep"><p class="box-t">What to carry forward</p><p>In a fat tail, one value can outweigh all the others. Then averages settle slowly, or not at all. Estimate the tail before you trust a mean.</p></div>
+<nav class="pager" aria-label="Sections"><a class=pv href="26-bayes.html">← Section 26. Bayesian inference</a><a class=up href="index.html">Contents</a><a class=nx href="28-tailstat.html">Section 28. Statistics under fat tails →</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 28. Statistics under fat tails | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555} div.ex{border-color:#3b6ea5;background:#f1f5fa} div.ex span.pat-t{color:#2b5a8a}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a class=pv href="27-tails.html">← Section 27. Fat tails</a><a class=up href="index.html">Contents</a><a class=nx href="29-taildec.html">Section 29. Decisions under fat tails →</a></nav>
+
+<h2 id="tailstat">Section 28. Statistics under fat tails <a class="hl" href="#tailstat" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">Which familiar statistics break when one value dominates?</p>
+<p class="meta"><span class="r k">◆ hard</span><span>2.5–3.5 hours</span></p>
+<nav class="subs"><ul><li><a href="#s28-1">28.1 Correlation and regression under fat tails</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">35–45 min</small></li><li><a href="#s28-2">28.2 Gini and top shares under fat tails</a> <span class="r b" title="medium">■</span> <small class="time">35–45 min</small></li><li><a href="#s28-3">28.3 Wars and pandemics</a> <span class="r k" title="hard">◆</span> <small class="time">40–50 min</small></li><li><a href="#s28-4">28.4 Layers of uncertainty</a> <span class="r b" title="medium">■</span> <small class="time">40–60 min</small></li></ul></nav>
+<p>The goal of this section is to show which familiar statistics break when one value can dominate the sample. It covers correlation and regression, inequality measures, the record of wars and pandemics, and the error of an error rate.</p>
+
+<h3 id="s28-1">28.1 Correlation and regression under fat tails <a class="hl" href="#s28-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>35–45 min</span></p><p class="needs">Needs: <a href="13-corr.html#s13-1">13.1 Covariance and the Pearson correlation</a>, <a href="27-tails.html#s27-1">27.1 Fat tails</a></p>
+<p class="secq">Does correlation settle?</p>
+<aside class="cue"><p><span class="lab">Companion reading.</span> Read <a href="https://arxiv.org/pdf/2001.10488#page=130">Taleb 6.6</a> and <a href="https://arxiv.org/pdf/2001.10488#page=131">6.7</a> now. They give the plots behind the sampling error of the correlation and the bias of R². Then read <a href="https://arxiv.org/pdf/2001.10488#page=122">6.1</a> to <a href="https://arxiv.org/pdf/2001.10488#page=129">6.5</a> after this section. These pages extend fat tails to vectors, with elliptical distributions, the multivariate t, and random matrices.</p><p>Also:</p><ul><li><a href="https://en.wikipedia.org/wiki/Elliptical_distribution">Wikipedia: Elliptical distribution</a>: the vector model of this subsection.</li></ul></aside>
+<p>Section <a class="xr" href="13-corr.html#s13-1">13.1</a> defines the correlation \(r\) as a cosine, and it reads \(R^2=r^2\) as the share of explained variation. Section <a class="xr" href="14-reg.html#s14-1">14.1</a> fits a line by least squares. Both sections assume finite variances. This section asks what these numbers measure when the tails are fat (Source: <a href="https://arxiv.org/pdf/2001.10488#page=130">Taleb, Statistical Consequences of Fat Tails, 6.6</a>).</p>
+<h4>Correlation without covariance <span class="r b">■ medium</span></h4>
+<p>Let \(E[X^2]=\infty\). Then \(\operatorname{Cov}(X,Y)\) and \(\rho\) of Definition <a class="xr" href="13-corr.html#L13-1">13.1</a> do not exist. But Theorem <a class="xr" href="13-corr.html#L13-2">13.2</a> still holds for every sample, so \(r\) always lies between −1 and 1. A number in a bounded range always exists. The question is whether it estimates anything.</p>
+<p>A family of joint laws keeps a correlation parameter for every tail. It mixes a correlated normal pair with one random scale, as in the scale mixture of Theorem <a class="xr" href="27-tails.html#L27-4">27.4</a>.</p>
+<div class="key"><p><span class="lab" id="L28-1">Definition 28.1.</span> <span id="fm-bivariate-t-distribution"></span><span id="fm-shape-correlation"></span>(Bivariate t distribution.) Let \(\nu\gt0\) and \(-1\lt\rho\lt1\). Let \((Z_1,Z_2)\) be bivariate normal with the means 0, the variances 1, and the correlation \(\rho\). Let \(W\sim\chi^2_\nu\) be independent of \((Z_1,Z_2)\). Then \((X,Y)=(Z_1,Z_2)\big/\sqrt{W/\nu}\) has the <b>bivariate t distribution</b> with \(\nu\) degrees of freedom and the <b>shape correlation</b> \(\rho\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>Both coordinates share one random scale. Each of them has a t distribution with the tail index \(\nu\), so \(E|X|^p\) is finite only for \(p\lt\nu\).</li></ul>
+<p>The contours of the density are ellipses, so the law is elliptical (<a href="https://en.wikipedia.org/wiki/Elliptical_distribution">Wikipedia, <span id="fm-elliptical-distribution"></span>Elliptical distribution</a>). One shared scale moves both coordinates at once. So a large pair is large in both coordinates, along a direction near the long axis of the ellipse.</p>
+<div class="key"><p><span class="lab" id="L28-2">Lemma 28.2</span> (correlation of the bivariate t distribution). Let \((X,Y)\) have the bivariate t distribution with \(\nu\gt2\) degrees of freedom and the shape correlation \(\rho\). Then \(\operatorname{Corr}(X,Y)=\rho\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 28.2 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the covariance and the variances.</p>
+<p>Put \(S=\nu/W\), so \(X=\sqrt S\,Z_1\) and \(Y=\sqrt S\,Z_2\). The normal pair is independent of \(S\). First compute \(E[1/W]\) from the \(\chi^2_\nu\) density \(w^{\nu/2-1}e^{-w/2}/\big(2^{\nu/2}\Gamma(\nu/2)\big)\) for \(w\gt0\):</p>
+\[ \begin{aligned} E[1/W]&=\frac{1}{2^{\nu/2}\Gamma(\nu/2)}\int_0^\infty w^{\nu/2-2}e^{-w/2}\,dw\\ &=\frac{2^{\nu/2-1}\,\Gamma(\nu/2-1)}{2^{\nu/2}\,\Gamma(\nu/2)} &&\text{substitute }w=2v\text{, valid for }\nu/2-1\gt0\\ &=\frac{1}{2\,(\nu/2-1)}=\frac{1}{\nu-2} &&\Gamma(z+1)=z\,\Gamma(z) \end{aligned} \]
+<p>So \(E[S]=\nu/(\nu-2)\) for \(\nu\gt2\). By independence, \(E[X]=E[\sqrt S]\,E[Z_1]=0\), and in the same way \(E[Y]=0\). So the covariance is the mean of the product \(XY=S\,Z_1Z_2\):</p>
+\[ \begin{aligned} \operatorname{Cov}(X,Y)&=E[S\,Z_1Z_2]\\ &=E[S]\,E[Z_1Z_2] &&\text{independence}\\ &=\frac{\nu}{\nu-2}\,\rho \end{aligned} \]
+<p>The same steps with \(E[Z_1^2]=E[Z_2^2]=1\) give \(\operatorname{Var}X=\operatorname{Var}Y=\nu/(\nu-2)\). The factor \(\nu/(\nu-2)\) cancels in \(\operatorname{Cov}(X,Y)/(\sigma_X\sigma_Y)\), so the correlation is \(\rho\).</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Chi-squared_distribution">Wikipedia, Chi-squared distribution</a>)</p>
+<p>This proves Lemma 28.2. ∎</p>
+</details>
+
+<p>For example, a million pairs with \(\nu=5\) and \(\rho=0.75\) give \(r=0.751\). For \(\nu\le2\), the variances are infinite, so the correlation of Definition <a class="xr" href="13-corr.html#L13-1">13.1</a> does not exist. The shape correlation \(\rho\) still exists. So the parameter is there, but the usual formula has nothing to estimate.</p>
+<h4>One pair decides the correlation <span class="r b">■ medium</span></h4>
+<p>Corollary <a class="xr" href="27-tails.html#L27-9">27.9</a> shows that one large value decides a sum of fat-tailed values. The sums in \(r\) are such sums. The next theorem shows the extreme case.</p>
+<div class="key"><p><span class="lab" id="L28-3">Theorem 28.3</span> (one pair decides). Let \(n\ge2\), and let \(n-1\) pairs \((x_i,y_i)\) be fixed. Let \(c\ne0\), \(d\ne0\) and \(t\gt0\), and add the pair \((tc,td)\). Let \(r(t)\) be the sample correlation of the \(n\) pairs, for all \(t\) that are large enough. Then \(r(t)\to1\) if \(cd\gt0\), and \(r(t)\to-1\) if \(cd\lt0\), as \(t\to\infty\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The new pair moves out along a fixed ray. The limit is \(\operatorname{sign}(cd)\).</li></ul>
+<details><summary>Proof: Theorem 28.3 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the limit of the correlation. The idea is that the new pair dominates both centered vectors.</p>
+<p>Let \(e\) be the centered indicator of the new pair. It has the entry \(1-1/n\) at the new pair and \(-1/n\) at the others. The centered vectors of Section <a class="xr" href="13-corr.html#s13-1">13.1</a> are then \(u(t)=tc\,e+u_0\) and \(v(t)=td\,e+v_0\). Here \(u_0\) and \(v_0\) are the centered vectors with the new entry 0, and they do not depend on \(t\). To see the split, write the data vector of \(x\) as a sum of two parts.</p>
+<p>The first part is the old data with 0 in the new entry. The second part is \(tc\) times the indicator of the new pair. Centering subtracts the mean from each entry, so it is linear. It maps the first part to \(u_0\) and the indicator to \(e\). Divide each vector by \(t\):</p>
+\[ \begin{aligned} r(t)&=\frac{u(t)\cdot v(t)}{\|u(t)\|\,\|v(t)\|}\\ &=\frac{(c\,e+u_0/t)\cdot(d\,e+v_0/t)}{\|c\,e+u_0/t\|\,\|d\,e+v_0/t\|}\\ &\to\frac{cd\,\|e\|^2}{|c|\,\|e\|\,|d|\,\|e\|}\\ &=\operatorname{sign}(cd) \end{aligned} \]
+<p>The limit uses \(u_0/t\to0\) and \(v_0/t\to0\), and the continuity of the dot product and the length.</p>
+<p class="src"></p>
+<p>This proves Theorem 28.3. ∎</p>
+</details>
+
+<p>For example, take nine random normal pairs with \(r=0.018\). Add the pair \((t,-2t)\). Then \(r\) is −0.134 at \(t=1\), −0.922 at \(t=10\), −0.9991 at \(t=100\), and −1.0000 at \(t=1000\). One pair turned no correlation into a perfect negative one.</p>
+<p>Fat tails make this happen without any added pair. The largest pair of a sample plays the role of \((tc,td)\). So \(r\) mostly reports the direction of the largest pair, not the shape of the cloud.</p>
+<h4>Does the sample correlation settle? <span class="r b">■ medium</span></h4>
+<p>The table compares 2000 samples of size \(n\) from three laws, all with the shape correlation \(\rho=0.75\). The columns give the 5%, 50%, and 95% quantiles of \(r\), and the share of samples with \(r\lt0.5\).</p>
+<table><tr><th>Law</th><th>\(n\)</th><th>5%</th><th>50%</th><th>95%</th><th>\(P(r\lt0.5)\)</th></tr>
+<tr><td>Normal</td><td>1000</td><td>0.727</td><td>0.751</td><td>0.773</td><td>0.000</td></tr>
+<tr><td>Normal</td><td>100000</td><td>0.748</td><td>0.750</td><td>0.752</td><td>0.000</td></tr>
+<tr><td>t, \(\nu=3\)</td><td>1000</td><td>0.670</td><td>0.752</td><td>0.821</td><td>0.002</td></tr>
+<tr><td>t, \(\nu=3\)</td><td>100000</td><td>0.732</td><td>0.750</td><td>0.766</td><td>0.000</td></tr>
+<tr><td>t, \(\nu=2/3\)</td><td>1000</td><td>−0.679</td><td>0.882</td><td>1.000</td><td>0.224</td></tr>
+<tr><td>t, \(\nu=2/3\)</td><td>100000</td><td>−0.784</td><td>0.884</td><td>1.000</td><td>0.217</td></tr></table>
+<p>The normal rows are the non-example. Their spread shrinks by the factor 10 when \(n\) grows by 100. The normal theory gives the standard error \((1-\rho^2)/\sqrt n=0.0138\) at \(n=1000\), and the 90% range is \(2\cdot1.645\cdot0.0138=0.046\) wide, as in the table.</p>
+<p>The rows with \(\nu=3\) have a finite variance and an infinite fourth moment. Here \(r\) still settles, but its 90% range at \(n=1000\) is 0.151 wide, more than three times the normal width. The rows with \(\nu=2/3\) do not settle at all. A hundred times more data leaves the range from −0.78 to 1.00. More than a fifth of the samples show \(r\lt0.5\), and the median 0.88 lies far above 0.75. Taleb shows the same picture for this law at \(n=1000\) (Source: <a href="https://arxiv.org/pdf/2001.10488#page=131">Taleb, Statistical Consequences of Fat Tails, 6.6, Figure 6.10</a>).</p>
+<p>The confused pair here is "a correlation exists" and "a correlation can be estimated". <span class="pat-s">Separating attribute:</span> whether the spread of \(r\) shrinks as \(n\) grows. For \(\nu=2/3\), the shape correlation exists, but the spread of \(r\) does not shrink.</p>
+<p>A common misconception is that a bounded statistic is a reliable one. The bound only keeps \(r\) between −1 and 1. Another misconception is that the Fisher z interval of Theorem <a class="xr" href="13-corr.html#L13-5">13.5</a> applies to any data. It assumes normal pairs, so at \(\nu=3\) it is about three times too narrow.</p>
+<h4>Correlation from ranks <span class="r b">■ medium</span></h4>
+<p>Ranks remove the size of the largest pair, so the rank correlations of Section <a class="xr" href="13-corr.html#s13-2">13.2</a> do not depend on one value. Spearman's \(r_s\) for the law with \(\nu=2/3\) has the 90% range 0.603 to 0.699 at \(n=1000\), and 0.648 to 0.657 at \(n=100000\). So it settles, to its own population value 0.652. That value is not \(\rho\). Kendall's \(\tau\) gives \(\rho\) itself.</p>
+<p>Theorem 28.4 holds for every elliptical law, so we state what that means. A pair \((X,Y)\) has an <b>elliptical law</b> if \((X,Y)=\mu+R\,A\,U\). Here \(\mu\) is a fixed point, \(A\) is a fixed \(2\times2\) matrix with rows \(a_1,a_2\ne0\) and \(\det A\ne0\), \(U\) is a point of the unit circle with a uniform direction, and \(R\ge0\) is a random radius with a density, independent of \(U\). The <b>shape correlation</b> is \(\rho=a_1\cdot a_2/(|a_1||a_2|)\), the off-diagonal entry of the normalized matrix \(AA^\top\). The bivariate t distribution of Definition <a class="xr" href="#L28-1">28.1</a> is of this form, and so is the normal pair. If the second moments exist, then \(\operatorname{Cov}\) is a constant times \(AA^\top\), so \(\rho\) is the correlation (Source: <a href="https://en.wikipedia.org/wiki/Elliptical_distribution">Wikipedia, Elliptical distribution</a>).</p>
+<div class="key"><p><span class="lab" id="L28-4">Theorem 28.4.</span> <span id="fm-kendall-s-tau"></span>(Kendall's tau of elliptical laws.) Let \((X,Y)\) have an elliptical law with a density and the shape correlation \(\rho\), \(-1\lt\rho\lt1\). Then Kendall's tau of \((X,Y)\) is \(\tau=\tfrac2\pi\arcsin\rho\). So \(\rho=\sin(\pi\tau/2)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 28.4 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the probability that two independent copies are concordant, as in Definition <a class="xr" href="13-corr.html#L13-8">13.8</a>. The idea is that this probability depends only on a direction, and the direction is uniform.</p>
+<p>Let \((X_1,Y_1)\) and \((X_2,Y_2)\) be independent copies, with \((X_j,Y_j)=\mu+R_jAU_j\). Ties have probability 0, so \(\tau=P(\text{concordant})-P(\text{discordant})=2P(\text{concordant})-1\). The shift \(\mu\) cancels in the differences:</p>
+\[ \begin{aligned} (X_1-X_2,\;Y_1-Y_2)&=A\,V &&V=R_1U_1-R_2U_2\\ &=|V|\,(a_1\cdot\Theta,\;a_2\cdot\Theta) &&V=|V|\,\Theta \end{aligned} \]
+<p>A rotation \(Q\) maps \(U_1\) and \(U_2\) to uniform directions again, so \(QV\) has the same law as \(V\). Also \(P(V=0)=0\), because \(R_1\) has a density. So the direction \(\Theta=V/|V|\) is uniform on the circle and independent of \(|V|\). The pairs are concordant exactly when \(a_1\cdot\Theta\) and \(a_2\cdot\Theta\) have the same sign.</p>
+<p>Each event \(a_j\cdot\Theta\gt0\) is a half circle. The two half circles have normals at the angle \(\varphi=\arccos\rho\), so they overlap in an arc of the angle \(\pi-\varphi\). The same holds for both signs negative:</p>
+\[ \begin{aligned} P(\text{concordant})&=2\cdot\frac{\pi-\varphi}{2\pi}=1-\frac{\arccos\rho}{\pi}\\ \tau&=2P(\text{concordant})-1=1-\frac{2\arccos\rho}{\pi}\\ &=\frac2\pi\arcsin\rho &&\arccos\rho=\tfrac\pi2-\arcsin\rho \end{aligned} \]
+<p>This proves Theorem 28.4. ∎</p>
+</details>
+<p>The theorem is due to Lindskog, McNeil, and Schmock (Source: Lindskog, McNeil, and Schmock, Kendall's tau for elliptical distributions, 2003). It holds for every \(\nu\), also when no moment exists. For \(\rho=0.75\), it gives \(\tau=0.540\). The estimate \(\sin(\pi\hat\tau/2)\) for the law with \(\nu=2/3\) has the 90% range 0.707 to 0.784 at \(n=1000\), and 0.740 to 0.761 at \(n=10000\). The estimate settles near 0.75, where \(r\) never does.</p>
+<h4>R² with fat-tailed noise <span class="r b">■ medium</span></h4>
+<p>Taleb's book then turns to regression. A thin-tailed input, such as an IQ score, explains a fat-tailed output, such as an income (Source: <a href="https://arxiv.org/pdf/2001.10488#page=131">Taleb, Statistical Consequences of Fat Tails, 6.7</a>). The model is \(Y=aX+b+\varepsilon\).</p>
+<div class="key"><p><span class="lab" id="L28-5">Definition 28.5.</span> <span id="fm-coefficient-of-determination"></span>(Coefficient of determination of a sample and of a model.)</p>
+<ol><li>Let a line be fitted to data with the residual sum of squares \(SS_{\text{res}}\) and \(SS_{\text{tot}}=\sum_i(y_i-\bar y)^2\gt0\). The sample \(R^2\) is \(1-SS_{\text{res}}/SS_{\text{tot}}\).</li><li>Let \(Y=aX+b+\varepsilon\), where \(X\) and \(\varepsilon\) are independent with finite variances, \(E[\varepsilon]=0\), and \(\operatorname{Var}Y\gt0\). The population \(R^2\) is \(1-\operatorname{Var}\varepsilon/\operatorname{Var}Y\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<div class="key"><p><span class="lab" id="L28-6">Theorem 28.6</span> (population R² of a line with noise). Let \(Y=aX+b+\varepsilon\), where \(X\) and \(\varepsilon\) are independent, \(\operatorname{Var}X=1\), \(E[\varepsilon]=0\), and \(\operatorname{Var}\varepsilon=s^2\gt0\). Then:</p>
+<ol><li>The population \(R^2\) is \(\dfrac{a^2}{a^2+s^2}\).</li><li>If \(\varepsilon=\sigma T\) with \(\sigma\gt0\) and a t variable \(T\) with \(\nu\gt2\) degrees of freedom, then \(R^2=\dfrac{a^2(\nu-2)}{a^2(\nu-2)+\nu\sigma^2}\).</li><li>In part 2, \(R^2\to0\) as \(\nu\to2\) from above.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 28.6 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the variance of \(Y\).</p>
+<p><b>1.</b> \(X\) and \(\varepsilon\) are independent, so their variances add:</p>
+\[ \begin{aligned} \operatorname{Var}Y&=a^2\operatorname{Var}X+\operatorname{Var}\varepsilon\\ &=a^2+s^2\\ 1-\frac{\operatorname{Var}\varepsilon}{\operatorname{Var}Y}&=\frac{a^2}{a^2+s^2} \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> A t variable with \(\nu\gt2\) has the variance \(\nu/(\nu-2)\), so \(s^2=\sigma^2\nu/(\nu-2)\). Put this in, and multiply the numerator and the denominator by \(\nu-2\). This proves part 2.</p>
+<p><b>3.</b> As \(\nu\to2\), the factor \(\nu-2\) tends to 0, and the denominator tends to \(2\sigma^2\gt0\). So \(R^2\to0\).</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Student%27s_t-distribution">Wikipedia, Student's t-distribution</a>)</p>
+<p>This proves part 3. ∎</p>
+</details>
+
+<p>For example, \(a=1\), \(\sigma=1\), and \(\nu=5\) give \(R^2=3/8=0.375\). Ten million simulated pairs give \(r^2=0.3748\). With Cauchy noise, \(\nu=1\), the noise variance is infinite, so Definition <a class="xr" href="#L28-5">28.5</a> does not apply. We set the population \(R^2\) to 0 by convention. It is the limit in Theorem <a class="xr" href="#L28-6">28.6</a>, part 3, as \(\nu\to2\).</p>
+<h4>A sample R² is usually too high <span class="r b">■ medium</span></h4>
+<p>The theorem gives the population value. A sample of 100 gives something else. Take \(a=1\), \(\nu=2.5\), and \(\sigma^2=0.2\). Then \(s^2=1\), and the population \(R^2\) is exactly 0.5.</p>
+<p>In 10000 samples of size 100, the median of \(R^2\) is 0.608. In 79% of the samples, \(R^2\gt0.5\), and the 90% range is 0.33 to 0.75. The non-example is normal noise with the same variance 1. Its median is 0.503, and 52% of the samples are above 0.5.</p>
+<p>The reason is the hidden part of the tail. The variance of t noise with \(\nu=2.5\) comes mostly from rare large values. Most samples of 100 miss them. The sample variance of the noise has the median 0.65, and 80% of the samples fall below the true value 1.</p>
+<p>A small noise sum makes \(SS_{\text{res}}\) small, so \(R^2\) is large. Taleb states this as a rule. Regress a fat-tailed variable on a thin-tailed one. Then the sample \(R^2\) is biased upward and converges slowly (Source: <a href="https://arxiv.org/pdf/2001.10488#page=133">Taleb, Statistical Consequences of Fat Tails, 6.7, Property 6.1</a>).</p>
+<p>With Cauchy noise, every sample \(R^2\) is above the conventional value 0. Here the excess shrinks fast. The median is 0.013 at \(n=100\) and 0.0001 at \(n=10000\).</p>
+<p>A misconception is that clipping the extreme incomes cleans the data. <span id="fm-winsorizing"></span>Winsorizing (replacing the values beyond a quantile by that quantile) removes the largest residuals (Source: <a href="https://en.wikipedia.org/wiki/Winsorizing">Wikipedia, Winsorizing</a>). So it shrinks \(SS_{\text{res}}\), and on average it raises \(R^2\). It also shrinks \(SS_{\text{tot}}\), so in one sample \(R^2\) can fall. In a simulation with the design above (\(a=1\), \(\nu=2.5\), \(\sigma^2=0.2\), \(n=100\), incomes clipped at the 5% and 95% quantiles), the mean \(R^2\) rose from 0.585 to 0.649, and in 23% of 2000 samples it fell. Taleb shows this for the IQ and income data of the Wisconsin Longitudinal Study (Source: <a href="https://arxiv.org/pdf/2001.10488#page=131">Taleb, Statistical Consequences of Fat Tails, 6.7, Figure 6.11</a>). A second misconception is that a log transform always repairs a fat-tailed output. It repairs the fit only when the log makes the relation exactly linear (Source: <a href="https://arxiv.org/pdf/2001.10488#page=133">Taleb, Statistical Consequences of Fat Tails, 6.7</a>).</p>
+<p>The same small-sample effect makes principal components show structure in data that has none. The effect is stronger under fat tails, and it needs much more data to vanish (Source: <a href="https://arxiv.org/pdf/2001.10488#page=69">Taleb, Statistical Consequences of Fat Tails, 3.7</a>).</p>
+<details><summary>MATLAB: Add one large pair, compare the spreads of r, recover rho from Kendall's tau, and compute the sample R² with t and Cauchy noise</summary>
+<pre>format shortG
+rng(130)
+% One pair decides r: nine fixed pairs plus the pair t*(1,-2)
+x = randn(9,1); y = randn(9,1);
+r0 = corr(x, y)
+for t = [1 10 100 1000]
+    fprintf(&#x27;t = %5d   r = %.4f\n&#x27;, t, corr([x; t], [y; -2*t]));
+end
+% Bivariate t: X = Z / sqrt(W/nu), Z normal with correlation rho, W chi-square with nu df
+bt = @(n, nu, rho) (randn(n,2)*chol([1 rho; rho 1])) ./ sqrt(chi2rnd(nu, n, 1)/nu);
+rng(1); P = bt(1e6, 5, 0.75); corr_t5 = corr(P(:,1), P(:,2))   % Lemma: equals rho for nu &gt; 2
+% Sampling spread of r: 5%, 50%, 95% quantiles over 2000 samples
+rho = 0.75; reps = 2000;
+normal_sd_1e3 = (1-rho^2)/sqrt(1e3)
+cases = {&#x27;normal&#x27;, Inf; &#x27;t3&#x27;, 3; &#x27;t2/3&#x27;, 2/3};
+for c = 1:3
+    for n = [1e3 1e5]
+        rng(2); r = zeros(reps,1);
+        for k = 1:reps
+            if isinf(cases{c,2}), P = randn(n,2)*chol([1 rho; rho 1]); else, P = bt(n, cases{c,2}, rho); end
+            r(k) = corr(P(:,1), P(:,2));
+        end
+        fprintf(&#x27;%-6s n = %6d   q05 %.3f  q50 %.3f  q95 %.3f  P(r&lt;0.5) %.3f\n&#x27;, cases{c,1}, n, quantile(r, [.05 .5 .95]), mean(r &lt; 0.5));
+    end
+end
+% Population R^2 with t noise: a^2(nu-2)/(a^2(nu-2)+nu*sigma^2)
+R2pop = @(a, nu, s2) a^2*(nu-2)/(a^2*(nu-2) + nu*s2);
+R2_formula_t5 = R2pop(1, 5, 1)
+rng(3); n = 1e7; X = randn(n,1); Y = X + trnd(5, n, 1); R2_sim_t5 = corr(X, Y)^2
+R2_design = R2pop(1, 2.5, 0.2)
+% Sample R^2 at n = 100: t2.5 noise with variance 1 against normal noise with variance 1
+rng(4); reps = 10000; n = 100; R2t = zeros(reps,1); R2n = R2t;
+for k = 1:reps
+    X = randn(n,1);
+    R2t(k) = corr(X, X + sqrt(0.2)*trnd(2.5, n, 1))^2;
+    R2n(k) = corr(X, X + randn(n,1))^2;
+end
+t25 = [median(R2t) mean(R2t &gt; 0.5) quantile(R2t, [.05 .95])]
+nrm = [median(R2n) mean(R2n &gt; 0.5) quantile(R2n, [.05 .95])]
+% Cauchy noise: the true R^2 is 0
+for n = [1e2 1e4 1e6]
+    rng(5); reps = 1000*(n &lt; 1e6) + 100*(n == 1e6); R2c = zeros(reps,1);
+    for k = 1:reps, X = randn(n,1); R2c(k) = corr(X, X + trnd(1, n, 1))^2; end
+    fprintf(&#x27;Cauchy n = %7d   median R2 %.4f   q95 %.4f   P(R2&gt;0.1) %.3f\n&#x27;, n, median(R2c), quantile(R2c, .95), mean(R2c &gt; 0.1));
+end
+% The hidden tail: the sample variance of the t2.5 noise (true variance 1) at n = 100
+rng(6); v = zeros(10000,1); for k = 1:10000, v(k) = var(sqrt(0.2)*trnd(2.5, 100, 1)); end
+noise_var = [median(v) mean(v &lt; 1)]
+% Spearman&#x27;s rank correlation for the t2/3 pairs: 5%, 50%, 95% quantiles
+for n = [1e3 1e5]
+    rng(2); rs = zeros(500,1);
+    for k = 1:500, P = bt(n, 2/3, 0.75); rs(k) = corr(P(:,1), P(:,2), &#x27;type&#x27;, &#x27;Spearman&#x27;); end
+    fprintf(&#x27;Spearman t2/3 n = %6d   q05 %.3f  q50 %.3f  q95 %.3f\n&#x27;, n, quantile(rs, [.05 .5 .95]));
+end
+% Kendall&#x27;s tau for elliptical laws: tau = (2/pi) asin(rho), so rho = sin(pi tau / 2)
+tau_theory = 2/pi*asin(0.75)
+for n = [1e3 1e4]
+    rng(2); rk = zeros(200,1);
+    for k = 1:200, P = bt(n, 2/3, 0.75); rk(k) = sin(pi/2*corr(P(:,1), P(:,2), &#x27;type&#x27;, &#x27;Kendall&#x27;)); end
+    fprintf(&#x27;sin(pi tau/2), t2/3, n = %5d   q05 %.3f  q50 %.3f  q95 %.3f\n&#x27;, n, quantile(rk, [.05 .5 .95]));
+end</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/chi2rnd.html"><code>chi2rnd</code></a>, <a href="https://www.mathworks.com/help/stats/corr.html"><code>corr</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.median.html"><code>median</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/pi.html"><code>pi</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/quantile.html"><code>quantile</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sin.html"><code>sin</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/stats/trnd.html"><code>trnd</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.var.html"><code>var</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">r0 =
+     0.018163
+t =     1   r = -0.1342
+t =    10   r = -0.9224
+t =   100   r = -0.9991
+t =  1000   r = -1.0000
+corr_t5 =
+      0.75093
+normal_sd_1e3 =
+     0.013835
+normal n =   1000   q05 0.727  q50 0.751  q95 0.773  P(r&lt;0.5) 0.000
+normal n = 100000   q05 0.748  q50 0.750  q95 0.752  P(r&lt;0.5) 0.000
+t3     n =   1000   q05 0.670  q50 0.752  q95 0.821  P(r&lt;0.5) 0.002
+t3     n = 100000   q05 0.732  q50 0.750  q95 0.766  P(r&lt;0.5) 0.000
+t2/3   n =   1000   q05 -0.679  q50 0.882  q95 1.000  P(r&lt;0.5) 0.224
+t2/3   n = 100000   q05 -0.784  q50 0.884  q95 1.000  P(r&lt;0.5) 0.217
+R2_formula_t5 =
+        0.375
+R2_sim_t5 =
+      0.37479
+R2_design =
+          0.5
+t25 =
+      0.60832       0.7873      0.33149       0.7506
+nrm =
+       0.5027       0.5155      0.37878      0.61406
+Cauchy n =     100   median R2 0.0127   q95 0.0986   P(R2&gt;0.1) 0.048
+Cauchy n =   10000   median R2 0.0001   q95 0.0010   P(R2&gt;0.1) 0.000
+Cauchy n = 1000000   median R2 0.0000   q95 0.0000   P(R2&gt;0.1) 0.000
+noise_var =
+      0.64665       0.8038
+Spearman t2/3 n =   1000   q05 0.603  q50 0.655  q95 0.699
+Spearman t2/3 n = 100000   q05 0.648  q50 0.652  q95 0.657
+tau_theory =
+      0.53989
+sin(pi tau/2), t2/3, n =  1000   q05 0.707  q50 0.752  q95 0.784
+sin(pi tau/2), t2/3, n = 10000   q05 0.740  q50 0.750  q95 0.761</pre>
+</details>
+
+<p class="tie">Section <a class="xr" href="#s28-2">28.2</a> makes the same check for measures of inequality.</p>
+<div class="selftest"><h4>Self-test 28.1</h4>
+<div class="quiz" id="ex-28-1-1"><p><a class="qn" href="#ex-28-1-1">Exercise 28.1.1</a> <span class="r g">● easy</span> <p>Nine pairs have \(r=0.02\). A tenth pair \((1000,-2000)\) is added. The nine pairs are standard normal values, so they are small against 1000. Without computing, give the new \(r\) to two decimals.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L28-3">28.3</a> with \(t=1000\), \(c=1\), and \(d=-2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Theorem <a class="xr" href="#L28-3">28.3</a>, \(r\) tends to \(\operatorname{sign}(cd)=-1\) as \(t\) grows. At \(t=1000\), the nine pairs of size about 1 hardly matter. If they had size \(10^4\), they would matter, and \(r\) would be near 0.</p><p>Answer: \(r\approx-1.00\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-1-2"><p><a class="qn" href="#ex-28-1-2">Exercise 28.1.2</a> <span class="r b">■ medium</span> <span class="tag">True or false</span> <p>True or false: since \(-1\le r\le1\) for every sample, the sample correlation of bivariate t data with \(\nu=2/3\) settles to \(\rho\) as \(n\) grows.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compare the table rows for \(\nu=2/3\) at \(n=1000\) and \(n=100000\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False.</p><p>The bound keeps \(r\) in a range, but it does not make the spread shrink. The 90% range stays from about −0.7 to 1.0 when \(n\) grows by 100, and a fifth of the samples give \(r\lt0.5\) for \(\rho=0.75\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-1-3"><p><a class="qn" href="#ex-28-1-3">Exercise 28.1.3</a> <span class="r b">■ medium</span> <p>A bivariate t sample with \(\nu=1.5\) gives Kendall's \(\hat\tau=0.30\). Estimate the shape correlation \(\rho\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Theorem <a class="xr" href="#L28-4">28.4</a> holds for every elliptical law, with or without moments.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Theorem <a class="xr" href="#L28-4">28.4</a>, \(\hat\rho=\sin(\pi\hat\tau/2)=\sin(0.471)=0.454\).</p><p>Answer: \(\hat\rho\approx0.45\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-1-4"><p><a class="qn" href="#ex-28-1-4">Exercise 28.1.4</a> <span class="r b">■ medium</span> <p>In the model \(Y=2X+\varepsilon\) with \(\operatorname{Var}X=1\), the noise \(\varepsilon\) is independent of \(X\) and is t with the scale \(\sigma=1\) and \(\nu=4\). Find the population \(R^2\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L28-6">28.6</a>. The noise variance is \(\sigma^2\nu/(\nu-2)\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The noise variance is \(4/2=2\). So \(R^2=a^2/(a^2+s^2)=4/(4+2)=2/3\). The formula of Theorem <a class="xr" href="#L28-6">28.6</a> gives the same value, \(4\cdot2/(4\cdot2+4)=2/3\).</p><p>Answer: \(R^2=0.667\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-1-5"><p><a class="qn" href="#ex-28-1-5">Exercise 28.1.5</a> <span class="r k">◆ hard</span> <span class="tag">Short answer</span> <p>A study regresses income on IQ in 100 people and reports \(R^2=0.6\). Income has fat tails. Explain why the population \(R^2\) is probably lower, and why winsorizing the incomes does not help.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Ask how often a sample of 100 contains the rare large residuals that carry the noise variance.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The noise variance of a fat-tailed output comes mostly from rare large values. Most samples of 100 miss them, so the sample noise variance is usually too small, and \(SS_{\text{res}}\) with it. So the sample \(R^2\) is usually too high. In the example of <a class="xr" href="#s28-1">28.1</a>, with the population value 0.5, the median sample value is 0.61.</p><p>Winsorizing removes the largest residuals by construction, so it lowers \(SS_{\text{res}}\) further, and it usually raises \(R^2\) even more.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s28-2">28.2 Gini and top shares under fat tails <a class="hl" href="#s28-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>35–45 min</span></p><p class="needs">Needs: <a href="27-tails.html#s27-1">27.1 Fat tails</a></p>
+<p class="secq">How unequal is it?</p>
+<aside class="cue"><p><span class="lab">Companion reading.</span> Read <a href="https://arxiv.org/pdf/2001.10488#page=291">Taleb Chapter 15</a> now. It proves the limit law of the sample Gini under infinite variance and derives the small sample correction. Then read <a href="https://arxiv.org/pdf/2001.10488#page=311">Chapter 16</a> after this section. Chapter 16 gives the full proofs for the bias of top shares and for the aggregation inequality.</p><p>Also:</p><ul><li><a href="https://en.wikipedia.org/wiki/Gini_coefficient">Wikipedia: Gini coefficient</a>: the definition and its many estimators.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="#s28-1">28.1</a> showed that a sample correlation can mislead. The Gini index has a similar problem.</p>
+<p>Wealth and income have Pareto tails, often with a tail index near the 80/20 value \(\alpha=1.16\) of Theorem <a class="xr" href="27-tails.html#L27-11">27.11</a>. Two numbers summarize their inequality: the <span id="fm-gini-index"></span>Gini index and the share of the top 1%. This section shows that the usual sample versions of both numbers are too low. The error of these versions shrinks very slowly (Source: <a href="https://arxiv.org/pdf/2001.10488#page=291">Taleb, Statistical Consequences of Fat Tails, 15.1</a>).</p>
+<h4>The Gini index <span class="r b">■ medium</span></h4>
+<p>Pick two people at random and look at the gap between their wealths. The Gini index is the average gap, measured against the average wealth.</p>
+<div class="key"><p><span class="lab" id="L28-7">Definition 28.7.</span> <span id="fm-mean-absolute-difference"></span>(Gini index.) Let \(X\ge0\) have a finite mean \(\mu\gt0\). Let \(X'\) and \(X''\) be independent, both with the distribution of \(X\). The <b>Gini index</b> of \(X\) is \(g=\dfrac{E|X'-X''|}{2\mu}\in[0,1)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(E|X'-X''|\) is the mean absolute difference. For the wealth \(X\) of a person, it is the average gap between two random persons.</li></ul>
+<p>If everybody has the same wealth, every gap is 0, so \(g=0\). If one person in \(n\) has everything, almost every pair has the gap 0 or the total, and \(g\) is close to 1. The index needs only a finite mean. The variance can be infinite, so \(g\) exists for a Pareto with \(1\lt\alpha\le2\).</p>
+<p>The next lemma turns the mean gap into an integral of the CDF. It is the tool for every Gini formula in this section.</p>
+<div class="key"><p><span class="lab" id="L28-8">Lemma 28.8</span> (mean absolute difference). Let \(X'\) and \(X''\) be independent, both nonnegative with the CDF \(F\) and a finite mean. Then \(E|X'-X''|=2\displaystyle\int_0^\infty F(x)\,\big(1-F(x)\big)\,dx\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 28.8 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must write the mean gap as an integral of probabilities.</p>
+<p>For two numbers \(a\) and \(b\), the gap \(|a-b|\) is the length of the interval between them. So it is the integral of the indicator of that interval:</p>
+\[ |a-b|=\int_0^\infty\Big(\mathbf 1\{a\le x\lt b\}+\mathbf 1\{b\le x\lt a\}\Big)\,dx \]
+<p>At most one of the two indicators is 1. Take the mean of both sides with \(a=X'\) and \(b=X''\). Then exchange the mean and the integral. This step is valid for nonnegative integrands:</p>
+\[ \begin{aligned} E|X'-X''|&=\int_0^\infty\Big(P(X'\le x\lt X'')+P(X''\le x\lt X')\Big)\,dx\\ &=\int_0^\infty 2\,F(x)\big(1-F(x)\big)\,dx \end{aligned} \]
+<p>The last line uses independence: \(P(X'\le x)P(X''\gt x)=F(x)(1-F(x))\).</p>
+<p class="src"></p>
+<p>This proves Lemma 28.8. ∎</p>
+</details>
+
+<div class="key"><p><span class="lab" id="L28-9">Theorem 28.9</span> (Gini index of a Pareto distribution). Let \(X\) have the Pareto distribution with the tail index \(\alpha\gt1\) and any scale \(x_m\gt0\). Then its Gini index is \(g=\dfrac{1}{2\alpha-1}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 28.9 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must compute \(E|X'-X''|\) with Lemma <a class="xr" href="#L28-8">28.8</a>, and divide it by \(2\mu\).</p>
+<p>Below \(x_m\), \(F(x)=0\), so the integrand of Lemma <a class="xr" href="#L28-8">28.8</a> is 0 there. Above \(x_m\), \(1-F(x)=(x_m/x)^\alpha\). Both integrals below converge because \(\alpha\gt1\):</p>
+\[ \begin{aligned} E|X'-X''|&=2\int_{x_m}^\infty\Big(1-(x_m/x)^\alpha\Big)(x_m/x)^\alpha\,dx\\ &=2\int_{x_m}^\infty(x_m/x)^\alpha\,dx-2\int_{x_m}^\infty(x_m/x)^{2\alpha}\,dx\\ &=\frac{2x_m}{\alpha-1}-\frac{2x_m}{2\alpha-1}\\ &=\frac{2x_m\,\alpha}{(\alpha-1)(2\alpha-1)} \end{aligned} \]
+<p>By Theorem <a class="xr" href="27-tails.html#L27-10">27.10</a> with \(p=1\), \(\mu=\alpha x_m/(\alpha-1)\). Divide by \(2\mu\):</p>
+\[ g=\frac{2x_m\,\alpha}{(\alpha-1)(2\alpha-1)}\cdot\frac{\alpha-1}{2\alpha x_m}=\frac{1}{2\alpha-1} \]
+<p class="src"></p>
+<p>This proves Theorem 28.9. ∎</p>
+</details>
+
+<p>The 80/20 world with \(\alpha=1.16\) has \(g=0.758\). The value \(\alpha=1.1\) gives \(g=0.833\), and \(\alpha=2\) gives \(g=1/3\). As \(\alpha\) falls to 1, the mean becomes infinite and \(g\) rises to 1.</p>
+<p>The exponential distribution is the non-example. Put \(1-F(x)=e^{-x/\beta}\) in Lemma <a class="xr" href="#L28-8">28.8</a>. The integral gives \(E|X'-X''|=\beta\), and \(\mu=\beta\), so \(g=1/2\) for every scale \(\beta\). Thin tails do not fix \(g\) to one number. The uniform distribution on \([0,1]\) has \(g=1/3\). The lognormal has every moment and \(g=\operatorname{erf}(\sigma/2)\), which is 0.711 for \(\sigma=1.5\) and tends to 1 as \(\sigma\) grows. A Pareto with \(\alpha\) near 1 also pushes \(g\) toward 1, with a finite mean.</p>
+<h4>The sample Gini is too low <span class="r g">● easy</span></h4>
+<p>Software estimates \(g\) from data with the sample version of Definition <a class="xr" href="#L28-7">28.7</a>. The sum over \(i\lt j\) reads "add up over all pairs of different people".</p>
+<div class="key"><p><span class="lab" id="L28-10">Definition 28.10</span> (sample Gini index). Let \(X_1,\dots,X_n\ge0\), \(n\ge2\), be a sample with a positive sum. The <b>nonparametric Gini estimator</b> is</p>
+\[ G^{NP}=\frac{\sum_{i\lt j}|X_i-X_j|}{(n-1)\sum_{i=1}^nX_i} \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The sum in the numerator has \(n(n-1)/2\) pairs. NP stands for nonparametric: the estimator assumes no family of distributions.</li></ul>
+<p>The mean of the numerator is \(\tfrac{n(n-1)}{2}E|X'-X''|\), and the mean of the denominator is \((n-1)n\mu\). Their ratio is exactly \(g\). But the mean of a ratio is not the ratio of the means. This gap is the source of the bias (Source: <a href="https://en.wikipedia.org/wiki/Ratio_estimator">Wikipedia, Ratio estimator</a>).</p>
+<p>A sorted sample makes the sum fast. If \(X_{(1)}\le\cdots\le X_{(n)}\), the numerator equals \(\sum_i(2i-n-1)X_{(i)}\), because \(X_{(i)}\) is the larger value in \(i-1\) pairs and the smaller in \(n-i\) pairs.</p>
+<div class="key"><p><span class="lab" id="L28-11">Theorem 28.11</span> (slow convergence from below). Let \(X_1,X_2,\dots\) be iid with \(X_1\ge c\) for a constant \(c\gt0\). Let \(x^\alpha P(X_1\gt x)\) tend to a positive number as \(x\to\infty\), with \(1\lt\alpha\lt2\). Let \(g\) be the Gini index of \(X_1\). Then as \(n\to\infty\):</p>
+<ol><li>\(G^{NP}\to g\) in probability.</li><li>\(n^{(\alpha-1)/\alpha}\big(G^{NP}-g\big)\) converges in distribution to a stable law with the index \(\alpha\) and the skewness parameter 1, so it is skewed to the right.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>The theorem is stated here and not proved. The proof uses the stable limits of Theorem <a class="xr" href="27-tails.html#L27-15">27.15</a> for sums of order statistics (Source: <a href="https://arxiv.org/pdf/2001.10488#page=297">Taleb, Statistical Consequences of Fat Tails, 15.2, Theorem 2</a>).</p>
+<p>The theorem has two consequences. First, the error shrinks like \(n^{-(\alpha-1)/\alpha}\), and for \(\alpha=1.1\) this is \(n^{-0.09}\). Ten times more data cut the error by only 19%. Second, a right-skewed law has its mode and its median below its mean. So a typical sample gives a value below \(g\).</p>
+<p>A simulation with \(\alpha=1.1\) and \(g=0.833\) shows both effects. The snippet below gives these values.</p>
+<table><tr><th>\(n\)</th><th>mean of \(G^{NP}\)</th><th>median of \(G^{NP}\)</th><th>mean of \(G^{ML}\)</th></tr>
+<tr><td>\(10^3\)</td><td>0.710</td><td>0.695</td><td>0.835</td></tr>
+<tr><td>\(10^4\)</td><td>0.752</td><td>0.738</td><td>0.833</td></tr>
+<tr><td>\(10^5\)</td><td>0.778</td><td>0.766</td><td>0.833</td></tr></table>
+<p>Taleb's Table 15.1 reports 0.711, 0.750, and 0.775 for the same sizes. The table reports 0.802 for \(n=10^7\) (Source: <a href="https://arxiv.org/pdf/2001.10488#page=294">Taleb, Statistical Consequences of Fat Tails, 15.1, Table 15.1</a>). Even ten million values leave the index 0.03 too low. The column \(G^{ML}\) is the estimator of the next theorem.</p>
+<h4>The parametric fix <span class="r b">■ medium</span></h4>
+<p>The bias comes from the rare largest values, which a sample shows too seldom. A model supplies the unseen tail. If the data are Pareto with a known \(x_m\), estimate \(\alpha\) by maximum likelihood, as in <a class="xr" href="02-est.html#s2-4">2.4</a>. Then put the estimate into Theorem <a class="xr" href="#L28-9">28.9</a>.</p>
+<div class="key"><p><span class="lab" id="L28-12">Lemma 28.12</span> (maximum likelihood for the tail index). Let \(X_1,\dots,X_n\) be iid with the Pareto distribution with the unknown tail index \(\alpha\gt0\) and a known scale \(x_m\). Let \(Y_i=\ln(X_i/x_m)\), and let \(\bar Y\gt0\) be their mean. Then:</p>
+<ol><li>Each \(Y_i\) is exponential with the rate \(\alpha\).</li><li>The MLE of \(\alpha\) is \(\hat\alpha=1/\bar Y\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 28.12 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find a distribution and a maximum.</p>
+<p><b>1.</b> For \(y\ge0\), \(P(Y\gt y)=P(X\gt x_me^y)=(x_m/(x_me^y))^\alpha=e^{-\alpha y}\). This is the exponential survival function with the rate \(\alpha\). This proves part 1.</p>
+<p><b>2.</b> The log-likelihood of the \(Y_i\) is \(\ell(\alpha)=n\ln\alpha-\alpha\sum_iY_i\). Set the derivative to 0:</p>
+\[ \begin{aligned} \ell'(\alpha)&=\frac n\alpha-\sum_{i=1}^nY_i=0\\ \hat\alpha&=\frac{n}{\sum_iY_i}=\frac1{\bar Y} \end{aligned} \]
+<p>Since \(\ell''(\alpha)=-n/\alpha^2\lt0\), this is the only maximum.</p>
+<p class="src"></p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<div class="key"><p><span class="lab" id="L28-13">Theorem 28.13</span> (normal limit of the ML Gini index). Let \(X_1,X_2,\dots\) be iid Pareto with the tail index \(\alpha\gt1\), a known scale \(x_m\), and the Gini index \(g=1/(2\alpha-1)\). Let \(\hat\alpha\) be the MLE from \(n\) values, and \(G^{ML}=1/(2\hat\alpha-1)\). Then as \(n\to\infty\), in distribution,</p>
+\[ \sqrt n\,\big(G^{ML}-g\big)\to N\Big(0,\ \frac{4\alpha^2}{(2\alpha-1)^4}\Big) \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 28.13 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the limit of a function of the mean \(\bar Y\) of Lemma <a class="xr" href="#L28-12">28.12</a>. The tools are the CLT and the delta method.</p>
+<p>By Lemma <a class="xr" href="#L28-12">28.12</a>, the \(Y_i\) are iid exponential with the mean \(1/\alpha\) and the variance \(1/\alpha^2\). The exponential has every moment, so the CLT of Theorem <a class="xr" href="02-est.html#L2-11">2.11</a> applies: \(\sqrt n(\bar Y-1/\alpha)\to N(0,1/\alpha^2)\).</p>
+<p>Write the estimator as a function of \(\bar Y\). With \(\hat\alpha=1/\bar Y\), \(G^{ML}=h(\bar Y)\) for \(h(y)=y/(2-y)\). Its derivative at \(y=1/\alpha\) is</p>
+\[ \begin{aligned} h'(y)&=\frac{2}{(2-y)^2}\\ h'(1/\alpha)&=\frac{2}{\big((2\alpha-1)/\alpha\big)^2}=\frac{2\alpha^2}{(2\alpha-1)^2} \end{aligned} \]
+<p>The delta method of Theorem <a class="xr" href="11-tab2.html#L11-3">11.3</a> multiplies the variance by \(h'(1/\alpha)^2\):</p>
+\[ \frac{4\alpha^4}{(2\alpha-1)^4}\cdot\frac1{\alpha^2}=\frac{4\alpha^2}{(2\alpha-1)^4} \]
+<p class="src"></p>
+<p>This proves Theorem 28.13. ∎</p>
+</details>
+
+<p>The ML Gini has a normal limit and the usual rate \(1/\sqrt n\), whatever the tail. For \(\alpha=1.1\) and \(n=100\), the theorem gives the standard error 0.153, and a simulation gives 0.158. With \(n=1000\), the mean absolute error is 0.134 for \(G^{NP}\) and 0.039 for \(G^{ML}\).</p>
+<p>The disadvantage is that you must trust the model. \(G^{ML}\) is right only if the tail is Pareto, and it needs a good estimate of \(\alpha\). Section <a class="xr" href="27-tails.html#s27-3">27.3</a> shows how to estimate \(\alpha\) from the largest values. Without a trusted model, Taleb shifts \(G^{NP}\) up. The shift is the distance between the mode and the mean of its stable limit (Source: <a href="https://arxiv.org/pdf/2001.10488#page=301">Taleb, Statistical Consequences of Fat Tails, 15.5</a>).</p>
+<h4>Top shares and the aggregation inequality <span class="r b">■ medium</span></h4>
+<p>"The top 1% own 53% of the wealth" is a <span id="fm-quantile-contribution"></span>quantile contribution. Theorem <a class="xr" href="27-tails.html#L27-11">27.11</a> gives its true value for a Pareto.</p>
+<div class="key"><p><span class="lab" id="L28-14">Definition 28.14</span> (Quantile contribution). Let \(0\lt q\lt1\).</p>
+<ol><li>Let \(X\ge0\) have a continuous distribution with a finite mean \(\mu\gt0\), and let \(P(X\gt t)=q\). The <b>quantile contribution</b> is \(\kappa_q=E\big[X\,\mathbf 1\{X\gt t\}\big]/\mu\).</li><li>Let a sample have \(n\) values with a positive sum, and let \(qn\) be a whole number. The estimate \(\hat\kappa_q\) is the sum of the \(qn\) largest values divided by the sum of all values.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(\kappa_q\) is the share of the total that the largest fraction \(q\) of the population has.</li></ul>
+<p>Pareto's own recursion of the 80/20 rule gives \(\kappa_{0.01}=0.01^{1-1/1.16}=0.53\) (Source: <a href="https://arxiv.org/pdf/2001.10488#page=311">Taleb, Statistical Consequences of Fat Tails, 16.1</a>). For \(\alpha=1.1\), \(\kappa_{0.01}=0.658\). The sample share has the same problem as the sample Gini. A simulation gives the mean 0.404 for \(n=10^3\), 0.491 for \(n=10^4\), and 0.545 for \(n=10^5\). Taleb's Table 16.1 still shows 0.607 for \(n=10^8\) (Source: <a href="https://arxiv.org/pdf/2001.10488#page=314">Taleb, Statistical Consequences of Fat Tails, 16.2, Table 16.1</a>).</p>
+<p>The bias has a second, odd consequence. The share measured on a pooled data set exceeds the average of the shares of its parts.</p>
+<div class="key"><p><span class="lab" id="L28-15">Theorem 28.15.</span> <span id="fm-aggregation-inequality"></span>(Aggregation inequality.) Let a sample of nonnegative values consist of group 1 with \(m\) values and group 2 with \(n\) values. Let their sums be \(S\gt0\) and \(S'\gt0\), and \(S''=S+S'\). Let \(0\lt q\lt1\), with whole numbers \(qm\) and \(qn\). Let \(\hat\kappa_q\) be as in Definition <a class="xr" href="#L28-14">28.14</a>. Then</p>
+\[ \hat\kappa_q(\text{all})\ \ge\ \frac{S}{S''}\,\hat\kappa_q(\text{group 1})+\frac{S'}{S''}\,\hat\kappa_q(\text{group 2}) \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 28.15 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must compare the largest values of the pooled sample with those of the two groups.</p>
+<p>Let \(A\) be the sum of the largest \(qm\) values of group 1, and \(A'\) the sum of the largest \(qn\) values of group 2. Let \(A''\) be the sum of the largest \(q(m+n)\) values of the pooled sample. The \(qm+qn\) values that form \(A+A'\) are one choice of \(q(m+n)\) values of the pooled sample. The largest values give the largest sum among all such choices. So \(A+A'\le A''\). Divide by \(S''\):</p>
+\[ \begin{aligned} \hat\kappa_q(\text{all})&=\frac{A''}{S''}\\ &\ge\frac{A}{S''}+\frac{A'}{S''}\\ &=\frac{S}{S''}\cdot\frac{A}{S}+\frac{S'}{S''}\cdot\frac{A'}{S'} \end{aligned} \]
+<p>The two fractions \(A/S\) and \(A'/S'\) are the group shares.</p>
+<p class="src"></p>
+<p>This proves Theorem 28.15. ∎</p>
+</details>
+
+<p>Induction extends the theorem to any number of groups. Taleb also proves the version in means with the weights \(n_i/n\), for groups with the same distribution. So the average of the country shares of Europe is below the share of Europe as one data set. This holds even when every country has the same \(\alpha\). In a simulation of 1000 pooled samples of \(10^4\) values, cut into 10 groups, the inequality held in every sample. The mean pooled share was 0.495, the sum-weighted group mean 0.491, and the plain group mean 0.407.</p>
+<p>The measured share also grows with the size of the sample. So \(E[\hat\kappa_q(n)]\) increases toward \(\kappa_q\). Theorem <a class="xr" href="#L28-15">28.15</a> alone does not give this, because its weights \(S/S''\) are random. The step uses Taleb's Theorem 5, the version with equal weights for iid groups, which shows that the mean of \(\hat\kappa_q\) increases with \(n\) (Source: <a href="https://arxiv.org/pdf/2001.10488#page=319">Taleb, Statistical Consequences of Fat Tails, 16.3, Theorem 5</a>). A larger total also comes with a larger measured share. One large value raises both. In the snippet, the correlation of \(\hat\kappa_{0.01}\) and \(\log S\) over samples of \(10^4\) values is 0.92 (Source: <a href="https://arxiv.org/pdf/2001.10488#page=321">Taleb, Statistical Consequences of Fat Tails, 16.5</a>).</p>
+<h4>Consequences <span class="r g">● easy</span></h4>
+<p>A rise in the measured top share over time can come from a larger population, from more complete records, or from growth of the total. None of these changes the process. So year-on-year changes of \(\hat\kappa_q\) need an adjustment for the size of the sample. Comparisons of units of different sizes need the same adjustment for the size of the sample (Source: <a href="https://arxiv.org/pdf/2001.10488#page=322">Taleb, Statistical Consequences of Fat Tails, 16.6</a>).</p>
+<p>A common misconception says that a complete census removes the problem. A census describes the people of one year. A claim about inequality is a claim about the process that generates wealth, and that claim must hold out of sample. A second misconception says that a larger sample fixes the bias.</p>
+<p>The error of the sample Gini shrinks like \(n^{-0.09}\) for \(\alpha=1.1\), so no realistic sample fixes it. A third misconception averages the tail indices of several groups. Suppose that \(\alpha\) is uncertain. Then the smallest \(\alpha\) sets the tail of the mixture, not the average (Source: <a href="https://arxiv.org/pdf/2001.10488#page=322">Taleb, Statistical Consequences of Fat Tails, 16.6</a>).</p>
+<p>A confused pair is the share in the sample and the share of the process. <span class="pat-s">Separating attribute:</span> whether the number must hold out of sample. The sample share \(\hat\kappa_q\) is an exact description of the data at hand. The process share \(\kappa_q\) is a parameter, and \(\hat\kappa_q\) is a biased estimator of it.</p>
+<details><summary>MATLAB: Compute the Pareto Gini and top shares, and simulate the biases of their sample versions</summary>
+<pre>format shortG
+a = [1.1 1.16 1.5 2 3];
+gini = 1./(2*a - 1)                             % Gini of a Pareto with tail index a
+top1 = 0.01.^(1 - 1./a)                         % share of the top 1 percent
+gnp = @(x) sum((2*(1:size(x,1))&#x27; - size(x,1) - 1).*sort(x)) ./ ((size(x,1) - 1)*sum(x));   % sample Gini of each column
+gml = @(x) 1./(2*size(x,1)./sum(log(x)) - 1);   % Gini of the MLE of a, with x_m = 1 known
+kap = @(x) sum(maxk(x, round(0.01*size(x,1)))) ./ sum(x);   % sample share of the top 1 percent
+rng(1); n = [1e3 1e4 1e5]; R = [1e4 2e3 200]; res = zeros(3, 5);
+for k = 1:3
+    x = rand(n(k), R(k)).^(-1/1.1);             % R(k) samples of n(k) Pareto values, a = 1.1
+    g = gnp(x); m = gml(x); c = kap(x);
+    res(k,:) = [mean(g) median(g) mean(m) mean(c) median(c)];
+end
+res                                             % rows n; columns: mean and median Gini, mean ML Gini, mean and median top share
+rng(2); x = rand(1e3, 1e4).^(-1/1.1);
+mae = [mean(abs(gnp(x) - 1/1.2)) mean(abs(gml(x) - 1/1.2))]   % mean absolute error, n = 1000
+sdml = 2*a(1)/(2*a(1) - 1)^2/sqrt(100)          % SD of the ML Gini for n = 100, by the delta method
+rng(3); x = rand(100, 1e4).^(-1/1.1); std(gml(x))   % simulated SD, n = 100
+rng(4); e = -log(rand(1e3, 1e4)); mean(gnp(e))  % exponential non-example: Gini 1/2
+rng(5); W = zeros(1e3, 3);                      % 1000 samples of 1e4 values, cut into 10 groups of 1e3
+for r = 1:1e3
+    x = reshape(rand(1e4, 1).^(-1/1.1), 1e3, 10);
+    s = sum(x); kg = kap(x);
+    W(r,:) = [kap(x(:)) sum(s.*kg)/sum(s) mean(kg)];   % pooled share, sum-weighted mean, plain mean
+end
+[mean(W) mean(W(:,1) &gt;= W(:,2))]                % the pooled share is at least the sum-weighted mean in every sample
+rng(6); x = rand(1e4, 2e3).^(-1/1.1);
+corr(kap(x)&#x27;, log(sum(x))&#x27;)                     % larger total, larger measured top share</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/stats/corr.html"><code>corr</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.log.html"><code>log</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.median.html"><code>median</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.reshape.html"><code>reshape</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.round.html"><code>round</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.size.html"><code>size</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sort.html"><code>sort</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">gini =
+      0.83333      0.75758          0.5      0.33333          0.2
+top1 =
+      0.65793      0.52983      0.21544          0.1     0.046416
+res =
+      0.71002      0.69469      0.83475      0.40414      0.36704
+      0.75194      0.73754      0.83299      0.49077      0.46062
+      0.77848      0.76584      0.83346      0.54541      0.52067
+mae =
+       0.1335     0.038526
+sdml =
+      0.15278
+ans =
+      0.15817
+ans =
+      0.49989
+ans =
+      0.49466      0.49112        0.407            1
+ans =
+      0.92024</pre>
+</details>
+
+<p class="tie">Section <a class="xr" href="#s28-3">28.3</a> applies these results to wars and pandemics.</p>
+<div class="selftest"><h4>Self-test 28.2</h4>
+<div class="quiz" id="ex-28-2-1"><p><a class="qn" href="#ex-28-2-1">Exercise 28.2.1</a> <span class="r g">● easy</span> <p>Compute the Gini index of a Pareto population with \(\alpha=1.5\), and the share of its top 1%.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L28-9">28.9</a> and Theorem <a class="xr" href="27-tails.html#L27-11">27.11</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Theorem <a class="xr" href="#L28-9">28.9</a>, \(g=1/(2\cdot1.5-1)=0.5\). By Theorem <a class="xr" href="27-tails.html#L27-11">27.11</a>, \(\kappa_{0.01}=0.01^{1-1/1.5}=0.01^{1/3}=0.215\).</p><p>Answer: \(g=0.5\) and a top-1% share of 21.5%.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-2-2"><p><a class="qn" href="#ex-28-2-2">Exercise 28.2.2</a> <span class="r b">■ medium</span> <span class="tag">True or false</span> <p>True or false: the exponential distribution with a larger mean has a larger Gini index.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Put \(1-F(x)=e^{-x/\beta}\) into Lemma <a class="xr" href="#L28-8">28.8</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False.</p><p>Lemma <a class="xr" href="#L28-8">28.8</a> gives \(E|X'-X''|=2\int_0^\infty(1-e^{-x/\beta})e^{-x/\beta}dx=\beta\), and \(\mu=\beta\). So \(g=\beta/(2\beta)=1/2\) for every \(\beta\). The Gini index is free of the scale for every distribution, because both the mean gap and the mean scale with \(X\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-2-3"><p><a class="qn" href="#ex-28-2-3">Exercise 28.2.3</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span> <p>A study measures the sample Gini of wealth in 1990 with \(10^4\) records and in 2020 with \(10^6\) records. The value rises from 0.75 to 0.79. Does inequality rise?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the table of <a class="xr" href="#s28-2">28.2</a> for \(\alpha=1.1\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Not necessarily. Take a fixed Pareto process with \(\alpha=1.1\) and \(g=0.833\). By Taleb's Table 15.1, the mean of \(G^{NP}\) is about 0.75 for \(n=10^4\) and 0.79 for \(n=10^6\). By Theorem <a class="xr" href="#L28-11">28.11</a>, the sample Gini approaches \(g\) from below as \(n\) grows. The rise matches a larger sample of the same process.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-2-4"><p><a class="qn" href="#ex-28-2-4">Exercise 28.2.4</a> <span class="r k">◆ hard</span> <p>Use Theorem <a class="xr" href="#L28-13">28.13</a> to find the sample size that gives the ML Gini a standard error of 0.02 when \(\alpha=1.5\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The standard error is \(2\alpha/\big((2\alpha-1)^2\sqrt n\big)\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>For \(\alpha=1.5\), \(2\alpha/(2\alpha-1)^2=3/4=0.75\). Solve \(0.75/\sqrt n=0.02\). Then \(\sqrt n=37.5\), so \(n=1406\).</p><p>Answer: about 1400 values, if the tail is Pareto with a known \(x_m\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-2-5"><p><a class="qn" href="#ex-28-2-5">Exercise 28.2.5</a> <span class="r b">■ medium</span> <p>Two regions have the top-1% shares 0.40 and 0.50, and the totals \(S=1\) and \(S'=3\). Give a lower bound for the top-1% share of the pooled data.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L28-15">28.15</a> with the weights \(S/S''\) and \(S'/S''\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(S''=4\). By Theorem <a class="xr" href="#L28-15">28.15</a>, the pooled share is at least \(\tfrac14\cdot0.40+\tfrac34\cdot0.50=0.475\).</p><p>Answer: at least 0.475. The plain mean 0.45 of the two shares is lower still.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s28-3">28.3 Wars and pandemics <a class="hl" href="#s28-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>40–50 min</span></p><p class="needs">Needs: <a href="27-tails.html#s27-3">27.3 Estimating the tail exponent</a></p>
+<p class="secq">Is the world getting safer?</p>
+<aside class="cue"><p><span class="lab">Companion reading.</span> Read <a href="https://arxiv.org/pdf/2001.10488#page=327">Taleb Chapter 17</a> before this section. It builds the dual distribution and the shadow mean that this section uses. Then read <a href="https://arxiv.org/pdf/2001.10488#page=337">Chapter 18</a> and <a href="https://arxiv.org/pdf/2001.10488#page=361">Chapter 19</a> after it. They give the full data analysis of wars and of pandemics, with tests of robustness and of data reliability.</p><p>Also:</p><ul><li><a href="https://arxiv.org/abs/1505.04722">Cirillo and Taleb, On the statistical properties and tail risk of violent conflicts</a>: the original study of wars. ◆&nbsp;hard</li></ul></aside>
+<p class="tie">The bias of <a class="xr" href="#s28-2">28.2</a> also occurs in averages of rare, large events.</p>
+<p>Two public claims of recent decades rest on averages of fat-tailed data. The first claim is that wars became rarer and less deadly after 1945. The second claim is that pandemics are a smaller risk than ordinary causes of death. This section tests both claims with the tools of Sections <a class="xr" href="29-taildec.html#s29-1">29.1</a> and <a class="xr" href="27-tails.html#s27-3">27.3</a>. Both data sets come from the research chapters of Taleb and Pasquale Cirillo (Source: <a href="https://arxiv.org/pdf/2001.10488#page=337">Taleb, Statistical Consequences of Fat Tails, 18.1</a>).</p>
+<h4>The claim and the data <span class="r b">■ medium</span></h4>
+<p>The book The Better Angels of Our Nature by Steven Pinker claims a long-term decline in violence (Source: <a href="https://en.wikipedia.org/wiki/The_Better_Angels_of_Our_Nature">Wikipedia, The Better Angels of Our Nature</a>). The seventy years without a world war after 1945 are called the <span id="fm-long-peace"></span>Long Peace (Source: <a href="https://en.wikipedia.org/wiki/Long_Peace">Wikipedia, Long Peace</a>). The argument is old. In 1858, the historian Henry Thomas Buckle saw nearly forty years of peace in Europe and concluded that war was steadily declining. The century after him was the most murderous in human history (Source: <a href="https://arxiv.org/pdf/2001.10488#page=359">Taleb, Statistical Consequences of Fat Tails, Appendix H</a>).</p>
+<p>The war data list the conflicts of the common era with more than 10,000 casualties. Each count is rescaled to the world population of 2015, about 7.2 billion. A generalized Pareto fit of the excesses over 50,000 gives the shape \(\xi=1.87\) with the standard error 0.13. The tail index is \(\alpha=1/\xi=0.53\) (Source: <a href="https://arxiv.org/pdf/2001.10488#page=342">Taleb, Statistical Consequences of Fat Tails, 18.3, Table 18.4</a>).</p>
+<p>The pandemic data list 72 epidemics and pandemics from 429 BC to 2020, each with more than 1,000 deaths. The sample mean is 4.9 million, the median is 76,000, and the sample standard deviation is 19 million. The 99% quantile is 137.5 million (Source: <a href="https://arxiv.org/pdf/2001.10488#page=364">Taleb, Statistical Consequences of Fat Tails, 19.2</a>). A mean 64 times the median is the first sign of a fat tail.</p>
+<h4>Does the mean exist? The maximum-to-sum ratio <span class="r k">◆ hard</span></h4>
+<p>A simple test asks whether the largest value keeps a fixed share of the total as the sample grows.</p>
+<div class="key"><p><span class="lab" id="L28-16">Theorem 28.16.</span> <span id="fm-maximum-to-sum-ratio"></span>(Maximum-to-sum ratio.) Let \(X_1,X_2,\dots\) be iid and nonnegative, with \(P(X_1\gt0)\gt0\). Let \(M_n=\max(X_1,\dots,X_n)\) and \(S_n=X_1+\dots+X_n\).</p>
+<ol><li>If \(E[X_1]\) is finite, then \(M_n/S_n\to0\) with probability 1.</li><li>If \(E[X_1]=\infty\), then it is not true that \(M_n/S_n\to0\) with probability 1.</li></ol>
+<p>So \(M_n/S_n\to0\) with probability 1 if and only if \(E[X_1]\lt\infty\). Part 2 is stated, not proved here (Source: Chow and Teugels, The sum and the maximum of i.i.d. random variables, 1978).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The ratio \(M_n/S_n\) is the share of the largest value in the total.</li></ul>
+<details><summary>Proof: Theorem 28.16 <span class="r k" title="Proof: hard">◆</span></summary>
+<p>We must show part 1. The plan is to show \(M_n/n\to0\), and then to divide by \(S_n/n\).</p>
+<p><b>1.</b> Let \(X\) have the distribution of the \(X_n\). The proof uses the tail integral of a nonnegative \(X\). The value \(X\) is the length of the interval \([0,X]\), so \(X=\int_0^\infty\mathbf 1\{X\gt u\}\,du\). Take the mean of both sides. Then exchange the mean and the integral. This step is valid for nonnegative integrands:</p>
+\[ E[X]=\int_0^\infty P(X\gt u)\,du \]
+<p>Now fix \(\varepsilon\gt0\). The probability \(P(X\gt\varepsilon t)\) decreases as \(t\) grows. So \(P(X\gt\varepsilon n)\) is at most its value at every \(t\) in \([n-1,n]\). The \(X_n\) have the distribution of \(X\), so</p>
+\[ \begin{aligned} \sum_{n\ge1}P(X_n\gt\varepsilon n)&=\sum_{n\ge1}P(X\gt\varepsilon n)\\ &\le\sum_{n\ge1}\int_{n-1}^{n}P(X\gt\varepsilon t)\,dt &&P(X\gt\varepsilon t)\text{ decreases in }t\\ &=\int_0^\infty P(X\gt\varepsilon t)\,dt\\ &=\frac1\varepsilon\int_0^\infty P(X\gt u)\,du &&u=\varepsilon t\\ &=E[X]/\varepsilon\lt\infty &&\text{tail integral} \end{aligned} \]
+<p>By the Borel–Cantelli lemma, with probability 1, only finitely many \(n\) have \(X_n\gt\varepsilon n\). (The lemma says: if the probabilities of a sequence of events have a finite sum, then with probability 1 only finitely many of the events happen. The expected number of them is this finite sum, and a count with a finite mean is finite.) So some \(N\) has \(X_n\le\varepsilon n\) for all \(n\gt N\).</p>
+<p>Take \(n\gt N\). Each \(X_j\) with \(j\le N\) is at most \(M_N\). Each \(X_j\) with \(N\lt j\le n\) is at most \(\varepsilon j\le\varepsilon n\). So</p>
+\[ \frac{M_n}{n}\le\max\Big(\frac{M_N}{n},\,\varepsilon\Big) \]
+<p>The number \(M_N\) is fixed for the path, so \(M_N/n\to0\). So \(M_n/n\le2\varepsilon\) for all large \(n\). Take \(\varepsilon=1/k\) for \(k=1,2,\ldots\). Each \(k\) gives an event of probability 1, and the intersection of countably many such events also has probability 1. On this intersection, \(M_n/n\to0\).</p>
+<p>The value \(X\ge0\) is not almost surely 0, so \(E[X]\gt0\). By the strong law of large numbers, \(S_n/n\to E[X]\) with probability 1. So \(M_n/S_n=(M_n/n)/(S_n/n)\to0\). </p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Expected_value">Wikipedia, Expected value</a>) (Source: <a href="https://en.wikipedia.org/wiki/Borel%E2%80%93Cantelli_lemma">Wikipedia, Borel–Cantelli lemma</a>) (Source: <a href="https://en.wikipedia.org/wiki/Law_of_large_numbers#Strong_law">Wikipedia, Law of large numbers, Strong law</a>)</p>
+<p>This proves part 1. ∎</p>
+</details>
+
+<p>The same theorem applied to \(X^p\) tests the moment of order \(p\). For simulated Pareto values with \(\alpha=3\), the ratio is 0.024 at \(n=1{,}000\) and 0.00024 at \(n=100{,}000\). For \(\alpha=0.6\), it is 0.53, 0.96, and 0.27 at \(n=10^3\), \(10^4\), and \(10^5\).</p>
+<p>The ratio jumps whenever a new record arrives and never settles. The pandemic data behave like the second case for \(p=1,2,3,4\). The Hill estimator of Section <a class="xr" href="27-tails.html#s27-3">27.3</a> also gives \(\xi\gt1\). So the data look like a law with no finite mean (Source: <a href="https://arxiv.org/pdf/2001.10488#page=362">Taleb, Statistical Consequences of Fat Tails, 19.1 and 19.2</a>).</p>
+<h4>A bounded quantity with a power-law tail <span class="r b">■ medium</span></h4>
+<p>No war and no pandemic can kill more people than are alive. So the death count \(Y\) has an upper bound \(H\), and every moment of \(Y\) is finite. The data never come close to \(H\).</p>
+<p>Taleb puts the largest observed count near 150 million, against \(H=7.7\) billion. Below that range, the real tail and a power-law tail with \(\alpha\lt1\) look the same. Taleb and Cirillo call the power-law tail the <span id="fm-apparent-tail"></span>apparent tail. They remove the bound with a smooth change of variable (Source: <a href="https://arxiv.org/pdf/2001.10488#page=368">Taleb, Statistical Consequences of Fat Tails, 19.2</a>).</p>
+<div class="key"><p><span class="lab" id="L28-17">Definition 28.17.</span> <span id="fm-dual-transform"></span>(Dual transform.) Let \(0\lt L\lt H\), and let \(Y\) be a random variable with values in \([L,H)\). The <b>dual transform</b> is the function \(\varphi(y)=L-H\log\dfrac{H-y}{H-L}\) for \(L\le y\lt H\). The random variable \(Z=\varphi(Y)\) is the <b>dual variable</b> of \(Y\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>In the example, \(y\) is the number of deaths in a conflict. \(L\) is the smallest count in the data set, and \(H\) is the world population.</li></ul>
+<div class="key"><p><span class="lab" id="L28-18">Lemma 28.18</span> (properties of the dual transform). Let \(0\lt L\lt H\), and let \(\varphi\) be the dual transform. Then:</p>
+<ol><li>\(\varphi\) is increasing on \([L,H)\), with \(\varphi(L)=L\) and \(\varphi(y)\to\infty\) as \(y\to H\).</li><li>Its inverse is \(\varphi^{-1}(z)=H-(H-L)\,e^{(L-z)/H}\) for \(z\ge L\).</li><li>\(y\le\varphi(y)\le y+\dfrac{y\,(y-L)}{H-y}\) for every \(y\) in \([L,H)\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 28.18 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must study \(\varphi\), find its inverse, and bound it.</p>
+<p><b>1.</b> The derivative is \(\varphi'(y)=H/(H-y)\gt0\), so \(\varphi\) increases. At \(y=L\), the logarithm is \(\log1=0\). As \(y\to H\), \((H-y)/(H-L)\to0\), so \(-\log\) of it tends to \(\infty\). This proves part 1.</p>
+<p><b>2.</b> Solve \(z=\varphi(y)\) for \(y\):</p>
+\[ \begin{aligned} \frac{L-z}{H}&=\log\frac{H-y}{H-L}\\ H-y&=(H-L)\,e^{(L-z)/H}\\ y&=H-(H-L)\,e^{(L-z)/H} \end{aligned} \]
+<p>This proves part 2.</p>
+<p><b>3.</b> At \(y=L\), all three values are \(L\). Let \(y\gt L\), and let \(t=(y-L)/(H-L)\), a number in \((0,1)\). Then \(\varphi(y)-L=-H\log(1-t)\). The inequalities \(t\le-\log(1-t)\le t/(1-t)\) hold for \(0\le t\lt1\). The lower one gives</p>
+\[ \begin{aligned} \varphi(y)-L&=-H\log(1-t)\\ &\ge H\,t=\frac{H\,(y-L)}{H-L} &&t\le-\log(1-t)\\ &\ge y-L &&\frac{H}{H-L}\ge1\text{ and }y-L\gt0 \end{aligned} \]
+<p>The upper one, with \(1-t=(H-y)/(H-L)\), gives</p>
+\[ \begin{aligned} \varphi(y)-L&\le H\,\frac{t}{1-t}=\frac{H\,(y-L)}{H-y} &&-\log(1-t)\le\frac{t}{1-t}\\ &=(y-L)\Big(1+\frac{y}{H-y}\Big) &&\frac{H}{H-y}=\frac{(H-y)+y}{H-y}\\ &=(y-L)+\frac{y\,(y-L)}{H-y} \end{aligned} \]
+<p>Add \(L\) to both results.</p>
+<p class="src"></p>
+<p>This proves part 3. ∎</p>
+</details>
+
+<p>So the relative gap \((\varphi(y)-y)/y\) is at most \((y-L)/(H-y)\). For the rescaled Antonine plague, \(y=283\) million and \(H=7.7\) billion, the bound is 3.8% and the true gap is 1.9%. For a war with 60 million deaths and \(H=7.2\) billion, the gap is 0.4%. In the range of the data, the dual variable equals the count to within a few percent. Only near \(H\) do the two separate.</p>
+<p>The dual variable is unbounded, so extreme value theory applies to it. Section <a class="xr" href="27-tails.html#s27-3">27.3</a> fits the generalized Pareto distribution to its excesses over a threshold. The next theorem carries that fit back to \(Y\).</p>
+<div class="key"><p><span class="lab" id="L28-19">Theorem 28.19</span> (tail of the bounded variable). Let \(Y\) have values in \([L,H)\) with \(0\lt L\lt H\). Let its dual variable \(Z\) have the tail \(P(Z\gt z)=\Big(1+\dfrac{z-L}{\alpha\sigma}\Big)^{-\alpha}\) for \(z\ge L\), with \(\alpha\gt0\) and \(\sigma\gt0\). Then:</p>
+<ol><li>\(P(Y\gt y)=\Big(1+\dfrac{H}{\alpha\sigma}\log\dfrac{H-L}{H-y}\Big)^{-\alpha}\) for \(L\le y\lt H\).</li><li>\(E[Y^p]\le H^p\) for every \(p\gt0\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(\alpha\) is the tail index of the dual variable, and \(\sigma\) is its scale.</li></ul>
+<details><summary>Proof: Theorem 28.19 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must carry the tail of \(Z\) back to \(Y\).</p>
+<p><b>1.</b> The function \(\varphi\) increases, by Lemma <a class="xr" href="#L28-18">28.18</a>. So \(Y\gt y\) holds exactly when \(Z\gt\varphi(y)\). Here \(\varphi(y)-L=H\log\big((H-L)/(H-y)\big)\). Insert this into the tail of \(Z\):</p>
+\[ \begin{aligned} P(Y\gt y)&=P\big(Z\gt\varphi(y)\big)\\ &=\Big(1+\frac{\varphi(y)-L}{\alpha\sigma}\Big)^{-\alpha}\\ &=\Big(1+\frac{H}{\alpha\sigma}\log\frac{H-L}{H-y}\Big)^{-\alpha} \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> Since \(0\lt Y\lt H\), also \(Y^p\lt H^p\), and so \(E[Y^p]\le H^p\).</p>
+<p class="src"></p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>The fit of the tail and the bound together give a finite mean. Taleb calls it the shadow mean, because the data do not show it (Source: <a href="https://arxiv.org/pdf/2001.10488#page=331">Taleb, Statistical Consequences of Fat Tails, 17.3</a>). It is the same idea as the plug-in estimation of Section <a class="xr" href="29-taildec.html#fm-plug-in-estimation">29.1</a>, used for Theorem <a class="xr" href="29-taildec.html#L29-7">29.7</a>. The formula needs the <span id="fm-upper-incomplete-gamma-function"></span>upper incomplete gamma function \(\Gamma(s,x)=\int_x^\infty t^{s-1}e^{-t}\,dt\). This function is the area under the gamma integrand to the right of \(x\) (Source: <a href="https://en.wikipedia.org/wiki/Incomplete_gamma_function">Wikipedia, Incomplete gamma function</a>).</p>
+<div class="key"><p><span class="lab" id="L28-20">Theorem 28.20</span> (shadow mean). In the setting of Theorem <a class="xr" href="#L28-19">28.19</a>, let \(c=\alpha\sigma/H\), and let \(\Gamma(s,c)=\int_c^\infty t^{s-1}e^{-t}\,dt\) be the upper incomplete gamma function. Then</p>
+\[ E[Y]=L+(H-L)\,e^{c}\,c^{\alpha}\,\Gamma(1-\alpha,c) \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(c\) is the scale of the tail as a fraction of the bound, a number without a unit.</li></ul>
+<details><summary>Proof: Theorem 28.20 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must integrate the tail of \(Y\).</p>
+<p>Apply the tail integral of the proof of Theorem <a class="xr" href="#L28-16">28.16</a> to the nonnegative value \(Y-L\). It gives \(E[Y-L]=\int_0^\infty P(Y\gt L+u)\,du\). Put \(y=L+u\), and use \(P(Y\gt y)=0\) for \(y\ge H\). So \(E[Y]=L+\int_L^H P(Y\gt y)\,dy\).</p>
+<p>Substitute \(w=\varphi(y)-L\). By Lemma <a class="xr" href="#L28-18">28.18</a>, \(y=H-(H-L)e^{-w/H}\), so \(dy=\frac{H-L}{H}e^{-w/H}\,dw\), and \(w\) runs from 0 to \(\infty\). With Theorem <a class="xr" href="#L28-19">28.19</a>,</p>
+\[ \begin{aligned} E[Y]-L&=\frac{H-L}{H}\int_0^\infty\Big(1+\frac{w}{\alpha\sigma}\Big)^{-\alpha}e^{-w/H}\,dw\\ &=\frac{H-L}{H}\,\alpha\sigma\int_1^\infty s^{-\alpha}e^{-c(s-1)}\,ds\\ &=(H-L)\,c\,e^{c}\int_1^\infty s^{-\alpha}e^{-cs}\,ds \end{aligned} \]
+<p>The second line uses \(s=1+w/(\alpha\sigma)\) and \(dw=\alpha\sigma\,ds\). Now put \(t=cs\), so \(s^{-\alpha}=c^{\alpha}t^{-\alpha}\) and \(ds=dt/c\):</p>
+\[ \begin{aligned} \int_1^\infty s^{-\alpha}e^{-cs}\,ds&=c^{\alpha-1}\int_c^\infty t^{-\alpha}e^{-t}\,dt\\ &=c^{\alpha-1}\,\Gamma(1-\alpha,c) \end{aligned} \]
+<p>Multiply by \((H-L)\,c\,e^{c}\) to get the result.</p>
+<p class="src"></p>
+<p>This proves Theorem 28.20. ∎</p>
+</details>
+
+<p>A simulated example shows the formula and the noise of the sample mean. Take \(L=50{,}000\), \(H=7.2\times10^9\), \(\alpha=0.53\), and \(\sigma=10^6\). Theorem <a class="xr" href="#L28-20">28.20</a> gives \(E[Y]=8.64\times10^7\). Numerical integration gives the same value, and the mean of \(10^6\) simulated values is \(8.52\times10^7\). For samples of 100 values, the sample mean falls below a quarter of \(E[Y]\) in one sample out of ten. The sample mean exceeds 1.9 times \(E[Y]\) in another one out of ten.</p>
+<p>With real data, the shadow mean is far above the sample mean. For the wars, the maximum likelihood mean is the shadow mean. The shadow mean exceeds the sample mean by a factor of <a class="xr" href="03-normal.html#s3-3">3.3</a> to 3.8, for thresholds from 10,000 to 500,000 deaths.</p>
+<p>At the threshold 50,000, the two are \(4.11\times10^7\) and \(1.12\times10^7\) (Source: <a href="https://arxiv.org/pdf/2001.10488#page=341">Taleb, Statistical Consequences of Fat Tails, 18.2, Table 18.1</a>). For the pandemics, a fit above 200,000 deaths gives \(\xi=1.62\) with the standard error 0.52. The tail of the fit then has the shadow mean of 20.1 million, against the sample mean of 13.9 million above the threshold. Combined with the values below the threshold, the overall mean is 7 million instead of 4.9 million (Source: <a href="https://arxiv.org/pdf/2001.10488#page=371">Taleb, Statistical Consequences of Fat Tails, 19.3</a>).</p>
+<h4>How long must a calm period last? <span class="r b">■ medium</span></h4>
+<p>The war data show no time trend in the onsets of large conflicts. The gaps between them look like independent exponential values (Source: <a href="https://arxiv.org/pdf/2001.10488#page=340">Taleb, Statistical Consequences of Fat Tails, 18.2</a>). A <span id="fm-homogeneous-poisson-process"></span>homogeneous Poisson process is the model of such arrivals. Its events come at a constant rate, and the gaps are iid exponential (Source: <a href="https://en.wikipedia.org/wiki/Poisson_point_process">Wikipedia, Poisson point process</a>).</p>
+<div class="key"><p><span class="lab" id="L28-21">Theorem 28.21</span> (calm periods). Let events occur in a homogeneous Poisson process with the mean gap \(\mu\gt0\) between events, and let \(t\ge0\). Then:</p>
+<ol><li>The probability of no event in the next period of the length \(t\) is \(e^{-t/\mu}\), whatever the time since the last event.</li><li>This probability is at most 0.05 if and only if \(t\ge\mu\log20\approx3.0\,\mu\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>In the example, the events are large wars, and the unit of \(\mu\) and \(t\) is years.</li></ul>
+<details><summary>Proof: Theorem 28.21 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find the probability of a calm period, and solve an inequality for \(t\).</p>
+<p><b>1.</b> A gap \(T\) is exponential with the mean \(\mu\), so \(P(T\gt t)=e^{-t/\mu}\). Let \(s\) years pass since the last event. By the memoryless property,</p>
+\[ \begin{aligned} P(T\gt s+t\mid T\gt s)&=\frac{e^{-(s+t)/\mu}}{e^{-s/\mu}}\\ &=e^{-t/\mu} \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> Take logarithms. \(e^{-t/\mu}\le0.05\) if and only if \(t/\mu\ge\log20=3.00\).</p>
+<p class="src"></p>
+<p>This proves part 2. ∎</p>
+</details>
+<p><b>Remark.</b> The probability \(e^{-t/\mu}\) is the p-value of a calm period of the length \(t\) against an unchanged rate. So a shorter calm period is no evidence of a lower rate at the 5% level.</p>
+
+<p>For conflicts with more than 10 million deaths at the population of 2015, the mean gap is 37.4 years. Seventy calm years then have the probability \(e^{-70/37.4}=0.15\) under an unchanged rate. A claim of decline at the 5% level needs 112 calm years.</p>
+<p>For conflicts above 50 million rescaled deaths, the mean gap is 67.9 years. Seventy calm years then have the probability 0.36, and the test needs 203 years (Source: <a href="https://arxiv.org/pdf/2001.10488#page=341">Taleb, Statistical Consequences of Fat Tails, 18.2, Table 18.3</a>). For the actual counts above 10 million, the mean gap is 101.6 years, and the test needs about 300 years. The Long Peace is thus no evidence of a lower rate.</p>
+<p>The asymmetry of Theorem <a class="xr" href="29-taildec.html#L29-4">29.4</a> applies here as well. One large war is strong evidence of a fat tail. A calm period is weak evidence against it. So a claim of a drop in violence needs much more data. A claim of a rise needs less (Source: <a href="https://arxiv.org/pdf/2001.10488#page=358">Taleb, Statistical Consequences of Fat Tails, Appendix H</a>).</p>
+<h4>Unreliable data <span class="r b">■ medium</span></h4>
+<p>Many historical counts are rough. The An Lushan rebellion of the eighth century killed 26 million people, according to one figure. No reliable method supports the number. For the wars, Taleb and Cirillo draw each uncertain count uniformly between its low and high estimate, and fit the tail again. Over 100,000 such draws, the Hill estimate of \(\alpha\) stays between 0.48 and 0.58 (Sources: <a href="https://arxiv.org/pdf/2001.10488#page=343">Taleb, Statistical Consequences of Fat Tails, 18.3.3</a>, <a href="https://arxiv.org/pdf/2001.10488#page=338">Figure 18.1</a>).</p>
+<p>For the pandemics, 10,000 copies of the data move each count by up to 20% in either direction. The fitted \(\xi\) has the mean 1.62 and the standard deviation 0.10, and it stays above 1 in every copy. Another 10,000 copies remove between 1 and 7 events at random, and the conclusion stays the same (Source: <a href="https://arxiv.org/pdf/2001.10488#page=371">Taleb, Statistical Consequences of Fat Tails, 19.4</a>). The tail estimate is robust, and the sample mean is not. This is the reason to estimate the mean through the tail.</p>
+<p>One bias makes all these estimates too low. In a more violent history, no one is left to collect the data. This missing data is a form of survivorship bias. Taleb and Cirillo do not correct for it (Sources: <a href="https://arxiv.org/pdf/2001.10488#page=355">Taleb, Statistical Consequences of Fat Tails, 18.6</a>, <a href="https://en.wikipedia.org/wiki/Survivorship_bias">Wikipedia, Survivorship bias</a>).</p>
+<h4>Consequences for policy <span class="r b">■ medium</span></h4>
+<p>Deaths from a multiplicative process, such as a contagion, have a fat tail. Deaths from car accidents, heart attacks, and falls from ladders have thin tails. A comparison of their averages is a category error, because the average of the first kind says little about its risk. Compartmental models such as the SIR equations describe the bulk of an epidemic (Source: <a href="https://en.wikipedia.org/wiki/Compartmental_models_in_epidemiology">Wikipedia, Compartmental models in epidemiology</a>).</p>
+<p>A precautionary decision needs the maxima and the tail instead. The Netherlands is an example. The country sets its dike heights by the distribution of the maximum sea level, not the mean (Source: <a href="https://arxiv.org/pdf/2001.10488#page=363">Taleb, Statistical Consequences of Fat Tails, 19.1</a>). This is the <span id="fm-precautionary-principle"></span>precautionary principle of Section <a class="xr" href="29-taildec.html#s29-2">29.2</a> in a concrete form.</p>
+<p>An example of the dual transform is the count of deaths in a pandemic. It has a firm bound, the population, and data that fit a power law far below the bound. A non-example is human height. It is also bounded, but its tail is thin, and no estimate suggests an infinite mean. There, the dual transform changes nothing of use.</p>
+<p>Three misconceptions are common. The first holds that an estimate \(\alpha\lt1\) from data proves an infinite expected harm. A bounded count has a finite mean, by Theorem <a class="xr" href="#L28-19">28.19</a>, and the estimate describes only the apparent tail.</p>
+<p>The second holds that the dual transform thins the tail, as \(\log Y\) does. It does not, because \(\varphi(y)\) stays within a few percent of \(y\) over the data, by Lemma <a class="xr" href="#L28-18">28.18</a>. The third holds that a lower count of deaths per person over the last century proves a decline. Raw counts suggest a rise, rescaled counts suggest a fall, and neither impression survives Theorem <a class="xr" href="#L28-21">28.21</a> (Source: <a href="https://arxiv.org/pdf/2001.10488#page=346">Taleb, Statistical Consequences of Fat Tails, 18.4</a>).</p>
+<p>The sample mean and the shadow mean are a confused pair. <span class="pat-s">Separating attribute:</span> the input. The sample mean uses only the observed values.</p>
+<p>The shadow mean uses the fitted tail and the bound, through Theorem <a class="xr" href="#L28-20">28.20</a>. So it counts the large values that are not yet in the sample. A bounded variable and a thin-tailed variable are a second confused pair. A bound limits the largest possible value. A thin tail limits how often large values occur.</p>
+<details><summary>MATLAB: Check the dual transform, the shadow mean, the calm-period test, and the maximum-to-sum ratio</summary>
+<pre>format shortG
+% Dual transform and its inverse
+phi  = @(y, L, H) L - H*log((H - y)/(H - L));
+phiI = @(z, L, H) H - (H - L)*exp((L - z)/H);
+L = 1e3; H = 7.7e9; y = 283e6;                 % pandemics: 1K floor, 2020 population, rescaled Antonine plague
+z = phi(y, L, H); relgap_plague = z/y - 1       % 0.0188: the dual value is 1.9% larger
+back = phiI(z, L, H) - y                        % 0 up to rounding
+L = 5e4; H = 7.2e9;                             % wars: 50K floor, 2015 population
+relgap_60M = phi(6e7, L, H)/6e7 - 1             % 0.0042 for a value of 60 million
+
+% Shadow mean: closed form against numerical integration and simulation
+a = 0.53; s = 1e6; c = a*s/H;                   % simulated tail: alpha 0.53, scale 1e6
+UG = @(p, x) integral(@(t) t.^(p - 1).*exp(-t), x, Inf);
+shadow = L + (H - L)*exp(c)*c^a*UG(1 - a, c)
+surv = @(y) (1 + H*log((H - L)./(H - y))/(a*s)).^(-a);
+shadow_int = L + integral(surv, L, H)           % same value
+rng(1); u = rand(1e6, 1);
+zs = L + a*s*(u.^(-1/a) - 1);                   % Lomax values of Z above L
+ys = phiI(zs, L, H);
+shadow_mc = mean(ys)                            % close to the closed form
+rng(2); m = zeros(1e4, 1);
+for r = 1:1e4, m(r) = mean(phiI(L + a*s*(rand(100,1).^(-1/a) - 1), L, H)); end
+spread_n100 = prctile(m/shadow, [10 50 90])     % sample mean of 100 values, as a fraction of the shadow mean
+
+% Pandemics: the shadow mean 20.1M of Taleb 19.3 with sigma = beta*(nu/n)^xi
+xi = 1.62; beta = 1174.7e3; pu = 0.347; H = 7.7e9; a = 1/xi
+sig = beta*pu^xi; c = a*sig/H;
+shadow_pand = (H - 1e3)*exp(c)*c^a*UG(1 - a, c) + 1e3   % about 2.0e7
+
+% Calm periods under a Poisson process
+p70_rescaled10M = exp(-70/37.39)                % Table 18.3, 10 million
+p70_rescaled50M = exp(-70/67.88)                % Table 18.3, 50 million
+wait05 = log(20)*[37.39 67.88 101.58]           % calm years needed for p = 0.05
+e3 = exp(-3)
+
+% Tail exponents and Table 18.1 ratios
+alpha_wars = 1/1.8717, alpha_pand = 1/1.62
+ratios = [3.11e7/9.079e6, 4.11e7/1.12e7]
+
+% Maximum-to-sum ratio, simulated Pareto values with xm = 1
+rng(3); n = 1e5;
+x1 = rand(n,1).^(-1/0.6); x3 = rand(n,1).^(-1/3);
+R = @(x, k) max(x(1:k))/sum(x(1:k));
+MS_alpha06 = [R(x1,1e3) R(x1,1e4) R(x1,1e5)]
+MS_alpha3  = [R(x3,1e3) R(x3,1e4) R(x3,1e5)]</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.exp.html"><code>exp</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.log.html"><code>log</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/prctile.html"><code>prctile</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">relgap_plague =
+      0.01884
+back =
+     0
+relgap_60M =
+      0.00419
+shadow =
+    8.642e+07
+shadow_int =
+    8.642e+07
+shadow_mc =
+   8.5162e+07
+spread_n100 =
+      0.24499      0.92413        1.922
+a =
+      0.61728
+shadow_pand =
+   1.9951e+07
+p70_rescaled10M =
+      0.15379
+p70_rescaled50M =
+      0.35657
+wait05 =
+       112.01       203.35       304.31
+e3 =
+     0.049787
+alpha_wars =
+      0.53427
+alpha_pand =
+      0.61728
+ratios =
+       3.4255       3.6696
+MS_alpha06 =
+      0.53149      0.95681      0.26678
+MS_alpha3 =
+     0.023623    0.0023886   0.00023937</pre>
+</details>
+
+<p class="tie">Section <a class="xr" href="#s28-4">28.4</a> asks what uncertainty about the model itself adds.</p>
+<div class="selftest"><h4>Self-test 28.3</h4>
+<div class="quiz" id="ex-28-3-1"><p><a class="qn" href="#ex-28-3-1">Exercise 28.3.1</a> <span class="r g">● easy</span> <p>Large events arrive as a homogeneous Poisson process with the mean gap of 50 years. What is the probability of 70 calm years under an unchanged rate? How many calm years give a p-value of 0.05?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L28-21">28.21</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(T\) be the waiting time to the next large event. For a homogeneous Poisson process, \(T\) is exponential with the mean 50 years, so \(P(T\gt t)=e^{-t/50}\).</p><p>The probability is \(e^{-70/50}=e^{-1.4}=0.247\). A p-value of 0.05 needs \(P(T\gt t)=0.05\), so \(t=50\log20=150\) years.</p><p>Answer: 0.247, and 150 calm years. Seventy calm years are no evidence of a lower rate.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-3-2"><p><a class="qn" href="#ex-28-3-2">Exercise 28.3.2</a> <span class="r b">■ medium</span> <span class="tag">True or false</span> <p>True or false: pandemic deaths are bounded by the world population, so a Hill estimate \(\hat\xi\gt1\) from the data is impossible.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compare the real tail and the apparent tail below the largest observed value.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False.</p><p>The bound acts only near \(H=7.7\) billion. Far below it, the real tail and a power-law tail with \(\alpha\lt1\) look the same, and the data give \(\hat\xi=1.62\). The mean is still finite, by Theorem <a class="xr" href="#L28-19">28.19</a>.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-3-3"><p><a class="qn" href="#ex-28-3-3">Exercise 28.3.3</a> <span class="r b">■ medium</span> <p>Compute the dual value \(\varphi(y)\) of Definition <a class="xr" href="#L28-17">28.17</a> for \(y=5\times10^7\), \(L=1{,}000\), and \(H=7.7\times10^9\). Compare the relative gap \((\varphi(y)-y)/y\) with the bound of Lemma <a class="xr" href="#L28-18">28.18</a>.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The bound on the relative gap is \((y-L)/(H-y)\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(\varphi(y)=1000-7.7\times10^9\log\big((7.7\times10^9-5\times10^7)/(7.7\times10^9-1000)\big)=5.0163\times10^7\). The relative gap is 0.33%. The bound is \((5\times10^7-1000)/(7.65\times10^9)=0.65\%\).</p><p>Answer: a gap of 0.33%, within the bound of 0.65%.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-3-4"><p><a class="qn" href="#ex-28-3-4">Exercise 28.3.4</a> <span class="r k">◆ hard</span> <p>Under the assumptions of Theorem <a class="xr" href="#L28-19">28.19</a>, find the median of \(Y\). Evaluate it for \(\alpha=0.53\), \(\sigma=10^6\), \(L=5\times10^4\), and \(H=7.2\times10^9\), and compare it with the median of \(Z\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Solve \(P(Z\gt z)=\tfrac12\) for \(z\), then apply \(\varphi^{-1}\) of Lemma <a class="xr" href="#L28-18">28.18</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>From \((1+(z-L)/(\alpha\sigma))^{-\alpha}=\tfrac12\), the median of \(Z\) is \(L+w\) with \(w=\alpha\sigma(2^{1/\alpha}-1)\). Since \(\varphi\) increases, the median of \(Y\) is \(\varphi^{-1}(L+w)=H-(H-L)e^{-w/H}\).</p><p>Here \(w=1.430\times10^6\). The median of \(Z\) is \(1.4800\times10^6\), and the median of \(Y\) is \(1.4799\times10^6\).</p><p>Answer: about 1.48 million for both. The bound changes only the far tail.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-3-5"><p><a class="qn" href="#ex-28-3-5">Exercise 28.3.5</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span> <p>The 72 pandemics of Taleb and Cirillo have the sample mean 4.9 million and the median 76,000. Explain why the sample mean is a poor estimate of the mean, and give the estimate that replaces it.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the maximum-to-sum ratio of Theorem <a class="xr" href="#L28-16">28.16</a> and the shadow mean of Theorem <a class="xr" href="#L28-20">28.20</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The maximum-to-sum ratio does not settle for \(p=1\), and the Hill estimate gives \(\xi\gt1\). So the sample behaves like a law with no finite mean, and the sample mean jumps with each new record.</p><p>The count is bounded, so the mean is finite. The shadow mean of the fitted tail above 200,000 deaths is 20.1 million, against the sample tail mean of 13.9 million. The overall mean becomes 7 million.</p><p>Answer: the sample mean misses the unseen tail, and the shadow mean of 7 million replaces 4.9 million.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s28-4">28.4 Layers of uncertainty <a class="hl" href="#s28-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>40–60 min</span></p><p class="needs">Needs: <a href="27-tails.html#s27-1">27.1 Fat tails</a>, <a href="26-bayes.html#s26-3">26.3 Precision weighting and the large-sample limit</a></p>
+<p class="secq">What if the error has an error?</p>
+<aside class="cue"><p><span class="lab">Companion reading.</span> Read <a href="https://arxiv.org/pdf/2001.10488#page=381">Taleb Chapter 20</a> now. It derives the layers of uncertainty with decaying and constant error rates, and the limit distribution. Then read <a href="https://arxiv.org/pdf/2001.10488#page=393">Chapter 21</a> after this section. Chapter 21 gives the closed forms for a Pareto tail with an exponent that is itself random.</p><p>Also:</p><ul><li><a href="https://en.wikipedia.org/wiki/Compound_probability_distribution">Wikipedia: Compound probability distribution</a>: what a random parameter does to the tails.</li></ul></aside>
+<p>Theorem <a class="xr" href="27-tails.html#L27-4">27.4</a> shows that a random scale \(\sigma\) makes the tails of a normal heavier. This section asks where the randomness of \(\sigma\) comes from, and what happens when the same doubt is applied again and again.</p>
+<h4>The regress of errors <span class="r b">■ medium</span></h4>
+<p>Every \(\sigma\) in practice is an estimate, so it carries an error. The size of that error is also an estimate, so it carries an error too. Taleb calls this the regress argument, or <span id="fm-error-about-error"></span>error about error (Source: <a href="https://arxiv.org/pdf/2001.10488#page=381">Taleb, Statistical Consequences of Fat Tails, 20</a>). Philosophy calls an endless chain of this kind an infinite regress (Source: <a href="https://en.wikipedia.org/wiki/Infinite_regress">Wikipedia, Infinite regress</a>).</p>
+<p>A simple model puts one two-way doubt on each layer. The first layer says that \(\sigma\) is too small or too large by the fraction \(a_1\). The second layer says the same of the first, and so on.</p>
+<div class="key"><p><span class="lab" id="L28-22">Definition 28.22.</span> <span id="fm-layered-scale"></span>(Layered scale.) Let \(\sigma\gt0\), and let \(a_1,a_2,\dots\) be numbers in \([0,1)\), the error rates. Let \(\varepsilon_1,\varepsilon_2,\dots\) be independent signs, each \(+1\) or \(-1\) with probability \(\tfrac12\). Let \(Z\sim N(0,1)\) be independent of the signs. For \(N\ge0\) layers, the <b>layered scale</b> and the <b>layered normal</b> are</p>
+\[ \sigma_N=\sigma\prod_{j=1}^{N}\big(1+\varepsilon_j a_j\big),\qquad X_N=\sigma_N Z \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(\sigma\) is the scale that the analyst believes. For example, \(a_1=0.1\) says that \(\sigma\) is wrong by 10% in either direction. \(N=0\) gives the normal variable \(\sigma Z\).</li></ul>
+<p>With \(N\) layers, \(\sigma_N\) takes up to \(2^N\) values, one for each path of signs. Each path has probability \(2^{-N}\). So \(X_N\) is a mixture of \(2^N\) normal distributions, a scale mixture in the sense of Theorem <a class="xr" href="27-tails.html#L27-4">27.4</a>.</p>
+<div class="key"><p><span class="lab" id="L28-23">Theorem 28.23</span> (moments of the layered normal). Let \(X_N\) be the layered normal of Definition <a class="xr" href="#L28-22">28.22</a>. Then for every \(N\ge0\):</p>
+<ol><li>\(E|X_N|=\sigma\sqrt{2/\pi}\).</li><li>\(E[X_N^2]=\sigma^2\displaystyle\prod_{j=1}^{N}\big(1+a_j^2\big)\).</li><li>The kurtosis of \(X_N\) is \(\kappa_{X_N}=3\displaystyle\prod_{j=1}^{N}\frac{1+6a_j^2+a_j^4}{\big(1+a_j^2\big)^2}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 28.23 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find three moments of the product \(\sigma_NZ\).</p>
+<p>The factors \(1+\varepsilon_j a_j\) are independent, so the mean of their product is the product of their means. One factor has these three moments:</p>
+\[ \begin{aligned} E\big[1+\varepsilon a\big]&=\tfrac12\big[(1+a)+(1-a)\big]=1\\ E\big[(1+\varepsilon a)^2\big]&=\tfrac12\big[(1+a)^2+(1-a)^2\big]=1+a^2\\ E\big[(1+\varepsilon a)^4\big]&=\tfrac12\big[(1+a)^4+(1-a)^4\big]=1+6a^2+a^4 \end{aligned} \]
+<p>The odd powers of \(a\) cancel in each line. So \(E[\sigma_N]=\sigma\), \(E[\sigma_N^2]=\sigma^2\prod(1+a_j^2)\), and \(E[\sigma_N^4]=\sigma^4\prod(1+6a_j^2+a_j^4)\).</p>
+<p><b>1.</b> Since \(Z\) is independent of \(\sigma_N\), Lemma <a class="xr" href="27-tails.html#L27-12">27.12</a> gives \(E|X_N|=E[\sigma_N]\,E|Z|=\sigma\sqrt{2/\pi}\). This proves part 1.</p>
+<p><b>2.</b> The second moment is \(E[\sigma_N^2]\,E[Z^2]=E[\sigma_N^2]\). This proves part 2.</p>
+<p><b>3.</b> Theorem <a class="xr" href="27-tails.html#L27-4">27.4</a> gives the kurtosis as \(3E[\sigma_N^4]/(E[\sigma_N^2])^2\), which is the product in the theorem.</p>
+<p class="src"></p>
+<p>This proves part 3. ∎</p>
+</details>
+
+<p>Each kurtosis factor exceeds 1, because \((1+a^2)^2=1+2a^2+a^4\). So the factor of one layer is</p>
+\[ \frac{1+6a^2+a^4}{(1+a^2)^2}=1+\frac{4a^2}{(1+a^2)^2} \]
+<div class="key"><p><span class="lab" id="L28-24">Corollary 28.24</span> (constant error rate). In Definition <a class="xr" href="#L28-22">28.22</a>, let \(a_j=a\) for every \(j\), with \(0\lt a\lt1\). Then as \(N\to\infty\):</p>
+<ol><li>\(E[X_N^2]=\sigma^2(1+a^2)^N\to\infty\).</li><li>\(\kappa_{X_N}\to\infty\).</li><li>\(E|X_N|=\sigma\sqrt{2/\pi}\) does not change.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Corollary 28.24 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must read the three limits from Theorem <a class="xr" href="#L28-23">28.23</a>.</p>
+<p>Put \(a_j=a\) in Theorem <a class="xr" href="#L28-23">28.23</a>. The factors \(1+a^2\) and \(1+4a^2/(1+a^2)^2\) are constants above 1, and their \(N\)-th powers grow without bound. The mean absolute deviation does not depend on the \(a_j\).</p>
+<p class="src"></p>
+<p>This proves parts 1 to 3. ∎</p>
+</details>
+
+<p>For example, take \(\sigma=1\) and \(a=0.1\). One layer multiplies the variance by 1.01 and the kurtosis by 1.039. After 25 layers, the variance is 1.28 and the kurtosis is 7.85. After 50 layers, the kurtosis is 20.5. The mean absolute deviation stays at 0.798 throughout.</p>
+<p>No error rate is small enough to escape. With \(a=10^{-5}\), the kurtosis doubles after \(1.7\times10^9\) layers. The growth is slow, but the regress gives no reason to stop. A finite variance therefore needs a reason to stop the regress that comes from outside the data (Source: <a href="https://arxiv.org/pdf/2001.10488#page=387">Taleb, Statistical Consequences of Fat Tails, 20.1.2</a>).</p>
+<h4>The effect on small probabilities <span class="r g">● easy</span></h4>
+<p>A higher kurtosis is a summary. The next theorem gives the tail probability itself, with the complementary error function of Theorem <a class="xr" href="01-prob.html#L1-26">1.26</a>.</p>
+<div class="key"><p><span class="lab" id="L28-25">Theorem 28.25</span> (tail of the layered normal). In Definition <a class="xr" href="#L28-22">28.22</a>, let \(a_j=a\) for every \(j\), with \(0\le a\lt1\), and let \(K\gt0\). Then</p>
+\[ P(X_N\gt K)=\sum_{i=0}^{N}\binom Ni 2^{-N}\cdot\tfrac12\operatorname{erfc}\Big(\frac{K}{\sqrt2\,\sigma(1+a)^i(1-a)^{N-i}}\Big) \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(i\) is the number of layers with the sign \(+1\). \(\operatorname{erfc}(x)=\frac2{\sqrt\pi}\int_x^\infty e^{-t^2}dt\) is the complementary error function.</li></ul>
+<details><summary>Proof: Theorem 28.25 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find a tail probability. The idea is to condition on the number of plus signs.</p>
+<p>With a constant rate, \(\sigma_N\) depends only on the count \(I\) of plus signs. \(I\) is binomial with \(N\) trials and success probability \(\tfrac12\), so \(P(I=i)=\binom Ni2^{-N}\). Given \(I=i\), the value \(X_N\) is normal with the scale \(s_i=\sigma(1+a)^i(1-a)^{N-i}\), because \(Z\) is independent of the signs. By Theorem <a class="xr" href="01-prob.html#L1-26">1.26</a>, \(P(X_N\gt K\mid I=i)=1-\Phi(K/s_i)=\tfrac12\operatorname{erfc}\big(K/(\sqrt2\,s_i)\big)\). The law of total probability adds the \(N+1\) cases. A non-example is a rate \(a_j\) that changes with \(j\). Then \(\sigma_N\) depends on the whole path of signs and not on their count, and the binomial sum fails.</p>
+<p class="src"></p>
+<p>This proves Theorem 28.25. ∎</p>
+</details>
+
+<p>The table gives the ratio \(P(X_N\gt K)/P(X_0\gt K)\) for \(\sigma=1\) and \(a=0.1\). It shows how many times more likely the layered model makes an event of \(K\) standard deviations (Source: <a href="https://arxiv.org/pdf/2001.10488#page=388">Taleb, Statistical Consequences of Fat Tails, 20.1.3</a>).</p>
+<table><tr><th>\(N\)</th><th>\(K=3\)</th><th>\(K=5\)</th><th>\(K=10\)</th></tr>
+<tr><td>5</td><td>2.75</td><td>146</td><td>\(1.09\times10^{12}\)</td></tr>
+<tr><td>10</td><td>4.44</td><td>806</td><td>\(9.00\times10^{15}\)</td></tr>
+<tr><td>25</td><td>8.64</td><td>5321</td><td>\(3.62\times10^{18}\)</td></tr>
+<tr><td>50</td><td>13.3</td><td>15316</td><td>\(4.60\times10^{19}\)</td></tr></table>
+<p>The ratios grow fastest far out in the tail. A 10-sigma event has the normal probability \(7.6\times10^{-24}\), by Theorem <a class="xr" href="01-prob.html#L1-27">1.27</a>. After 25 layers it has the probability \(2.8\times10^{-5}\), so it happens about once in 36,000 trials. A doubt of 10% on each layer turns an impossible event into a rare one.</p>
+<h4>Most paths shrink, a few explode <span class="r b">■ medium</span></h4>
+<p>The mean \(E[\sigma_N]=\sigma\) suggests that a typical layered scale is near \(\sigma\). The next theorem shows the opposite.</p>
+<div class="key"><p><span class="lab" id="L28-26">Theorem 28.26</span> (lognormal limit of the scale). In Definition <a class="xr" href="#L28-22">28.22</a>, let \(a_j=a\) for every \(j\), with \(0\lt a\lt1\). Let \(m=\tfrac12\log(1-a^2)\) and \(c=\tfrac12\log\dfrac{1+a}{1-a}\). Then as \(N\to\infty\):</p>
+<ol><li>\(\big(\log(\sigma_N/\sigma)-Nm\big)\big/(c\sqrt N)\) converges in distribution to \(N(0,1)\).</li><li>\(P(\sigma_N\lt\sigma)\to1\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(m\lt0\) and \(c\gt0\) are the mean and the SD of \(\log(1+\varepsilon_ja)\).</li></ul>
+<details><summary>Proof: Theorem 28.26 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must study a sum of iid terms.</p>
+<p><b>1.</b> Take logarithms, so the product of Definition <a class="xr" href="#L28-22">28.22</a> becomes a sum of iid terms:</p>
+\[ \log(\sigma_N/\sigma)=\sum_{j=1}^{N}\log\big(1+\varepsilon_j a\big) \]
+<p>Each term is \(\log(1+a)\) or \(\log(1-a)\) with probability \(\tfrac12\). Its mean is the average of the two values:</p>
+\[ \begin{aligned} m&=\tfrac12\big[\log(1+a)+\log(1-a)\big]\\ &=\tfrac12\log\big(1-a^2\big) \end{aligned} \]
+<p>A two-point value at equal probabilities lies half the gap away from its mean, so its standard deviation is \(c=\tfrac12\big[\log(1+a)-\log(1-a)\big]\). The CLT of <a class="xr" href="02-est.html#s2-5">2.5</a> gives the normal limit.</p>
+<p>This proves part 1.</p>
+<p><b>2.</b> The weak law of Theorem <a class="xr" href="02-est.html#L2-9">2.9</a> gives \(\tfrac1N\log(\sigma_N/\sigma)\to m\) in probability. Since \(a\gt0\), \(1-a^2\lt1\), and so \(m\lt0\). The event \(\sigma_N\ge\sigma\) is \(\tfrac1N\log(\sigma_N/\sigma)\ge0\). On this event, \(\tfrac1N\log(\sigma_N/\sigma)\) is at least \(|m|\) away from its limit \(m\):</p>
+\[ \begin{aligned} P(\sigma_N\ge\sigma)&=P\big(\tfrac1N\log(\sigma_N/\sigma)-m\ge|m|\big)\\ &\le P\big(\big|\tfrac1N\log(\sigma_N/\sigma)-m\big|\ge|m|\big)\\ &\to0 &&\text{weak law} \end{aligned} \]
+<p>So \(P(\sigma_N\lt\sigma)\to1\). </p>
+<p class="src"></p>
+<p>This proves part 2. ∎</p>
+</details>
+<p><b>Remark.</b> But \(E[\sigma_N]=\sigma\) for every \(N\), by the proof of Theorem <a class="xr" href="#L28-23">28.23</a>. So a few paths with a very large scale carry the mean.</p>
+
+<p>So \(\sigma_N\) is close to a lognormal value. For \(a=0.1\) and \(N=50\), the median scale is about \(0.78\,\sigma\), and 66% of the sign paths give a scale below \(\sigma\). The mean stays at \(\sigma\) only because a few paths carry a very large scale. This is the masquerade of Section <a class="xr" href="29-taildec.html#s29-1">29.1</a> inside one model. Most samples look calmer than the truth, and the rare paths carry the risk.</p>
+<h4>When the doubt fades <span class="r b">■ medium</span></h4>
+<p>The regress need not have the same rate at every layer. Taleb calls a rate that decays with depth a <span id="fm-bleed-of-higher-order-error"></span>bleed of higher-order error.</p>
+<div class="key"><p><span class="lab" id="L28-27">Theorem 28.27</span> (bleeding error rates). Let \(X_N\) be the layered normal of Definition <a class="xr" href="#L28-22">28.22</a> with the error rates \(a_1,a_2,\dots\). Then:</p>
+<ol><li>\(\lim_{N\to\infty}E[X_N^2]\) is finite if and only if \(\sum_ja_j^2\) is finite.</li><li>If \(\sum_ja_j^2\) is finite, then \(\lim_{N\to\infty}\kappa_{X_N}\) exists, and it is at most \(3\exp\Big(4\displaystyle\sum_{j\ge1}a_j^2\Big)\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 28.27 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must study two infinite products.</p>
+<p><b>1.</b> By Theorem <a class="xr" href="#L28-23">28.23</a>, \(E[X_N^2]=\sigma^2\prod_{j=1}^N(1+a_j^2)\). The factors are at least 1, so the <span id="fm-partial-effect"></span>partial products increase with \(N\). An increasing sequence has a limit, finite or infinite. The logarithm turns the product into the sum of the \(\log(1+a_j^2)\). So the product has a finite limit exactly when this sum is finite.</p>
+<p>Compare each term with \(a_j^2\). For \(0\le x\le1\), the concave function \(\log(1+x)\) lies above its chord from \((0,0)\) to \((1,\log2)\), and below its tangent \(x\) at 0. Also \(\log2=0.693\gt\tfrac12\). Together:</p>
+\[ \tfrac12x\le\log2\cdot x\le\log(1+x)\le x \]
+<p>Put \(x=a_j^2\lt1\) and add over \(j=1\) to \(N\):</p>
+\[ \tfrac12\sum_{j=1}^Na_j^2\le\sum_{j=1}^N\log\big(1+a_j^2\big)\le\sum_{j=1}^Na_j^2 \]
+<p>If \(\sum_ja_j^2\) is finite, the right inequality bounds the middle sum for every \(N\). If \(\sum_ja_j^2\) is infinite, the left inequality makes the middle sum grow without bound. So the limit of \(E[X_N^2]\) is finite exactly when \(\sum_ja_j^2\lt\infty\).</p>
+<p>This proves part 1.</p>
+<p><b>2.</b> Let \(\sum_ja_j^2\) be finite. Two facts bound each factor of the product in Theorem <a class="xr" href="#L28-23">28.23</a>. First, \((1+a_j^2)^2\ge1\). Second, \(1+v\le e^v\) for every real \(v\), because the convex curve \(e^v\) lies above its tangent \(1+v\) at 0:</p>
+\[ 1\le1+\frac{4a_j^2}{(1+a_j^2)^2}\le1+4a_j^2\le e^{4a_j^2} \]
+<p>The factor of the theorem has this form, because \(1+6a^2+a^4=(1+a^2)^2+4a^2\). Multiply these bounds over \(j=1\) to \(N\). A product of exponentials is the exponential of the sum:</p>
+\[ \begin{aligned} \kappa_{X_N}&=3\prod_{j=1}^N\Big(1+\frac{4a_j^2}{(1+a_j^2)^2}\Big)\\ &\le3\prod_{j=1}^Ne^{4a_j^2}\\ &=3\exp\Big(4\sum_{j=1}^Na_j^2\Big)\\ &\le3\exp\Big(4\sum_{j\ge1}a_j^2\Big) \end{aligned} \]
+<p>The factors are at least 1, so \(\kappa_{X_N}\) increases with \(N\). The last line bounds it for every \(N\). So it has a finite limit, and the limit obeys the same bound.</p>
+<p class="src"></p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>For example, take \(a_j=0.2\cdot0.9^{\,j-1}\). Then \(\sum a_j^2=0.04/(1-0.81)=0.21\). The limits are \(E[X^2]=1.23\,\sigma^2\), \(E[X^4]=9.88\,\sigma^4\), and the kurtosis 6.51, below the bound 6.96. The tails are heavier than normal, but all four moments are finite. A decaying doubt is a <span id="fm-prior"></span>prior judgment that the deep layers matter less. The data cannot supply it.</p>
+<h4>An uncertain tail exponent <span class="r b">■ medium</span></h4>
+<p>The same argument applies to the tail exponent \(\alpha\) of a power law. Every \(\alpha\) in practice is an estimate, as Section <a class="xr" href="27-tails.html#s27-3">27.3</a> shows. The next theorem says which way the error acts.</p>
+<div class="key"><p><span class="lab" id="L28-28">Theorem 28.28</span> (uncertain tail index). Let \(p\gt0\). Let \(\alpha\) be a random variable with \(P(\alpha\gt p)=1\) and a finite mean \(\bar\alpha\). Given \(\alpha\), let \(X\) have the Pareto distribution with the tail index \(\alpha\) and the scale \(x_m\). Then:</p>
+<ol><li>\(E[X^p]\ge\dfrac{\bar\alpha\,x_m^p}{\bar\alpha-p}\).</li><li>Equality holds if and only if \(\alpha\) is constant with probability 1.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 28.28 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must average the moment of Theorem <a class="xr" href="27-tails.html#L27-10">27.10</a> over \(\alpha\).</p>
+<p><b>1.</b> By Theorem <a class="xr" href="27-tails.html#L27-10">27.10</a>, \(E[X^p\mid\alpha]=x_m^p\,h(\alpha)\) with \(h(\alpha)=\alpha/(\alpha-p)=1+p/(\alpha-p)\). Differentiate twice:</p>
+\[ \begin{aligned} h'(\alpha)&=-\frac{p}{(\alpha-p)^2}\\ h''(\alpha)&=\frac{2p}{(\alpha-p)^3}\gt0 \end{aligned} \]
+<p>So \(h\) is strictly convex for \(\alpha\gt p\). Average over \(\alpha\), and apply Jensen's inequality of <a class="xr" href="02-est.html#s2-3">2.3</a> to the convex \(h\):</p>
+\[ E[X^p]=x_m^p\,E[h(\alpha)]\ge x_m^p\,h(\bar\alpha) \]
+<p>This proves part 1.</p>
+<p><b>2.</b> Note that \(\bar\alpha\gt p\), because \(\alpha\gt p\) with probability 1. The curve of a strictly convex \(h\) lies above its tangent at \(\bar\alpha\), and touches it only at \(\bar\alpha\). So the gap</p>
+\[ D=h(\alpha)-h(\bar\alpha)-h'(\bar\alpha)(\alpha-\bar\alpha) \]
+<p>satisfies \(D\ge0\), and \(D=0\) only when \(\alpha=\bar\alpha\). Take the mean. Since \(E[\alpha-\bar\alpha]=0\),</p>
+\[ E[D]=E[h(\alpha)]-h(\bar\alpha) \]
+<p>If \(E[h(\alpha)]=\infty\), then \(E[X^p]=\infty\) and the inequality of part 1 is strict. Otherwise equality in part 1 means \(E[D]=0\). A value \(D\ge0\) with the mean 0 is 0 with probability 1. So \(\alpha=\bar\alpha\) with probability 1. Conversely, a constant \(\alpha\) gives \(D=0\) and equality.</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Jensen%27s_inequality">Wikipedia, Jensen's inequality</a>)</p>
+<p>This proves part 2. ∎</p>
+</details>
+<p><b>Remark.</b> So an uncertain tail index gives larger moments than the index fixed at its mean.</p>
+
+<p>For example, let \(x_m=1\) and let \(\alpha\) be 1.2 or 2.0 with probability \(\tfrac12\) each. The mean exponent is 1.6, which gives the mean \(1.6/0.6=2.67\). The mixture has the mean \(\tfrac12(6+2)=4\), which is 50% higher. A simulation of \(10^6\) values gives the sample mean 3.61. It falls short because the half with \(\alpha=1.2\) has an infinite variance, and its sample mean settles slowly, as Section <a class="xr" href="27-tails.html#s27-2">27.2</a> shows.</p>
+<p>A smooth uncertainty gives the same effect. Let \(\alpha-1\) be lognormal with the mean \(\alpha_0-1\) and the log standard deviation \(s\).</p>
+<details open><summary>Derivation: Mean under a lognormal exponent <span class="r b" title="Proof: medium">■</span></summary>
+<p>Write \(W=\alpha-1\), so \(\log W\sim N(\mu_W,s^2)\). The mean of \(e^{tY}\) for \(Y\sim N(\mu_W,s^2)\) is \(e^{t\mu_W+t^2s^2/2}\). With \(t=1\), this gives \(E[W]=e^{\mu_W+s^2/2}\). The mean of \(W\) is \(\alpha_0-1\), so \(\mu_W=\log(\alpha_0-1)-s^2/2\).</p>
+<p>Theorem <a class="xr" href="27-tails.html#L27-10">27.10</a> with \(p=1\) gives \(E[X\mid\alpha]=x_m\alpha/(\alpha-1)=x_m(1+1/W)\). Average over \(W\) by Adam's law, and write \(1/W=e^{-\log W}\):</p>
+\[ \begin{aligned} E[X]&=x_m\Big(1+E\big[e^{-\log W}\big]\Big)\\ &=x_m\Big(1+e^{-\mu_W+s^2/2}\Big) &&t=-1\\ &=x_m\Big(1+e^{-\log(\alpha_0-1)+s^2}\Big) &&\text{insert }\mu_W\\ &=x_m\Big(1+\frac{e^{s^2}}{\alpha_0-1}\Big) \end{aligned} \]
+<p>(Source: <a href="https://arxiv.org/pdf/2001.10488#page=399">Taleb, Statistical Consequences of Fat Tails, 21.5, Proposition 21.3</a>, and <a href="https://en.wikipedia.org/wiki/Log-normal_distribution">Wikipedia, Log-normal distribution</a>.) ∎</p>
+</details>
+<p>With \(\alpha_0=1.5\) and \(s=0.5\), the mean is \(3.57\,x_m\), against \(3\,x_m\) for the fixed exponent 1.5. Numerical integration gives the same 3.568. For a left tail, such as losses written as negative numbers, the sign flips. The mean then falls, so the expected loss grows (Source: <a href="https://arxiv.org/pdf/2001.10488#page=398">Taleb, Statistical Consequences of Fat Tails, 21.4</a>). In both cases the uncertainty about \(\alpha\) moves the mean toward the tail.</p>
+<h4>Bayesian reading, non-example, and misconceptions <span class="r g">● easy</span></h4>
+<p>The layered normal is a Bayesian predictive distribution in disguise. Averaging the model over the uncertain parameter gives the distribution of the next value. In Section <a class="xr" href="26-bayes.html#s26-3">26.3</a>, the posterior variance \(\tau_n^2\) of an uncertain mean \(\mu\) adds to the predictive variance. Uncertainty about \(\sigma\) adds kurtosis, by Theorem <a class="xr" href="27-tails.html#L27-4">27.4</a>. Uncertainty about \(\alpha\) adds to the mean, by Theorem <a class="xr" href="#L28-28">28.28</a>. A plug-in estimate of \(\sigma\) or \(\alpha\) ignores this uncertainty, so it understates the tail.</p>
+<p>A non-example is uncertainty about the location alone. Let \(X=\mu+\sigma Z\) with \(\mu\sim N(\mu_0,\tau^2)\) independent of \(Z\). Then \(X\sim N(\mu_0,\sigma^2+\tau^2)\), which is still normal with kurtosis 3. A doubt that shifts the bell widens it but leaves its tails normal. A doubt that stretches the bell makes the tails heavier.</p>
+<p>A common misconception is that a small error rate is harmless. Corollary <a class="xr" href="#L28-24">28.24</a> shows that any rate \(a\gt0\), repeated without end, gives an infinite variance. A second misconception is that layered doubt makes typical values larger.</p>
+<p>By Theorem <a class="xr" href="#L28-26">28.26</a>, most paths give a smaller scale. Only the rare paths grow. A third misconception is that plugging in the mean exponent \(\bar\alpha\) gives the mean of \(X\). By Theorem <a class="xr" href="#L28-28">28.28</a>, it gives too small a mean.</p>
+<p>Sampling error and <span id="fm-epistemic-uncertainty"></span>epistemic error are a confused pair (Source: <a href="https://en.wikipedia.org/wiki/Uncertainty_quantification">Wikipedia, Uncertainty quantification</a>). <span class="pat-s">Separating attribute:</span> whether more data of the same kind removes the error. A standard error shrinks like \(1/\sqrt n\). The error rates \(a_j\) are doubts about the model and its future. A larger sample from the past does not shrink them (Source: <a href="https://arxiv.org/pdf/2001.10488#page=385">Taleb, Statistical Consequences of Fat Tails, 20.1.2</a>).</p>
+<details><summary>MATLAB: Compute the moments and tail ratios of the layered normal, the median scale, the bleed limits, and the means under an uncertain tail exponent</summary>
+<pre>format shortG
+% Layered scale with a constant error rate a: sigma_N = prod(1 + eps_j*a), sigma = 1
+a = 0.1;
+varFactor = 1 + a^2                              % per layer factor of E[X^2]
+kurtFactor = (1 + 6*a^2 + a^4)/(1 + a^2)^2       % per layer factor of the kurtosis
+N = [5 10 25 50];
+variance = varFactor.^N
+kurtosis = 3*kurtFactor.^N
+
+% Exceedance ratio P(X &gt; K | N) / P(X &gt; K | 0), Taleb Table 20.1
+K = [3 5 10];
+ratio = zeros(numel(N), numel(K));
+for r = 1:numel(N)
+    j = 0:N(r);
+    w = arrayfun(@(jj) nchoosek(N(r), jj), j) / 2^N(r);
+    s = (1 + a).^j .* (1 - a).^(N(r) - j);
+    for c = 1:numel(K)
+        ratio(r, c) = sum(w .* 0.5 .* erfc(K(c) ./ (sqrt(2)*s))) / (0.5*erfc(K(c)/sqrt(2)));
+    end
+end
+ratio
+
+% Monte Carlo check of the moments for N = 10, and the invariant mean absolute deviation
+rng(133);
+n = 2e6; Nmc = 10;
+sig = prod(1 + a*(2*(rand(n, Nmc) &gt; 0.5) - 1), 2);
+x = sig .* randn(n, 1);
+mc = [mean(abs(x)), sqrt(2/pi), mean(x.^2), varFactor^Nmc, mean(x.^4)/mean(x.^2)^2, 3*kurtFactor^Nmc]
+
+% Median scale and the chance that the scale shrinks, N = 25 and 50
+medianScale = exp(N*0.5*log(1 - a^2))
+pShrink = arrayfun(@(NN) sum(arrayfun(@(jj) nchoosek(NN, jj), 0:NN) / 2^NN .* ((1 + a).^(0:NN) .* (1 - a).^(NN - (0:NN)) &lt; 1)), N)
+
+% A tiny error rate: layers until the kurtosis doubles
+aTiny = 1e-5;
+layersToDouble = log(2)/log((1 + 6*aTiny^2 + aTiny^4)/(1 + aTiny^2)^2)
+
+% Bleeding error rates a_j = a1*lambda^(j-1), the limits of the variance and the kurtosis
+a1 = 0.2; lambda = 0.9; jj = 0:2000;
+aj = a1*lambda.^jj;
+bleedVar = prod(1 + aj.^2)
+bleedM4 = 3*prod(1 + 6*aj.^2 + aj.^4)
+bleedKurt = bleedM4/bleedVar^2
+
+% Uncertain tail exponent: two-point alpha in {1.2, 2.0}, x_m = 1
+m = @(al) al./(al - 1);
+twoPoint = [mean(m([1.2 2.0])), m(1.6)]
+rng(134);
+al = 1.2 + 0.8*(rand(1e6, 1) &gt; 0.5);
+y = rand(1e6, 1).^(-1./al);                      % Pareto with x_m = 1
+twoPointMC = mean(y)                             % noisy, the alpha = 1.2 half has infinite variance
+
+% Lognormal alpha: alpha - 1 lognormal with mean alpha0 - 1 and log-sd s
+alpha0 = 1.5; s = 0.5;
+closed = (alpha0 - 1 + exp(s^2))/(alpha0 - 1)
+mu = log(alpha0 - 1) - s^2/2;
+numeric = integral(@(w) (1 + 1./w).*lognpdf(w, mu, s), 0, Inf)
+fixed = m(alpha0)</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/arrayfun.html"><code>arrayfun</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.exp.html"><code>exp</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.log.html"><code>log</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/nchoosek.html"><code>nchoosek</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.numel.html"><code>numel</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/pi.html"><code>pi</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">varFactor =
+         1.01
+kurtFactor =
+       1.0392
+variance =
+        1.051       1.1046       1.2824       1.6446
+kurtosis =
+       3.6361       4.4072       7.8474       20.527
+ratio =
+       2.7468        146.1   1.0923e+12
+       4.4368       805.99   8.9976e+15
+       8.6418       5321.4   3.6234e+18
+       13.301        15316   4.6024e+19
+mc =
+      0.79864      0.79788       1.1064       1.1046       4.4018       4.4072
+medianScale =
+      0.97519      0.95099      0.88194      0.77782
+pShrink =
+          0.5      0.62305      0.65498      0.66409
+layersToDouble =
+   1.7329e+09
+bleedVar =
+       1.2315
+bleedM4 =
+       9.8806
+bleedKurt =
+       6.5149
+twoPoint =
+            4       2.6667
+twoPointMC =
+       3.6063
+closed =
+       3.5681
+numeric =
+       3.5681
+fixed =
+     3</pre>
+</details>
+
+<p class="tie">Section <a class="xr" href="29-taildec.html">29</a> turns these warnings into rules for decisions.</p>
+<div class="selftest"><h4>Self-test 28.4</h4>
+<div class="quiz" id="ex-28-4-1"><p><a class="qn" href="#ex-28-4-1">Exercise 28.4.1</a> <span class="r g">● easy</span> <span class="tag">True or false</span> <p>Take a layered normal with the constant error rate \(a=0.01\). True or false: the variance is finite for every number of layers, so the variance stays bounded as \(N\to\infty\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Corollary <a class="xr" href="#L28-24">28.24</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False.</p><p>Each finite \(N\) gives the finite variance \(\sigma^2(1.0001)^N\). But the factor exceeds 1, so the variance grows without bound as \(N\to\infty\). The mean absolute deviation stays at \(\sigma\sqrt{2/\pi}\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-4-2"><p><a class="qn" href="#ex-28-4-2">Exercise 28.4.2</a> <span class="r b">■ medium</span> <p>Compute the variance and the kurtosis of the layered normal with \(\sigma=1\), \(N=2\), \(a_1=0.5\), and \(a_2=0.2\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the products of Theorem <a class="xr" href="#L28-23">28.23</a>, one factor per layer.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The variance is \((1+0.25)(1+0.04)=1.3\). The kurtosis factors are \((1+1.5+0.0625)/1.5625=1.64\) and \((1+0.24+0.0016)/1.0816=1.148\).</p><p>Answer: the variance is 1.30 and the kurtosis is \(3\cdot1.64\cdot1.148=5.65\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-4-3"><p><a class="qn" href="#ex-28-4-3">Exercise 28.4.3</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span> <p>Explain why the median of the layered scale \(\sigma_N\) falls below \(\sigma\) for large \(N\), although \(E[\sigma_N]=\sigma\) for every \(N\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compare the mean of \(1+\varepsilon a\) with the mean of \(\log(1+\varepsilon a)\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The factor \(1+\varepsilon a\) has mean 1, so the product has mean \(\sigma\). Its logarithm has the negative mean \(\tfrac12\log(1-a^2)\), by Theorem <a class="xr" href="#L28-26">28.26</a>. So the log scale drifts down, and most paths end below \(\sigma\). A few paths with many plus signs carry very large scales, and they hold the mean at \(\sigma\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-4-4"><p><a class="qn" href="#ex-28-4-4">Exercise 28.4.4</a> <span class="r k">◆ hard</span> <p>The error rates decay as \(a_j=0.3\cdot0.5^{\,j-1}\). Is the limiting variance finite? Give the bound of Theorem <a class="xr" href="#L28-27">28.27</a> on the limiting kurtosis.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Add the geometric series of \(a_j^2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(\sum a_j^2=0.09/(1-0.25)=0.12\), which is finite, so the limiting variance is finite by Theorem <a class="xr" href="#L28-27">28.27</a>. The bound is \(3e^{4\cdot0.12}=3e^{0.48}=4.85\).</p><p>Answer: yes, and the kurtosis limit is at most 4.85.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-28-4-5"><p><a class="qn" href="#ex-28-4-5">Exercise 28.4.5</a> <span class="r b">■ medium</span> <p>An analyst estimates the tail index of losses as \(\hat\alpha=1.8\) with the scale \(x_m=1\) and reports the mean loss \(1.8/0.8=2.25\). The true \(\alpha\) is 1.4 or 2.2 with probability \(\tfrac12\) each. Find the true mean loss and explain the gap.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Average \(\alpha/(\alpha-1)\) over the two values, as in Theorem <a class="xr" href="#L28-28">28.28</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Treat \(\alpha\) as a random variable, and let \(X\) be the loss. Given \(\alpha\), the mean loss is \(E[X\mid\alpha]=\alpha/(\alpha-1)\). The tower rule gives \(E[X]=E\big[\alpha/(\alpha-1)\big]\).</p><p>The true mean is \(\tfrac12(1.4/0.4+2.2/1.2)=\tfrac12(3.5+1.833)=2.67\). The function \(\alpha/(\alpha-1)\) is convex, so by Jensen's inequality the average over \(\alpha\) exceeds the value at the mean exponent.</p><p>Answer: 2.67, about 18% above the plug-in 2.25.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<div class="keep"><p class="box-t">What to carry forward</p><p>Under fat tails, the sample correlation, the Gini index and the record so far all mislead. They usually look too calm.</p></div>
+<nav class="pager" aria-label="Sections"><a class=pv href="27-tails.html">← Section 27. Fat tails</a><a class=up href="index.html">Contents</a><a class=nx href="29-taildec.html">Section 29. Decisions under fat tails →</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

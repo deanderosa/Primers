@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 3. Normal theory | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555} div.ex{border-color:#3b6ea5;background:#f1f5fa} div.ex span.pat-t{color:#2b5a8a}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a class=pv href="02-est.html">← Section 2. Estimators</a><a class=up href="index.html">Contents</a><a class=nx href="04-tests.html">Section 4. Tests and intervals →</a></nav>
+
+<h2 id="normal">Section 3. Normal theory <a class="hl" href="#normal" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">Where χ², t, and degrees of freedom come from</p>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>2–2.5 hours</span></p>
+<nav class="subs"><ul><li><a href="#s3-1">3.1 The chi-square distribution</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">5–10 min</small></li><li><a href="#s3-2">3.2 For normal data, the sample mean and variance are independent</a> <span class="r k" title="hard">◆</span> <small class="time">30–35 min</small></li><li><a href="#s3-3">3.3 The t distribution</a> <span class="r b" title="medium">■</span> <span class="imp" title="very important">!!</span> <small class="time">10–15 min</small></li><li><a href="#s3-4">3.4 Degrees of freedom: one idea, seen three ways</a> <span class="r k" title="hard">◆</span> <span class="imp" title="important">!</span> <small class="time">60–80 min</small></li></ul></nav>
+<p>Every test in sections 5 to 7 has the form "signal divided by estimated noise". The noise is estimated from the same data, so a question arises: how much can you trust that estimate? With few df, \(s^2\) can be far too small by chance, and then the ratio is too large by chance. This section makes that idea exact, for normal data \(X_i\sim N(\mu,\sigma^2)\). Read this as "each \(X_i\) is normal with mean \(\mu\) and variance \(\sigma^2\)".</p>
+
+<h3 id="s3-1">3.1 The chi-square distribution <a class="hl" href="#s3-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>5–10 min</span></p><p class="needs">Needs: <a href="01-prob.html#s1-9">1.9 The normal distribution</a>, <a href="01-prob.html#s1-2">1.2 Linearity, independence, and covariance</a></p>
+<p class="secq">How is a sum of squared normal values distributed?</p>
+<aside class="cue"><p><span class="lab">Companion reading.</span> Read all of <a href="https://online.stat.psu.edu/stat414/Lesson26.html">STAT 414 Lesson 26</a> after you finish 3.3, pages 26.1 to 26.4. It covers the same three results as 3.1 to 3.3: the distribution of \(\bar X\) (26.2), of \(S^2\) (26.3), and Student's t (26.4). Page 26.3 states the independence of \(\bar X\) and \(S^2\) without proof, and then derives the chi-square result with MGFs (Lesson 25). The rotation of <a class="xr" href="#s3-2">3.2</a> proves both results. That geometry also gives the meaning of degrees of freedom in <a class="xr" href="#s3-4">3.4</a>.</p>
+<p>Also:</p><ul><li><a href="http://probabilitybook.net">Blitzstein and Hwang, Introduction to Probability</a>, chapter 10: the chi-square and t distributions.</li><li><a href="https://online.stat.psu.edu/stat414/Lesson15.html">Penn State STAT 414, Lesson 15: Exponential, Gamma and Chi-Square Distributions</a>: the exponential, gamma and chi-square distributions together.</li><li><a href="https://egarpor.github.io/SI-UC3M/intro.html">García-Portugués and Molina, Statistical Inference</a>, Corollary 2.1: the same results at the same level.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="02-est.html">2</a> gave limits for large samples. For the normal distribution of <a class="xr" href="01-prob.html#s1-9">1.9</a>, exact results hold at every sample size.</p>
+<p>Squares of normal noise appear in every variance estimate. Their sum has a name.</p>
+<div class="key"><p><span class="lab" id="L3-1">Definition 3.1.</span> <span id="fm-chi-square-distribution"></span>(Chi-square distribution.) Let \(k\ge1\), and let \(Z_1,\dots,Z_k\) be independent \(N(0,1)\) variables. The distribution of \(Q=\sum_{i=1}^kZ_i^2\) is the <b>chi-square distribution</b> with \(k\) degrees of freedom (df), written \(\chi^2_k\).</p>
+<p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/intro.html">Statistical Inference</a>, Corollary 2.1. That book defines the distribution by its density.)</p>
+</div>
+<p>Read \(\chi^2_k\) as "chi-square with \(k\) degrees of freedom" (chi rhymes with "sky"). Here "df" literally counts the independent squared normals in the sum. Its mean and variance are:</p>
+\[ E[\chi^2_k]=k,\qquad \operatorname{Var}(\chi^2_k)=2k \]
+<div class="key"><p><span class="lab" id="L3-1a">Lemma 3.1a</span> (mean and variance of the chi-square distribution). Let \(Q\sim\chi^2_k\) with \(k\ge1\). Then:</p>
+<ol><li>\(E[Q]=k\).</li><li>\(\operatorname{Var}(Q)=2k\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 3.1a <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show the mean and the variance of \(Q=\sum_{i=1}^kZ_i^2\), with independent \(Z_i\sim N(0,1)\).</p>
+<p>For one standard normal, \(E[Z^2]=\operatorname{Var}(Z)=1\). For the fourth moment, use \(\varphi'(z)=-z\,\varphi(z)\) for the normal density \(\varphi\), and integrate by parts: \(E[Z^4]=\int z^3\cdot z\,\varphi(z)\,dz=3\int z^2\varphi(z)\,dz=3\,E[Z^2]=3\). The boundary term is 0, because \(\varphi\) falls faster than any power grows. The shortcut formula of <a class="xr" href="01-prob.html#s1-1">1.1</a>, applied to \(Z^2\), gives:</p>
+\[ \begin{aligned} \operatorname{Var}(Z^2)&=E[Z^4]-E[Z^2]^2\\ &=3-1^2\\ &=2 \end{aligned} \]
+<p>The means add by linearity. The \(k\) terms are independent, so by <a class="xr" href="01-prob.html#s1-2">1.2</a> the variances add too:</p>
+\[ \begin{aligned} E[Q]&=\sum_{i=1}^k E[Z_i^2]=k\cdot1=k\\ \operatorname{Var}(Q)&=\sum_{i=1}^k\operatorname{Var}(Z_i^2)=k\cdot2=2k \end{aligned} \]
+
+<p>The two lines prove parts 1 and 2. ∎</p>
+</details>
+
+<div class="key"><p><span class="lab" id="L3-1b">Lemma 3.1b</span> (sum of independent chi-square variables). Let \(Q_1\sim\chi^2_k\) and \(Q_2\sim\chi^2_l\) be independent, with \(k,l\ge1\). Then \(Q_1+Q_2\sim\chi^2_{k+l}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 3.1b <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show that \(Q_1+Q_2\) has the law of a sum of \(k+l\) squared independent standard normals. The definition of \(\chi^2_k\) fixes only the law of \(Q_1\), not the variables that build it. So we can choose the variables.</p>
+<p>Let \(Z_1,\dots,Z_{k+l}\) be independent \(N(0,1)\) variables. Let \(A=\sum_{i=1}^kZ_i^2\) and \(B=\sum_{i=k+1}^{k+l}Z_i^2\). Then \(A\sim\chi^2_k\) and \(B\sim\chi^2_l\), by Definition <a class="xr" href="#L3-1">3.1</a>. They use disjoint blocks of independent variables, so \(A\) and \(B\) are independent.</p>
+<p>The pairs \((Q_1,Q_2)\) and \((A,B)\) both have independent entries with the same two laws. So they have the same joint law. Then \(Q_1+Q_2\) has the law of \(A+B\):</p>
+\[ A+B=\sum_{i=1}^{k+l}Z_i^2\sim\chi^2_{k+l} \]
+<p>This proves the claim. ∎</p>
+</details>
+
+
+<p class="tie">Section <a class="xr" href="#s3-2">3.2</a> shows that the sample variance follows this distribution, up to a scale.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"Any square that involves two standard normals is \(\chi^2_2\)." \((Z_1+Z_2)^2\) is 2 times a \(\chi^2_1\) variable, with the variance 8 instead of 4.</p></div>
+<div class="selftest"><h4>Self-test 3.1</h4>
+<div class="quiz" id="ex-3-1-1"><p><a class="qn" href="#ex-3-1-1">Exercise 3.1.1</a> <span class="r g">● easy</span> <p>Let \(Z_1,\dots,Z_6\) be independent standard normals and \(Q=\sum_{i=1}^6 Z_i^2\). Give the distribution of \(Q\), its mean, its variance, and its standard deviation.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Count the independent squared standard normals in the sum. Then use \(E[\chi^2_k]=k\) and \(\operatorname{Var}(\chi^2_k)=2k\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(Q\) is a sum of 6 independent squared standard normals. So \(Q\sim\chi^2_6\) by the definition in <a class="xr" href="#s3-1">3.1</a>.</p><p>The mean is \(E[Q]=k=6\), by <a class="xr" href="#s3-1">3.1</a>.</p><p>The variance is \(\operatorname{Var}(Q)=2k=12\), by <a class="xr" href="#s3-1">3.1</a>.</p><p>The standard deviation is \(\sqrt{12}\approx3.464\).</p><p>Answer: \(Q\sim\chi^2_6\), with mean 6, variance 12, and standard deviation 3.464.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-3-1-2"><p><a class="qn" href="#ex-3-1-2">Exercise 3.1.2</a> <span class="r b">■ medium</span> <p>Let \(Z_1,Z_2\) be independent standard normals. Example or non-example of \(\chi^2_2\): (a) \(Z_1^2+Z_2^2\), (b) \((Z_1+Z_2)^2\)? For each non-example, give a property that differs from \(\chi^2_2\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The definition needs a sum of independent squares of <em>standard</em> normals. Find the variance of \(Z_1+Z_2\) first.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>(a) This is a sum of 2 independent squared standard normals. So it is an example of \(\chi^2_2\), by <a class="xr" href="#s3-1">3.1</a>.</p><p>(b) By <a class="xr" href="01-prob.html#s1-2">1.2</a>, \(\operatorname{Var}(Z_1+Z_2)=1+1=2\). So \(Z_1+Z_2=\sqrt2\,W\) with \(W\sim N(0,1)\).</p><p>Then \((Z_1+Z_2)^2=2W^2\), which is \(2\) times a \(\chi^2_1\) variable. It is one squared normal, not two.</p><p>Its mean is \(2\cdot1=2\), the same as for \(\chi^2_2\). Its variance is \(2^2\cdot2=8\), but \(\operatorname{Var}(\chi^2_2)=4\), by <a class="xr" href="#s3-1">3.1</a>.</p><p>Answer: (a) is an example. (b) is a non-example, because its variance is 8 instead of 4. A simulation with \(10^6\) draws gives a mean of 1.996 and a variance of 7.976.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s3-2">3.2 For normal data, the sample mean and variance are independent <a class="hl" href="#s3-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>30–35 min</span></p><p class="needs">Needs: <a href="#s3-1">3.1 The chi-square distribution</a>, <a href="01-prob.html#s1-9">1.9 The normal distribution</a>, <a href="00-linalg.html#s0-5">A.5 Maps that keep lengths, and maps that drop a part: orthogonal matrices and projections</a></p>
+<p class="secq">Does the sample mean tell anything about the sample variance?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://en.wikipedia.org/wiki/Cochran%27s_theorem">Wikipedia: Cochran's theorem</a>: the general statement behind this result.</li><li><a href="https://online.stat.psu.edu/stat414/Lesson26.html">Penn State STAT 414, Lesson 26: Random Functions Associated with Normal Distributions</a>: the same result, used for the t distribution.</li><li><a href="https://egarpor.github.io/SI-UC3M/intro.html">García-Portugués and Molina, Statistical Inference</a>, Theorem 2.2: the same results at the same level.</li></ul></aside>
+<p class="tie">The sample variance of <a class="xr" href="02-est.html#s2-3">2.3</a> is a sum of squares. So the chi-square distribution of <a class="xr" href="#s3-1">3.1</a> should describe it.</p>
+<div class="key"><p><span class="lab" id="L3-2">Theorem 3.2</span> (Fisher's theorem on normal data). Let \(n\ge2\), and let \(X_1,\dots,X_n\) be iid \(N(\mu,\sigma^2)\) with \(\sigma\gt0\). Let \(\bar X\) be the sample mean, and \(S^2\) the sample variance (Definition <a class="xr" href="02-est.html#L2-6">2.6</a>). Then:</p>
+<ol><li>\(\bar X\) and \(S^2\) are independent.</li><li>\((n-1)S^2/\sigma^2\sim\chi^2_{n-1}\).</li></ol>
+<p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/intro.html">Statistical Inference</a>, Theorem 2.2.)</p>
+</div>
+<details><summary>Proof: Theorem 3.2 <span class="r k" title="Proof: hard">◆</span></summary>
+<p>We must show that \(\bar X\) and \(S^2\) are independent, and that \((n-1)S^2/\sigma^2\) has the chi-square distribution.</p>
+<p>Let \(U_i=(X_i-\mu)/\sigma\), and let \(U\) be the vector of the \(U_i\), with the mean \(\bar U\). The \(U_i\) are iid \(N(0,1)\).</p>
+<p>Take an orthogonal matrix \(Q\) of Definition <a class="xr" href="00-linalg.html#L0-15">A.15</a> whose first row is \((1,\dots,1)/\sqrt n\). Such a \(Q\) exists. This row has length 1, and the Gram–Schmidt process extends it to an orthonormal basis. The other basis vectors form the other rows. Define \(Y=QU\).</p>
+<p>By rotation invariance (Theorem <a class="xr" href="01-prob.html#L1-22">1.22</a>), \(Y\) has the distribution of \(U\). So its entries \(Y_1,\dots,Y_n\) are iid \(N(0,1)\).</p>
+<p>The first component is \(Y_1=\frac1{\sqrt n}\sum U_i=\sqrt n\,\bar U\). So \(\bar X=\mu+\sigma\bar U=\mu+\sigma Y_1/\sqrt n\) is a function of \(Y_1\) alone.</p>
+<p>A rotation keeps length, so \(\sum U_i^2=\sum Y_i^2\). Write \(S^2\) with the \(U_i\), by \(X_i-\bar X=\sigma(U_i-\bar U)\). Then use \(\sum(U_i-\bar U)^2=\sum U_i^2-2\bar U\sum U_i+n\bar U^2=\sum U_i^2-n\bar U^2\). Then use \(n\bar U^2=Y_1^2\):</p>
+\[ \begin{aligned} \frac{(n-1)S^2}{\sigma^2}&=\sum_{i=1}^n\frac{(X_i-\bar X)^2}{\sigma^2}\\ &=\sum_{i=1}^n(U_i-\bar U)^2\\ &=\sum_{i=1}^n U_i^2-n\bar U^2\\ &=\sum_{i=1}^n Y_i^2-Y_1^2\\ &=\sum_{i=2}^n Y_i^2 \end{aligned} \]
+<p>The right side is a sum of \(n-1\) independent squared standard normals, which proves part 2. So \(S^2\) is a function of \(Y_2,\dots,Y_n\), and \(\bar X\) is a function of \(Y_1\). Functions of independent variables are independent, which proves part 1.</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Multivariate_normal_distribution">Wikipedia</a>)</p>
+<p>Both parts are proved. ∎</p>
+</details>
+<p>Intuition: put the \(n\) standardized values in one vector. A standard normal vector looks the same in every direction, so you can rotate the axes freely. Point one new axis along \((1,\dots,1)\). That axis carries the mean.</p>
+<p>The other \(n-1\) axes carry the deviations, and they are independent of the first axis. This picture explains every integer df on this page: a df is one axis that the noise can move along. The <span id="fm-precision"></span>precision part of Section <a class="xr" href="#s3-4">3.4</a> extends df to non-integer values.</p>
+
+<details><summary>Second proof of (a): Basu's theorem <span class="r k" title="Proof: hard">◆</span></summary>
+<p>This proof needs three properties of a statistic for a family of distributions with a parameter \(\theta\):</p>
+<ul>
+<li>A statistic \(T\) is sufficient if the distribution of the data given \(T\) does not depend on \(\theta\). So all the information about \(\theta\) is in \(T\).</li>
+<li>A statistic \(A\) is ancillary if its distribution does not depend on \(\theta\). So \(A\) carries no information about \(\theta\).</li>
+<li>A statistic \(T\) is <span id="fm-complete-statistic"></span>complete if \(E_\theta[g(T)]=0\) for every \(\theta\) implies \(g(T)=0\) with probability 1. So no function of \(T\) other than 0 has the mean 0 for every \(\theta\).</li>
+</ul>
+<p>Basu's theorem: a complete sufficient statistic is independent of every <span id="fm-ancillary-statistic"></span>ancillary statistic (Basu 1955, Sankhyā 15(4), 377–380, <a href="https://en.wikipedia.org/wiki/Basu%27s_theorem">Wikipedia</a>).</p>
+<p>Fix a set \(B\). By sufficiency, \(g(T)=P(A\in B\mid T)\) does not depend on \(\theta\). The bar \(\mid\) reads "given": \(P(A\in B\mid T)\) is the probability of \(A\in B\) when the value of \(T\) is known.</p>
+<p>By ancillarity, \(c=P(A\in B)\) does not depend on \(\theta\). The average of \(g(T)\) over \(T\) is \(c\), by Adam's law applied to the indicator of \(A\in B\). So \(E_\theta[g(T)-c]=0\) for every \(\theta\).</p>
+<p>The function \(g(T)-c\) has no \(\theta\), so completeness applies to it and gives \(g(T)=c\) with probability 1. So \(P(A\in B\mid T)=P(A\in B)\) for every \(B\), which is the definition of independence.</p>
+<p>Application. Fix \(\sigma^2\), and let \(\mu\) be the parameter. Then \(\bar X\) is sufficient for \(\mu\), by the factorization theorem of <a class="xr" href="02-est.html#s2-8">2.8</a> for the normal mean.</p>
+<p>\(\bar X\) is also complete. It is normal, as a linear combination of independent normals, and 2.1 gives its mean \(\mu\) and its variance \(\sigma^2/n\). Write \(s=\sigma^2/n\), and suppose \(E_\mu[g(\bar X)]=0\) for every \(\mu\). Expand the square in the normal density:</p>
+\[ \begin{aligned} 0&=\int g(x)\,\frac{1}{\sqrt{2\pi s}}\,e^{-(x-\mu)^2/(2s)}\,dx\\ &=\frac{e^{-\mu^2/(2s)}}{\sqrt{2\pi s}}\int g(x)\,e^{-x^2/(2s)}\,e^{\mu x/s}\,dx &&(x-\mu)^2=x^2-2\mu x+\mu^2 \end{aligned} \]
+<p>The factor in front is positive. So the integral of \(h(x)=g(x)\,e^{-x^2/(2s)}\) against \(e^{\mu x/s}\) is 0 for every \(\mu\). This integral is the two-sided Laplace transform of \(h\) at the real point \(-\mu/s\). A two-sided Laplace transform that is 0 on an interval of real points belongs only to \(h=0\). So \(g=0\), except on a set of probability 0.</p>
+<p>\(S^2\) is ancillary. Write \(X_i=\mu+\sigma U_i\) with iid \(N(0,1)\) values \(U_i\). Then \(S^2=\frac{\sigma^2}{n-1}\sum(U_i-\bar U)^2\) contains no \(\mu\), so its distribution is the same for every \(\mu\).</p>
+<p>By Basu's theorem, \(\bar X\) and \(S^2\) are independent. The independence holds for every \(\sigma^2\), which proves (a).</p>
+<p>The two proofs show (a) from two sides. The rotation uses the geometry of normal noise. Basu's theorem uses sufficiency, ancillarity, and completeness: \(\bar X\) holds all the information about \(\mu\), and \(S^2\) holds none of it.</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Sufficient_statistic">Wikipedia</a>) (Source: <a href="https://en.wikipedia.org/wiki/Ancillary_statistic">Wikipedia</a>) (Source: <a href="https://en.wikipedia.org/wiki/Completeness_(statistics)">Wikipedia</a>) (Source: <a href="https://en.wikipedia.org/wiki/Two-sided_Laplace_transform">Wikipedia</a>)</p>
+</details>
+<div class="pat nonex"><p><span class="pat-t">Non-example.</span> For exponential data, \(\bar X\) and \(S^2\) are not independent. Samples with a large mean usually have a large variance too. The MATLAB snippet below shows a correlation of about 0.69 for exponential data. This is near the exact value 0.686 for \(n=5\), and about 0 for normal data.</p></div>
+<p>From (b) and 3.1, the relative precision of \(S^2\) follows. Write \(V=(n-1)S^2/\sigma^2\sim\chi^2_{n-1}\), so \(S^2/\sigma^2=V/(n-1)\). Then use the rule for \(aX\) and \(\operatorname{Var}(V)=2(n-1)\):</p>
+\[ \begin{aligned} \operatorname{Var}\Big(\frac{S^2}{\sigma^2}\Big)&=\operatorname{Var}\Big(\frac{V}{n-1}\Big)\\ &=\frac{\operatorname{Var}(V)}{(n-1)^2}\\ &=\frac{2(n-1)}{(n-1)^2}\\ &=\frac{2}{n-1} \end{aligned} \]
+<p>The table shows the range that holds 95% of the values of \(s^2/\sigma^2\):</p>
+<table>
+<tr><th>df</th><th>95% range of \(s^2/\sigma^2\)</th><th>Meaning</th></tr>
+<tr><td class="n">2</td><td>0.025 to 3.69</td><td>\(s^2\) can be 40 times too small</td></tr>
+<tr><td class="n">4</td><td>0.12 to 2.79</td><td>\(s^2\) can be 8 times too small</td></tr>
+<tr><td class="n">10</td><td>0.32 to 2.05</td><td>better</td></tr>
+<tr><td class="n">30</td><td>0.56 to 1.57</td><td>good</td></tr>
+<tr><td class="n">118</td><td>0.76 to 1.27</td><td>close to exact</td></tr>
+</table>
+<details><summary>MATLAB: Compute the 95% range from chi2inv</summary>
+<pre>df = [2 4 10 30 118]&#x27;;
+[df, chi2inv(0.025, df)./df, chi2inv(0.975, df)./df]</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/chi2inv.html"><code>chi2inv</code></a></p>
+<pre class="out">ans =
+    2.0000    0.0253    3.6889
+    4.0000    0.1211    2.7858
+   10.0000    0.3247    2.0483
+   30.0000    0.5597    1.5660
+  118.0000    0.7612    1.2708</pre>
+</details>
+<details><summary>MATLAB: Simulate (n−1)S²/σ², and the non-example</summary>
+<pre>rng(0)
+n = 5; x = randn(1e5, n);
+q = (n - 1)*var(x, 0, 2);                    % (n-1) s^2 / sigma^2
+[mean(q), n - 1; var(q), 2*(n - 1)]
+e = exprnd(1, 1e5, n);                        % exponential data
+[corr(mean(x, 2), var(x, 0, 2)), corr(mean(e, 2), var(e, 0, 2))]</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/corr.html"><code>corr</code></a>, <a href="https://www.mathworks.com/help/stats/exprnd.html"><code>exprnd</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.var.html"><code>var</code></a></p>
+<pre class="out">ans =
+    3.9958    4.0000
+    7.9248    8.0000
+ans =
+   -0.0023    0.6833</pre>
+</details>
+
+<p class="tie">Section <a class="xr" href="#s3-3">3.3</a> divides the error of the mean by this estimated spread.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"\(\bar X\) and \(S^2\) are independent for any iid data." The independence needs normal data, and exponential data show a correlation of about 0.69 between them.</p><p>"With a few df, \(s^2\) is still a good estimate of \(\sigma^2\)." With 2 df, the 95% range of \(s^2/\sigma^2\) is 0.025 to 3.69, so \(s^2\) can be 40 times too small.</p></div>
+<div class="selftest"><h4>Self-test 3.2</h4>
+<div class="quiz" id="ex-3-2-1"><p><a class="qn" href="#ex-3-2-1">Exercise 3.2.1</a> <span class="r b">■ medium</span> <p>Seven iid normal values have the true variance 4. Give the mean and the variance of their sample variance. Give also the central range that holds 95% of the values of the sample variance.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Name the seven values and their sample variance \(S^2\). Use Theorem <a class="xr" href="#L3-2">3.2</a>(b): \((n-1)S^2/\sigma^2\sim\chi^2_{n-1}\). Scale the mean, the variance, and the quantiles of \(\chi^2_6\) back to \(S^2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_1,\dots,X_7\) be iid \(N(\mu,\sigma^2)\), with an unknown fixed mean \(\mu\) and the fixed variance \(\sigma^2=4\). The sample variance \(S^2=\frac16\sum_{i=1}^7(X_i-\bar X)^2\) is a random variable.</p><p>By Theorem <a class="xr" href="#L3-2">3.2</a>(b), \(V=6S^2/4\sim\chi^2_6\). So \(S^2=\tfrac{4}{6}V\).</p><p>By <a class="xr" href="#s3-1">3.1</a>, \(E[V]=6\). So \(E[S^2]=\tfrac46\cdot6=4=\sigma^2\).</p><p>By <a class="xr" href="#s3-1">3.1</a>, \(\operatorname{Var}(V)=12\). The constant \(\tfrac46\) comes out of the variance squared (<a class="xr" href="01-prob.html#s1-2">1.2</a>):</p>\[ \begin{aligned} \operatorname{Var}(S^2)&=\Big(\frac46\Big)^2\operatorname{Var}(V)\\ &=\frac{16}{36}\cdot12\\ &=5.333 \end{aligned} \]<p>This value equals \(\sigma^4\cdot\tfrac{2}{n-1}=16\cdot\tfrac26\), by <a class="xr" href="#s3-2">3.2</a>. The standard deviation is 2.309.</p><p>The 2.5% and 97.5% quantiles of \(\chi^2_6\), divided by 6, are 0.206 and 2.408. These are the bounds for \(S^2/\sigma^2\).</p><p>Multiply by \(\sigma^2=4\). The range for \(S^2\) is 0.825 to 9.633.</p><p>Answer: \(E[S^2]=4\), \(\operatorname{Var}(S^2)=5.333\), and 95% of the values of \(S^2\) lie between 0.825 and 9.633.</p><p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Cochran%27s_theorem">Wikipedia, Cochran's theorem</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-3-2-2"><p><a class="qn" href="#ex-3-2-2">Exercise 3.2.2</a> <span class="r b">■ medium</span> <p>Example or non-example of Theorem <a class="xr" href="#L3-2">3.2</a>: (a) \(n=4\) iid values from \(N(10,9)\), and the claims “\(\bar X\) is independent of \(S^2\)” and “\(3S^2/9\sim\chi^2_3\)”. (b) \(n=4\) iid exponential values, and the claim “\(\bar X\) is independent of \(S^2\)”. Explain why.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Check the assumption of the theorem. Then recall the non-example in <a class="xr" href="#s3-2">3.2</a> about samples with a large mean.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>(a) The data are iid normal, so Theorem <a class="xr" href="#L3-2">3.2</a> applies. Part (a) of the theorem gives the independence of \(\bar X\) and \(S^2\).</p><p>Part (b) gives \((n-1)S^2/\sigma^2=3S^2/9\sim\chi^2_{3}\), because \(n-1=3\) and \(\sigma^2=9\). So (a) is an example.</p><p>(b) The data are not normal, so the theorem does not apply.</p><p>For exponential data, a sample with a large mean usually has a large spread too (<a class="xr" href="#s3-2">3.2</a>). So \(\bar X\) and \(S^2\) are correlated, and correlated variables are not independent. The simulation in <a class="xr" href="#s3-2">3.2</a> shows a correlation of about 0.69.</p><p>The rotation proof needs a density that looks the same in every direction. Only normal data have that property. So (b) is a non-example.</p><p>Answer: (a) is an example, with \(\chi^2_3\). (b) is a non-example.</p><p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Cochran%27s_theorem">Wikipedia, Cochran's theorem</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-3-2-3"><p><a class="qn" href="#ex-3-2-3">Exercise 3.2.3</a> <span class="r b">■ medium</span> <p>An iid normal sample has an unknown mean and a known standard deviation. Use Basu's theorem to show that the sample mean is independent of the range. The range is the largest value minus the smallest value.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Follow the application in the proof of <a class="xr" href="#s3-2">3.2</a>. What happens to the range if every value shifts by the same constant?</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_1,\dots,X_n\) be iid \(N(\mu,\sigma^2)\). The mean \(\mu\) is an unknown fixed parameter, and \(\sigma\) is a known number.</p><p>With \(\sigma\) known, the statistic \(\bar X\) is complete and sufficient for \(\mu\), by <a class="xr" href="#s3-2">3.2</a>.</p><p>Write \(X_i=\mu+\varepsilon_i\), with \(\varepsilon_i=X_i-\mu\) iid \(N(0,\sigma^2)\). Then \(\max X_i-\min X_i=\max\varepsilon_i-\min\varepsilon_i\), which does not contain \(\mu\). So the distribution of the range is the same for every \(\mu\), and the range is ancillary.</p><p>Basu's theorem gives the independence.</p><p>Answer: \(\bar X\) and the range are independent. The same argument holds for every statistic that a shift does not change.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-3-2-4"><p><a class="qn" href="#ex-3-2-4">Exercise 3.2.4</a> <span class="r b">■ medium</span> <span class="tag">MATLAB</span> Write a MATLAB script that simulates \(Q = (n-1)S^2/\sigma^2\) for normal samples of size \(n = 6\). Compare its mean, variance, and quantiles with \(\chi^2_5\). Then compute the correlation of \(\bar X\) and \(S^2\) for normal and for exponential data.</p>
+<details class="hint"><summary>Hint</summary><div>Use randn, var, quantile, chi2inv, corr, and exprnd.</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><pre><code>rng(0)
+n = 6; reps = 1e5;
+X = randn(n, reps);
+Q = (n-1)*var(X);
+fprintf('mean Q = %.4f, var Q = %.4f\n', mean(Q), var(Q))
+pr = [0.5 0.9 0.99];
+disp([quantile(Q, pr); chi2inv(pr, n-1)])
+fprintf('normal: corr(xbar, S^2) = %.4f\n', corr(mean(X)', var(X)'))
+Y = exprnd(1, n, reps);
+fprintf('exponential: corr(xbar, S^2) = %.4f\n', corr(mean(Y)', var(Y)'))</code></pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/chi2inv.html"><code>chi2inv</code></a>, <a href="https://www.mathworks.com/help/stats/corr.html"><code>corr</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/disp.html"><code>disp</code></a>, <a href="https://www.mathworks.com/help/stats/exprnd.html"><code>exprnd</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/quantile.html"><code>quantile</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.var.html"><code>var</code></a></p><p>Output:</p><pre><code>mean Q = 4.9921, var Q = 9.9192
+    4.3537    9.2123   14.9205
+    4.3515    9.2364   15.0863
+normal: corr(xbar, S^2) = -0.0002
+exponential: corr(xbar, S^2) = 0.6885</code></pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/corr.html"><code>corr</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.var.html"><code>var</code></a></p><p>The mean and variance of \(Q\) are near \(5\) and \(10\), and the simulated quantiles (first row) match the \(\chi^2_5\) quantiles (second row). The correlation is near zero for normal data but near 0.69 for exponential data, so the separation of mean and variance needs normality.</p><p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Cochran%27s_theorem">Wikipedia, Cochran's theorem</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-3-2-5"><p><a class="qn" href="#ex-3-2-5">Exercise 3.2.5</a> <span class="r k">◆ hard</span> <span class="tag">Short answer</span> <p>Explain why \(\bar X\) and \(S^2\) are independent for iid normal data, but not for iid exponential data.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Follow the proof by rotation in <a class="xr" href="#s3-2">3.2</a>. Find the one step that needs normal data.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_1,\dots,X_n\) be iid \(N(\mu,\sigma^2)\), with fixed \(\mu\) and \(\sigma\). Standardize them to \(U_i=(X_i-\mu)/\sigma\), so the \(U_i\) are iid \(N(0,1)\). Take an orthogonal \(Q\) whose first row is \((1,\dots,1)/\sqrt n\), and set \(Y=QU\) (by <a class="xr" href="#s3-2">3.2</a>).</p><p>The first coordinate carries the mean, and the other coordinates carry the spread:</p>\[ \begin{aligned} \bar X&=\mu+\frac{\sigma}{\sqrt n}\,Y_1\\ \frac{(n-1)S^2}{\sigma^2}&=Y_2^2+\dots+Y_n^2 \end{aligned} \]<p>So \(\bar X\) depends only on \(Y_1\), and \(S^2\) depends only on \(Y_2,\dots,Y_n\). For normal data, \(Y\) is jointly normal with the covariance \(QIQ^{\top}=I\). Uncorrelated jointly normal variables are independent. So \(Y_1\) is independent of \((Y_2,\dots,Y_n)\), and \(\bar X\) is independent of \(S^2\).</p><p>For iid exponential data, \(Y\) still has uncorrelated coordinates, but it is not jointly normal. The step that uses joint normality then no longer proves independence. Independence itself fails, because \(\bar X\) and \(S^2\) have a correlation of about 0.69 for \(n=6\). Variables with a nonzero correlation cannot be independent.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s3-3">3.3 The t distribution <a class="hl" href="#s3-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>10–15 min</span></p><p class="needs">Needs: <a href="#s3-2">3.2 For normal data, the sample mean and variance are independent</a>, <a href="02-est.html#s2-3">2.3 Why the sample variance divides by n − 1</a></p>
+<p class="secq">What happens to a z-score when σ is estimated?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="http://probabilitybook.net">Blitzstein and Hwang, Introduction to Probability</a>, chapter 10: the t distribution as a ratio.</li><li><a href="https://online.stat.psu.edu/stat414/Lesson26.html">Penn State STAT 414, Lesson 26: Random Functions Associated with Normal Distributions</a>: Student's t from a normal and a chi-square variable.</li><li><a href="https://online.stat.psu.edu/stat415/Lesson06.html">Penn State STAT 415, Lesson 6: Confidence Intervals</a>: intervals, one of the main uses of t.</li><li><a href="https://egarpor.github.io/SI-UC3M/intro.html">García-Portugués and Molina, Statistical Inference</a>, Definition 2.4, and <a href="https://egarpor.github.io/SI-UC3M/confint.html">Definition 5.2</a>: the same results at the same level.</li></ul></aside>
+<p class="tie">By <a class="xr" href="#s3-2">3.2</a>, the mean and the variance of a normal sample are independent. So you can compute the distribution of their ratio.</p>
+<p>Let \(\mu_0\) be a fixed value that a test compares the mean with. The subscript 0 marks a hypothesized value. If you know \(\sigma\), the test of "the mean is \(\mu_0\)" uses \(Z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}\sim N(0,1)\), with the threshold 1.96. That test has no df, because it does not estimate the noise.</p>
+<p>When you replace \(\sigma\) with \(S\), the denominator is random too. When \(S\) is too small by chance, the ratio is too large. So the new ratio has heavier tails than \(Z\), and how much heavier depends on the df of \(S\).</p>
+<div class="key"><p><span class="lab" id="L3-3">Definition 3.3</span> (t distribution). Let \(k\ge1\). Let \(Z\sim N(0,1)\) and \(V\sim\chi^2_k\) be independent. The distribution of \(T=Z/\sqrt{V/k}\) is <b>Student's t distribution</b> with \(k\) df, written \(t_k\).</p>
+<p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/intro.html">Statistical Inference</a>, Definition 2.4.)</p>
+</div>
+<p><b>Remark.</b> In the statistic of a t-test, \(V/k\) is an estimate of the number 1 that uses \(k\) independent pieces of information.</p>
+<div class="key"><p><span class="lab" id="L3-3b">Theorem 3.3b</span> (Student's theorem). Let \(n\ge2\), and let \(X_1,\dots,X_n\) be iid \(N(\mu,\sigma^2)\) with \(\sigma\gt0\). Let \(\bar X\) be the sample mean, and \(S\) the square root of the sample variance. Then \(\dfrac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}\).</p>
+<p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/intro.html">Statistical Inference</a>, Definition 2.4 and Theorem 2.3.)</p>
+</div>
+<details><summary>Proof: Theorem 3.3b <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must write the statistic as \(Z/\sqrt{V/(n-1)}\) with \(Z\sim N(0,1)\) and \(V\sim\chi^2_{n-1}\) independent. Then Definition <a class="xr" href="#L3-3">3.3</a> gives the claim.</p>
+<p>Let \(Z=\frac{\bar X-\mu}{\sigma/\sqrt n}\) and \(V=(n-1)S^2/\sigma^2\). A linear function of normal data is normal, so \(\bar X\sim N(\mu,\sigma^2/n)\) by <a class="xr" href="01-prob.html#s1-9">1.9</a>. So \(Z\sim N(0,1)\). By Theorem <a class="xr" href="#L3-2">3.2</a>, \(V\sim\chi^2_{n-1}\), and \(V\) is independent of \(\bar X\), so of \(Z\).</p>
+<p>Divide the numerator and the denominator by \(\sigma/\sqrt n\). Then the unknown \(\sigma\) cancels:</p>
+\[ \begin{aligned} \frac{\bar X-\mu}{S/\sqrt n}&=\frac{(\bar X-\mu)/(\sigma/\sqrt n)}{(S/\sqrt n)/(\sigma/\sqrt n)}\\ &=\frac{Z}{S/\sigma}\\ &=\frac{Z}{\sqrt{S^2/\sigma^2}}\\ &=\frac{Z}{\sqrt{V/(n-1)}}\sim t_{n-1} \end{aligned} \]
+<p>The last line is Definition <a class="xr" href="#L3-3">3.3</a> with \(k=n-1\). ∎</p>
+</details>
+<div class="key"><p><span class="lab" id="L3-4">Definition 3.4</span> (pivot). Let the distribution of the data \(X\) depend on a parameter \(\theta\in\Theta\). A <b>pivot</b> is a function \(Z(X,\theta)\) of the data and the parameter, whose distribution under \(\theta\) is the same for every \(\theta\in\Theta\).</p>
+<p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/confint.html">Statistical Inference</a>, Definition 5.2.)</p>
+</div>
+<p><b>Remark.</b> For iid \(N(\mu,\sigma^2)\) data, \((\bar X-\mu)/(S/\sqrt n)\) is a pivot, with the distribution \(t_{n-1}\). The quantity \(\bar X-\mu\) is not a pivot, because its distribution changes with \(\sigma\).</p>
+<p>A pivot lets you compute a threshold without knowledge of \(\sigma\). The df sets the threshold:</p>
+<table>
+<tr><th>df</th><td class="n">2</td><td class="n">4</td><td class="n">10</td><td class="n">30</td><td class="n">118</td><td class="n">∞</td></tr>
+<tr><th>two-sided 5% threshold of \(|t|\)</th><td class="n">4.30</td><td class="n">2.78</td><td class="n">2.23</td><td class="n">2.04</td><td class="n">1.98</td><td class="n">1.96</td></tr>
+</table>
+<p>Few df means "my noise estimate can be much too small, so I need a large \(t\) before I believe the signal". Here is why \(t_k\) becomes \(N(0,1)\) as \(k\to\infty\). Write \(V_k=Z_1^2+\dots+Z_k^2\) with iid \(N(0,1)\) variables \(Z_i\), so \(V_k\sim\chi^2_k\). Then \(V_k/k\) is the mean of \(k\) iid squares with mean 1. By Theorem <a class="xr" href="02-est.html#L2-9">2.9</a>, \(V_k/k\to1\) in probability, so \(\sqrt{V_k/k}\to1\) in probability by Theorem <a class="xr" href="02-est.html#L2-21">2.21</a>. Let \(Z\sim N(0,1)\) be independent of \(V_k\). Then \(Z/\sqrt{V_k/k}\) converges in distribution to \(N(0,1)\), by Slutsky's theorem (Theorem <a class="xr" href="02-est.html#L2-22">2.22</a>).</p>
+<div class="key"><p><span class="lab" id="L3-3a">Lemma 3.3a</span> (density of the t distribution). Let \(k\ge1\), and let \(T\sim t_k\). Then \(T\) has the density \(f_T(t)=c_k\Big(1+\dfrac{t^2}{k}\Big)^{-\frac{k+1}{2}}\) for every real \(t\). Here \(c_k\gt0\) is the number that makes the total area 1.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 3.3a <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the shape of the density of \(T=Z/\sqrt{V/k}\). The sign \(\propto\) reads "is proportional to": equal up to a factor that does not depend on \(t\).</p>
+<p>Condition on \(V=v\). Then \(T=Z\sqrt{k/v}\) is normal with variance \(k/v\). Average this normal density over the \(\chi^2_k\) density \(f_V(v)\propto v^{k/2-1}e^{-v/2}\). Drop the constant factors, then collect the powers of \(v\) and the exponents:</p>
+\[ \begin{aligned} f_T(t)&=\int_0^\infty\sqrt{\tfrac{v}{2\pi k}}\,e^{-t^2v/(2k)}f_V(v)\,dv\\ &\propto\int_0^\infty v^{\frac12}\,e^{-\frac{t^2v}{2k}}\,v^{\frac k2-1}e^{-\frac v2}\,dv\\ &=\int_0^\infty v^{\frac{k+1}{2}-1}e^{-\frac v2\left(1+\frac{t^2}{k}\right)}dv \end{aligned} \]
+<p>Write \(a=1+t^2/k\), and substitute \(w=av\), so \(v=w/a\) and \(dv=dw/a\). The powers of \(a\) collect, and the remaining integral does not depend on \(t\):</p>
+\[ \begin{aligned} \int_0^\infty v^{\frac{k+1}{2}-1}e^{-\frac{av}2}\,dv&=\int_0^\infty\Big(\frac wa\Big)^{\frac{k+1}{2}-1}e^{-\frac w2}\,\frac{dw}{a}\\ &=a^{-\frac{k+1}{2}}\int_0^\infty w^{\frac{k+1}{2}-1}e^{-\frac w2}\,dw\\ &=\Big(1+\frac{t^2}{k}\Big)^{-\frac{k+1}{2}}\cdot\text{const} \end{aligned} \]
+<p></p>
+<p>This proves Lemma 3.3a. ∎</p>
+</details>
+
+<details><summary>MATLAB: Print the t thresholds</summary>
+<pre>df = [2 4 10 30 118 Inf];
+[df; tinv(0.975, df)]</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/tinv.html"><code>tinv</code></a></p>
+<pre class="out">ans =
+    2.0000    4.0000   10.0000   30.0000  118.0000       Inf
+    4.3027    2.7764    2.2281    2.0423    1.9803    1.9600</pre>
+</details>
+
+<p class="tie">The number \(n-1\) appeared in <a class="xr" href="02-est.html#s2-3">2.3</a>, <a class="xr" href="#s3-2">3.2</a>, and here. Section <a class="xr" href="#s3-4">3.4</a> explains what it counts.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"The threshold 1.96 also works when \(s\) replaces \(\sigma\)." With 4 df, the threshold is 2.78, because a random \(S\) gives \(t\) heavier tails.</p></div>
+<div class="selftest"><h4>Self-test 3.3</h4>
+<div class="quiz" id="ex-3-3-1"><p><a class="qn" href="#ex-3-3-1">Exercise 3.3.1</a> <span class="r b">■ medium</span> <p>Five iid normal values have the sample mean 12.0 and the sample standard deviation 1.8. Test at the two-sided 5% level, with the t pivot, whether the true mean is 10. Then explain what goes wrong if you treat 1.8 as a known \(\sigma\) and use 1.96.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>State the null hypothesis about the true mean \(\mu\). Compute \(t=(\bar x-\mu_0)/(s/\sqrt n)\) and compare it with the \(t_{n-1}\) threshold in the table of <a class="xr" href="#s3-3">3.3</a>, not with 1.96.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_1,\dots,X_5\) be iid \(N(\mu,\sigma^2)\), with \(\mu\) and \(\sigma\) unknown fixed parameters. Test \(H_0:\mu=\mu_0=10\) against \(H_1:\mu\ne10\). The statistic \(T=(\bar X-10)/(S/\sqrt5)\) is random. Its observed value \(t\) uses the estimates \(\bar x=12.0\) and \(s=1.8\).</p><p>The standard error is \(s/\sqrt n=1.8/\sqrt5=0.805\).</p><p>The statistic is \(t=(12.0-10)/0.805=2.485\).</p><p>By <a class="xr" href="#s3-3">3.3</a>, \((\bar X-\mu)/(S/\sqrt n)\sim t_{n-1}=t_4\). So \(T\sim t_4\) under \(H_0\). The two-sided 5% threshold of \(t_4\) is 2.776 (table of <a class="xr" href="#s3-3">3.3</a>).</p><p>\(|t|=2.485&lt;2.776\), so the test does not reject \(H_0\).</p><p>With 1.96, the test rejects, because \(2.485&gt;1.96\). That threshold ignores that \(s\) is an estimate with only 4 df. By <a class="xr" href="#s3-2">3.2</a>, \(s^2\) with few df is often much too small by chance, and then \(t\) is too large. The heavier tails of \(t_4\) allow for that risk.</p><p>Answer: \(t=2.485\). The t test does not reject at 5%. The use of 1.96 gives a false rejection here.</p><p class="src">(Source: Student (1908), <a href="https://doi.org/10.1093/biomet/6.1.1">The probable error of a mean</a>, Biometrika 6(1))</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-3-3-2"><p><a class="qn" href="#ex-3-3-2">Exercise 3.3.2</a> <span class="r b">■ medium</span> <p>For iid normal data with unknown \(\mu\) and \(\sigma\), example or non-example of a pivot: (a) \(\dfrac{\bar X-\mu}{S/\sqrt n}\), (b) \(\dfrac{\bar X-\mu}{1/\sqrt n}\)? Explain why.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>A pivot is a quantity whose distribution contains no unknown parameter (<a class="xr" href="#s3-3">3.3</a>). Find the distribution of each quantity.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>(a) Write it as \(Z/\sqrt{V/(n-1)}\) with \(Z=\frac{\bar X-\mu}{\sigma/\sqrt n}\) and \(V=(n-1)S^2/\sigma^2\), by <a class="xr" href="#s3-3">3.3</a>.</p><p>\(Z\sim N(0,1)\), \(V\sim\chi^2_{n-1}\), and they are independent (Theorem <a class="xr" href="#L3-2">3.2</a>). So the quantity is \(t_{n-1}\), and \(\sigma\) cancels. It is an example of a pivot.</p><p>(b) \(\bar X\sim N(\mu,\sigma^2/n)\), so \(\frac{\bar X-\mu}{1/\sqrt n}\sim N(0,\sigma^2)\).</p><p>That distribution contains the unknown \(\sigma\). So no threshold follows from it without knowledge of \(\sigma\). It is a non-example.</p><p>Answer: (a) is a pivot with distribution \(t_{n-1}\). (b) is not a pivot.</p><p class="src">(Source: Student (1908), <a href="https://doi.org/10.1093/biomet/6.1.1">The probable error of a mean</a>, Biometrika 6(1))</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s3-4">3.4 Degrees of freedom: one idea, seen three ways <a class="hl" href="#s3-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>60–80 min</span></p><p class="needs">Needs: <a href="#s3-2">3.2 For normal data, the sample mean and variance are independent</a>, <a href="#s3-3">3.3 The t distribution</a>, <a href="00-linalg.html#s0-1">A.1 Lengths and angles: inner products and orthogonality</a></p>
+<p class="secq">What does a degree of freedom count?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)">Wikipedia: Degrees of freedom</a>: the geometry, with more examples.</li><li><a href="https://online.stat.psu.edu/stat414/Lesson26.html">Penn State STAT 414, Lesson 26: Random Functions Associated with Normal Distributions</a>: the chi-square distribution of the sample variance.</li><li><a href="https://egarpor.github.io/SI-UC3M/intro.html">García-Portugués and Molina, Statistical Inference</a>, Theorem 2.6: the same results at the same level.</li></ul></aside>
+<p class="tie">Sections <a class="xr" href="02-est.html#s2-3">2.3</a>, <a class="xr" href="#s3-1">3.1</a>, and <a class="xr" href="#s3-3">3.3</a> each used the words "degrees of freedom".</p>
+<p>The page uses "df" in three ways. The df is a count of free choices (<a class="xr" href="02-est.html#s2-3">2.3</a>). The df is also the parameter \(k\) of \(\chi^2_k\), \(t_k\), and \(F\) (<a class="xr" href="#s3-1">3.1</a> to <a class="xr" href="#s3-3">3.3</a>). It is also a non-integer number that a formula produces (<a class="xr" href="05-ttests.html#s5-4">5.4</a>). This subsection shows that the three uses are three faces of one idea.</p>
+<p>The subsection also shows when the faces agree, and why the difference matters when they do not. The first five parts start from vectors and energy and arrive at the parameter. The precision part shows the third face, the precision of a noise estimate. The angle part reads the t statistic as an angle. The table at the end shows where the faces separate.</p>
+<h4>A data set is a vector, and its energy is a squared length <span class="r b">■ medium</span></h4>
+<p>Treat the \(n\) values as one vector \(x=(x_1,\dots,x_n)\in\mathbb R^n\), as you treat \(n\) samples of a signal. \(\mathbb R^n\) is the set of all lists of \(n\) real numbers. Its squared length \(\|x\|^2\) (read "the squared length of \(x\)") is the energy of the signal:</p>
+\[ \|x\|^2=x\cdot x=\sum_{i=1}^n x_i^2 \]
+<ul class="vars"><li>\(x\cdot y=\sum_i x_iy_i\): the dot product, the inner product of Definition <a class="xr" href="00-linalg.html#L0-1">A.1</a>. Two vectors are perpendicular (orthogonal) when \(x\cdot y=0\).</li></ul>
+<p>For the data 7, 15, 8 of <a class="xr" href="02-est.html#s2-3">2.3</a>, the energy is \(49+225+64=338\). Pythagoras holds in any dimension, by Lemma <a class="xr" href="00-linalg.html#L0-2">A.2</a>: if \(a\cdot b=0\), then \(\|a+b\|^2=\|a\|^2+\|b\|^2\).</p>
+<h4>A new set of axes keeps the length <span class="r b">■ medium</span></h4>
+<p>Take an orthonormal basis \(q_1,\dots,q_n\) of Definition <a class="xr" href="00-linalg.html#L0-3">A.3</a>. The coordinate of \(x\) along \(q_j\) is \(c_j=q_j\cdot x\). Then \(x=\sum_j c_jq_j\), and by Pythagoras \(\|x\|^2=\sum_j c_j^2\).</p>
+<p>The discrete Fourier transform (DFT) is the Fourier transform for \(n\) samples. It writes \(x\) as a sum of the \(n\) sampled complex sinusoids \(e^{2\pi ijk/n}\), \(k=0,\dots,n-1\), each scaled by \(1/\sqrt n\). With the complex dot product, they form an orthonormal basis. For the DFT basis, this result is Parseval's theorem. The DFT is one orthonormal basis among many (Source: <a href="https://en.wikipedia.org/wiki/Parseval%27s_theorem">Parseval's theorem</a>).</p>
+<p>Example in \(\mathbb R^3\): \(q_1=(1,1,1)/\sqrt3\), \(q_2=(1,-1,0)/\sqrt2\), \(q_3=(1,1,-2)/\sqrt6\). For \(x=(7,15,8)\), each coordinate is a dot product:</p>
+\[ \begin{aligned} c_1&=\frac{7+15+8}{\sqrt3}=\frac{30}{\sqrt3}=17.32\\ c_2&=\frac{7-15}{\sqrt2}=\frac{-8}{\sqrt2}=-5.66\\ c_3&=\frac{7+15-2\cdot8}{\sqrt6}=\frac{6}{\sqrt6}=2.45 \end{aligned} \]
+<p>The squared coordinates are \(900/3=300\), \(64/2=32\), and \(36/6=6\). So \(17.32^2+5.66^2+2.45^2=300+32+6=338\). Non-example: \((1,1,0)\) and \((1,0,1)\) are not perpendicular, so the sum of the squared coordinates along them is not the energy.</p>
+<h4>The mean is a projection, and the residual is what is left <span class="r b">■ medium</span></h4>
+<p>Select \(q_1=(1,\dots,1)/\sqrt n\), the "all values equal" direction. Add any \(n-1\) further vectors that make an orthonormal basis with it. Then the coordinate along \(q_1\) is a scaled mean:</p>
+\[ \begin{aligned} c_1=q_1\cdot x&=\frac{1}{\sqrt n}\sum_{i=1}^nx_i\\ &=\frac{n\bar x}{\sqrt n}\\ &=\sqrt n\,\bar x \end{aligned} \]
+<p>So the part of \(x\) along \(q_1\) is \(c_1q_1=\bar x\,(1,\dots,1)\).</p>
+<div class="key"><p><span class="lab" id="L3-5">Definition 3.5</span> (fit and residual). Let \(x\in\mathbb R^n\) be a data vector with the mean \(\bar x\).</p>
+<ol><li>The <b>fit</b> of \(x\) by a constant is the vector \(\bar x\,(1,\dots,1)\). It is the orthogonal projection of \(x\) onto the line through \((1,\dots,1)\), so it is the point of this line closest to \(x\).</li><li>The <b>residual</b> is the vector \(r=x-\bar x\,(1,\dots,1)\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>The fit is the closest point because of Pythagoras. Write \(\mathbf 1=(1,\dots,1)\). For any number \(c\), \(x-c\mathbf 1=(x-\bar x\mathbf 1)+(\bar x-c)\mathbf 1\). The two parts are perpendicular, because \((x-\bar x\mathbf 1)\cdot\mathbf 1=\sum_i(x_i-\bar x)=0\). So \(\|x-c\mathbf 1\|^2=\|x-\bar x\mathbf 1\|^2+n(\bar x-c)^2\), which is smallest at \(c=\bar x\) (Source: Strang, Introduction to Linear Algebra, chapter 4).</p>
+<p><b>Remark.</b> In an orthonormal basis \(q_1,\dots,q_n\) with \(q_1=(1,\dots,1)/\sqrt n\), let \(c_j=q_j^{\mathsf T}x\). Then the residual is \(r=\sum_{j=2}^nc_jq_j\).</p>
+<p>The sum \(\sum_{j\ge2}\) runs over \(j=2,\dots,n\). By Pythagoras, the energy splits into two parts:</p>
+\[ \underbrace{\|x\|^2}_{338}=\underbrace{n\bar x^2}_{300}+\underbrace{\textstyle\sum_i r_i^2}_{38} \]
+<p>The residual lives in the span of \(q_2,\dots,q_n\). That span is the plane \(\sum_ir_i=0\) (every vector perpendicular to \((1,\dots,1)\)), and its dimension is \(n-1\). This is the free-choices count of <a class="xr" href="02-est.html#s2-3">2.3</a> in geometric form: the residual has \(n-1\) coordinates, and any values of them give a valid residual. For 7, 15, 8: \(5.66^2+2.45^2=32+6=38\), and \(s^2=38/2=19\) as in <a class="xr" href="02-est.html#s2-3">2.3</a>. Non-example: \((1,1,1)\) is never a residual, because it points along \(q_1\).</p>
+<svg viewBox="0 0 300 220" width="300" role="img" aria-label="Two data values as a point, projected onto the equal-values line">
+<line x1="30" y1="200" x2="290" y2="200" stroke="#555"/><line x1="30" y1="200" x2="30" y2="10" stroke="#555"/>
+<line x1="30" y1="200" x2="230" y2="0" stroke="#2a6f5f" stroke-dasharray="4 3"/>
+<line x1="30" y1="200" x2="100" y2="60" stroke="#333" stroke-width="2"/><circle cx="100" cy="60" r="4"/>
+<circle cx="135" cy="95" r="4" fill="#2a6f5f"/><line x1="100" y1="60" x2="135" y2="95" stroke="#b03a2e" stroke-width="2"/>
+<text x="62" y="52" font-size="12">x = (2, 4)</text><text x="142" y="112" font-size="12" fill="#2a6f5f">fit (3, 3)</text>
+<text x="70" y="96" font-size="12" fill="#b03a2e">r = (−1, 1)</text><text x="200" y="40" font-size="12" fill="#2a6f5f">x₁ = x₂</text>
+<text x="270" y="215" font-size="12">x₁</text><text x="12" y="20" font-size="12">x₂</text></svg>
+<p class="cap">Two values 2 and 4 as one point. The fit is the closest point on the line of equal values. The residual is perpendicular to that line, so it can move only along one direction: \(n-1=1\).</p>
+<h4>White Gaussian noise looks the same along every axis <span class="r b">■ medium</span></h4>
+<p>In discrete time, white noise is a sequence of independent values with mean 0 and equal variance. Model the data as signal plus noise, \(x=\mu(1,\dots,1)+e\), with independent \(e_i\sim N(0,\sigma^2)\). The joint density of \(e\) is a product of normal densities. Below, \(\exp(u)\) means \(e^u\). Collect the \(n\) equal constant factors, then turn the product of exponentials into the exponential of a sum:</p>
+\[ \begin{aligned} f(e)&=\prod_{i=1}^n\frac{1}{\sqrt{2\pi}\sigma}e^{-e_i^2/2\sigma^2}\\ &=(2\pi\sigma^2)^{-n/2}\prod_{i=1}^ne^{-e_i^2/2\sigma^2}\\ &=(2\pi\sigma^2)^{-n/2}\exp\Big(-\frac{1}{2\sigma^2}\sum_{i=1}^ne_i^2\Big)\\ &=(2\pi\sigma^2)^{-n/2}\,e^{-\|e\|^2/2\sigma^2} \end{aligned} \]
+<div class="key"><p><span class="lab" id="L3-6">Definition 3.6</span> (isotropy). A random vector \(e\) in \(\mathbb R^n\) with a density \(f_e\) is <b>isotropic</b> if there exists a function \(g\), such that \(f_e(x)=g(\|x\|)\) for every \(x\in\mathbb R^n\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> A rotation keeps lengths. So if \(e\) is isotropic and \(Q\) is orthogonal, then \(Qe\) has the same distribution as \(e\).</p>
+<p>Normal white noise is isotropic, by the last line above. As a result, for an orthogonal matrix \(Q\), the vector \(Qe\) has the same law as \(e\). The vector \(e\) has independent \(N(0,\sigma^2)\) entries. So in any orthonormal basis, the coordinates \(q_j\cdot e\) are again independent \(N(0,\sigma^2)\). Lemma <a class="xr" href="#L3-6a">3.6a</a> below proves this. The MATLAB snippet after the part on the count and the parameter shows this by simulation. In signal terms, take Gaussian white noise. The real and imaginary parts of its DFT (the cosine and sine coordinates) are independent with equal variance. For other white noise, they are only uncorrelated. So the noise energy in a band grows in proportion to its bandwidth.</p>
+<div class="key"><p><span class="lab" id="L3-6a">Lemma 3.6a</span> (normal noise in new coordinates). Let \(e_1,\dots,e_n\) be iid \(N(0,\sigma^2)\) with \(\sigma\gt0\), and let \(e\) be the vector of the \(e_i\). Let \(q_1,\dots,q_n\) be an orthonormal basis of \(\mathbb R^n\). Then the coordinates \(c_j=q_j^{\mathsf T}e\), \(j=1,\dots,n\), are iid \(N(0,\sigma^2)\).</p>
+<p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/intro.html">Statistical Inference</a>, Theorem 2.6.)</p>
+</div>
+<details><summary>Proof: Lemma 3.6a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show that the \(c_j\) are independent, each with the distribution \(N(0,\sigma^2)\). Let \(Q\) be the matrix with the rows \(q_1^{\mathsf T},\dots,q_n^{\mathsf T}\). Its rows are orthonormal, so \(Q\) is orthogonal. Let \(U=e/\sigma\), a vector of independent \(N(0,1)\) variables.</p>
+<p>The vector of the \(c_j\) is \(Qe=\sigma\,QU\). By rotation invariance (Theorem <a class="xr" href="01-prob.html#L1-22">1.22</a>), \(QU\) is again a vector of independent \(N(0,1)\) variables. Multiplication by \(\sigma\) keeps the independence and gives \(N(0,\sigma^2)\) for each entry. This is the claim. ∎</p>
+</details>
+
+<div class="pat nonex"><p><span class="pat-t">Non-example.</span> For exponential noise, the density is \(\prod_ie^{-e_i}\) for \(e_i\ge0\), which depends on \(\sum_ie_i\), not on \(\|e\|\). So the original axes \(x_1,\dots,x_n\) are special. In a rotated basis, the coordinates are uncorrelated but not independent.</p>
+<p>The <a href="https://en.wikipedia.org/wiki/Normal_distribution#The_Kac%E2%80%93Bernstein_theorem">Kac–Bernstein theorem</a> shows why: if \(X\) and \(Y\) are independent and \(X+Y\) and \(X-Y\) are also independent, then \(X\) and \(Y\) are normal. Up to a factor \(\sqrt2\), \(X+Y\) and \(X-Y\) are the coordinates along \((1,1)\) and \((1,-1)\). These two axes are the original axes rotated by 45°. So only normal noise keeps independent coordinates after a rotation.</p></div>
+<h4>The count becomes the parameter <span class="r b">■ medium</span></h4>
+<p>Now join the projection and the isotropy of white noise. The signal \(\mu(1,\dots,1)\) points along \(q_1\), which is perpendicular to every other \(q_j\). So for every \(j\ge2\), the signal cancels in the coordinate:</p>
+\[ \begin{aligned} q_j\cdot x&=q_j\cdot\big(\mu(1,\dots,1)+e\big)\\ &=\mu\sqrt n\,(q_j\cdot q_1)+q_j\cdot e\\ &=q_j\cdot e \end{aligned} \]
+<p>The residual coordinates are pure noise:</p>
+\[ \frac{\sum_i r_i^2}{\sigma^2}=\sum_{j=2}^{n}\Big(\frac{q_j\cdot e}{\sigma}\Big)^2\sim\chi^2_{n-1} \]
+<p>The right side is a sum of \(n-1\) independent squared standard normals, which is the definition of \(\chi^2_{n-1}\), by <a class="xr" href="#s3-1">3.1</a>. The \(n-1\) of the projection is the dimension of the residual plane. The \(n-1\) of \(\chi^2_{n-1}\) is the number of independent noise coordinates in that plane. Isotropy makes them the same number.</p>
+<p>The mean \(\bar x=c_1/\sqrt n\) uses only the coordinate \(c_1\), and \(S^2\) uses only \(c_2,\dots,c_n\). By the isotropy of white noise, these coordinates are independent, so \(\bar x\) is independent of \(S^2\). That independence is what 3.3 needs to build \(t_{n-1}\). Together, these results are the whole of Theorem <a class="xr" href="#L3-2">3.2</a>.</p>
+<p>The same argument works for any linear fit. A fit with \(p\) parameters (\(k\) group means, or \(p\) regression coefficients) uses a \(p\)-dimensional subspace \(W\) of \(\mathbb R^n\). Example with \(p=2\): two groups of sizes 3 and 4 with \(n=7\). The fit gives each value the mean of its group. The subspace \(W\) is spanned by the two group indicator vectors, so it has dimension 2. The residual lives in the other \(n-p=5\) dimensions.</p>
+<div class="key"><p><span class="lab" id="L3-6b">Lemma 3.6b</span> (residual of a linear fit). Let \(x=m+e\), where \(e\) is a vector of iid \(N(0,\sigma^2)\) variables with \(\sigma\gt0\), and the fixed mean vector \(m\) lies in a \(p\)-dimensional subspace \(W\) of \(\mathbb R^n\). Let \(P\) be the orthogonal projection onto \(W\). Then:</p>
+<ol><li>\(\|(I-P)x\|^2/\sigma^2\sim\chi^2_{n-p}\).</li><li>\(Px\) and \((I-P)x\) are independent.</li></ol>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Cochran%27s_theorem">Wikipedia, Cochran's theorem</a>)</p>
+</div>
+<details><summary>Proof: Lemma 3.6b <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show that the residual energy is a sum of \(n-p\) independent squared noise coordinates. Choose an orthonormal basis \(q_1,\dots,q_n\) of \(\mathbb R^n\) whose first \(p\) vectors span \(W\). Such a basis exists, because the Gram–Schmidt process extends an orthonormal basis of \(W\) to one of \(\mathbb R^n\).</p>
+<p>For \(j\gt p\), \(q_j\) is perpendicular to \(W\), so \(q_j\cdot m=0\). So the coordinate of \(x\) along \(q_j\) is the coordinate of the noise:</p>
+\[ q_j\cdot x=q_j\cdot m+q_j\cdot e=q_j\cdot e \]
+<p>By Lemma <a class="xr" href="#L3-6a">3.6a</a>, the numbers \(c_j=q_j\cdot e\) are iid \(N(0,\sigma^2)\). The residual is \((I-P)x=\sum_{j\gt p}c_jq_j\). By Pythagoras, its energy is \(\sum_{j\gt p}c_j^2\). Divide by \(\sigma^2\):</p>
+\[ \frac{\|(I-P)x\|^2}{\sigma^2}=\sum_{j=p+1}^n\Big(\frac{c_j}{\sigma}\Big)^2\sim\chi^2_{n-p} \]
+<p>The right side is a sum of \(n-p\) independent squared standard normals. This proves part 1. The fit \(Px\) is a function of \(q_1\cdot x,\dots,q_p\cdot x\). The residual is a function of \(c_{p+1},\dots,c_n\). These two blocks of coordinates are independent, because the \(c_j\) are independent. This proves part 2. ∎</p>
+</details>
+<p>So, if the true mean vector lies in the fitted subspace, the residual sum of squares is \(\sigma^2\chi^2_{n-p}\), with mean \((n-p)\sigma^2\). This condition means that the model is right. If the true mean has a part outside \(W\), that part stays in the residual and adds a positive amount to the sum of squares. The sum is then larger than \((n-p)\sigma^2\) on average, and it has a non-central chi-square law (Source: <a href="https://en.wikipedia.org/wiki/Cochran%27s_theorem">Wikipedia, Cochran's theorem</a>). Each noise dimension carries an energy of \(\sigma^2\) on average. So division of the residual energy by \(n-p\) gives an unbiased \(\hat\sigma^2\), when the model is right. This division is Rule <a class="xr" href="06-anova.html#L6-3">6.3</a>.</p>
+<p>A common misconception is that one data value is "lost". No value is lost. The fit uses one direction. The noise along that direction mixes with the signal, so it cannot help to estimate \(\sigma^2\). The confused pair is \(n\), the number of values, and \(n-p\), the dimension of the residual subspace. Only \(n-p\) counts the noise directions that you can see.</p>
+<details><summary>MATLAB: Coordinates in a new basis, and the residual energy of white noise</summary>
+<pre>x = [7 15 8];
+q1 = [1 1 1]/sqrt(3); q2 = [1 -1 0]/sqrt(2); q3 = [1 1 -2]/sqrt(6);
+Q = [q1; q2; q3];                    % rows: a new orthonormal basis
+round(Q*Q&#x27;, 12)                      % identity: unit length, perpendicular
+c = x*Q&#x27;                             % coordinates of x in the new basis
+[sum(x.^2), sum(c.^2)]               % rotation keeps the squared length
+[c(2)^2 + c(3)^2, sum((x - mean(x)).^2)]   % residual length^2 = SS = 38
+rng(1); R = 1e5;
+E = randn(R, 3);                     % R noise vectors, sigma = 1
+C = E*Q&#x27;;                            % their coordinates in the new basis
+round(cov(C), 2)                     % still independent, variance 1
+ss = sum((E - mean(E, 2)).^2, 2);    % sum of squared residuals
+[mean(ss), var(ss)]                  % chi2 with 2 df: mean 2, variance 4</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/cov.html"><code>cov</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.round.html"><code>round</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.var.html"><code>var</code></a></p>
+<pre class="out">ans =
+     1     0     0
+     0     1     0
+     0     0     1
+c =
+   17.3205   -5.6569    2.4495
+ans =
+  338.0000  338.0000
+ans =
+   38.0000   38.0000
+ans =
+    1.0000   -0.0100         0
+   -0.0100    1.0100    0.0100
+         0    0.0100    1.0100
+ans =
+    2.0157    4.0957</pre>
+</details>
+
+<h4>The parameter measures the precision of the noise estimate <span class="r b">■ medium</span></h4>
+<p>Why does the parameter matter for a test? Read \(\hat\sigma^2\) as "an estimate of \(\sigma^2\)". By <a class="xr" href="#s3-1">3.1</a>, a noise estimate built from \(d\) squared normals has</p>
+\[ \operatorname{Var}\Big(\frac{\hat\sigma^2}{\sigma^2}\Big)=\frac{2}{d} \]
+<p>Suppose \(\hat\sigma^2=\sigma^2Q/d\) with \(Q\sim\chi^2_d\). Then the estimate is unbiased, so \(\sigma^2=E[\hat\sigma^2]\). The constant \(1/\sigma^2\) comes out of the variance squared (<a class="xr" href="01-prob.html#s1-2">1.2</a>). Solve for \(d\):</p>
+\[ \begin{aligned} \frac{2}{d}&=\frac{\operatorname{Var}(\hat\sigma^2)}{\sigma^4}\\ &=\frac{\operatorname{Var}(\hat\sigma^2)}{E[\hat\sigma^2]^2}\\ d&=\frac{2\,E[\hat\sigma^2]^2}{\operatorname{Var}(\hat\sigma^2)} \end{aligned} \]
+<ul class="vars"><li>\(\hat\sigma^2\): an estimate of a variance, for example \(S^2\) or \(D\) of <a class="xr" href="05-ttests.html#s5-4">5.4</a>.</li></ul>
+<p>If \(\hat\sigma^2=\sigma^2Q/d\) with \(Q\sim\chi^2_d\), this formula returns \(d\), the number of independent squared normals that the estimate averages. Definition <a class="xr" href="#L3-7">3.7</a> below uses the formula for any estimator, also when no such \(Q\) exists. A small \(d\) gives a noisy \(\hat\sigma^2\), and \(\hat\sigma^2\) is in the denominator of \(t\). A noisy denominator is sometimes much too small, and then \(t\) is much too large. The heavy tails of \(t_d\) and the large thresholds in the table of <a class="xr" href="#s3-3">3.3</a> allow for exactly that risk. So the df parameter tells a test how much to trust its own noise estimate.</p>
+<p>The last line for \(d\) needs no count of squared normals. So it is the definition of df to use when no count exists.</p>
+<div class="key"><p><span class="lab" id="L3-7">Definition 3.7</span> (effective df of a variance estimate). Let \(\hat\sigma^2\) be an estimator of a variance, with \(E[\hat\sigma^2]\gt0\) and \(0\lt\operatorname{Var}(\hat\sigma^2)\lt\infty\). Its <b>effective df</b> is the number \(d=\dfrac{2\,E[\hat\sigma^2]^2}{\operatorname{Var}(\hat\sigma^2)}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> If \(\hat\sigma^2=\sigma^2Q/k\) with \(Q\sim\chi^2_k\), then Lemma <a class="xr" href="#L3-1a">3.1a</a> gives \(d=2\sigma^4/(2\sigma^4/k)=k\). So the effective df extends the usual count.</p>
+<p>Apply it to Welch's \(D\), with the shares \(w_i\) and the group df \(\nu_i\) (Greek nu) of <a class="xr" href="05-ttests.html#s5-4">5.4</a>. Use \(E[D]=w_1+w_2\) and \(\operatorname{Var}(D)=2(w_1^2/\nu_1+w_2^2/\nu_2)\) from 5.4. The result is the <span id="fm-welch-satterthwaite-df"></span>Welch–Satterthwaite <span class="ipa" title="pronunciation inferred from the spelling">(Satterthwaite, inferred: /ˈsætərθweɪt/)</span> formula:</p>
+\[ \begin{aligned} d&=\frac{2(w_1+w_2)^2}{2\big(w_1^2/\nu_1+w_2^2/\nu_2\big)}\\ &=\frac{(w_1+w_2)^2}{w_1^2/\nu_1+w_2^2/\nu_2}\\ &=\nu \end{aligned} \]
+<p>So the Welch df of 10.92 in <a class="xr" href="05-ttests.html#s5-7">5.7</a> is not a count of free values. The value 10.92 means that the noise estimate is as precise as an average of 10.92 squared normals. The Satterthwaite df of the <span id="fm-mixed-model"></span>mixed model in <a class="xr" href="07-mice.html#s7-5">7.5</a> has the same meaning.</p>
+<h4>The t statistic is an angle <span class="r b">■ medium</span></h4>
+<p>The projection splits the data vector into a fitted part along \(q_1\) and a residual. Now test \(H_0:\mu=0\). Read \(H_0\) as "H-nought", the null hypothesis that section 4 defines. Here it states "the true mean is 0".</p>
+<p>For another \(\mu_0\), subtract \(\mu_0\) from each value first. Let \(\gamma\) (Greek gamma) be the angle between \(x\) and the direction \((1,\dots,1)\). The fitted part and the residual are the two short sides of a right triangle, and \(x\) is the long side. So the fitted part has the length \(\|x\|\cos\gamma\), and the residual has the length \(\|x\|\sin\gamma\).</p>
+<p>The projection also gives these lengths in terms of the data: the fitted length is \(c_1=\sqrt n\,\bar x\), and the residual length is \(\sqrt{\sum_i r_i^2}=\sqrt{n-1}\,s\). Multiply the numerator and the denominator of \(t\) by \(\sqrt{n-1}\). Then insert the two lengths, and cancel \(\|x\|\):</p>
+\[ \begin{aligned} t=\frac{\sqrt n\,\bar x}{s}&=\sqrt{n-1}\,\frac{\sqrt n\,\bar x}{\sqrt{n-1}\,s}\\ &=\sqrt{n-1}\,\frac{\|x\|\cos\gamma}{\|x\|\sin\gamma}\\ &=\sqrt{n-1}\,\cot\gamma \end{aligned} \]
+<ul class="vars"><li>\(\gamma\): the angle between the data vector and \((1,\dots,1)\), from 0° to 180°. \(\cot\gamma=\cos\gamma/\sin\gamma\).</li></ul>
+<p>Example: for \(x=(7,15,8)\), \(\cos\gamma=17.3205/\sqrt{338}=0.942\), so \(\gamma=19.6°\). Then \(\sqrt2\cot\gamma=3.97\), which is the one-sample t statistic. A small angle means that the data point almost along "all values equal", and that gives a large \(|t|\).</p>
+<p>The angle explains why the distribution of \(t\) does not contain \(\sigma\). Under \(H_0\), \(x\) is pure noise. Take normal noise. By Lemma <a class="xr" href="#L3-6a">3.6a</a>, a rotation does not change the law of \(x\), so the direction \(x/\|x\|\) has a law that rotations do not change. Only the uniform law on the sphere has this property (Source: Vershynin, High-Dimensional Probability). So the direction is uniform over all directions, for every \(\sigma\). This needs normal noise. Other noise has no rotation symmetry. The angle depends only on the direction, not on the length. So \(t\) has the same distribution for every \(\sigma\), and one table of \(t_{n-1}\) serves all data sets.</p>
+<p>The F test of section 6 is the same picture with more directions. For a fit with \(p\) parameters, let \(\psi\) (Greek psi) be the angle between the centered data and the centered fit. Then \(R^2=\cos^2\psi\), and (Source: <a href="https://en.wikipedia.org/wiki/Coefficient_of_determination">Wikipedia, Coefficient of determination</a>)</p>
+\[ \begin{aligned} F&=\frac{R^2/(p-1)}{(1-R^2)/(n-p)}\\ &=\frac{n-p}{p-1}\cdot\frac{\cos^2\psi}{1-\cos^2\psi}\\ &=\frac{n-p}{p-1}\cdot\frac{\cos^2\psi}{\sin^2\psi}\\ &=\frac{n-p}{p-1}\cot^2\psi \end{aligned} \]
+<ul class="vars"><li>\(\psi\): the angle between the centered data and the centered fit. \(R^2\): the share of the variation that the fit explains. \(p\): the number of fitted parameters, for example the \(k\) group means of <a class="xr" href="06-anova.html#s6-3">6.3</a>.</li></ul>
+<details><summary>MATLAB: Compute t from the angle, and see that the angle ignores σ</summary>
+<pre>x = [7 15 8]; n = numel(x);
+t = sqrt(n)*mean(x)/std(x)              % one-sample t for mu0 = 0
+theta = acos(sqrt(n)*mean(x)/norm(x));  % angle between x and (1,1,1)
+[rad2deg(theta), sqrt(n-1)*cot(theta)]  % 19.6 degrees, the same t
+rng(4); E = randn(1e5, n);              % H0: pure noise, sigma = 1
+th = acos(sqrt(n)*mean(E, 2)./vecnorm(E, 2, 2));
+E3 = 3*E;                               % the same noise, sigma = 3
+th3 = acos(sqrt(n)*mean(E3, 2)./vecnorm(E3, 2, 2));
+max(abs(th - th3))                      % the angle ignores sigma</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.acos.html"><code>acos</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.cot.html"><code>cot</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/norm.html"><code>norm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.numel.html"><code>numel</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rad2deg.html"><code>rad2deg</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/vecnorm.html"><code>vecnorm</code></a></p>
+<pre class="out">t =
+    3.9736
+ans =
+   19.5908    3.9736
+ans =
+   2.9310e-14</pre>
+</details>
+<h4>When the faces agree and when they separate <span class="r b">■ medium</span></h4>
+<p>The table compares the three faces in four situations.</p>
+<table>
+<tr><th>Situation</th><th>Count</th><th>Parameter</th><th>Precision \(2/\operatorname{Var}(\hat\sigma^2/\sigma^2)\)</th></tr>
+<tr><td>normal data, one sample, \(n=10\)</td><td class="n">9</td><td class="n">9</td><td class="n">9.02 simulated</td></tr>
+<tr><td>exponential data, one sample, \(n=10\)</td><td class="n">9</td><td>no exact \(\chi^2\)</td><td class="n">2.46 simulated</td></tr>
+<tr><td>Welch, the example of <a class="xr" href="05-ttests.html#s5-7">5.7</a></td><td>none</td><td>approximate</td><td class="n">10.92</td></tr>
+<tr><td>mice, naive analysis</td><td>118, but of the wrong subspace</td><td>118 claimed</td><td>about 4 for the noise that matters</td></tr>
+</table>
+<p>For non-normal data, \(\operatorname{Var}(S^2/\sigma^2)=\frac{2}{n-1}+\frac{\kappa-3}{n}\), with the kurtosis <span class="ipa" title="pronunciation">(/kɚˈtoʊsɪs/)</span> \(\kappa=E[(X-\mu)^4]/\sigma^4\) (the snippet at the end of this subsection matches it). Exponential data have \(\kappa=9\), so 10 values estimate their variance as poorly as about 2.5 squared normals. That is one more reason for the CLT route of <a class="xr" href="05-ttests.html#s5-5">5.5</a>: it needs large \(n\), not a df count.</p>
+<p>The last row connects to section 7. The naive analysis counts correctly, but in the wrong subspace. Its 118 dimensions are mostly the neuron-within-mouse directions, which carry the variance \(\sigma_w^2\). The mouse offsets move the difference between the groups, and the subspace of these offsets has dimension 4. <span id="fm-pseudoreplication"></span>Pseudoreplication is the error of reading the count of one subspace and using it as the precision of another.</p>
+<details><summary>MATLAB: The residual plane, and the precision of s² for two distributions</summary>
+<pre>x = [7 15 8]; r = x - mean(x);
+P = eye(3) - ones(3)/3;                      % projection onto the residual plane
+[sum(r), rank(P), trace(P)]                  % residuals add to 0, the plane has dimension 2
+rng(0); n = 10; R = 1e5;
+v = var(randn(R, n), 0, 2);                  % s^2/sigma^2, normal data
+e = var(exprnd(1, R, n), 0, 2);              % s^2/sigma^2, exponential data (sigma = 1)
+[var(v), 2/(n-1); var(e), 2/(n-1) + 6/n]     % simulated against theory
+2 ./ [var(v), var(e)]                        % effective df = 2 / Var(s^2/sigma^2)</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/exprnd.html"><code>exprnd</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/eye.html"><code>eye</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rank.html"><code>rank</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.trace.html"><code>trace</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.var.html"><code>var</code></a></p>
+<pre class="out">ans =
+     0     2     2
+ans =
+    0.2217    0.2222
+    0.8144    0.8222
+ans =
+    9.0197    2.4559</pre>
+</details>
+
+<p class="tie">With these distributions, section <a class="xr" href="04-tests.html">4</a> can test a claim about a mean.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"Uncorrelated coordinates are always independent." Zero covariance gives independence only for jointly normal variables, and rotated exponential noise has uncorrelated but dependent coordinates.</p><p>"A non-integer df such as 10.92 counts free values." It means that the noise estimate is as precise as an average of 10.92 squared normals.</p></div>
+<div class="selftest"><h4>Self-test 3.4</h4>
+<div class="quiz" id="ex-3-4-1"><p><a class="qn" href="#ex-3-4-1">Exercise 3.4.1</a> <span class="r b">■ medium</span> <p>Take the data \(x=(2,8,11)\) and the basis \(q_1=(1,1,1)/\sqrt3\), \(q_2=(1,-1,0)/\sqrt2\), \(q_3=(1,1,-2)/\sqrt6\) of <a class="xr" href="#s3-4">3.4</a>. Compute the energy, the three coordinates, the split of the energy into fit and residual, and \(s^2\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The coordinates are \(c_j=q_j\cdot x\). The fit uses only \(c_1\), and the residual energy is \(c_2^2+c_3^2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The energy is \(\|x\|^2=4+64+121=189\).</p><p>The coordinates are \(c_1=21/\sqrt3=12.124\), \(c_2=(2-8)/\sqrt2=-4.243\), and \(c_3=(2+8-22)/\sqrt6=-4.899\) by the rotation part of <a class="xr" href="#s3-4">3.4</a>.</p><p>The squared coordinates are 147, 18, and 24. Their sum is 189, as Pythagoras requires.</p><p>The fit part is \(c_1^2=n\bar x^2=3\cdot7^2=147\), with \(\bar x=7\).</p><p>The residual part is \(c_2^2+c_3^2=18+24=42\). A direct check gives \((2-7)^2+(8-7)^2+(11-7)^2=25+1+16=42\).</p><p>The residual lives in a plane of dimension \(n-1=2\). So \(s^2=42/2=21\), by <a class="xr" href="02-est.html#s2-3">2.3</a>.</p><p>Answer: energy 189 = 147 (fit) + 42 (residual), coordinates \(12.124,\,-4.243,\,-4.899\), and \(s^2=21\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-3-4-2"><p><a class="qn" href="#ex-3-4-2">Exercise 3.4.2</a> <span class="r b">■ medium</span> <p>A sample has \(n=20\) iid exponential values, with kurtosis \(\kappa=9\). Give the count face of df and the precision face \(d=2/\operatorname{Var}(S^2/\sigma^2)\). Why do the two faces differ here?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use \(\operatorname{Var}(S^2/\sigma^2)=\frac{2}{n-1}+\frac{\kappa-3}{n}\) from the end of <a class="xr" href="#s3-4">3.4</a>. Then apply the precision form of <a class="xr" href="#s3-4">3.4</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_1,\dots,X_{20}\) be iid exponential with the variance \(\sigma^2\), and let \(S^2\) be their sample variance, a random variable. The kurtosis of one value is \(\kappa=E[(X_1-\mu)^4]/\sigma^4=9\), with \(\mu=E[X_1]\).</p><p>The count of free choices in the residual is \(n-1=19\), by the projection part of <a class="xr" href="#s3-4">3.4</a>.</p><p>The variance of the noise estimate is \(\frac{2}{19}+\frac{9-3}{20}=0.1053+0.3=0.4053\) (<a class="xr" href="#s3-4">3.4</a>, kurtosis formula).</p><p>The precision face is \(d=2/0.4053=4.935\). A simulation with \(2\times10^5\) samples gives 4.952.</p><p>For normal data, \(\kappa=3\), the second term vanishes, and \(d=19\) equals the count. Exponential noise is not isotropic. So the residual coordinates are not independent normals, and the count does not give \(\chi^2_{19}\).</p><p>Answer: the count is 19, but the precision is about 4.9 squared normals. The faces separate because the data are not normal.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-3-4-3"><p><a class="qn" href="#ex-3-4-3">Exercise 3.4.3</a> <span class="r b">■ medium</span> <p>Use the angle form \(t=\sqrt{n-1}\cot\gamma\) of <a class="xr" href="#s3-4">3.4</a>. (a) What are \(\gamma\) and \(t\) for \(x=(2,2,2,2)\)? (b) For \(n=5\), the two-sided test at \(\alpha=0.05\) rejects when \(|t|\gt2.776\). Which angles reject?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>For (a), find the residual. For (b), solve \(2\cot\gamma=2.776\). Then use the symmetry of \(\cot\) around 90°.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>All values are equal, so \(x\) points along \((1,1,1,1)\). Then \(\gamma=0\) and the residual is 0. So \(s=0\), and \(t\) is not defined (it grows without limit).</p><p>The boundary of the rejection region is \(t=2.776\). Here \(\sqrt{n-1}=\sqrt4=2\). Solve for \(\gamma\):</p>\[ \begin{aligned} 2\cot\gamma&=2.776\\ \cot\gamma&=1.388\\ \gamma&=\arctan(1/1.388)=35.8° \end{aligned} \]<p>A smaller angle gives a larger \(t\), so the angles below 35.8° reject.</p><p>Negative \(t\) gives the angles near 180°.</p><p>Answer: (a) \(\gamma=0\), and \(t\) has no finite value. (b) The test rejects when \(\gamma\lt35.8°\) or \(\gamma\gt144.2°\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-3-4-4"><p><a class="qn" href="#ex-3-4-4">Exercise 3.4.4</a> <span class="r g">● easy</span> <span class="tag">Multiple choice</span> <p>For \(n\) iid normal values, the residual sum of squares divided by \(\sigma^2\) is \(\chi^2_{n-1}\). Which statement explains the \(n-1\)?</p><ol type="A"><li>One data value is lost when the mean is computed.</li><li>The residual lies in the \((n-1)\)-dimensional plane perpendicular to \((1,\dots,1)\), and isotropic noise has \(n-1\) independent coordinates there.</li><li>The division by \(n-1\) is a convention that makes \(S^2\) larger.</li><li>The mean \(\bar X\) is a biased estimate of \(\mu\).</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the parts of <a class="xr" href="#s3-4">3.4</a> on the projection, on white noise, and on the count and the parameter. Ask where the fit lives and where the residual lives.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>B (by <a class="xr" href="#s3-4">3.4</a>).</p><p>B is right. The fit uses the direction \(q_1\), and the residual lives in the span of \(q_2,\dots,q_n\). Normal white noise has independent \(N(0,\sigma^2)\) coordinates in any orthonormal basis.</p><p>A fails, because no value is lost. The noise along \(q_1\) mixes with the signal, so it cannot help to estimate \(\sigma^2\).</p><p>C fails, because \(n-1\) is the dimension of the residual plane, and the division makes \(S^2\) unbiased (by <a class="xr" href="02-est.html#s2-3">2.3</a>).</p><p>D fails, because \(E[\bar X]=\mu\) (by <a class="xr" href="02-est.html#s2-1">2.1</a>).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>Squares of normal variables give the chi-square distribution. For normal data, the mean and the variance are independent, and their ratio gives \(t\). Degrees of freedom count the free directions.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Z statistic</b></td><td><b>t statistic</b></td><td>The denominator: Z uses the known \(\sigma\), and t uses the random \(S\). Z has no df, and t has \(n-1\) df (<a class="xr" href="#s3-3">3.3</a>).</td></tr><tr><td><b>Pivot</b></td><td><b>statistic</b></td><td>The parameter: a pivot can contain \(\mu\), but its distribution has no unknown parameter. \((\bar X-\mu)/(S/\sqrt n)\) is a pivot with the distribution \(t_{n-1}\), but not a statistic (<a class="xr" href="#s3-3">3.3</a>).</td></tr><tr><td><b>Sufficient statistic</b></td><td><b>ancillary statistic</b></td><td>The information about the parameter: a sufficient statistic holds all of it, and an ancillary one holds none. For \(\mu\) with \(\sigma\) fixed, \(\bar X\) is sufficient and \(S^2\) is ancillary (<a class="xr" href="#s3-2">3.2</a>).</td></tr><tr><td><b>Count of df</b></td><td><b>effective df</b></td><td>The source: the count is a dimension, and the effective df is \(2E[\hat\sigma^2]^2/\operatorname{Var}(\hat\sigma^2)\). For 10 exponential values, the count is 9 and the effective df is about 2.46 (<a class="xr" href="#s3-4">3.4</a>).</td></tr><tr><td><b>Fit</b></td><td><b>residual</b></td><td>The direction: the fit lies along \((1,\dots,1)\), and the residual is perpendicular to it. For 7, 15, 8, the energy 338 splits into 300 for the fit and 38 for the residual (<a class="xr" href="#s3-4">3.4</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a class=pv href="02-est.html">← Section 2. Estimators</a><a class=up href="index.html">Contents</a><a class=nx href="04-tests.html">Section 4. Tests and intervals →</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

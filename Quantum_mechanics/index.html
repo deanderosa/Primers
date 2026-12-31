@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Quantum mechanics primer</title>
+<meta name="claude:search" content="A textbook-style quantum mechanics course, from two slits to semiconductors and quantum computing. Readers follow numbered sections with proofs, drills, exercises with hidden hints and solutions, and interactive figures for slits, boxes, wells and tunneling. Sodium yellow and deep teal, serif text, light and dark mode. Quantum classical mechanics primer, course notes, book.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{const t=localStorage.getItem('qm-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="qm.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+<script defer src="qm.js"></script></head><body>
+
+<header class=hero><div><p class=up><a href="../index.html">All primers</a></p><button type=button id=theme>Dark mode</button><h1>Quantum mechanics primer</h1>
+<div class=intro><div><p class=lead>Electrons arrive at a screen one at a time, at random places. Nobody can predict the next dot. So why can everybody predict the pattern?</p>
+<p>The answer is quantum mechanics. An electron does not follow a path that you failed to see. It follows a rule for adding arrows, and the length of the total gives the odds.</p>
+<p>This course starts with two slits and follows that rule into atoms, semiconductors, light, chemical bonds and quantum computers. Sections A to F collect the mathematics.</p></div>
+<div><div class=facts><p><b>178–259 hours</b>for Sections 1 to 18, at your pace</p><p class=rating><b><span class="r k">◆ hard</span></b>on average over its 17 sections</p><p><b>18 sections</b>with 104 subsections, and 6 background sections, A to F, with 18 subsections. <span id=count>0</span> worked on paper</p><p><b>362 problems</b>all with full solutions, and eight exams</p><p><b>344 drills</b>and 123 proofs, each folded under its statement</p></div><dl class=lg><dt>Difficulty</dt><dd><span class="r g">● easy</span> 14 subsections, <span class="r b">■ medium</span> 38 subsections, <span class="r k">◆ hard</span> 44 subsections, <span class="r k">◆◆ very hard</span> 8 subsections<details class=scale><summary>What the ratings mean</summary>All primers use one scale, so a mark means the same in each of them. It assumes a first degree in engineering, and that you know the earlier subsections. <b>For a subsection,</b> it says how much is new at once. Easy: review, or one light idea. Medium: one or two new ideas, with calculation. Hard: several new ideas, or an abstract one, with proofs. Very hard: a long chain of ideas, or graduate-level material. <b>For a proof,</b> it says how hard it is to follow each step. Easy: a few direct lines. Medium: a standard method in several steps. Hard: an idea that is not obvious, or several results joined. Very hard: a long chain of ideas or lemmas. <b>For a problem,</b> it assumes that you have not opened the hint. Easy: one idea, a few lines. Medium: a method you were shown. Hard: you must find the method, join two ideas, or write a short proof. Very hard: it needs an idea that nobody handed you, and then real work. <b>A section</b> has the rounded average of its subsections, and <b>a primer</b> has the rounded average of its sections. <b>An exam or a hard set</b> has the rounded average of its problems.</details></dd><dt>Importance</dt><dd><b>!!</b> very important, <b>!</b> important, no mark average, <b>?</b> optional</dd><dt>Time</dt><dd>Shown for each subsection: a range for a first pass, with all exercises</dd></dl></div></div>
+<h3>The pattern, in one picture</h3>
+<p>Each dot below is one electron that passed two slits. The first dots look like noise. Wait, and stripes appear, with dark bands where electrons almost never land.</p>
+<canvas id="hero" role="img" aria-label="Dots of single electrons build up the stripes of a two-slit pattern" style="width:100%;height:clamp(150px,20vw,230px);display:block;border-radius:6px"></canvas><h3 id="guide">Before you start</h3>
+<div class="guide"><div><h4>How to use this primer</h4><ul><li>Read Sections 1 to 3 in order. They hold the ideas that every later section uses.</li><li>Open <a href="part0.html">Sections A to F</a> only when some mathematics stops you.</li><li>On a first pass, read the statements and the examples. Open the proofs on the second.</li><li>Try each exercise on paper before you open its hint.</li><li>Each subsection opens with a box “Companion reading”: textbook sections, lecture notes, videos or Wikipedia. Choose one source, and not all of them. The linked ones are free. For the books, see the <a href="part16.html#books">ranked list</a>.</li><li>Letters mark the mathematics (Sections A to F). Numbers mark the physics (Sections 1 to 18).</li></ul></div>
+<div><h4>Tips that pay off</h4><ul><li>Sketch the potential and guess the shape of ψ before you solve anything.</li><li>Check units and limits. What happens when the barrier gets very high, or the box very wide?</li><li>Use symmetry first. It makes many integrals zero.</li><li>Work in eV and nm. The numbers stay close to 1.</li></ul></div>
+<div><h4>Traps to avoid</h4><ul><li>Adding probabilities where you must add amplitudes.</li><li>Picturing the electron as a small ball on a hidden path.</li><li>Treating every state as a stationary state. A sum of two energies moves.</li><li>Dropping a relative phase. Only the overall phase has no effect.</li></ul></div>
+<div><h4>Keep these open</h4><ul><li><a href="part16.html#onepage">The theory on one page</a></li><li><a href="part16.html#potentials">Potentials that can be solved</a></li><li><a href="part16.html#notation">Notation</a> and <a href="part16.html#glossary">glossary</a></li><li><a href="https://physics.nist.gov/cuu/Constants/">NIST values of the constants</a></li><li><a href="https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/pages/lecture-notes/">MIT 8.04 lecture notes</a></li></ul></div></div>
+</div></header>
+<style>
+/* The guide on the cover, the same in every primer */
+.guide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}.guide>div{background:var(--soft);border-radius:6px;padding:16px 18px 10px}.guide h4{margin:0 0 8px;font-size:18px}.guide ul{margin:0;padding-left:18px;font-size:16px;line-height:1.45}.guide li{margin:0 0 8px}
+@media(max-width:1080px){.guide{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.guide{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<div class="bar cover"><a class="home all" href="../index.html">All primers</a><span class=home aria-hidden=true>/</span><a class=home href="index.html">Quantum mechanics primer</a><form role=search onsubmit="return false"><input id=q type=search placeholder="Search" aria-label="Search the book" autocomplete=off><ol id=hits></ol></form></div>
+<section class="band start" id=start style="padding-bottom:64px"><h2>How to use this</h2><p class=meta><span class="r g">● easy</span><span>!! very important</span><span>10–15 min</span></p>
+<p>The cards above are the short version. Here is the longer one, with the reasons.</p><h3 id="use">How to study</h3>
+<ol><li><b>Read the question under the title.</b> If you can answer it, do the drill, and continue with the next subsection.</li><li><b>Try the drill first,</b> if there is one, by hand. Then open the answers.</li><li><b>Read with a pencil.</b> At each line of algebra, find the reason why it follows from the line before.</li><li><b>Leave the proofs folded on the first pass.</b> Read the statement and the example. On the second pass, open the proof, then close it and write it yourself.</li><li><b>Attempt every problem in writing.</b> Make one full attempt before the hint, and a second one before the solution. Solutions stay blurred until you click them.</li><li><b>Tick the subsection</b> only when you have worked it on paper. Only you can see the ticks.</li></ol><p>If you are stuck for more than twenty minutes, follow the links back to the subsection that you need, or read the same topic in another book. Return to one old problem the next day.</p><p>The hard sets have no hints, but they let you check your final answer first. The ticks stay in this browser, and they open the answers to the big questions.</p>
+<h3 id="habits">Tips that pay off</h3>
+<ul>
+<li><b>Estimate before you solve.</b> Something of the mass m, held in a width a, has an energy of about ħ²/2ma². For an electron, ħ²/2m = 0.0381 eV nm² (<a class=x href="part0.html#m-units">D.2</a>).</li>
+<li><b>Sketch ψ first.</b> It waves where E &gt; V, and faster where E − V is larger. It bends away from the axis where E &lt; V. The ground state has no node (<a class=x href="part4.html#matching">4.1</a>, <a class=x href="part4.html#finitewell">4.2</a>).</li>
+<li><b>Write a test function</b> behind every operator product. Most sign errors in commutators vanish (<a class=x href="part2.html#operators">2.5</a>).</li>
+<li><b>Look for symmetry before you integrate.</b> An odd function over an even interval gives 0 (<a class=x href="part14.html#symmetry">14.5</a>).</li>
+<li><b>For anything that moves, use one recipe:</b> split the start into energy states, give each its phase, and add (<a class=x href="part3.html#expansion">3.4</a>).</li>
+<li><b>Test the answer three ways:</b> the units, the size of the number, and a limit that you know.</li>
+<li><b>End in words.</b> What was measured, which results are possible, and how likely is each?</li>
+<li><b>Return after a day.</b> Close the book, and write one derivation from the day before.</li>
+</ul>
+<h3 id="traps">Traps to avoid</h3>
+<ul>
+<li><b>Do not add probabilities for paths that nobody can distinguish.</b> Add the amplitudes, and square at the end (<a class=x href="part1.html#twoslits">1.2</a>).</li>
+<li><b>Do not use Ĥψ = Eψ as the law of motion.</b> It holds only for states with one sharp energy. The law is iħ ∂ψ/∂t = Ĥψ (<a class=x href="part2.html#schrodinger">2.2</a>, <a class=x href="part2.html#stationary">2.4</a>).</li>
+<li><b>Do not give a sum of states one common phase.</b> Each energy turns at its own rate. That difference is what makes things move (<a class=x href="part3.html#slosh">3.3</a>).</li>
+<li><b>Do not read a mean as a result.</b> ⟨E⟩ can lie between two levels, where no measurement ever finds it (<a class=x href="part3.html#pairs3">pairs, Section 3</a>).</li>
+<li><b>Do not blame clumsy instruments for ΔxΔp.</b> The spread belongs to the state (<a class=x href="part2.html#pairs2">pairs, Section 2</a>).</li>
+<li><b>Do not swap operators as if they were numbers.</b> The order matters, and most of the subject comes from that (<a class=x href="part2.html#operators">2.5</a>, <a class=x href="part5.html#ladder">5.3</a>).</li>
+<li><b>Do not picture an orbit, or a spinning ball.</b> An orbital is a standing wave (<a class=x href="part7.html#pairs7">pairs, Section 7</a>). Spin needs no motion in space (<a class=x href="part8.html#spin">8.1</a>).</li>
+<li><b>Do not say that a quantum computer “tries all answers at once”.</b> You see only one sample. The work is in making the wrong answers cancel (<a class=x href="part10.html#grover">10.4</a>).</li>
+</ul>
+<p>These are not beginners’ mistakes only. In tests of advanced students, more than a third believed the second one. About a third made the third (<a href="https://arxiv.org/abs/1504.02056">Singh and Marshman, a review of student difficulties</a>).</p>
+<h3 id="sheets">Keep these open</h3>
+<p style="margin-bottom:6px"><b>In this book</b></p><ul>
+<li><a class=x href="part16.html#onepage">The theory on one page</a>: every postulate, and where it came from</li>
+<li><a class=x href="part16.html#methods">Which method fits which problem</a></li>
+<li><a class=x href="part16.html#potentials">Every potential that can be solved</a>, with energies and states</li>
+<li><a class=x href="part0.html#m-integrals">The integrals that return often</a>, and <a class=x href="part0.html#m-units">constants in eV and nm</a></li>
+<li><a class=x href="part16.html#notation">Notation</a> and <a class=x href="part16.html#glossary">glossary</a>. Every section ends with its confusion pairs</li>
+<li><a class=x href="part16.html#books">The best books, ranked</a></li>
+<li><a class=x href="lab.html">Eight short programs</a> that solve what paper cannot</li>
+</ul><p style="margin-bottom:6px"><b>Elsewhere, all free</b></p><ul>
+<li><a href="https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/346ae498c1d31ef316a43399ca63a99a_MIT8_04S13_formusheet.pdf">MIT 8.04 formula sheet</a> (PDF), for Sections 1 to 7</li>
+<li><a href="https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/resources/mit8_05f13_exam_form_2013">MIT 8.05 formula sheet</a>, for spin, angular momentum and Section 14</li>
+<li><a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-clebsch-gordan-coefs.pdf">Clebsch–Gordan coefficients and spherical harmonics</a> on one page (PDF, Particle Data Group), for <a class=x href="part15.html#addj">15.1</a></li>
+<li><a href="https://physics.nist.gov/cuu/pdf/wallet_2022.pdf">Constants on a wallet card</a> (PDF, NIST)</li>
+<li>Simulations to play with: <a href="https://www.falstad.com/qm1d/">wells in one dimension</a> and <a href="https://www.falstad.com/qmatom/">hydrogen orbitals</a> by P. Falstad, and <a href="https://phet.colorado.edu/en/simulations/quantum-bound-states">quantum bound states</a> by PhET</li>
+</ul>
+<h3 id="need">What you need</h3>
+<p>You need calculus, linear algebra with eigenvalues, Fourier transforms, and basic probability. Sections A to F review all of it. Where another book of yours explains something, there is a short reminder and a link: the <a href="../Classical_mechanics/index.html#start">classical mechanics primer, start page</a>, and the <a href="../Statistics/index.html">statistics primer, start page</a>.</p><p><a href="part0.html">Sections A to F</a> collect the mathematics for the numbered sections. Read A to D first, or open one when you need it. E and F belong to the later sections, from vector calculus to numerical methods.</p><ul class=bg><li class=gl><a href="part0.html#bgA">Section A. Numbers, functions and equations</a></li><li><a href="part0.html#m-complex">A.1 Complex numbers and phases</a></li><li><a href="part0.html#m-functions">A.2 Functions and approximations</a></li><li><a href="part0.html#m-integrals">A.3 The integrals that return often</a></li><li><a href="part0.html#m-ode">A.4 Differential equations</a></li><li class=gl><a href="part0.html#bgB">Section B. Vectors and transforms</a></li><li><a href="part0.html#m-matrices">B.1 Vectors, matrices, eigenvalues</a></li><li><a href="part0.html#m-hilbert">B.2 Functions as vectors</a></li><li><a href="part0.html#m-fourier">B.3 Fourier transform and delta function</a></li><li class=gl><a href="part0.html#bgC">Section C. Space, chance and series</a></li><li><a href="part0.html#m-3d">C.1 Three dimensions and spherical coordinates</a></li><li><a href="part0.html#m-prob">C.2 Probability in one page</a></li><li><a href="part0.html#m-series">C.3 Series solutions and special functions</a></li><li class=gl><a href="part0.html#bgD">Section D. Notation and units</a></li><li><a href="part0.html#m-dirac">D.1 Bras, kets and tensor products</a></li><li><a href="part0.html#m-units">D.2 Units, and arithmetic for codes</a></li><li class=gl><a href="part0.html#bgE">Section E. Fields, operators and waves</a></li><li><a href="part0.html#m-vector">E.1 Vector calculus: divergence and curl</a></li><li><a href="part0.html#m-commut">E.2 Commutators, exponentials and permutations</a></li><li><a href="part0.html#m-asymp">E.3 Fast phases: stationary phase and the Airy function</a></li><li><a href="part0.html#m-green">E.4 Point sources: Green’s functions</a></li><li class=gl><a href="part0.html#bgF">Section F. Mechanics and computing</a></li><li><a href="part0.html#m-classical">F.1 Action, Hamiltonian and canonical momentum</a></li><li><a href="part0.html#m-numerics">F.2 Numerical methods, and how they fail</a></li></ul>
+<h3 id="stages">The parts</h3>
+<p>Each answer stays locked until you tick the subsections before it. You can open it anyway.</p><h4 class=parthd>Part 1. Waves in one dimension<span>42–62 hours</span></h4><ol class=parts><li><h4><a href="part1.html">Section 1. Waves, slits, and the first surprise</a> <span class="r b">■ medium</span></h4><p style="margin:6px 0 0">Add amplitudes, then square. Everything strange starts here.</p><ul><li data-need="huygens"><a href="part1.html#huygens">1.1 Huygens’ principle</a><span class="r g">●</span><span>!</span><span>30–45 min</span></li><li data-need="twoslits"><a href="part1.html#twoslits">1.2 Two slits: add, then square</a><span class="r b">■</span><span>!!</span><span>60–80 min</span></li><li data-need="slitwidth"><a href="part1.html#slitwidth">1.3 One wide slit, both together, and gratings</a><span class="r b">■</span><span>!</span><span>70–100 min</span></li><li data-need="farfield"><a href="part1.html#farfield">1.4 The far field is a Fourier transform</a><span class="r b">■</span><span>!!</span><span>45–60 min</span></li><li data-need="electrons"><a href="part1.html#electrons">1.5 One electron at a time</a><span class="r b">■</span><span>!!</span><span>50–70 min</span></li><li data-need="hard1"><a href="part1.html#hard1">Hard set 1</a><span class="r k">◆◆</span><span></span><span>3–5 hours</span></li></ul><a class=ask href="part1.html#pay1">If each electron arrives alone, what does it interfere with?</a></li><li><h4><a href="part2.html">Section 2. The wavefunction and its equation</a> <span class="r b">■ medium</span></h4><p style="margin:6px 0 0">What ψ means, how it moves, and what an operator is.</p><ul><li data-need="psi"><a href="part2.html#psi">2.1 The wavefunction and probability</a><span class="r g">●</span><span>!!</span><span>50–70 min</span></li><li data-need="schrodinger"><a href="part2.html#schrodinger">2.2 The Schrödinger equation</a><span class="r b">■</span><span>!!</span><span>50–70 min</span></li><li data-need="current"><a href="part2.html#current">2.3 Conservation of probability</a><span class="r b">■</span><span>!!</span><span>50–70 min</span></li><li data-need="stationary"><a href="part2.html#stationary">2.4 Stationary states</a><span class="r b">■</span><span>!!</span><span>50–70 min</span></li><li data-need="operators"><a href="part2.html#operators">2.5 Operators and momentum</a><span class="r k">◆</span><span>!!</span><span>60–90 min</span></li><li data-need="packets"><a href="part2.html#packets">2.6 Free particles and wave packets</a><span class="r k">◆</span><span>!</span><span>70–100 min</span></li><li data-need="hard2"><a href="part2.html#hard2">Hard set 2</a><span class="r k">◆◆</span><span></span><span>4–6 hours</span></li></ul><a class=ask href="part2.html#pay2">Why can you not know position and momentum at once?</a></li><li><h4><a href="part3.html">Section 3. Particle in a box</a> <span class="r b">■ medium</span></h4><p style="margin:6px 0 0">The first problem that you can solve completely.</p><ul><li data-need="box"><a href="part3.html#box">3.1 The infinite well</a><span class="r b">■</span><span>!!</span><span>60–80 min</span></li><li data-need="densities"><a href="part3.html#densities">3.2 Where is the particle?</a><span class="r b">■</span><span>!</span><span>40–60 min</span></li><li data-need="slosh"><a href="part3.html#slosh">3.3 A state that moves</a><span class="r b">■</span><span>!!</span><span>40–60 min</span></li><li data-need="expansion"><a href="part3.html#expansion">3.4 Any starting shape</a><span class="r b">■</span><span>!!</span><span>60–90 min</span></li><li data-need="dos"><a href="part3.html#dos">3.5 Boxes in 2D and 3D</a><span class="r b">■</span><span>!</span><span>60–80 min</span></li><li data-need="hard3"><a href="part3.html#hard3">Hard set 3</a><span class="r k">◆◆</span><span></span><span>4–6 hours</span></li></ul><a class=ask href="part3.html#pay3">Why does a quantum dot change color with its size?</a></li><li><h4><a href="part4.html">Section 4. Wells, steps, barriers</a> <span class="r k">◆ hard</span></h4><p style="margin:6px 0 0">What a wave does where a particle must reverse.</p><ul><li data-need="matching"><a href="part4.html#matching">4.1 Matching conditions</a><span class="r b">■</span><span>!!</span><span>50–70 min</span></li><li data-need="finitewell"><a href="part4.html#finitewell">4.2 The finite well</a><span class="r k">◆</span><span>!!</span><span>80–110 min</span></li><li data-need="step"><a href="part4.html#step">4.3 Steps: reflection without a wall</a><span class="r b">■</span><span>!!</span><span>50–70 min</span></li><li data-need="barrier"><a href="part4.html#barrier">4.4 The barrier and tunneling</a><span class="r k">◆</span><span>!!</span><span>80–100 min</span></li><li data-need="transfer"><a href="part4.html#transfer">4.5 Transfer matrices</a><span class="r b">■</span><span>!!</span><span>70–90 min</span></li><li data-need="hard4"><a href="part4.html#hard4">Hard set 4</a><span class="r k">◆◆</span><span></span><span>4–7 hours</span></li></ul><a class=ask href="part4.html#pay4">How does a nucleus that has too little energy still decay?</a></li><li><h4><a href="part5.html">Section 5. The harmonic oscillator</a> <span class="r k">◆ hard</span></h4><p style="margin:6px 0 0">The most useful solvable problem.</p><ul><li data-need="sho-why"><a href="part5.html#sho-why">5.1 Why it is everywhere</a><span class="r b">■</span><span>!!</span><span>45–60 min</span></li><li data-need="hermite"><a href="part5.html#hermite">5.2 The series solution</a><span class="r k">◆</span><span>!!</span><span>70–100 min</span></li><li data-need="ladder"><a href="part5.html#ladder">5.3 The ladder</a><span class="r k">◆</span><span>!!</span><span>60–80 min</span></li><li data-need="oscclass"><a href="part5.html#oscclass">5.4 Where is the mass?</a><span class="r b">■</span><span>!</span><span>45–60 min</span></li><li data-need="hard5"><a href="part5.html#hard5">Hard set 5</a><span class="r k">◆◆</span><span></span><span>4–6 hours</span></li></ul><a class=ask href="part5.html#pay5">Why can helium not freeze at normal pressure?</a></li></ol>
+<h4 class=parthd>Part 2. Atoms<span>26–39 hours</span></h4><ol class=parts><li><h4><a href="part6.html">Section 6. Three dimensions and angular momentum</a> <span class="r k">◆ hard</span></h4><p style="margin:6px 0 0">Spheres, and the shapes that live on them.</p><ul><li data-need="laplace"><a href="part6.html#laplace">6.1 The Laplacian on a sphere</a><span class="r k">◆</span><span>!</span><span>50–70 min</span></li><li data-need="ylm"><a href="part6.html#ylm">6.2 Spherical harmonics</a><span class="r k">◆</span><span>!!</span><span>80–110 min</span></li><li data-need="angmom"><a href="part6.html#angmom">6.3 Angular momentum</a><span class="r k">◆</span><span>!!</span><span>70–100 min</span></li><li data-need="radial"><a href="part6.html#radial">6.4 The radial equation</a><span class="r b">■</span><span>!!</span><span>60–80 min</span></li><li data-need="hard6"><a href="part6.html#hard6">Hard set 6</a><span class="r k">◆◆</span><span></span><span>4–7 hours</span></li></ul><a class=ask href="part6.html#pay6">Why are the orbitals shaped like that?</a></li><li><h4><a href="part7.html">Section 7. Hydrogen</a> <span class="r b">■ medium</span></h4><p style="margin:6px 0 0">One electron and one proton, solved exactly.</p><ul><li data-need="hsetup"><a href="part7.html#hsetup">7.1 The problem, and an estimate</a><span class="r b">■</span><span>!!</span><span>50–70 min</span></li><li data-need="hsolve"><a href="part7.html#hsolve">7.2 The full solution</a><span class="r k">◆</span><span>!!</span><span>1.5–2 hours</span></li><li data-need="hradial"><a href="part7.html#hradial">7.3 Where is the electron?</a><span class="r b">■</span><span>!!</span><span>50–70 min</span></li><li data-need="hspectrum"><a href="part7.html#hspectrum">7.4 Quantum numbers and light</a><span class="r b">■</span><span>!!</span><span>50–70 min</span></li><li data-need="hard7"><a href="part7.html#hard7">Hard set 7</a><span class="r k">◆◆</span><span></span><span>4–7 hours</span></li></ul><a class=ask href="part7.html#pay7">Why does the atom not collapse?</a></li><li><h4><a href="part8.html">Section 8. Spin and the exclusion principle</a> <span class="r k">◆ hard</span></h4><p style="margin:6px 0 0">Two states, and two particles that nobody can distinguish.</p><ul><li data-need="spin"><a href="part8.html#spin">8.1 Spin</a><span class="r b">■</span><span>!!</span><span>80–100 min</span></li><li data-need="twop"><a href="part8.html#twop">8.2 Two particles</a><span class="r k">◆</span><span>!!</span><span>60–80 min</span></li><li data-need="identical"><a href="part8.html#identical">8.3 Identical particles</a><span class="r k">◆</span><span>!!</span><span>50–70 min</span></li><li data-need="exclusion"><a href="part8.html#exclusion">8.4 The exclusion principle</a><span class="r k">◆</span><span>!!</span><span>60–80 min</span></li><li data-need="atoms"><a href="part8.html#atoms">8.5 Helium and the shells</a><span class="r k">◆</span><span>!</span><span>60–80 min</span></li><li data-need="hard8"><a href="part8.html#hard8">Hard set 8</a><span class="r k">◆◆</span><span></span><span>4–7 hours</span></li></ul><a class=ask href="part8.html#pay8">Why is there a periodic table, and why can you not walk through the floor?</a></li></ol>
+<h4 class=parthd>Part 3. Solids, qubits, light and bonds<span>39–56 hours</span></h4><ol class=parts><li><h4><a href="part9.html">Section 9. Kronig–Penney and solids</a> <span class="r b">■ medium</span></h4><p style="margin:6px 0 0">From one well to a crystal.</p><ul><li data-need="blochsec"><a href="part9.html#blochsec">9.1 Bloch’s theorem</a><span class="r k">◆</span><span>!!</span><span>60–80 min</span></li><li data-need="kpsec"><a href="part9.html#kpsec">9.2 The Kronig–Penney crystal</a><span class="r k">◆</span><span>!!</span><span>70–90 min</span></li><li data-need="bands"><a href="part9.html#bands">9.3 Bands and gaps</a><span class="r b">■</span><span>!!</span><span>50–70 min</span></li><li data-need="gap"><a href="part9.html#gap">9.4 Where the gap comes from</a><span class="r k">◆</span><span>!!</span><span>50–70 min</span></li><li data-need="mstar"><a href="part9.html#mstar">9.5 Effective mass and holes</a><span class="r b">■</span><span>!!</span><span>60–80 min</span></li><li data-need="filling"><a href="part9.html#filling">9.6 Filling the bands</a><span class="r b">■</span><span>!!</span><span>60–80 min</span></li><li data-need="hard9"><a href="part9.html#hard9">Hard set 9</a><span class="r k">◆◆</span><span></span><span>4–7 hours</span></li></ul><a class=ask href="part9.html#pay9">Why does silicon do what copper cannot?</a></li><li><h4><a href="part10.html">Section 10. Quantum computing</a> <span class="r k">◆ hard</span></h4><p style="margin:6px 0 0">Qubits, gates and entanglement, from the spin of Section 8.</p><ul><li data-need="qubit"><a href="part10.html#qubit">10.1 One qubit</a><span class="r b">■</span><span>!!</span><span>60–80 min</span></li><li data-need="entangle"><a href="part10.html#entangle">10.2 Two qubits and entanglement</a><span class="r k">◆</span><span>!!</span><span>70–90 min</span></li><li data-need="circuits"><a href="part10.html#circuits">10.3 Circuits, functions and phases</a><span class="r k">◆</span><span>!!</span><span>70–90 min</span></li><li data-need="grover"><a href="part10.html#grover">10.4 Search</a><span class="r k">◆</span><span>!!</span><span>60–80 min</span></li><li data-need="shor"><a href="part10.html#shor">10.5 Periods and factoring</a><span class="r k">◆</span><span>!!</span><span>80–110 min</span></li><li data-need="errors"><a href="part10.html#errors">10.6 Noise and correction</a><span class="r k">◆</span><span>!</span><span>60–80 min</span></li><li data-need="reversible"><a href="part10.html#reversible">10.7 Reversible logic, and a contradiction without statistics</a><span class="r k">◆</span><span>!</span><span>70–90 min</span></li><li data-need="hard10"><a href="part10.html#hard10">Hard set 10</a><span class="r k">◆◆</span><span></span><span>4–7 hours</span></li></ul><a class=ask href="part10.html#pay10">What can a quantum computer do faster, and why only some things?</a></li><li><h4><a href="part11.html">Section 11. The electron and light</a> <span class="r k">◆ hard</span></h4><p style="margin:6px 0 0">Small disturbances, transitions, and the laser.</p><ul><li data-need="pert"><a href="part11.html#pert">11.1 Small disturbances</a><span class="r k">◆</span><span>!!</span><span>70–90 min</span></li><li data-need="golden"><a href="part11.html#golden">11.2 Transitions</a><span class="r k">◆</span><span>!!</span><span>70–90 min</span></li><li data-need="lightatom"><a href="part11.html#lightatom">11.3 Atoms and light</a><span class="r k">◆</span><span>!!</span><span>80–100 min</span></li><li data-need="laser"><a href="part11.html#laser">11.4 The laser</a><span class="r b">■</span><span>!</span><span>50–60 min</span></li><li data-need="hard11"><a href="part11.html#hard11">Hard set 11</a><span class="r k">◆◆</span><span></span><span>4–6 hours</span></li></ul><a class=ask href="part11.html#pay11">How does an electron make light?</a></li><li><h4><a href="part12.html">Section 12. The electron as glue</a> <span class="r b">■ medium</span></h4><p style="margin:6px 0 0">Two nuclei, one electron, and the chemical bond.</p><ul><li data-need="bo"><a href="part12.html#bo">12.1 Slow nuclei, fast electrons</a><span class="r b">■</span><span>!</span><span>40–50 min</span></li><li data-need="h2plus"><a href="part12.html#h2plus">12.2 One electron, two protons</a><span class="r k">◆</span><span>!!</span><span>80–100 min</span></li><li data-need="h2"><a href="part12.html#h2">12.3 Two electrons: the covalent bond</a><span class="r k">◆</span><span>!!</span><span>50–70 min</span></li><li data-need="polar"><a href="part12.html#polar">12.4 Unequal partners and directions</a><span class="r b">■</span><span>!!</span><span>60–80 min</span></li><li data-need="huckel"><a href="part12.html#huckel">12.5 Chains, rings and colors</a><span class="r b">■</span><span>!</span><span>50–70 min</span></li><li data-need="hard12"><a href="part12.html#hard12">Hard set 12</a><span class="r k">◆◆</span><span></span><span>4–6 hours</span></li></ul><a class=ask href="part12.html#pay12">Why do atoms stick together, and why does helium refuse?</a></li></ol>
+<h4 class=parthd>Part 4. The general theory<span>44–63 hours</span></h4><ol class=parts><li><h4><a href="part13.html">Section 13. The electron in a magnet, and close to the speed of light</a> <span class="r k">◆ hard</span></h4><p style="margin:6px 0 0">Phases without forces, Landau levels, and the positron.</p><ul><li data-need="abeffect"><a href="part13.html#abeffect">13.1 A phase without a force</a><span class="r k">◆</span><span>!!</span><span>70–90 min</span></li><li data-need="landau"><a href="part13.html#landau">13.2 Landau levels</a><span class="r k">◆</span><span>!!</span><span>70–90 min</span></li><li data-need="spinorbit"><a href="part13.html#spinorbit">13.3 The electron at high speed</a><span class="r k">◆</span><span>!</span><span>60–80 min</span></li><li data-need="dirac"><a href="part13.html#dirac">13.4 Dirac’s equation</a><span class="r k">◆◆</span><span>!</span><span>80–110 min</span></li><li data-need="hard13"><a href="part13.html#hard13">Hard set 13</a><span class="r k">◆◆</span><span></span><span>4–7 hours</span></li></ul><a class=ask href="part13.html#pay13">How can a dirty piece of semiconductor measure a constant of nature to nine digits?</a></li><li><h4><a href="part14.html">Section 14. The theory in its general form</a> <span class="r k">◆ hard</span></h4><p style="margin:6px 0 0">States, operators, symmetry, and what happens to a part of a system.</p><ul><li data-need="hilbert"><a href="part14.html#hilbert">14.1 The space of states</a><span class="r k">◆</span><span>!!</span><span>70–90 min</span></li><li data-need="selfadj"><a href="part14.html#selfadj">14.2 Operators and what can be measured</a><span class="r k">◆◆</span><span>!!</span><span>80–110 min</span></li><li data-need="general"><a href="part14.html#general">14.3 The postulates, and what follows at once</a><span class="r k">◆</span><span>!!</span><span>80–100 min</span></li><li data-need="evolution"><a href="part14.html#evolution">14.4 Motion in general</a><span class="r k">◆</span><span>!!</span><span>70–90 min</span></li><li data-need="symmetry"><a href="part14.html#symmetry">14.5 Symmetry</a><span class="r k">◆</span><span>!!</span><span>60–80 min</span></li><li data-need="density"><a href="part14.html#density">14.6 Parts of a system</a><span class="r k">◆</span><span>!!</span><span>70–90 min</span></li><li data-need="hard14"><a href="part14.html#hard14">Hard set 14</a><span class="r k">◆◆</span><span></span><span>5–8 hours</span></li></ul><a class=ask href="part14.html#pay14">How much of quantum mechanics could be different?</a></li><li><h4><a href="part15.html">Section 15. The methods of the course</a> <span class="r k">◆ hard</span></h4><p style="margin:6px 0 0">Adding angular momenta, bounds, WKB, and scattering.</p><ul><li data-need="addj"><a href="part15.html#addj">15.1 Adding angular momenta</a><span class="r k">◆</span><span>!!</span><span>80–100 min</span></li><li data-need="variation"><a href="part15.html#variation">15.2 Bounds on energies</a><span class="r k">◆</span><span>!!</span><span>70–90 min</span></li><li data-need="wkb"><a href="part15.html#wkb">15.3 Slowly varying potentials: WKB</a><span class="r k">◆◆</span><span>!!</span><span>1.5–2 hours</span></li><li data-need="smatrix"><a href="part15.html#smatrix">15.4 Scattering on a line</a><span class="r k">◆</span><span>!</span><span>60–80 min</span></li><li data-need="born"><a href="part15.html#born">15.5 Scattering in three dimensions</a><span class="r k">◆◆</span><span>!!</span><span>1.5–2 hours</span></li><li data-need="partial"><a href="part15.html#partial">15.6 Partial waves</a><span class="r k">◆◆</span><span>!</span><span>80–100 min</span></li><li data-need="hard15"><a href="part15.html#hard15">Hard set 15</a><span class="r k">◆◆</span><span></span><span>5–8 hours</span></li></ul><a class=ask href="part15.html#pay15">How do you see the inside of something that is too small to see?</a></li><li><h4><a href="paths.html">Section 16. All the paths, and all the pairs</a> <span class="r k">◆◆ very hard</span></h4><p style="margin:6px 0 0">Feynman’s sum over paths, imaginary time, and superconductivity.</p><ul><li data-need="paths"><a href="paths.html#paths">16.1 The sum over all paths</a><span class="r k">◆◆</span><span>!!</span><span>80–100 min</span></li><li data-need="imagtime"><a href="paths.html#imagtime">16.2 Imaginary time</a><span class="r k">◆</span><span>!</span><span>60–80 min</span></li><li data-need="cooper"><a href="paths.html#cooper">16.3 Two electrons above a full sea</a><span class="r k">◆◆</span><span>!!</span><span>70–90 min</span></li><li data-need="bcs"><a href="paths.html#bcs">16.4 All electrons at once</a><span class="r k">◆◆</span><span>!!</span><span>80–100 min</span></li><li data-need="josephson"><a href="paths.html#josephson">16.5 One wave for all electrons</a><span class="r k">◆</span><span>!!</span><span>80–100 min</span></li><li data-need="hard16"><a href="paths.html#hard16">Hard set 16</a><span class="r k">◆</span><span></span><span>4–7 hours</span></li></ul><a class=ask href="paths.html#pay16">How can a current run for years without a battery?</a></li></ol>
+<h4 class=parthd>Part 5. The laboratory and the final self-test<span>8–12 hours</span></h4><ol class=parts><li><h4><a href="lab.html">Section 17. The computing laboratory</a> <span class="r b">■ medium</span></h4><p style="margin:6px 0 0">Eight short programs that you can run and change.</p><ul><li data-need="lab1"><a href="lab.html#lab1">17.1 A matrix for every potential</a><span class="r g">●</span><span>!!</span><span>40–60 min</span></li><li data-need="lab2"><a href="lab.html#lab2">17.2 A packet hits a wall</a><span class="r b">■</span><span>!!</span><span>50–70 min</span></li><li data-need="lab3"><a href="lab.html#lab3">17.3 Hydrogen from a computer</a><span class="r b">■</span><span>!!</span><span>40–60 min</span></li><li data-need="lab4"><a href="lab.html#lab4">17.4 Bands in two ways</a><span class="r b">■</span><span>!</span><span>50–70 min</span></li><li data-need="lab5"><a href="lab.html#lab5">17.5 Bounds that close in</a><span class="r b">■</span><span>!</span><span>40–60 min</span></li><li data-need="lab6"><a href="lab.html#lab6">17.6 A quantum computer in thirty lines</a><span class="r b">■</span><span>!</span><span>50–70 min</span></li><li data-need="lab7"><a href="lab.html#lab7">17.7 Real data: the Rydberg constant</a><span class="r b">■</span><span>!!</span><span>50–70 min</span></li><li data-need="lab8"><a href="lab.html#lab8">17.8 Rolling dice for the ground state</a><span class="r b">■</span><span>!</span><span>60–80 min</span></li></ul></li><li><h4><a href="part16.html">Section 18. Final self-test and reference</a> <span class="r g">● easy</span></h4><p style="margin:6px 0 0">Final self-test, three exams, the tables, what is proved, notation, glossary, history.</p><ul><li data-need="selftest"><a href="part16.html#selftest">18.1 Final self-test</a><span class="r b">■</span><span>!!</span><span>3–5 hours</span></li><li data-need="exam1"><a href="part16.html#exam1">18.2 Exam 1</a><span class="r k">◆</span><span>!</span><span>2 h</span></li><li data-need="exam2"><a href="part16.html#exam2">18.3 Exam 2</a><span class="r k">◆</span><span>!</span><span>2 h</span></li><li data-need="final"><a href="part16.html#final">18.4 Final exam</a><span class="r k">◆</span><span>!!</span><span>3 h</span></li><li data-need="title"><a href="part16.html#title">18.5 What the electron does</a><span class="r g">●</span><span>!!</span><span>15–20 min</span></li><li data-need="onepage"><a href="part16.html#onepage">18.6 The formulas on one page</a><span class="r g">●</span><span>!!</span><span>15–20 min</span></li><li data-need="methods"><a href="part16.html#methods">18.7 The methods on one page</a><span class="r g">●</span><span>!</span><span>10–15 min</span></li><li data-need="potentials"><a href="part16.html#potentials">18.8 Potentials that can be solved</a><span class="r g">●</span><span>!</span><span>10–15 min</span></li><li data-need="rigor"><a href="part16.html#rigor">18.9 What is proved here, and what is quoted</a><span class="r g">●</span><span>!!</span><span>10–15 min</span></li><li data-need="course"><a href="part16.html#course">18.10 A plan for two semesters</a><span class="r g">●</span><span>!!</span><span>10 min</span></li><li data-need="notation"><a href="part16.html#notation">18.11 Notation</a><span class="r g">●</span><span></span><span>5–10 min</span></li><li data-need="glossary"><a href="part16.html#glossary">18.12 Glossary</a><span class="r g">●</span><span></span><span>10–20 min</span></li><li data-need="history"><a href="part16.html#history">18.13 A short history</a><span class="r g">●</span><span>?</span><span>10–15 min</span></li><li data-need="next"><a href="part16.html#next">18.14 Where to go next</a><span class="r g">●</span><span>?</span><span>5–10 min</span></li><li data-need="books"><a href="part16.html#books">18.15 The best books, ranked</a><span class="r g">●</span><span>!!</span><span>10–15 min</span></li></ul></li></ol><h4 id=exams>Exams</h4><p>Eight tests with a clock and points. Start with Exam 0: in 45 minutes, it tells you which of the lettered sections you can skip. The <a href="exams.html">exam page</a> explains how to take them.</p><div class=scroll><table><thead><tr><th>Exam</th><th>Covers</th><th>Time</th><th>When</th></tr></thead><tbody><tr><td><a href="exams.html#e0">Exam 0</a></td><td>Sections A to D</td><td>45 min</td><td>Before Section 1</td></tr><tr><td><a href="part16.html#exam1">Exam 1</a></td><td>Sections 1 to 5</td><td>2 h</td><td>Week 8, for practice</td></tr><tr><td><a href="exams.html#e1b">Exam 1, second version</a></td><td>Sections 1 to 5</td><td>2 h</td><td>A week later, as the real test</td></tr><tr><td><a href="part16.html#exam2">Exam 2</a></td><td>Sections 6 to 9, 11, 14</td><td>2 h</td><td>Week 8 of the second semester</td></tr><tr><td><a href="exams.html#e3">Exam 3</a></td><td>Sections 10, 12, 13, 15</td><td>2 h</td><td>End of the second semester</td></tr><tr><td><a href="part16.html#final">Final exam</a></td><td>Everything</td><td>3 h</td><td>Week 15, for practice</td></tr><tr><td><a href="exams.html#e4">Final exam, second version</a></td><td>Everything</td><td>3 h</td><td>Two weeks later</td></tr><tr><td><a href="exams.html#e5">Qualifying exam</a></td><td>Everything, with Section 16</td><td>4 h</td><td>In the style of the exam that opens a PhD program</td></tr></tbody></table></div>
+<h3 id="map">What builds on what</h3>
+<figure class="dep"><svg width="687pt" height="874pt" role="img" aria-label="Map of the sections: an arrow goes from a section to a section that needs it"
+ viewBox="0.00 0.00 687.00 874.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 870)">
+<polygon fill="none" stroke="none" points="-4,4 -4,-870 683,-870 683,4 -4,4"/>
+<g id="node1" class="node">
+<g id="a_node1"><a xlink:href="part0.html" xlink:title="Numbers, functions and equations">
+<path d="M245.5,-866C245.5,-866 166.5,-866 166.5,-866 160.5,-866 154.5,-860 154.5,-854 154.5,-854 154.5,-828 154.5,-828 154.5,-822 160.5,-816 166.5,-816 166.5,-816 245.5,-816 245.5,-816 251.5,-816 257.5,-822 257.5,-828 257.5,-828 257.5,-854 257.5,-854 257.5,-860 251.5,-866 245.5,-866" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="206" y="-851.6" font-family="inherit" font-size="13.00">A. Numbers,</text>
+<text fill="currentColor" text-anchor="middle" x="206" y="-837.6" font-family="inherit" font-size="13.00">functions and</text>
+<text fill="currentColor" text-anchor="middle" x="206" y="-823.6" font-family="inherit" font-size="13.00">equations</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<g id="a_node2"><a xlink:href="part0.html" xlink:title="Vectors and transforms">
+<path d="M247,-791C247,-791 165,-791 165,-791 159,-791 153,-785 153,-779 153,-779 153,-767 153,-767 153,-761 159,-755 165,-755 165,-755 247,-755 247,-755 253,-755 259,-761 259,-767 259,-767 259,-779 259,-779 259,-785 253,-791 247,-791" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="206" y="-776.6" font-family="inherit" font-size="13.00">B. Vectors and</text>
+<text fill="currentColor" text-anchor="middle" x="206" y="-762.6" font-family="inherit" font-size="13.00">transforms</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" d="M206,-815.8C206,-810.23 206,-804.31 206,-798.72" style="stroke:var(--sup)"/>
+<polygon points="208.45,-798.38 206,-791.38 203.55,-798.38 208.45,-798.38" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node3" class="node">
+<g id="a_node3"><a xlink:href="part0.html" xlink:title="Space, chance and series">
+<path d="M305,-730C305,-730 207,-730 207,-730 201,-730 195,-724 195,-718 195,-718 195,-706 195,-706 195,-700 201,-694 207,-694 207,-694 305,-694 305,-694 311,-694 317,-700 317,-706 317,-706 317,-718 317,-718 317,-724 311,-730 305,-730" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="256" y="-715.6" font-family="inherit" font-size="13.00">C. Space, chance</text>
+<text fill="currentColor" text-anchor="middle" x="256" y="-701.6" font-family="inherit" font-size="13.00">and series</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" d="M220.46,-754.93C225.5,-748.99 231.23,-742.23 236.6,-735.89" style="stroke:var(--sup)"/>
+<polygon points="238.74,-737.16 241.4,-730.23 235,-733.99 238.74,-737.16" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node4" class="node">
+<g id="a_node4"><a xlink:href="part0.html" xlink:title="Notation and units">
+<path d="M392.5,-587C392.5,-587 301.5,-587 301.5,-587 295.5,-587 289.5,-581 289.5,-575 289.5,-575 289.5,-563 289.5,-563 289.5,-557 295.5,-551 301.5,-551 301.5,-551 392.5,-551 392.5,-551 398.5,-551 404.5,-557 404.5,-563 404.5,-563 404.5,-575 404.5,-575 404.5,-581 398.5,-587 392.5,-587" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="347" y="-572.6" font-family="inherit" font-size="13.00">D. Notation and</text>
+<text fill="currentColor" text-anchor="middle" x="347" y="-558.6" font-family="inherit" font-size="13.00">units</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" d="M259.01,-766.1C283.02,-760.63 309.65,-750.13 326,-730 357.53,-691.19 355.3,-628.71 351.06,-594.44" style="stroke:var(--sup)"/>
+<polygon points="353.44,-593.78 350.08,-587.17 348.59,-594.44 353.44,-593.78" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node5" class="node">
+<g id="a_node5"><a xlink:href="part0.html" xlink:title="Mechanics and computing">
+<path d="M112,-730C112,-730 12,-730 12,-730 6,-730 0,-724 0,-718 0,-718 0,-706 0,-706 0,-700 6,-694 12,-694 12,-694 112,-694 112,-694 118,-694 124,-700 124,-706 124,-706 124,-718 124,-718 124,-724 118,-730 112,-730" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="62" y="-715.6" font-family="inherit" font-size="13.00">F. Mechanics and</text>
+<text fill="currentColor" text-anchor="middle" x="62" y="-701.6" font-family="inherit" font-size="13.00">computing</text>
+</a>
+</g>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" d="M164.35,-754.93C147.48,-748.02 127.9,-740 110.4,-732.83" style="stroke:var(--sup)"/>
+<polygon points="110.96,-730.41 103.56,-730.03 109.11,-734.95 110.96,-730.41" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node6" class="node">
+<g id="a_node6"><a xlink:href="part1.html" xlink:title="Waves, slits, and the first surprise">
+<path d="M182.5,-669C182.5,-669 99.5,-669 99.5,-669 93.5,-669 87.5,-663 87.5,-657 87.5,-657 87.5,-631 87.5,-631 87.5,-625 93.5,-619 99.5,-619 99.5,-619 182.5,-619 182.5,-619 188.5,-619 194.5,-625 194.5,-631 194.5,-631 194.5,-657 194.5,-657 194.5,-663 188.5,-669 182.5,-669" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="141" y="-654.6" font-family="inherit" font-size="13.00">1. Waves, slits,</text>
+<text fill="currentColor" text-anchor="middle" x="141" y="-640.6" font-family="inherit" font-size="13.00">and the first</text>
+<text fill="currentColor" text-anchor="middle" x="141" y="-626.6" font-family="inherit" font-size="13.00">surprise</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" d="M197.23,-754.87C186.86,-734.61 169.41,-700.5 156.69,-675.65" style="stroke:var(--sup)"/>
+<polygon points="158.77,-674.34 153.4,-669.23 154.41,-676.57 158.77,-674.34" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node7" class="node">
+<g id="a_node7"><a xlink:href="part0.html" xlink:title="Fields, operators and waves">
+<path d="M307,-669C307,-669 225,-669 225,-669 219,-669 213,-663 213,-657 213,-657 213,-631 213,-631 213,-625 219,-619 225,-619 225,-619 307,-619 307,-619 313,-619 319,-625 319,-631 319,-631 319,-657 319,-657 319,-663 313,-669 307,-669" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="266" y="-654.6" font-family="inherit" font-size="13.00">E. Fields,</text>
+<text fill="currentColor" text-anchor="middle" x="266" y="-640.6" font-family="inherit" font-size="13.00">operators and</text>
+<text fill="currentColor" text-anchor="middle" x="266" y="-626.6" font-family="inherit" font-size="13.00">waves</text>
+</a>
+</g>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" d="M258.63,-693.66C259.44,-688.28 260.37,-682.18 261.28,-676.15" style="stroke:var(--sup)"/>
+<polygon points="263.71,-676.46 262.34,-669.17 258.87,-675.73 263.71,-676.46" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node8" class="node">
+<g id="a_node8"><a xlink:href="part8.html" xlink:title="Spin and the exclusion principle">
+<path d="M391,-261C391,-261 303,-261 303,-261 297,-261 291,-255 291,-249 291,-249 291,-223 291,-223 291,-217 297,-211 303,-211 303,-211 391,-211 391,-211 397,-211 403,-217 403,-223 403,-223 403,-249 403,-249 403,-255 397,-261 391,-261" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="347" y="-246.6" font-family="inherit" font-size="13.00">8. Spin and the</text>
+<text fill="currentColor" text-anchor="middle" x="347" y="-232.6" font-family="inherit" font-size="13.00">exclusion</text>
+<text fill="currentColor" text-anchor="middle" x="347" y="-218.6" font-family="inherit" font-size="13.00">principle</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" d="M347,-550.74C347,-526.32 347,-480.25 347,-441 347,-441 347,-441 347,-371 347,-335.91 347,-295.66 347,-268.5" style="stroke:var(--sup)"/>
+<polygon points="349.45,-268.21 347,-261.21 344.55,-268.21 349.45,-268.21" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node9" class="node">
+<g id="a_node9"><a xlink:href="part2.html" xlink:title="The wavefunction and its equation">
+<path d="M193.5,-594C193.5,-594 88.5,-594 88.5,-594 82.5,-594 76.5,-588 76.5,-582 76.5,-582 76.5,-556 76.5,-556 76.5,-550 82.5,-544 88.5,-544 88.5,-544 193.5,-544 193.5,-544 199.5,-544 205.5,-550 205.5,-556 205.5,-556 205.5,-582 205.5,-582 205.5,-588 199.5,-594 193.5,-594" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="141" y="-579.6" font-family="inherit" font-size="13.00">2. The</text>
+<text fill="currentColor" text-anchor="middle" x="141" y="-565.6" font-family="inherit" font-size="13.00">wavefunction and</text>
+<text fill="currentColor" text-anchor="middle" x="141" y="-551.6" font-family="inherit" font-size="13.00">its equation</text>
+</a>
+</g>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" d="M61.66,-693.8C62.03,-674.3 65,-642.23 79,-619 83.48,-611.56 89.54,-604.81 96.11,-598.86" style="stroke:var(--sup)"/>
+<polygon points="98.01,-600.46 101.73,-594.04 94.82,-596.73 98.01,-600.46" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge10" class="edge">
+<path fill="none" d="M141,-618.69C141,-613.21 141,-607.31 141,-601.58" style="stroke:var(--sup)"/>
+<polygon points="143.45,-601.45 141,-594.45 138.55,-601.45 143.45,-601.45" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" d="M224.72,-618.89C213.1,-612.1 200.36,-604.67 188.4,-597.68" style="stroke:var(--sup)"/>
+<polygon points="189.51,-595.49 182.23,-594.08 187.04,-599.73 189.51,-595.49" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node16" class="node">
+<g id="a_node16"><a xlink:href="part9.html" xlink:title="Kronig–Penney and solids">
+<path d="M549,-179C549,-179 447,-179 447,-179 441,-179 435,-173 435,-167 435,-167 435,-155 435,-155 435,-149 441,-143 447,-143 447,-143 549,-143 549,-143 555,-143 561,-149 561,-155 561,-155 561,-167 561,-167 561,-173 555,-179 549,-179" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="498" y="-164.6" font-family="inherit" font-size="13.00">9. Kronig–Penney</text>
+<text fill="currentColor" text-anchor="middle" x="498" y="-150.6" font-family="inherit" font-size="13.00">and solids</text>
+</a>
+</g>
+</g>
+<g id="edge19" class="edge">
+<path fill="none" d="M396.86,-210.89C415.99,-201.65 437.61,-191.2 455.93,-182.34" style="stroke:var(--sup)"/>
+<polygon points="457.29,-184.4 462.52,-179.15 455.16,-179.99 457.29,-184.4" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node17" class="node">
+<g id="a_node17"><a xlink:href="part10.html" xlink:title="Quantum computing">
+<path d="M667,-179C667,-179 591,-179 591,-179 585,-179 579,-173 579,-167 579,-167 579,-155 579,-155 579,-149 585,-143 591,-143 591,-143 667,-143 667,-143 673,-143 679,-149 679,-155 679,-155 679,-167 679,-167 679,-173 673,-179 667,-179" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="629" y="-164.6" font-family="inherit" font-size="13.00">10. Quantum</text>
+<text fill="currentColor" text-anchor="middle" x="629" y="-150.6" font-family="inherit" font-size="13.00">computing</text>
+</a>
+</g>
+</g>
+<g id="edge20" class="edge">
+<path fill="none" d="M403.13,-225.41C448.64,-216.98 514.17,-203.35 570,-186 574.23,-184.69 578.58,-183.2 582.9,-181.62" style="stroke:var(--sup)"/>
+<polygon points="583.97,-183.83 589.67,-179.08 582.25,-179.25 583.97,-183.83" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node18" class="node">
+<g id="a_node18"><a xlink:href="part13.html" xlink:title="The electron in a magnet, and close to the speed of light">
+<path d="M405,-186C405,-186 289,-186 289,-186 283,-186 277,-180 277,-174 277,-174 277,-148 277,-148 277,-142 283,-136 289,-136 289,-136 405,-136 405,-136 411,-136 417,-142 417,-148 417,-148 417,-174 417,-174 417,-180 411,-186 405,-186" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="347" y="-171.6" font-family="inherit" font-size="13.00">13. The electron</text>
+<text fill="currentColor" text-anchor="middle" x="347" y="-157.6" font-family="inherit" font-size="13.00">in a magnet, and</text>
+<text fill="currentColor" text-anchor="middle" x="347" y="-143.6" font-family="inherit" font-size="13.00">close to the speed…</text>
+</a>
+</g>
+</g>
+<g id="edge21" class="edge">
+<path fill="none" d="M347,-210.69C347,-205.21 347,-199.31 347,-193.58" style="stroke:var(--sup)"/>
+<polygon points="349.45,-193.45 347,-186.45 344.55,-193.45 349.45,-193.45" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node19" class="node">
+<g id="a_node19"><a xlink:href="part15.html" xlink:title="The methods of the course">
+<path d="M247,-179C247,-179 133,-179 133,-179 127,-179 121,-173 121,-167 121,-167 121,-155 121,-155 121,-149 127,-143 133,-143 133,-143 247,-143 247,-143 253,-143 259,-149 259,-155 259,-155 259,-167 259,-167 259,-173 253,-179 247,-179" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="190" y="-164.6" font-family="inherit" font-size="13.00">15. The methods of</text>
+<text fill="currentColor" text-anchor="middle" x="190" y="-150.6" font-family="inherit" font-size="13.00">the course</text>
+</a>
+</g>
+</g>
+<g id="edge22" class="edge">
+<path fill="none" d="M295.16,-210.89C275.1,-201.57 252.4,-191.01 233.24,-182.1" style="stroke:var(--sup)"/>
+<polygon points="234.27,-179.88 226.89,-179.15 232.2,-184.32 234.27,-179.88" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node10" class="node">
+<g id="a_node10"><a xlink:href="part3.html" xlink:title="Particle in a box">
+<path d="M272,-519C272,-519 192,-519 192,-519 186,-519 180,-513 180,-507 180,-507 180,-495 180,-495 180,-489 186,-483 192,-483 192,-483 272,-483 272,-483 278,-483 284,-489 284,-495 284,-495 284,-507 284,-507 284,-513 278,-519 272,-519" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="232" y="-504.6" font-family="inherit" font-size="13.00">3. Particle in a</text>
+<text fill="currentColor" text-anchor="middle" x="232" y="-490.6" font-family="inherit" font-size="13.00">box</text>
+</a>
+</g>
+</g>
+<g id="edge11" class="edge">
+<path fill="none" d="M174.11,-543.99C183.45,-537.21 193.54,-529.89 202.64,-523.29" style="stroke:var(--sup)"/>
+<polygon points="204.23,-525.16 208.46,-519.07 201.36,-521.2 204.23,-525.16" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node11" class="node">
+<g id="a_node11"><a xlink:href="part5.html" xlink:title="The harmonic oscillator">
+<path d="M163,-458C163,-458 69,-458 69,-458 63,-458 57,-452 57,-446 57,-446 57,-434 57,-434 57,-428 63,-422 69,-422 69,-422 163,-422 163,-422 169,-422 175,-428 175,-434 175,-434 175,-446 175,-446 175,-452 169,-458 163,-458" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="116" y="-443.6" font-family="inherit" font-size="13.00">5. The harmonic</text>
+<text fill="currentColor" text-anchor="middle" x="116" y="-429.6" font-family="inherit" font-size="13.00">oscillator</text>
+</a>
+</g>
+</g>
+<g id="edge12" class="edge">
+<path fill="none" d="M136.24,-543.81C131.79,-521.21 125.19,-487.66 120.74,-465.09" style="stroke:var(--sup)"/>
+<polygon points="123.14,-464.57 119.38,-458.18 118.33,-465.52 123.14,-464.57" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node12" class="node">
+<g id="a_node12"><a xlink:href="part4.html" xlink:title="Wells, steps, barriers">
+<path d="M290.5,-458C290.5,-458 205.5,-458 205.5,-458 199.5,-458 193.5,-452 193.5,-446 193.5,-446 193.5,-434 193.5,-434 193.5,-428 199.5,-422 205.5,-422 205.5,-422 290.5,-422 290.5,-422 296.5,-422 302.5,-428 302.5,-434 302.5,-434 302.5,-446 302.5,-446 302.5,-452 296.5,-458 290.5,-458" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="248" y="-443.6" font-family="inherit" font-size="13.00">4. Wells, steps,</text>
+<text fill="currentColor" text-anchor="middle" x="248" y="-429.6" font-family="inherit" font-size="13.00">barriers</text>
+</a>
+</g>
+</g>
+<g id="edge13" class="edge">
+<path fill="none" d="M236.63,-482.93C238.14,-477.36 239.85,-471.05 241.47,-465.06" style="stroke:var(--sup)"/>
+<polygon points="243.86,-465.63 243.33,-458.23 239.13,-464.35 243.86,-465.63" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node13" class="node">
+<g id="a_node13"><a xlink:href="part6.html" xlink:title="Three dimensions and angular momentum">
+<path d="M290,-397C290,-397 172,-397 172,-397 166,-397 160,-391 160,-385 160,-385 160,-359 160,-359 160,-353 166,-347 172,-347 172,-347 290,-347 290,-347 296,-347 302,-353 302,-359 302,-359 302,-385 302,-385 302,-391 296,-397 290,-397" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="231" y="-382.6" font-family="inherit" font-size="13.00">6. Three</text>
+<text fill="currentColor" text-anchor="middle" x="231" y="-368.6" font-family="inherit" font-size="13.00">dimensions and</text>
+<text fill="currentColor" text-anchor="middle" x="231" y="-354.6" font-family="inherit" font-size="13.00">angular momentum</text>
+</a>
+</g>
+</g>
+<g id="edge15" class="edge">
+<path fill="none" d="M145.91,-421.83C157.24,-415.33 170.43,-407.76 183,-400.55" style="stroke:var(--sup)"/>
+<polygon points="184.26,-402.65 189.12,-397.04 181.82,-398.4 184.26,-402.65" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge14" class="edge">
+<path fill="none" d="M243.53,-421.66C242.15,-416.28 240.58,-410.18 239.02,-404.15" style="stroke:var(--sup)"/>
+<polygon points="241.34,-403.34 237.23,-397.17 236.6,-404.56 241.34,-403.34" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node14" class="node">
+<g id="a_node14"><a xlink:href="part7.html" xlink:title="Hydrogen">
+<path d="M266.5,-322C266.5,-322 195.5,-322 195.5,-322 189.5,-322 183.5,-316 183.5,-310 183.5,-310 183.5,-298 183.5,-298 183.5,-292 189.5,-286 195.5,-286 195.5,-286 266.5,-286 266.5,-286 272.5,-286 278.5,-292 278.5,-298 278.5,-298 278.5,-310 278.5,-310 278.5,-316 272.5,-322 266.5,-322" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="231" y="-300.6" font-family="inherit" font-size="13.00">7. Hydrogen</text>
+</a>
+</g>
+</g>
+<g id="edge16" class="edge">
+<path fill="none" d="M231,-346.8C231,-341.23 231,-335.31 231,-329.72" style="stroke:var(--sup)"/>
+<polygon points="233.45,-329.38 231,-322.38 228.55,-329.38 233.45,-329.38" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge17" class="edge">
+<path fill="none" d="M261.17,-285.83C272.6,-279.33 285.91,-271.76 298.59,-264.55" style="stroke:var(--sup)"/>
+<polygon points="299.88,-266.63 304.75,-261.04 297.46,-262.37 299.88,-266.63" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node15" class="node">
+<g id="a_node15"><a xlink:href="part11.html" xlink:title="The electron and light">
+<path d="M249,-254C249,-254 155,-254 155,-254 149,-254 143,-248 143,-242 143,-242 143,-230 143,-230 143,-224 149,-218 155,-218 155,-218 249,-218 249,-218 255,-218 261,-224 261,-230 261,-230 261,-242 261,-242 261,-248 255,-254 249,-254" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="202" y="-239.6" font-family="inherit" font-size="13.00">11. The electron</text>
+<text fill="currentColor" text-anchor="middle" x="202" y="-225.6" font-family="inherit" font-size="13.00">and light</text>
+</a>
+</g>
+</g>
+<g id="edge18" class="edge">
+<path fill="none" d="M223.38,-285.66C220.08,-278.14 216.15,-269.21 212.57,-261.06" style="stroke:var(--sup)"/>
+<polygon points="214.73,-259.88 209.67,-254.45 210.24,-261.85 214.73,-259.88" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge27" class="edge">
+<path fill="none" d="M236,-217.88C252.92,-209.37 273.78,-198.86 292.84,-189.27" style="stroke:var(--sup)"/>
+<polygon points="294.07,-191.39 299.22,-186.06 291.87,-187.01 294.07,-191.39" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge28" class="edge">
+<path fill="none" d="M199.16,-217.7C197.62,-208.34 195.69,-196.62 194,-186.34" style="stroke:var(--sup)"/>
+<polygon points="196.38,-185.69 192.82,-179.18 191.54,-186.48 196.38,-185.69" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node20" class="node">
+<g id="a_node20"><a xlink:href="part12.html" xlink:title="The electron as glue">
+<path d="M216,-111C216,-111 122,-111 122,-111 116,-111 110,-105 110,-99 110,-99 110,-87 110,-87 110,-81 116,-75 122,-75 122,-75 216,-75 216,-75 222,-75 228,-81 228,-87 228,-87 228,-99 228,-99 228,-105 222,-111 216,-111" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="169" y="-96.6" font-family="inherit" font-size="13.00">12. The electron</text>
+<text fill="currentColor" text-anchor="middle" x="169" y="-82.6" font-family="inherit" font-size="13.00">as glue</text>
+</a>
+</g>
+</g>
+<g id="edge26" class="edge">
+<path fill="none" d="M148.81,-217.76C134.34,-210.36 120.36,-200.07 112,-186 100.65,-166.9 101.98,-155.83 112,-136 115.98,-128.11 122.22,-121.35 129.14,-115.69" style="stroke:var(--sup)"/>
+<polygon points="130.97,-117.38 135.07,-111.2 128.01,-113.47 130.97,-117.38" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge23" class="edge">
+<path fill="none" d="M450.29,-142.91C442.24,-140.37 433.93,-137.96 426,-136 362.07,-120.23 287.69,-108.81 235.45,-101.89" style="stroke:var(--sup)"/>
+<polygon points="235.49,-99.43 228.23,-100.95 234.86,-104.28 235.49,-99.43" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node21" class="node">
+<g id="a_node21"><a xlink:href="part16.html" xlink:title="Final self&#45;test and reference">
+<path d="M453,-50C453,-50 383,-50 383,-50 377,-50 371,-44 371,-38 371,-38 371,-12 371,-12 371,-6 377,0 383,0 383,0 453,0 453,0 459,0 465,-6 465,-12 465,-12 465,-38 465,-38 465,-44 459,-50 453,-50" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="418" y="-35.6" font-family="inherit" font-size="13.00">18. Final</text>
+<text fill="currentColor" text-anchor="middle" x="418" y="-21.6" font-family="inherit" font-size="13.00">self&#45;test and</text>
+<text fill="currentColor" text-anchor="middle" x="418" y="-7.6" font-family="inherit" font-size="13.00">reference</text>
+</a>
+</g>
+</g>
+<g id="edge24" class="edge">
+<path fill="none" d="M487.71,-142.76C474.73,-121.03 452.22,-83.31 436.29,-56.63" style="stroke:var(--sup)"/>
+<polygon points="438.29,-55.2 432.59,-50.44 434.08,-57.71 438.29,-55.2" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="node22" class="node">
+<g id="a_node22"><a xlink:href="part14.html" xlink:title="The theory in its general form">
+<path d="M653.5,-111C653.5,-111 554.5,-111 554.5,-111 548.5,-111 542.5,-105 542.5,-99 542.5,-99 542.5,-87 542.5,-87 542.5,-81 548.5,-75 554.5,-75 554.5,-75 653.5,-75 653.5,-75 659.5,-75 665.5,-81 665.5,-87 665.5,-87 665.5,-99 665.5,-99 665.5,-105 659.5,-111 653.5,-111" style="fill:var(--soft);stroke:var(--sup)"/>
+<text fill="currentColor" text-anchor="middle" x="604" y="-96.6" font-family="inherit" font-size="13.00">14. The theory in</text>
+<text fill="currentColor" text-anchor="middle" x="604" y="-82.6" font-family="inherit" font-size="13.00">its general form</text>
+</a>
+</g>
+</g>
+<g id="edge25" class="edge">
+<path fill="none" d="M622.43,-142.66C619.58,-135.14 616.2,-126.21 613.11,-118.06" style="stroke:var(--sup)"/>
+<polygon points="615.38,-117.13 610.61,-111.45 610.8,-118.87 615.38,-117.13" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge29" class="edge">
+<path fill="none" d="M359.86,-135.73C371.67,-113.44 389.22,-80.31 401.95,-56.29" style="stroke:var(--sup)"/>
+<polygon points="404.13,-57.42 405.24,-50.09 399.8,-55.12 404.13,-57.42" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge31" class="edge">
+<path fill="none" d="M219.34,-142.76C257.59,-120.28 324.98,-80.67 370.54,-53.89" style="stroke:var(--sup)"/>
+<polygon points="372.03,-55.86 376.82,-50.2 369.54,-51.64 372.03,-55.86" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+<g id="edge30" class="edge">
+<path fill="none" d="M555.62,-74.83C529.92,-65.71 498.26,-54.48 471.79,-45.09" style="stroke:var(--sup)"/>
+<polygon points="472.59,-42.77 465.18,-42.74 470.95,-47.39 472.59,-42.77" style="fill:var(--sup);stroke:var(--sup)"/>
+</g>
+</g>
+</svg>
+<figcaption>An arrow goes from a section to a section that needs it. Click a box to go there. To study one topic, follow its arrows backward. The list below gives what this primer needs from the other primers.</figcaption></figure>
+<ul class="depx"><li>From <a href="../Classical_mechanics/index.html">Classical mechanics</a>: <a href="../Classical_mechanics/05-symmetry-gives-conservation-laws.html">5. Symmetry gives conservation laws</a> (for 14), <a href="../Classical_mechanics/06-hamiltonian-mechanics.html">6. Hamiltonian mechanics</a> (for F), <a href="../Classical_mechanics/07-phase-space.html">7. Phase space</a> (for 14)</li><li>From <a href="../Mathematical_background/index.html">Mathematical background</a>: <a href="../Mathematical_background/03-calculus-of-one-variable.html">3. Calculus of one variable</a> (for A), <a href="../Mathematical_background/04-the-exponential-and-complex-numbers.html">4. The exponential and complex numbers</a> (for A), <a href="../Mathematical_background/05-linear-algebra.html">5. Linear algebra</a> (for B), <a href="../Mathematical_background/06-calculus-of-many-variables.html">6. Calculus of many variables</a> (for C), <a href="../Mathematical_background/07-differential-equations.html">7. Differential equations</a> (for A), <a href="../Mathematical_background/08-probability.html">8. Probability</a> (for C), <a href="../Mathematical_background/09-fourier-analysis.html">9. Fourier analysis</a> (for B)</li></ul>
+<h3 id="covers">What this course covers</h3>
+<p><b>As a course:</b> the book covers two semesters at the upper undergraduate level. The Reference has a <a class=x href="part16.html#course">weekly plan</a>, <a class=x href="part16.html#rigor">a list of what is proved and what is not</a>, and there are <a class=x href="exams.html">eight exams</a> with solutions. Each subsection still begins with a picture and a small example. So you can also read it for pleasure, and leave the folded proofs for later.</p>
+<p><b>What this book does not contain:</b> quantum field theory, the general theory of rotations, and most many-body methods beyond the pairs of Section 16. Interpretations get one honest paragraph in Section 1, and a closer look in the payoff of Section 14.</p>
+<h3 id="labels">The labels, and their order</h3>
+<p>All primers of this series use the same boxes, with the same names, in the same order. A subsection shows only those that it needs.</p>
+<ol><li><b>The question</b> under the title. The subsection answers it.</li><li><b>Companion reading</b>: the same topic in other books, notes and videos. One source is enough.</li><li><b>Intuition</b>, then a <b>Definition</b> or a <b>Theorem</b>, then its <b>Proof</b>, which is folded. A <b>Lemma</b> is a small claim on the way to a theorem.</li><li><b>Example</b> and <b>Non-example</b>. The second one shows where an idea ends.</li><li><b>Figures</b>, and <b>New notation</b> just before a new symbol is used.</li><li><b>Steps</b>: a method to copy, with <b>Use it when</b> at the top.</li><li><b>Common misconception</b>: a wrong sentence, and its correction.</li><li><b>Drill</b>: short questions with short answers.</li><li><b>Self-test</b>: exercises with a hint and a full solution.</li></ol>
+<p>Each section opens with <b>Another voice</b> (videos, notes and books) where there is one. It closes with <b>What to carry forward</b> and <b>Confusion pairs in this section</b>.</p>
+<p><b>Difficulty</b> is <span class="r g">● easy</span>, <span class="r b">■ medium</span>, <span class="r k">◆ hard</span> or <span class="r k">◆◆ very hard</span>, on one scale for all primers. <b>Importance</b> is <b>!!</b> very important, <b>!</b> important, no mark for average, and <b>?</b> optional.</p><p>A <b>postulate</b> is assumed, and tested by experiment. A <b>definition</b> gives a name. A <b>theorem</b> is proved here, unless the text says “stated”. A <b>lemma</b> is a smaller claim on the way to a theorem. Each proof is folded under its claim. <b>Fine print</b> answers a doubt that a careful reader has.</p>
+<h3 id="sources">Books and sources</h3>
+<p><b>Looking for a book?</b> The Reference has <a class=x href="part16.html#books">a ranked list of the best textbooks</a>, undergraduate and graduate, with the strong and the weak side of each one.</p>
+<p>The text, the figures and all problems here are new. For each topic, one book was chosen as the main guide:</p>
+<ul><li><b>D. J. Griffiths and D. F. Schroeter, <em>Introduction to Quantum Mechanics</em>, 3rd ed.</b> The better guide for solving problems: the box (2.2), the free particle (2.4), the delta well (2.5), the finite well (2.6), WKB (Chapter 9), and the methods of Section 11 (Chapters 7 and 11). Use it for more practice.</li><li><b>R. Shankar, <em>Principles of Quantum Mechanics</em>, 2nd ed.</b> The better guide for logic and proofs: the argument at the two slits (Chapter 3), the postulates (4.1), the current (5.3), the step with real wave packets (5.4), and the theorems on bound states (5.6).</li><li><b>M. A. Nielsen and I. L. Chuang, <em>Quantum Computation and Quantum Information</em>, 10th anniversary ed.</b> The guide for Section 10: teleportation (1.3.7), Deutsch’s algorithm (1.4.3), Bell’s inequality (2.6), universal gates (4.5), the Fourier transform and factoring (Chapter 5), search (Chapter 6), and error correction (Chapter 10).</li><li><b>E. R. Johnston, N. Harrigan and M. Gimeno-Segovia, <em>Programming Quantum Computers</em>.</b> The best book for writing and running programs. It inspired the order of Section 10, from one qubit to search and factoring.</li><li><b>E. Chen, <em>An Infinitely Large Napkin</em>.</b> A free tour of higher mathematics. <a href="https://venhance.github.io/napkin/Parts/part-04-napkin-linear-algebra.pdf">Part IV</a> has the linear algebra of B.1, B.2 and 14<a href="https://venhance.github.io/napkin/Parts/part-07-napkin-quantum-algorithms.pdf"></a>. Part VII has qubits, circuits and Shor’s algorithm for a reader who comes from mathematics. The topics of <a class=x href="part10.html#reversible">10.7</a> follow it.</li></ul>
+<p>Free lecture notes for a second voice:</p>
+<ul><li><a href="https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/pages/lecture-notes/">MIT 8.04, Quantum Physics I</a>, by B. Zwiebach.</li><li><a href="https://davidtong.org/teaching/quantum-mechanics/">David Tong, Quantum Mechanics</a>. Chapter 2 covers one dimension.</li><li><a href="https://www.feynmanlectures.caltech.edu/III_01.html">The Feynman Lectures, Vol. III, Chapter 1</a>. Still the best prose about the two slits.</li></ul>
+<ul><li><a href="https://arxiv.org/abs/2507.11536">J. Watrous, Understanding Quantum Information and Computation</a>, a free course with videos, goes with Section 10.</li><li><a href="https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/pages/video-lectures/">MIT 8.06, Quantum Physics III</a> goes with Sections 11 and 13.</li><li><a href="https://www.damtp.cam.ac.uk/user/tong/solidstate.html">David Tong, Lectures on Solid State Physics</a>, goes with Sections 9 and 13.</li></ul>
+<p>Every other source is linked where it is used.</p><p>The ranked list has the same form in every primer: what each book is best at, its weak side, and the sections that it goes with.</p>
+</section></body></html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 19. Clinical trials | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555} div.ex{border-color:#3b6ea5;background:#f1f5fa} div.ex span.pat-t{color:#2b5a8a}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="../index.html">All primers</a> / <a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a class=pv href="18-cox.html">← Section 18. The Cox model</a><a class=up href="index.html">Contents</a><a class=nx href="20-meta.html">Section 20. Meta-analysis →</a></nav>
+
+<h2 id="trials">Section 19. Clinical trials <a class="hl" href="#trials" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">Fair groups, "not worse" claims, and early looks at the data</p>
+<p class="meta"><span class="r b">■ medium</span><span>2–2.5 hours</span></p>
+<nav class="subs"><ul><li><a href="#s19-1">19.1 Randomization and intention to treat</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">15–25 min</small></li><li><a href="#s19-2">19.2 Equivalence and non-inferiority by two one-sided tests</a> <span class="r b" title="medium">■</span> <small class="time">25–30 min</small></li><li><a href="#s19-3">19.3 Repeated looks inflate the false alarm rate</a> <span class="r b" title="medium">■</span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s19-4">19.4 Alpha spending and the data monitoring committee</a> <span class="r b" title="medium">■</span> <span class="imp" title="optional">?</span> <small class="time">15–20 min</small></li><li><a href="#s19-5">19.5 Wald's sequential probability ratio test</a> <span class="r k" title="hard">◆</span> <span class="imp" title="optional">?</span> <small class="time">40–50 min</small></li></ul></nav>
+<div class="cue"><p><span class="lab">Companion reading.</span> Why can no stopping rule beat a fair game? <a href="https://napkin.evanchen.cc/Parts/part-11-napkin-probability-to-do.pdf">Chen, <i>An Infinitely Large Napkin</i>, chapter 42</a> explains stopped martingales, the mathematics behind the early looks of <a class="xr" href="#s19-4">19.4</a>. Its proof of the main theorem is still missing. ◆ hard.</p></div>
+
+<p>The goal of this section is to show why randomization and <span id="fm-intention-to-treat"></span>intention to treat make a trial comparison fair. The section tests equivalence and non-inferiority with two one-sided tests. It also shows how to look at the data during a trial without inflating the false alarm rate.</p>
+<p>A clinical trial tests a treatment on patients under a written plan, the protocol. Sections <a class="xr" href="04-tests.html">4</a> and <a class="xr" href="05-ttests.html">5</a> test "no difference" between two groups. A trial asks three more questions. Why does the difference measure the treatment, and not a difference between the patients? How can a trial show that two treatments are about equal? And how can it look at the data before the end without a false alarm?</p>
+
+<h3 id="s19-1">19.1 Randomization and intention to treat <a class="hl" href="#s19-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>15–25 min</span></p><p class="needs">Needs: <a href="04-tests.html#s4-1">4.1 The parts of a test</a></p>
+<p class="secq">Why does a coin decide the treatment?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://users.stat.umn.edu/~gary/book/fcdae.pdf">Oehlert, Design and Analysis of Experiments</a>, chapter 2: randomization, and why it works.</li><li><a href="https://en.wikipedia.org/wiki/Intention-to-treat_analysis">Wikipedia: Intention-to-treat analysis</a>: the arguments for and against.</li></ul></aside>
+<p>Group A of <a class="xr" href="04-tests.html#s4-1">4.1</a> gains more weight than group B. Does the diet cause the gap, or do the animals in the two groups differ?</p>
+<p>A doctor gives a new drug to the patients who look strong, and the old drug to the others. The new group then lives longer, even if the drug does nothing. Rice describes the same problem for experiments that run over time (Source: Rice, Mathematical Statistics and Data Analysis, 11.4.6). The unseen variable "health" is a confounder:</p>
+<div class="key"><p><span class="lab" id="L19-1">Definition 19.1</span> (confounder of a treatment comparison). A <b>confounder</b> of a comparison of two groups is a variable that affects the outcome, and whose distribution differs between the groups.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>The pick of the doctor follows health. So a fair trial takes the pick away from every person. A <span id="fm-randomized-controlled-trial"></span>randomized controlled trial lets chance pick the group of each patient (Source: <a href="https://en.wikipedia.org/wiki/Randomized_controlled_trial">Wikipedia</a>).</p>
+<div class="key"><p><span class="lab" id="L19-2">Definition 19.2</span> (complete randomization). Let \(N=2n\) patients be given. <b>Complete randomization</b> draws the treatment group at random from all sets of \(n\) patients. Each set has the same probability \(1/\binom{2n}{n}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<h4>A tiny example <span class="r b">■ medium</span></h4>
+<p>But a single random draw can still give unbalanced groups. How large is this imbalance? Four patients have the health scores \(u=1,2,3,4\), and two get the treatment. There are 6 equally likely splits. Let \(D\) be the mean score of the treatment group minus the mean score of the control group:</p>
+<table>
+<tr><th>treated</th><th>{1,2}</th><th>{1,3}</th><th>{1,4}</th><th>{2,3}</th><th>{2,4}</th><th>{3,4}</th></tr>
+<tr><th>\(D\)</th><td class="n">\(-2\)</td><td class="n">\(-1\)</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">2</td></tr>
+</table>
+<p>The split {1,2} is badly unbalanced. But the average of \(D\) over the 6 splits is 0. So the variance of \(D\) is the mean of \(D^2\):</p>
+\[ \begin{aligned} E[D]&=\frac{-2-1+0+0+1+2}{6}=0\\ \operatorname{Var}(D)&=\frac{4+1+0+0+1+4}{6}\\ &=\frac{10}{6}=1.667 \end{aligned} \]
+<p>The theorem below shows that both facts hold for every list of scores.</p>
+<div class="key"><p><span class="lab" id="L19-3">Theorem 19.3</span> (balance by randomization). Let \(N=2n\ge2\) patients have fixed values \(u_1,\dots,u_N\) of a variable, with the mean \(\bar u\) and \(\sigma_u^2=\frac1N\sum_i(u_i-\bar u)^2\). Let complete randomization select the treatment group, and let \(D\) be the mean of \(u\) in the treatment group minus that in the control group. Then:</p>
+<ol><li>\(E[D]=0\).</li><li>\(\operatorname{Var}(D)=\dfrac{4\sigma_u^2}{N-1}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>Only the assignment is random. The variable can be seen or unseen.</li></ul>
+<details><summary>Proof: Theorem 19.3 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the mean and the variance of the imbalance \(D\).</p>
+<p>Let \(T_i\) be the indicator of <a class="xr" href="01-prob.html#s1-5">1.5</a> that patient \(i\) is treated. Write \(a_i=u_i-\bar u\), so \(\sum_ia_i=0\). Exactly \(n\) patients are treated, so \(\sum_iT_i=n\). Use \(\sum_i(1-T_i)a_i=\sum_ia_i-\sum_iT_ia_i=-\sum_iT_ia_i\). The \(\bar u\) parts cancel in the difference:</p>
+\[ \begin{aligned} D&=\frac1n\sum_iT_iu_i-\frac1n\sum_i(1-T_i)u_i\\ &=\frac1n\sum_iT_ia_i-\frac1n\sum_i(1-T_i)a_i\\ &=\frac1n\sum_iT_ia_i+\frac1n\sum_iT_ia_i\\ &=\frac2n\sum_iT_ia_i \end{aligned} \]
+<p>Each patient is treated with the probability \(n/N=1/2\). <b>1.</b> So \(E[T_i]=1/2\), and linearity gives the mean:</p>
+\[ \begin{aligned} E[D]&=\frac2n\sum_iE[T_i]\,a_i\\ &=\frac2n\cdot\frac12\sum_ia_i\\ &=0 \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> \(E[D^2]\) needs \(E[T_iT_j]\). For \(i=j\), \(T_i^2=T_i\), so the value is \(1/2\). For \(i\ne j\), both patients are treated with the probability \(\frac nN\cdot\frac{n-1}{N-1}=\frac{n-1}{2(2n-1)}=q\). Read \(\sum_{i\ne j}\) as "add up over all pairs \(i,j\) of different patients". Also \(\sum_{i\ne j}a_ia_j=\big(\sum_ia_i\big)^2-\sum_ia_i^2=-\sum_ia_i^2\). So:</p>
+\[ \begin{aligned} E\Big[\Big(\sum_iT_ia_i\Big)^2\Big]&=\sum_i\sum_ja_ia_jE[T_iT_j]\\ &=\frac12\sum_ia_i^2+q\sum_{i\ne j}a_ia_j\\ &=\Big(\frac12-q\Big)\sum_ia_i^2\\ &=\frac{(2n-1)-(n-1)}{2(2n-1)}\sum_ia_i^2\\ &=\frac{n}{2(2n-1)}\sum_ia_i^2 \end{aligned} \]
+<p>The mean of \(D\) is 0, so \(\operatorname{Var}(D)=E[D^2]\). Insert \(\sum_ia_i^2=N\sigma_u^2=2n\sigma_u^2\):</p>
+\[ \begin{aligned} \operatorname{Var}(D)&=\frac{4}{n^2}\cdot\frac{n}{2(2n-1)}\cdot2n\sigma_u^2\\ &=\frac{4\sigma_u^2}{2n-1}\\ &=\frac{4\sigma_u^2}{N-1} \end{aligned} \]
+
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>The tiny example checks the formula. The scores 1 to 4 have \(\sigma_u^2=(2.25+0.25+0.25+2.25)/4=1.25\). So \(4\cdot1.25/3=1.667\), as in the table. A simulation with 20 fixed scores gives the mean \(-0.0005\) and the standard deviation 0.4342, against 0.4360 by Theorem <a class="xr" href="#L19-3">19.3</a>.</p>
+<p>The theorem holds for every variable at once, also for the variables that nobody measured. The imbalance has the standard deviation \(2\sigma_u/\sqrt{N-1}\), so it shrinks like \(1/\sqrt N\). For \(\sigma_u=1\), it is 0.459 with 20 patients and 0.100 with 400 patients. The test of section 5 accounts for this imbalance as part of the noise of the difference.</p>
+<h4>Intention to treat <span class="r g">● easy</span></h4>
+<p>Theorem <a class="xr" href="#L19-3">19.3</a> protects the groups that chance formed. But after randomization, some patients stop their drug, switch groups, or skip visits. Which patients does the analysis then compare?</p>
+<div class="key"><p><span class="lab" id="L19-4">Definition 19.4</span> (intention to treat). <b>Intention to treat</b> (ITT) analyses each patient in the group to which the randomization assigned the patient, whatever the patient took.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>The ITT groups are the random split of Theorem <a class="xr" href="#L19-3">19.3</a>, so their balance holds. A <span id="fm-per-protocol-analysis"></span>per-protocol analysis is the non-example. It keeps only the patients who followed the protocol (Source: <a href="https://en.wikipedia.org/wiki/Per-protocol_analysis">Wikipedia</a>). The choice to follow the protocol happens after the randomization and can depend on health. So Theorem <a class="xr" href="#L19-3">19.3</a> says nothing about the kept groups.</p>
+<p>The Coronary Drug Project shows the danger (Sources: Freedman, Pisani, and Purves, Statistics, 2.2, from the Coronary Drug Project Research Group 1980, <a href="https://doi.org/10.1056/NEJM198010303031804">doi:10.1056/NEJM198010303031804</a>). Men with heart disease got clofibrate or a placebo, a pill without a drug. Adherers took at least 80% of their pills. The table gives the share who died in 5 years:</p>
+<table>
+<tr><th></th><th>clofibrate</th><th>placebo</th></tr>
+<tr><td>adherers</td><td class="n">15%</td><td class="n">15%</td></tr>
+<tr><td>non-adherers</td><td class="n">25%</td><td class="n">28%</td></tr>
+<tr><td>all, as randomized (ITT)</td><td class="n">20%</td><td class="n">21%</td></tr>
+</table>
+<p>Inside the clofibrate group, adherers died less often, 15% against 25%. But the placebo group shows the same gap, 15% against 28%, and a placebo has no drug. So adherers differ from non-adherers in their health. The ITT comparison, 20% against 21%, shows no effect of clofibrate.</p>
+<p>How large can the per-protocol error become? The snippet simulates a drug with no effect. Sicker patients stop it more often, and 23.9% of the drug group stops. The ITT difference in deaths is \(-0.0007\), near the true 0. Per-protocol shows a false benefit of 7.3 percentage points, \(-0.0734\).</p>
+<details><summary>MATLAB: Check the balance of Theorem 19.3, and compare ITT with per-protocol</summary>
+<pre>rng(65); N = 20; n = N/2; u = randn(N, 1);            % unseen health of 20 patients
+[~, ord] = sort(rand(1e5, N), 2);                     % 1e5 random splits into two groups of 10
+D = mean(u(ord(:, 1:n)), 2) - mean(u(ord(:, n+1:N)), 2);  % imbalance of u in each split
+balance = [mean(D), std(D), sqrt(4*var(u, 1)/(N - 1))]  % mean near 0, SD as in Theorem 19.3
+M = 1e6; h = randn(M, 1); T = rand(M, 1) &lt; 0.5;       % a large trial: health and assignment
+stop = T &amp; (h + randn(M, 1) &lt; -1);                    % sicker patients on the drug stop it
+death = rand(M, 1) &lt; normcdf(-1 - h);                 % death depends on health, not on the drug
+shareStop = mean(stop(T))                             % share of the drug group that stops
+itt = mean(death(T)) - mean(death(~T))                % ITT: near 0, the true effect
+pp = mean(death(T &amp; ~stop)) - mean(death(~T))         % per protocol: a false benefit</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/stats/normcdf.html"><code>normcdf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sort.html"><code>sort</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.var.html"><code>var</code></a></p>
+<pre class="out">balance =
+   -0.0005    0.4342    0.4360
+shareStop =
+    0.2391
+itt =
+  -6.7482e-04
+pp =
+   -0.0734</pre>
+</details>
+<p>Randomization protects the comparison at the start, and ITT protects it in the analysis. Blinding protects it in between (Source: <a href="https://en.wikipedia.org/wiki/Blinded_experiment">Wikipedia</a>). In a double-blind trial, neither patients nor doctors know the group. So the group cannot change behavior or measurement.</p>
+<p>So chance assignment balances every patient variable on average, and the imbalance shrinks like \(1/\sqrt N\). ITT keeps this balance in the analysis.</p>
+
+<p class="tie">Section <a class="xr" href="#s19-2">19.2</a> looks at trials that want to show that two treatments are similar.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"Randomization makes the two groups equal." It makes them equal on average over the possible splits. One split of 20 patients can differ by a whole \(\sigma_u\).</p><p>"ITT estimates the effect of taking the drug." It estimates the effect of assigning the drug, with real adherence. If half of the patients stop, the ITT effect is smaller than the effect of the drug itself.</p><p>"Randomization balances only the variables that the trial measures." The balance theorem holds for every fixed patient variable, also for the unmeasured ones. The imbalance has the mean 0 and shrinks like \(1/\sqrt N\), by <a class="xr" href="#s19-1">19.1</a>.</p></div>
+<div class="selftest"><h4>Self-test 19.1</h4>
+<div class="quiz" id="ex-19-1-1"><p><a class="qn" href="#ex-19-1-1">Exercise 19.1.1</a> <span class="r b">■ medium</span> <p>Six patients have the fixed baseline values 0, 0, 0, 0, 0, and 6. Complete randomization treats 3 of them. Find the mean and the variance of the difference between the treated mean and the control mean of these values. Do it once by listing the cases, and once by Theorem <a class="xr" href="#L19-3">19.3</a>.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Only the patient with \(u=6\) matters. In how many of the 20 splits is this patient treated? For the theorem, compute \(\bar u\) and \(\sigma_u^2\) with the divisor \(N\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(u_1,\dots,u_6\) be the fixed baseline values, with \(u_6=6\). Let \(Z_i=1\) if patient \(i\) is treated, so the random vector \(Z\) is uniform on the 20 splits. The difference is \(D=\frac13\sum_iZ_iu_i-\frac13\sum_i(1-Z_i)u_i\). Only \(Z\) is random.</p><p>The patient with \(u=6\) is treated in half of the splits, by symmetry. If treated, the treated mean is \(6/3=2\) and the control mean is 0. If not, the signs swap. So \(D=\pm2\), each with probability 1/2:</p>\[ \begin{aligned} E[D]&=\tfrac12\cdot2+\tfrac12\cdot(-2)=0\\ \operatorname{Var}(D)&=\tfrac12\cdot4+\tfrac12\cdot4=4 \end{aligned} \]<p>By the theorem, \(\bar u=1\), and the squared deviations are five times 1 and once 25:</p>\[ \begin{aligned} \sigma_u^2&=\frac{5\cdot1+25}{6}=5\\ \operatorname{Var}(D)&=\frac{4\cdot5}{6-1}=4 \end{aligned} \]<p>Both ways give \(E[D]=0\) and \(\operatorname{Var}(D)=4\). One extreme patient makes every split unbalanced by 2, but the imbalance is 0 on average.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-19-1-2"><p><a class="qn" href="#ex-19-1-2">Exercise 19.1.2</a> <span class="r b">■ medium</span> <p>A double-blind trial has 1000 patients per group. In the drug group, 600 adherers have 12% deaths and 400 non-adherers have 30%. In the placebo group, 650 adherers have 12% deaths and 350 non-adherers have 30%.</p>
+<p>Compute the ITT risk difference. Then compute the difference of adherers between the groups. Last, compare adherers and non-adherers inside the drug group. Which comparison has the balance of Theorem <a class="xr" href="#L19-3">19.3</a>?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Count the deaths in each group as a whole for ITT. Then look at the placebo group: what does the gap between its adherers and non-adherers measure?</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(Z=1\) for the drug group and \(Z=0\) for placebo, assigned at random. Let \(A=1\) for an adherer, and \(Y=1\) for a death. The ITT difference estimates \(P(Y=1\mid Z=1)-P(Y=1\mid Z=0)\). Adherence \(A\) is measured after the randomization, so \(Z\) does not balance the groups that \(A\) defines.</p><p>The ITT shares use all patients of each group:</p>\[ \begin{aligned} \hat p_{\mathrm{drug}}&=\frac{0.12\cdot600+0.30\cdot400}{1000}=\frac{72+120}{1000}=0.192\\ \hat p_{\mathrm{placebo}}&=\frac{0.12\cdot650+0.30\cdot350}{1000}=\frac{78+105}{1000}=0.183\\ \widehat{\mathrm{RD}}_{\mathrm{ITT}}&=0.192-0.183=0.009 \end{aligned} \]<p>The adherers differ by \(0.12-0.12=0\). Inside the drug group, adherers minus non-adherers is \(0.12-0.30=-0.18\).</p><p>Only the ITT comparison uses the random split, so only it has the balance of Theorem <a class="xr" href="#L19-3">19.3</a>. The placebo group shows the same gap of \(-0.18\) without any drug. So the gap of \(-0.18\) measures who adheres, not the drug. This is the pattern of the Coronary Drug Project in <a class="xr" href="#s19-1">19.1</a>.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-19-1-3"><p><a class="qn" href="#ex-19-1-3">Exercise 19.1.3</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span> <p>A drug has no effect, but sicker patients stop it more often because of side effects. Explain why a per-protocol analysis shows a false benefit, but the ITT analysis does not.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Ask which comparison keeps the random split of Theorem <a class="xr" href="#L19-3">19.3</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(W_i\) be the randomized arm of patient \(i\), with \(W_i=1\) for the drug and \(W_i=0\) for the control. Only the \(W_i\) are random. Let \(h_i\) be the fixed baseline health value of patient \(i\), with a larger value for a healthier patient, and let \(\bar h\) be the mean of all \(h_i\). Let \(S_i=1\) mark a patient who stays on the drug when assigned to it.</p><p>Let \(D\) be the mean of \(h\) in the drug arm minus the mean of \(h\) in the control arm. Because only the assignment is random, Theorem <a class="xr" href="#L19-3">19.3</a> gives \(E[D]=0\) for these fixed values. So ITT compares two arms that are balanced in expectation:</p>\[ E[D]=0 \]<p>Per-protocol keeps only the drug patients with \(S_i=1\). The sicker patients stop the drug more often, so the patients with \(S_i=1\) have a mean health \(\bar h_S\) above \(\bar h\). The kept drug group is a random part of these patients, and the control group has the expected mean \(\bar h\):</p>\[ \bar h_S\gt\bar h \]<p>The kept drug group is then healthier than the control group in expectation. That health gap appears as a false benefit, about 7.3 percentage points in the simulation.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s19-2">19.2 Equivalence and non-inferiority by two one-sided tests <a class="hl" href="#s19-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>25–30 min</span></p><p class="needs">Needs: <a href="#s19-1">19.1 Randomization and intention to treat</a>, <a href="04-tests.html#s4-3">4.3 Confidence intervals by test inversion</a>, <a href="05-ttests.html#s5-2">5.2 Student's pooled t-test</a></p>
+<p class="secq">How can a test show that two treatments are the same?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://lakens.github.io/statistical_inferences/09-equivalencetest.html">Lakens, Improving Your Statistical Inferences, chapter 9</a>: a full chapter on equivalence tests.</li><li><a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9 guideline</a>: what regulators ask of equivalence trials.</li></ul></aside>
+<p>Section <a class="xr" href="04-tests.html#s4-5">4.5</a> ends with a warning: a non-significant result does not show that an effect is small. But some trials must show that. A generic drug must act like the original drug, its bioequivalence (Source: <a href="https://en.wikipedia.org/wiki/Bioequivalence">Wikipedia</a>). A cheaper treatment must not be much worse than the standard one. How can a test show that two treatments are about equal?</p>
+<p>"About equal" needs a scale. The trial fixes a margin \(\Delta\gt0\) in the protocol, before it sees the data. The margin is the largest difference that does not matter clinically (Source: ICH E9, 3.3.2, <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">guideline</a>). A test can prove only its alternative hypothesis. So the claim "the difference is smaller than \(\Delta\)" must become \(H_1\).</p>
+<div class="key"><p><span class="lab" id="L19-5">Definition 19.5.</span> <span id="fm-equivalence-margin"></span>(Equivalence test.) Let \(\theta\) be the true difference between a new and an old treatment, and let the <b>equivalence margin</b> be a number \(\Delta\gt0\), fixed in advance. An <b>equivalence test</b> tests \(H_0:|\theta|\ge\Delta\) against \(H_1:|\theta|\lt\Delta\).</p>
+<p class="src">(Source: Lakens, <a href="https://lakens.github.io/statistical_inferences/09-equivalencetest.html">Improving Your Statistical Inferences</a>, chapter 9.)</p>
+</div>
+<ul class="vars"><li>Here a rejection of \(H_0\) shows equivalence.</li></ul>
+<p>So a small or noisy trial cannot show equivalence by accident.</p>
+<h4>Two one-sided tests <span class="r b">■ medium</span></h4>
+<p>Use the setup of <a class="xr" href="04-tests.html#s4-5">4.5</a>. Read \(\hat\theta\) as "the estimate of \(\theta\) from the data". It is approximately \(N(\theta,\mathrm{se}^2)\), "normal with the mean \(\theta\) and the variance \(\mathrm{se}^2\)", with a known standard error \(\mathrm{se}\). For two means with unknown variances, replace \(z_{1-\alpha}\) below by a t quantile. Use the pooled df of <a class="xr" href="05-ttests.html#s5-2">5.2</a> or the Welch df of <a class="xr" href="05-ttests.html#s5-4">5.4</a>.</p>
+<p>The null hypothesis is a union of two parts, \(\theta\le-\Delta\) and \(\theta\ge\Delta\). Schuirmann's two one-sided tests (<span id="fm-tost"></span>TOST) test each part with a one-sided z-test at level \(\alpha\) (Source: Schuirmann 1987, <a href="https://doi.org/10.1007/BF01068419">doi:10.1007/BF01068419</a>):</p>
+\[ \begin{aligned} Z_L&=\frac{\hat\theta+\Delta}{\mathrm{se}}\quad\text{rejects }\theta\le-\Delta\text{ when }Z_L\gt z_{1-\alpha}\\ Z_U&=\frac{\hat\theta-\Delta}{\mathrm{se}}\quad\text{rejects }\theta\ge\Delta\text{ when }Z_U\lt-z_{1-\alpha} \end{aligned} \]
+<ul class="vars"><li>\(Z_L,Z_U\): the z statistics of the lower and the upper test. \(z_{1-\alpha}\): the normal quantile of <a class="xr" href="04-tests.html#s4-5">4.5</a>, 1.645 for \(\alpha=0.05\). TOST declares equivalence only if both tests reject.</li></ul>
+<p>Each test uses the full \(\alpha\). Does the pair still have the level \(\alpha\)?</p>
+<div class="key"><p><span class="lab" id="L19-6">Theorem 19.6</span> (TOST has the level α). Let \(\hat\theta\sim N(\theta,\mathrm{se}^2)\) with a known \(\mathrm{se}\gt0\), let \(\Delta\gt0\) and \(0\lt\alpha\lt\tfrac12\). The <b>two one-sided tests</b> (TOST) declare equivalence if both \(Z_L=(\hat\theta+\Delta)/\mathrm{se}\gt z_{1-\alpha}\) and \(Z_U=(\hat\theta-\Delta)/\mathrm{se}\lt-z_{1-\alpha}\). Then for every \(\theta\) with \(|\theta|\ge\Delta\), TOST declares equivalence with a probability of at most \(\alpha\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 19.6 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must bound the probability of a false claim of equivalence.</p>
+<p>Take a \(\theta\le-\Delta\). TOST needs both rejections, so its probability is at most the probability of the lower rejection alone. Write \(\hat\theta=\theta+\mathrm{se}\,Z_0\) with \(Z_0\sim N(0,1)\), as in <a class="xr" href="04-tests.html#s4-5">4.5</a>. The tilde \(\sim\) is read "is distributed as". Recall that \(\Phi(x)\) is the chance that a standard normal variable is below \(x\):</p>
+\[ \begin{aligned} P(\text{TOST rejects})&\le P(Z_L\gt z_{1-\alpha})\\ &=P\Big(Z_0+\frac{\theta+\Delta}{\mathrm{se}}\gt z_{1-\alpha}\Big)\\ &=\Phi\Big(\frac{\theta+\Delta}{\mathrm{se}}-z_{1-\alpha}\Big)\\ &\le\Phi(-z_{1-\alpha})\\ &=\alpha \end{aligned} \]
+<p>The third line is \(\pi_1\) of Theorem <a class="xr" href="04-tests.html#L4-10">4.10</a> with \(\lambda=(\theta+\Delta)/\mathrm{se}\). The fourth line uses \(\theta+\Delta\le0\) and the fact that \(\Phi\) increases. The case \(\theta\ge\Delta\) is the mirror image with \(Z_U\).</p>
+<p>This proves Theorem 19.6. ∎</p>
+</details>
+
+<p>No correction is needed, because of the direction of the logic. In section 9, any one rejection is a finding, so the chances of a false finding accumulate. Here a finding needs both rejections. Two conditions together are never more likely than one alone. This is the intersection–union principle (Source: Berger 1982, <a href="https://doi.org/10.1080/00401706.1982.10487790">doi:10.1080/00401706.1982.10487790</a>).</p>
+<p>The two rules also have a simpler form.</p>
+<div class="key"><p><span class="lab" id="L19-7">Theorem 19.7</span> (TOST and the interval). In the setting of Theorem <a class="xr" href="#L19-6">19.6</a>, TOST declares equivalence if and only if the interval \(\big[\hat\theta-z_{1-\alpha}\,\mathrm{se},\ \hat\theta+z_{1-\alpha}\,\mathrm{se}\big]\) lies inside \((-\Delta,\Delta)\). This is the confidence interval for \(\theta\) with the level \(1-2\alpha\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 19.7 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show that the two rules agree for every value of \(\hat\theta\).</p>
+<p>Solve each rejection rule for \(\hat\theta\). Multiply by \(\mathrm{se}\gt0\), which keeps the direction of the inequality. The arrow \(\iff\) is read "if and only if":</p>
+\[ \begin{aligned} Z_L\gt z_{1-\alpha}&\iff\hat\theta+\Delta\gt z_{1-\alpha}\,\mathrm{se}\\ &\iff\hat\theta-z_{1-\alpha}\,\mathrm{se}\gt-\Delta\\ Z_U\lt-z_{1-\alpha}&\iff\hat\theta-\Delta\lt-z_{1-\alpha}\,\mathrm{se}\\ &\iff\hat\theta+z_{1-\alpha}\,\mathrm{se}\lt\Delta \end{aligned} \]
+<p>The left sides of the second and fourth lines are the two ends of \(\hat\theta\pm z_{1-\alpha}\,\mathrm{se}\). Each tail of this interval holds \(\alpha\), so its coverage is \(1-2\alpha\), by <a class="xr" href="04-tests.html#s4-3">4.3</a>.</p>
+<p>This proves Theorem 19.7. ∎</p>
+</details>
+
+<p>So TOST at \(\alpha=0.05\) uses the 90% interval, not the 95% interval. Its p-value is the larger of the two one-sided p-values.</p>
+<p>Bioequivalence is the standard example. It compares the mean blood level of a drug on the log scale. The rule of the regulators is a ratio inside \([0.80,1.25]\). On the log scale, the margin is symmetric, because \(\ln0.80=-\ln1.25\). Let \(\hat\theta=0.05\) and \(\mathrm{se}=0.06\):</p>
+\[ \begin{aligned} \Delta&=\ln1.25=0.2231\\ \hat\theta\pm1.645\cdot0.06&=0.05\pm0.0987\\ &=(-0.0487,\ 0.1487)\\ \big(e^{-0.0487},\ e^{0.1487}\big)&=(0.952,\ 1.160) \end{aligned} \]
+<p>The ratio interval lies inside \([0.80,1.25]\), so the drugs are equivalent. The two statistics are \(Z_L=4.55\) and \(Z_U=-2.89\). Their one-sided p-values are \(2.7\cdot10^{-6}\) and 0.0020. So the TOST p-value is 0.0020.</p>
+<p>An estimate near 0 is not enough. Wasserman reports a patch study with \(\hat\theta=-0.0713\), a standard error of 0.105, and the margin 0.20 (Source: Wasserman, All of Statistics, 8.3). The 90% interval is \(-0.0713\pm1.645\cdot0.105=(-0.244,\ 0.101)\). Its lower end lies outside \(-0.20\), so the data do not show equivalence.</p>
+<p>What happens if a trial reads "not significant" as "equivalent"? The snippet runs trials with 10 patients per group, \(\sigma=1\), and a true difference \(\theta=0.5=\Delta\). The ordinary t-test is not significant in 81.5% of the trials, because its power is only 0.185. TOST declares equivalence in 0.05% of them.</p>
+<details><summary>MATLAB: Run TOST on the bioequivalence example, and count false equivalence claims</summary>
+<pre>th = 0.05; se = 0.06; Delta = log(1.25);              % log ratio, its SE, and the margin
+z = norminv(0.95);                                    % 1.645, for alpha = 0.05
+ci90 = th + [-1 1]*z*se                               % the 90% interval on the log scale
+ratioCI = exp(ci90)                                   % inside [0.80, 1.25]: equivalent
+pTOST = max(normcdf(-(th + Delta)/se), normcdf((th - Delta)/se))  % the larger one-sided p
+rng(66); R = 1e5; n = 10;                             % small trials, true difference 0.5 = margin
+x = randn(R, n) + 0.5; y = randn(R, n);               % sigma = 1 in both groups
+[~, p] = ttest2(x, y, &#x27;Dim&#x27;, 2);                      % ordinary two-sided t-test
+naiveEquiv = mean(p &gt; 0.05)                           % &quot;not significant&quot; in most trials
+[~, ~, c90] = ttest2(x, y, &#x27;Alpha&#x27;, 0.1, &#x27;Dim&#x27;, 2);   % the 90% t interval of each trial
+tostEquiv = mean(c90(:, 1) &gt; -0.5 &amp; c90(:, 2) &lt; 0.5)  % TOST: at most 0.05</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.exp.html"><code>exp</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.log.html"><code>log</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/stats/normcdf.html"><code>normcdf</code></a>, <a href="https://www.mathworks.com/help/stats/norminv.html"><code>norminv</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/stats/ttest2.html"><code>ttest2</code></a></p>
+<pre class="out">ci90 =
+   -0.0487    0.1487
+ratioCI =
+    0.9525    1.1603
+pTOST =
+    0.0020
+naiveEquiv =
+    0.8148
+tostEquiv =
+   5.3000e-04</pre>
+</details>
+<p>The opposite case: let \(\hat\theta=0.05\) with \(\mathrm{se}=0.02\). The ordinary test gives \(z=2.5\) and \(p=0.012\), a significant difference. The 90% interval \((0.017,\ 0.083)\) lies inside \(\pm0.2231\), so TOST shows equivalence too. The difference is real, but too small to matter.</p>
+<h4>Power and sample size <span class="r b">■ medium</span></h4>
+<p>How many patients does an equivalence trial need? The planning of <a class="xr" href="04-tests.html#s4-5">4.5</a> also applies here. Take the case \(\theta=0\). TOST declares equivalence when the interval of Theorem <a class="xr" href="#L19-7">19.7</a> lies inside the margins. With \(\hat\theta=\mathrm{se}\,Z_0\), use the symmetry \(\Phi(-x)=1-\Phi(x)\). The bar \(\mid\) below is read "given":</p>
+\[ \begin{aligned} P(\text{equivalence}\mid\theta=0)&=P\big(-\Delta+z_{1-\alpha}\mathrm{se}\lt\hat\theta\lt\Delta-z_{1-\alpha}\mathrm{se}\big)\\ &=\Phi\Big(\frac{\Delta}{\mathrm{se}}-z_{1-\alpha}\Big)-\Phi\Big(-\frac{\Delta}{\mathrm{se}}+z_{1-\alpha}\Big)\\ &=2\,\Phi\Big(\frac{\Delta}{\mathrm{se}}-z_{1-\alpha}\Big)-1 \end{aligned} \]
+<p>Set this power to \(1-\beta\). Then \(\Phi(\Delta/\mathrm{se}-z_{1-\alpha})=1-\beta/2\). For two groups of \(n\), \(\mathrm{se}=\sigma\sqrt{2/n}\), as in <a class="xr" href="04-tests.html#s4-5">4.5</a>:</p>
+\[ \begin{aligned} \frac{\Delta}{\sigma\sqrt{2/n}}&=z_{1-\alpha}+z_{1-\beta/2}\\ \frac n2&=\frac{(z_{1-\alpha}+z_{1-\beta/2})^2\sigma^2}{\Delta^2}\\ n&=\frac{2\,(z_{1-\alpha}+z_{1-\beta/2})^2\sigma^2}{\Delta^2} \end{aligned} \]
+<p>Take \(\Delta=0.5\sigma\), \(\alpha=0.05\), and power 0.9. Both quantiles are \(z_{0.95}=1.645\), so \(n=2\cdot3.290^2/0.25=86.6\), and 87 per group. A superiority test of \(d=0.5\) with the same power needs \(2(1.960+1.282)^2/0.25=84.1\), so 85 per group. So the two trials cost about the same.</p>
+<h4>Non-inferiority <span class="r g">● easy</span></h4>
+<p>Some trials, for example of a cheaper antibiotic, only need to exclude the case that the new treatment is much worse. Let a larger \(\theta\) be better. Then only the lower half of TOST matters.</p>
+<div class="key"><p><span class="lab" id="L19-8">Definition 19.8.</span> <span id="fm-non-inferiority-test"></span>(Non-inferiority test.) Let \(\theta\) be the true effect of a new treatment minus that of the standard. A larger effect is better. Let \(\Delta\gt0\) be a margin that is fixed in advance. A <b>non-inferiority test</b> tests \(H_0:\theta\le-\Delta\) against \(H_1:\theta\gt-\Delta\).</p>
+<p class="src">(Source: Lakens, <a href="https://lakens.github.io/statistical_inferences/09-equivalencetest.html">Improving Your Statistical Inferences</a>, chapter 9.)</p>
+</div>
+<p><b>Remark.</b> It is the lower half of TOST.</p>
+<p>By Theorem <a class="xr" href="#L19-7">19.7</a>, the test rejects when the lower end of the interval lies above \(-\Delta\). Regulators read the lower end of the two-sided 95% interval, so the one-sided level is 0.025. The margin is usually a clinical fraction of the known effect of the standard over placebo (Source: FDA, Non-Inferiority Clinical Trials, section III, <a href="https://www.fda.gov/media/78504/download">guidance</a>).</p>
+<p>A new antibiotic cures 85% of 300 patients, and the standard cures 87% of 300. The margin is 10 percentage points. By <a class="xr" href="11-tab2.html#s11-1">11.1</a>, the risk difference is the difference of the two shares, here \(0.85-0.87=-0.02\). Its standard error uses the variance \(p(1-p)/n\) of each share, by <a class="xr" href="01-prob.html#s1-6">1.6</a>:</p>
+\[ \begin{aligned} \mathrm{se}&=\sqrt{\frac{0.85\cdot0.15}{300}+\frac{0.87\cdot0.13}{300}}\\ &=0.0283\\ -0.02\pm1.960\cdot0.0283&=(-0.0755,\ 0.0355) \end{aligned} \]
+<p>The lower end \(-0.0755\) lies above \(-0.10\), so the new drug is non-inferior. The interval also contains 0.</p>
+<p>The analysis set of <a class="xr" href="#s19-1">19.1</a> matters here too. Non-adherence pulls both groups toward the same result, so it pulls \(\hat\theta\) toward 0. In a superiority trial, this makes a rejection harder, so ITT is conservative. In an equivalence or non-inferiority trial, it makes the claim easier. ICH E9, 5.2.3, states that ITT is then generally not conservative. So such trials report both ITT and per-protocol results.</p>
+<p>So TOST makes "about equal" a claim that the data must prove, and the 90% interval shows it. Non-inferiority uses its lower half.</p>
+
+<p class="tie">Section <a class="xr" href="#s19-3">19.3</a> returns to superiority, and asks what happens when you look at the data early.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A non-significant difference shows equivalence." ICH E9, 3.3.2, calls this conclusion inappropriate.</p><p>"TOST runs two tests, so each test needs the level \(\alpha/2\)." Equivalence needs both rejections, and two conditions together are never more likely than one alone. So each test uses the full \(\alpha\), by <a class="xr" href="#s19-2">19.2</a>.</p><p>"TOST at \(\alpha=0.05\) compares the 95% interval with the margins." It uses the 90% interval, because each tail of that interval holds \(\alpha=0.05\), by <a class="xr" href="#s19-2">19.2</a>.</p></div>
+<div class="selftest"><h4>Self-test 19.2</h4>
+<div class="quiz" id="ex-19-2-1"><p><a class="qn" href="#ex-19-2-1">Exercise 19.2.1</a> <span class="r b">■ medium</span> <p>An equivalence trial estimates the difference of two treatments as \(-0.04\), with the standard error 0.05. The equivalence margin is 0.15. Run TOST at \(\alpha=0.05\). Give the two one-sided p-values, the TOST p-value, and the interval of Theorem <a class="xr" href="#L19-7">19.7</a>. Then give the p-value of the ordinary test of no difference.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compute \(Z_L=(\hat\theta+\Delta)/\mathrm{se}\) and \(Z_U=(\hat\theta-\Delta)/\mathrm{se}\). The interval uses \(z_{0.95}=1.645\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(\theta\) be the true difference, a fixed parameter. The estimator \(\hat\theta\) is about normal, with the mean \(\theta\) and the SE \(\mathrm{se}=0.05\), and its value is \(-0.04\). TOST tests \(H_0:|\theta|\ge\Delta\) against \(|\theta|\lt\Delta\), with \(\Delta=0.15\).</p><p>The two statistics and their one-sided p-values are:</p>\[ \begin{aligned} Z_L&=\frac{-0.04+0.15}{0.05}=2.2,&\quad p_L&=1-\Phi(2.2)=0.0139\\ Z_U&=\frac{-0.04-0.15}{0.05}=-3.8,&\quad p_U&=\Phi(-3.8)=7.2\cdot10^{-5} \end{aligned} \]<p>The TOST p-value is the larger one, 0.0139. It is below 0.05, so TOST shows equivalence. The 90% interval agrees:</p>\[ \begin{aligned} -0.04\pm1.645\cdot0.05&=-0.04\pm0.0822\\ &=(-0.122,\ 0.042) \end{aligned} \]<p>It lies inside \((-0.15,\ 0.15)\). The ordinary test has \(z=-0.04/0.05=-0.8\) and \(p=0.42\). Here the large \(p\) and the equivalence agree, but only TOST proves the equivalence.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-19-2-2"><p><a class="qn" href="#ex-19-2-2">Exercise 19.2.2</a> <span class="r b">■ medium</span> <span class="tag">MATLAB</span> Write a MATLAB script that checks two facts about TOST with the margin \(\Delta=0.5\), \(\sigma=1\), and 50 patients per group. First, at \(\theta=\Delta\), the rate of equivalence claims is close to \(\alpha=0.05\). Second, at \(\theta=0\), the rate is close to the power formula \(2\Phi(\Delta/\mathrm{se}-z_{0.95})-1\) of <a class="xr" href="#s19-2">19.2</a>.</p>
+<details class="hint"><summary>Hint</summary><div>Simulate \(10^5\) trials for each \(\theta\). Use ttest2 with 'Alpha', 0.1 and 'Dim', 2 to get the 90% interval of each trial. The standard error of the difference is \(\sqrt{2/n}\).</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><pre><code>rng(1); R = 1e5; n = 50; Delta = 0.5;
+for th = [0.5 0]
+    x = randn(R, n) + th; y = randn(R, n);
+    [~, ~, c90] = ttest2(x, y, 'Alpha', 0.1, 'Dim', 2);
+    rate = mean(c90(:, 1) &gt; -Delta &amp; c90(:, 2) &lt; Delta)
+end
+zpow = 2*normcdf(Delta/sqrt(2/n) - norminv(0.95)) - 1</code></pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/stats/normcdf.html"><code>normcdf</code></a>, <a href="https://www.mathworks.com/help/stats/norminv.html"><code>norminv</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/stats/ttest2.html"><code>ttest2</code></a></p><p>Output:</p><pre><code>rate =
+    0.0494
+rate =
+    0.5986
+zpow =
+    0.6075</code></pre><p>At \(\theta=\Delta\), the rate is 0.0494, just below \(\alpha\), as Theorem <a class="xr" href="#L19-6">19.6</a> says. At \(\theta=0\), the formula gives \(\Delta/\mathrm{se}=0.5/0.2=2.5\) and \(2\Phi(2.5-1.645)-1=0.6075\). The t-based TOST gives 0.5986, slightly lower, because the t quantile is larger than 1.645 and \(s\) adds noise.</p><p class="src">(Source: MATLAB <a href="https://www.mathworks.com/help/stats/ttest2.html">ttest2</a> documentation)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s19-3">19.3 Repeated looks inflate the false alarm rate <a class="hl" href="#s19-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>25–35 min</span></p><p class="needs">Needs: <a href="04-tests.html#s4-5">4.5 Power, effect size, and sample size</a>, <a href="02-est.html#s2-5">2.5 The law of large numbers and the central limit theorem</a></p>
+<p class="secq">Why not test after every new patient?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://lakens.github.io/statistical_inferences/10-sequential.html">Lakens, Improving Your Statistical Inferences, chapter 10</a>: repeated looks, with simulations.</li><li><a href="https://en.wikipedia.org/wiki/Pocock_boundary">Wikipedia: Pocock boundary</a>: the constant for each number of looks.</li></ul></aside>
+<p class="tie">The tests of <a class="xr" href="#s19-2">19.2</a> use the data once, at the end.</p>
+<p>A trial of a serious disease can run for years. If one treatment is much better early, the trial must stop, for ethical reasons. So the trial looks at the data at interim analyses (Source: <a href="https://en.wikipedia.org/wiki/Interim_analysis">Wikipedia</a>). Can it look many times and keep the level 0.05?</p>
+<p>A naive rule stops and rejects \(H_0\) at the first look with \(|Z|\gt1.96\). Each look is a new chance for a false alarm, so this rule has a level above 0.05. With two independent tests, the chance of at least one false alarm is \(1-0.95^2=0.0975\). But two looks at the same trial are not independent, because the second look reuses the data of the first. The two z statistics are jointly normal with a positive correlation, by Theorem <a class="xr" href="#L19-9">19.9</a>. Lemma <a class="xr" href="#L19-8a">19.8a</a> then gives \(P(\text{no false alarm})\ge0.95^2\), so the rate is at most 0.0975. It is at least 0.05, the rate of the first look alone.</p>
+<div class="key"><p><span class="lab" id="L19-8a">Lemma 19.8a</span> (Šidák's inequality for two normal variables). Let \((Z_1,Z_2)\) be jointly normal with the mean 0, and let \(c\gt0\). Then \(P(|Z_1|\lt c,\ |Z_2|\lt c)\ge P(|Z_1|\lt c)\,P(|Z_2|\lt c)\).</p>
+<p>The lemma is stated without proof.</p>
+<p class="src">(Source: Šidák 1967, Rectangular confidence regions for the means of multivariate normal distributions, Journal of the American Statistical Association 62, pp. 626–633.)</p>
+</div>
+<h4>The statistic as a random walk <span class="r g">● easy</span></h4>
+<p>Let patients enter in pairs, one in each group. Pair \(i\) gives the difference of the outcomes. Divide it by its known standard deviation, to get \(Y_i\) with variance 1. The values \(Y_i\) are independent, with the mean \(\delta\). The sum after \(m\) pairs is a random walk (Sources: <a href="https://en.wikipedia.org/wiki/Random_walk">Wikipedia</a>, and Rice, Mathematical Statistics and Data Analysis, 4.3, Example C):</p>
+\[ S_m=\sum_{i=1}^mY_i,\qquad Z_m=\frac{S_m}{\sqrt m} \]
+<ul class="vars"><li>\(Y_i\): the standardized difference of pair \(i\). \(\delta\): its mean, the effect in units of the noise. Here \(\delta\) is a number, not the Dirac delta \(\delta(\tau)\) that appears below. \(S_m\): the sum after \(m\) pairs. \(Z_m\): the z statistic of <a class="xr" href="04-tests.html#s4-4">4.4</a> at that time, with mean \(\delta\sqrt m\) and variance 1.</li></ul>
+<div class="key"><p><span class="lab" id="L19-9">Theorem 19.9</span> (correlation of the looks). Let \(X_1,X_2,\dots\) be iid with the mean \(\delta\) and the variance 1. For \(m\ge1\), let \(S_m=X_1+\dots+X_m\) and \(Z_m=S_m/\sqrt m\). Then for all \(1\le m\le m'\), \(\operatorname{Corr}(Z_m,Z_{m'})=\sqrt{m/m'}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 19.9 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find the correlation of the statistics at two looks.</p>
+<p>Split the later sum into the earlier sum and the new part, \(S_{m'}=S_m+(S_{m'}-S_m)\). The new part uses only the pairs after \(m\), so it is independent of \(S_m\). The covariance rules of <a class="xr" href="01-prob.html#s1-2">1.2</a> give:</p>
+\[ \begin{aligned} \operatorname{Cov}(S_m,S_{m'})&=\operatorname{Cov}(S_m,S_m)+\operatorname{Cov}(S_m,S_{m'}-S_m)\\ &=\operatorname{Var}(S_m)+0\\ &=m \end{aligned} \]
+<p>Each \(Z\) has variance 1, so the correlation is the covariance of the scaled sums:</p>
+\[ \begin{aligned} \operatorname{Corr}(Z_m,Z_{m'})&=\frac{\operatorname{Cov}(S_m,S_{m'})}{\sqrt m\,\sqrt{m'}}\\ &=\frac{m}{\sqrt{m\,m'}}\\ &=\sqrt{\frac m{m'}} \end{aligned} \]
+
+<p>This proves Theorem 19.9. ∎</p>
+</details>
+<p><b>Remark.</b> The mean \(\delta\) does not enter. So the result holds under \(H_0\) and under every alternative.</p>
+
+<p>Looks at half and all of the data have the correlation \(\sqrt{1/2}=0.707\). The snippet below integrates the bivariate normal density outside the square \(|z_1|,|z_2|\lt1.96\). The result is 0.0831, between 0.05 and 0.0975.</p>
+<h4>Brownian motion <span class="r b">■ medium</span></h4>
+<p>Many looks need a common time scale. Let the trial plan \(N\) pairs. The <span id="fm-information-time"></span>information time \(t=m/N\) runs from 0 to 1. Rescale the walk to \(B(t)=S_{tN}/\sqrt N\). Read \(S_{tN}\) as "the sum after \(tN\) pairs". Its mean, its variance, and the z statistic follow from the sums above:</p>
+\[ \begin{aligned} E[B(t)]&=\frac{tN\delta}{\sqrt N}=\lambda t\\ \operatorname{Var}(B(t))&=\frac{tN}{N}=t\\ Z(t)&=\frac{S_{tN}}{\sqrt{tN}}=\frac{B(t)}{\sqrt t} \end{aligned} \]
+<ul class="vars"><li>\(t\): the information time, the share of the planned data. \(B(t)\): the rescaled sum. \(\lambda=\delta\sqrt N\): the noncentrality of <a class="xr" href="04-tests.html#s4-5">4.5</a> for the final test. \(Z(t)\): the z statistic at time \(t\).</li></ul>
+<p>By the central limit theorem of <a class="xr" href="02-est.html#s2-5">2.5</a>, the increments of \(B\) are nearly normal. So \(B\) is a <span id="fm-brownian-motion"></span>Brownian motion with drift \(\lambda\), also called a Wiener process (Source: <a href="https://en.wikipedia.org/wiki/Wiener_process">Wikipedia</a>). Its increments over disjoint intervals are independent and normal, with variance equal to the interval length. Theorem <a class="xr" href="#L19-9">19.9</a> becomes \(\operatorname{Corr}(Z(s),Z(t))=\sqrt{s/t}\) for \(s\le t\).</p>
+<p>An electrical engineer knows this process as white noise into an integrator. The running sum \(S_m\) is the discrete twin of the integral \(\int_0^t\). Recall that white noise \(n(t)\) has the autocorrelation \(\tfrac{N_0}2\delta(\tau)\) (Source: <a href="https://en.wikipedia.org/wiki/White_noise">Wikipedia</a>). The integrator has the transfer function \(1/s\), with its pole at \(s=0\) on the imaginary axis. So it is only marginally stable, and the variance of its output grows without bound, linearly in time:</p>
+\[ \begin{aligned} \operatorname{Var}\Big(\int_0^tn(u)\,du\Big)&=\int_0^t\!\!\int_0^t\tfrac{N_0}2\,\delta(u-v)\,du\,dv\\ &=\int_0^t\tfrac{N_0}2\,dv\\ &=\tfrac{N_0}2\,t \end{aligned} \]
+<ul class="vars"><li>\(n(t)\): white noise. \(N_0/2\): its two-sided power <span id="fm-spectral-density"></span>spectral density. With \(N_0/2=1\), the integral is the Brownian motion \(B(t)\) without drift. The sum \(S_m\) is the same integral, taken in steps of one pair.</li></ul>
+<p>The treatment effect is a DC input to the same integrator. Its output grows like \(\lambda t\), and the noise grows like \(\sqrt t\). So the signal-to-noise ratio \(\lambda\sqrt t\) rises as data arrive, as in an integrate-and-dump receiver.</p>
+<p>The picture also shows the danger of many looks. The z statistic \(Z(t)\) has variance 1 at each time. But its largest value over many looks keeps growing. With more and more looks, \(|Z|\) passes any fixed level with probability 1, by the law of the iterated logarithm (Source: <a href="https://en.wikipedia.org/wiki/Law_of_the_iterated_logarithm">Wikipedia</a>). The snippet gives the rate of the naive rule:</p>
+<table>
+<tr><th>looks, equally spaced</th><th>1</th><th>2</th><th>5</th><th>10</th><th>1000</th></tr>
+<tr><th>P(some \(|Z_k|\gt1.96\mid H_0)\)</th><td class="n">0.050</td><td class="n">0.083</td><td class="n">0.142</td><td class="n">0.193</td><td class="n">0.534</td></tr>
+</table>
+<p>The values for 1 to 10 looks come from <code>mvncdf</code> with the correlations of Theorem <a class="xr" href="#L19-9">19.9</a>. The value for 1000 looks comes from \(10^4\) simulated walks. Armitage, McPherson, and Rowe computed this table first (Source: Armitage, McPherson, and Rowe 1969, <a href="https://doi.org/10.2307/2343787">doi:10.2307/2343787</a>). With 5 looks, a simulation gives 0.1412, and the simulated correlation of \(Z_1\) and \(Z_4\) is 0.501, against \(\sqrt{1/4}=0.5\).</p>
+<details><summary>MATLAB: Simulate repeated looks, and compute the inflated level</summary>
+<pre>rng(67); R = 1e5; K = 5;                              % 1e5 null trials, 5 equally spaced looks
+S = cumsum(randn(R, K), 2);                           % random walk of the summed increments
+Z = S ./ sqrt(1:K);                                   % the z statistic at each look
+simAlpha5 = mean(any(abs(Z) &gt; 1.96, 2))               % stop at the first |Z| &gt; 1.96
+corr14 = corr(Z(:, 1), Z(:, 4))                       % sqrt(1/4) = 0.5, by Theorem 19.9
+alphaK = zeros(1, 4); Ks = [1 2 5 10];
+for i = 1:4
+    K = Ks(i); t = (1:K)/K; C = sqrt(min(t&#x27;, t) ./ max(t&#x27;, t));  % correlations of the Z_k
+    alphaK(i) = 1 - mvncdf(-1.96*ones(1, K), 1.96*ones(1, K), zeros(1, K), C);
+end
+alphaK                                                % exact rates for 1, 2, 5, 10 looks
+Z1000 = cumsum(randn(1e4, 1000), 2) ./ sqrt(1:1000);  % 1000 looks
+alpha1000 = mean(any(abs(Z1000) &gt; 1.96, 2))           % keeps growing toward 1</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/any.html"><code>any</code></a>, <a href="https://www.mathworks.com/help/stats/corr.html"><code>corr</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.cumsum.html"><code>cumsum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.min.html"><code>min</code></a>, <a href="https://www.mathworks.com/help/stats/mvncdf.html"><code>mvncdf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">simAlpha5 =
+    0.1412
+corr14 =
+    0.5013
+alphaK =
+    0.0500    0.0831    0.1416    0.1933
+alpha1000 =
+    0.5336</pre>
+</details>
+<h4>Group sequential boundaries <span class="r b">■ medium</span></h4>
+<p>So each look needs a boundary above 1.96. How far above? A <span id="fm-group-sequential-design"></span>group sequential design plans \(K\) looks at the times \(t_1\lt\dots\lt t_K=1\) (Source: <a href="https://en.wikipedia.org/wiki/Sequential_analysis">Wikipedia</a>). At look \(k\), it stops and rejects \(H_0\) if \(|Z(t_k)|\ge c_k\). Read \(P_{H_0}\) as "the probability under \(H_0\)". The boundaries \(c_k\) must give the total level \(\alpha\):</p>
+\[ P_{H_0}\big(|Z(t_k)|\ge c_k\text{ for some }k\big)=\alpha \]
+<ul class="vars"><li>\(K\): the number of looks. \(t_k\): the information time of look \(k\). \(c_k\): the boundary of look \(k\) on the z scale.</li></ul>
+<p>One equation cannot fix \(K\) boundaries, so a design also fixes their shape. Pocock uses the same boundary at each look, \(c_k=c_P\) (Sources: Pocock 1977, <a href="https://doi.org/10.1093/biomet/64.2.191">doi:10.1093/biomet/64.2.191</a>, and <a href="https://en.wikipedia.org/wiki/Pocock_boundary">Wikipedia</a>). O'Brien and Fleming use a boundary that falls with time (Source: O'Brien and Fleming 1979, <a href="https://doi.org/10.2307/2530245">doi:10.2307/2530245</a>):</p>
+\[ c_k=\frac{c_{OF}}{\sqrt{t_k}} \]
+<ul class="vars"><li>\(c_{OF}\): the final boundary of the O'Brien–Fleming design, at \(t_K=1\).</li></ul>
+<p>On the scale of the walk, this boundary is a constant. Insert \(Z(t)=B(t)/\sqrt t\), and multiply by \(\sqrt{t_k}\):</p>
+\[ \begin{aligned} |Z(t_k)|\ge\frac{c_{OF}}{\sqrt{t_k}}&\iff\frac{|B(t_k)|}{\sqrt{t_k}}\ge\frac{c_{OF}}{\sqrt{t_k}}\\ &\iff|B(t_k)|\ge c_{OF} \end{aligned} \]
+<p>For \(K=5\) equal looks and \(\alpha=0.05\), the snippet solves for the constants with <code>fzero</code> and <code>mvncdf</code>. The snippet gives \(c_P=2.413\) and \(c_{OF}=2.040\). The O'Brien–Fleming boundaries are 4.562, 3.226, 2.634, 2.281, and 2.040.</p>
+<p>The two shapes trade early stops against the final test. Both need a larger planned \(N\) than a single test for power 0.9. Power depends only on \(\lambda\), by <a class="xr" href="04-tests.html#s4-5">4.5</a>, and \(\lambda=\delta\sqrt N\). So the needed \(N\) grows as the square of the needed \(\lambda\):</p>
+\[ R=\frac{N_{\mathrm{seq}}}{N_{\mathrm{fixed}}}=\Big(\frac{\lambda_{\mathrm{seq}}}{\lambda_{\mathrm{fixed}}}\Big)^2,\qquad\lambda_{\mathrm{fixed}}=z_{0.975}+z_{0.9}=3.242 \]
+<ul class="vars"><li>\(R\): the inflation factor of the largest sample size. \(\lambda_{\mathrm{seq}}\): the drift that gives power 0.9 with the boundaries. \(\lambda_{\mathrm{fixed}}\): the noncentrality for power 0.9 with one test at the end, by <a class="xr" href="04-tests.html#s4-5">4.5</a>.</li></ul>
+<p>For \(K=5\), numerical integration and simulation give these values:</p>
+<table>
+<tr><th>design</th><th>first boundary</th><th>final boundary</th><th>\(R\)</th><th>mean \(N\) under \(H_1\), share of \(N_{\mathrm{fixed}}\)</th><th>mean \(N\) under \(H_0\)</th></tr>
+<tr><td>one test</td><td>none</td><td class="n">1.960</td><td class="n">1</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td>Pocock</td><td class="n">2.413</td><td class="n">2.413</td><td class="n">1.21</td><td class="n">0.685</td><td class="n">1.18</td></tr>
+<tr><td>O'Brien–Fleming</td><td class="n">4.562</td><td class="n">2.040</td><td class="n">1.03</td><td class="n">0.750</td><td class="n">1.02</td></tr>
+</table>
+<p>Pocock stops early more often, so its mean sample size under \(H_1\) is smaller. But its final boundary 2.413 is far above 1.96. A final \(Z=2.2\) then fails, although a single test rejects. O'Brien–Fleming spends almost nothing early. Its first look rejects only at \(|Z|\ge4.562\), with the null probability \(5\cdot10^{-6}\).</p>
+<details><summary>MATLAB: Compute the Pocock and O'Brien–Fleming constants, and the estimate at an early stop</summary>
+<pre>K = 5; t = (1:K)/K; C = sqrt(min(t&#x27;, t) ./ max(t&#x27;, t));    % 5 equally spaced looks
+alpha = @(c) 1 - mvncdf(-c, c, zeros(1, K), C);             % P(some crossing | H0)
+cP = fzero(@(c) alpha(c*ones(1, K)) - 0.05, [2 3])          % Pocock: one c at all looks
+cOF = fzero(@(c) alpha(c./sqrt(t)) - 0.05, [1.8 2.5])       % O&#x27;Brien-Fleming: c/sqrt(t_k)
+bOF = cOF./sqrt(t)                                          % the five OF boundaries
+rng(68); R = 1e5; lam = 3.28;                               % the drift with power 0.9 for OF
+B = cumsum(randn(R, K)/sqrt(K) + lam/K, 2); Z = B./sqrt(t); % trials under the alternative
+[hit, k] = max(abs(Z) &gt;= bOF, [], 2);                       % the first look that crosses
+est = B(sub2ind(size(B), (1:R)&#x27;, k)) ./ t(k)&#x27;;              % the estimate of lam at the stop
+stopShare = accumarray(k(hit), 1, [K 1])&#x27;/R                 % share of trials that stop at each look
+meanEst = accumarray(k(hit), est(hit), [K 1], @mean)&#x27;       % early stops overestimate lam = 3.28</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/accumarray.html"><code>accumarray</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.cumsum.html"><code>cumsum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fzero.html"><code>fzero</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.min.html"><code>min</code></a>, <a href="https://www.mathworks.com/help/stats/mvncdf.html"><code>mvncdf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.size.html"><code>size</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/sub2ind.html"><code>sub2ind</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">cP =
+    2.4132
+cOF =
+    2.0401
+bOF =
+    4.5619    3.2257    2.6338    2.2809    2.0401
+stopShare =
+    0.0009    0.1241    0.3402    0.2815    0.1522
+meanEst =
+   10.8150    5.8729    4.1413    3.1659    2.5629</pre>
+</details>
+<p>So the looks of a trial are correlated points of a random walk. Boundaries above 1.96 keep the level \(\alpha\) for a slightly larger planned sample size.</p>
+
+<p class="tie">Section <a class="xr" href="#s19-4">19.4</a> removes the fixed calendar of these designs.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A final test at 0.05 is valid after any number of informal looks." The table shows that 5 looks with an option to stop give 0.142.</p><p>"Two looks at one trial raise the false alarm rate to \(1-0.95^2=0.0975\)." The second look reuses the data of the first, so the two statistics have the correlation 0.707. The true rate is 0.0831.</p></div>
+<div class="selftest"><h4>Self-test 19.3</h4>
+<div class="quiz" id="ex-19-3-1"><p><a class="qn" href="#ex-19-3-1">Exercise 19.3.1</a> <span class="r b">■ medium</span> <p>A trial plans 160 pairs and looks after 40 and 160 pairs. Each pair gives an independent difference with the variance 1 and, under \(H_0\), the mean 0. Under \(H_0\), find the covariance of the running sums of the differences at the two looks. Find the correlation of the two z-statistics. Then give the O'Brien–Fleming boundaries for 4 equal looks, with \(c_{OF}=2.024\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Split \(S_{160}=S_{40}+(S_{160}-S_{40})\). For the boundaries, use \(c_k=c_{OF}/\sqrt{t_k}\) with \(t_k=k/4\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(Y_i\) be the difference of pair \(i=1,\dots,160\). Under \(H_0\), the \(Y_i\) are independent with \(E[Y_i]=0\) and \(\operatorname{Var}(Y_i)=1\). Let \(S_n=\sum_{i=1}^nY_i\) be the running sum and \(Z_n=S_n/\sqrt n\) the z-statistic after \(n\) pairs.</p><p>The new part \(S_{160}-S_{40}\) is independent of \(S_{40}\):</p>\[ \begin{aligned} \operatorname{Cov}(S_{40},S_{160})&=\operatorname{Var}(S_{40})+0=40\\ \operatorname{Corr}(Z_{40},Z_{160})&=\frac{40}{\sqrt{40\cdot160}}=\frac{40}{80}=0.5 \end{aligned} \]<p>This is \(\sqrt{40/160}\), by Theorem <a class="xr" href="#L19-9">19.9</a>. With the information fraction \(t_k=k/4\), the boundary of look \(k\) is \(c_k=c_{OF}/\sqrt{t_k}\):</p>\[ \begin{aligned} c_1&=2.024/\sqrt{0.25}=4.048\\ c_2&=2.024/\sqrt{0.5}=2.862\\ c_3&=2.024/\sqrt{0.75}=2.337\\ c_4&=2.024 \end{aligned} \]<p>On the scale of the walk \(B(t_k)=\sqrt{t_k}\,Z_{40k}\), all four are the same constant, \(|B(t_k)|\ge2.024\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-19-3-2"><p><a class="qn" href="#ex-19-3-2">Exercise 19.3.2</a> <span class="r b">■ medium</span> <p>Two looks at a trial each use the rule \(|Z|\gt1.96\). Let \(A\) and \(B\) be the events that look 1 and look 2 reject under \(H_0\). Show that \(0.05\le P(A\cup B)\le0.0975\) when the two statistics are independent or identical. Explain why the true value 0.0831 for looks at \(t=0.5\) and \(t=1\) lies between these two.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\). Find \(P(A\cap B)\) in the two extreme cases.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Each look alone has \(P(A)=P(B)=0.05\). Insert the union rule:</p>\[ \begin{aligned} P(A\cup B)&=P(A)+P(B)-P(A\cap B)\\ &=0.10-P(A\cap B) \end{aligned} \]<p>If the statistics are independent, \(P(A\cap B)=0.05^2=0.0025\), so \(P(A\cup B)=0.0975\). If they are identical, \(A=B\), so \(P(A\cap B)=0.05\) and \(P(A\cup B)=0.05\).</p><p>Looks at \(t=0.5\) and \(t=1\) have the correlation \(\sqrt{0.5}=0.707\), by Theorem <a class="xr" href="#L19-9">19.9</a>. They share half of the data. The two statistics are jointly normal with the mean 0, so Lemma <a class="xr" href="#L19-8a">19.8a</a> gives \(P(A^c\cap B^c)\ge0.95^2\), and so \(P(A\cup B)\le0.0975\). Also \(P(A\cup B)\ge P(A)=0.05\). So the true value lies between the two cases. The table of <a class="xr" href="#s19-3">19.3</a> gives \(P(A\cup B)=0.0831\), so \(P(A\cap B)=0.10-0.0831=0.0169\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s19-4">19.4 Alpha spending and the data monitoring committee <a class="hl" href="#s19-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>? optional</span><span>15–20 min</span></p><p class="needs">Needs: <a href="#s19-3">19.3 Repeated looks inflate the false alarm rate</a></p>
+<p class="secq">How can a trial look early and still keep α?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://lakens.github.io/statistical_inferences/10-sequential.html">Lakens, Improving Your Statistical Inferences, chapter 10</a>: alpha spending functions.</li><li><a href="https://en.wikipedia.org/wiki/Data_monitoring_committee">Wikipedia: Data monitoring committee</a>: who decides, and when.</li></ul></aside>
+<p>The designs of <a class="xr" href="#s19-3">19.3</a> fix \(K\) and the times \(t_k\) in advance. But real committees meet on calendar dates, and the data arrive at an uneven rate. Can the boundaries follow looks at times that nobody planned? Lan and DeMets showed how (Source: Lan and DeMets 1983, <a href="https://doi.org/10.1093/biomet/70.3.659">doi:10.1093/biomet/70.3.659</a>).</p>
+<p>Their idea is a budget: the trial spends the false alarm rate \(\alpha\) over the information time, like money over a year.</p>
+<div class="key"><p><span class="lab" id="L19-10">Definition 19.10</span> (spending function). Let \(0\lt\alpha\lt1\). A <b>spending function</b> is a function \(\alpha(t)\) of the information time \(t\in[0,1]\) that does not decrease, with \(\alpha(0)=0\) and \(\alpha(1)=\alpha\).</p>
+<p class="src">(Source: Lakens, <a href="https://lakens.github.io/statistical_inferences/10-sequential.html">Improving Your Statistical Inferences</a>, chapter 10.)</p>
+</div>
+<ul class="vars"><li>\(\alpha(t)\) is the false alarm rate that the trial may spend before or at the time \(t\).</li></ul>
+<p>The plain \(\alpha\) is the final value of \(\alpha(t)\). Two common choices copy the designs of <a class="xr" href="#s19-3">19.3</a>:</p>
+\[ \begin{aligned} \alpha_{OF}(t)&=2-2\,\Phi\Big(\frac{z_{1-\alpha/2}}{\sqrt t}\Big)\\ \alpha_{P}(t)&=\alpha\,\ln\big(1+(e-1)\,t\big) \end{aligned} \]
+<ul class="vars"><li>\(\alpha(t)\): the spending function, the false alarm probability allowed up to time \(t\). \(\alpha_{OF}\): the O'Brien–Fleming type, which spends almost nothing early. \(\alpha_P\): the Pocock type, which spends more evenly.</li></ul>
+<p>Check \(t=1\). The first function gives \(2-2\Phi(z_{1-\alpha/2})=2-2(1-\alpha/2)=\alpha\). The second gives \(\alpha\ln e=\alpha\).</p>
+<p>At a look at time \(t_k\), the boundary \(c_k\) spends the new part of the budget. The first look is a plain two-sided z-test at the level \(\alpha(t_1)\). Each later look solves one equation:</p>
+\[ P_{H_0}\big(\text{no crossing at looks }1,\dots,k-1,\ |Z(t_k)|\ge c_k\big)=\alpha(t_k)-\alpha(t_{k-1}) \]
+<p>The left side is an integral of a \(k\)-dimensional normal density with the correlations of Theorem <a class="xr" href="#L19-9">19.9</a>. The past times are known, so \(c_k\) is the only unknown.</p>
+<div class="key"><p><span class="lab" id="L19-11">Theorem 19.11</span> (the budget holds). Let \(0\lt t_1\lt\dots\lt t_K\le1\) be the information times of the looks, fixed without knowledge of the observed differences, and let \(t_0=0\). Let \(\alpha(t)\) be a spending function. For each look \(k\), let the boundary be such that, under \(H_0\), the probability of the first crossing at look \(k\) is \(\alpha(t_k)-\alpha(t_{k-1})\). Then under \(H_0\), the probability that any look crosses its boundary is \(\alpha(t_K)\). For \(t_K=1\), it is \(\alpha\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 19.11 <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find the total false alarm rate.</p>
+<p>Let \(A_k\) be the event "the first crossing is at look \(k\)". These events are disjoint, because a trial stops at its first crossing. So their probabilities add. Each term is the new part of the budget, and the sum telescopes:</p>
+\[ \begin{aligned} P_{H_0}(\text{some crossing})&=\sum_{k=1}^KP_{H_0}(A_k)\\ &=\sum_{k=1}^K\big[\alpha(t_k)-\alpha(t_{k-1})\big]\\ &=\alpha(t_K)-\alpha(t_0)\\ &=\alpha(t_K)-0 \end{aligned} \]
+<p>The last step uses \(\alpha(t_0)=\alpha(0)=0\).</p>
+<p>This proves Theorem 19.11. ∎</p>
+</details>
+<p><b>Remark.</b> The condition on the times matters. Suppose that the committee adds a look because the trend looks good. Then the times depend on the data, and the boundaries no longer describe the real rule.</p>
+
+<p>A single interim look shows the method. Take one look at \(t_1=0.5\) with \(\alpha_{OF}\). The first boundary is the z-test at level \(\alpha_{OF}(0.5)\). Each of its two tails holds \(\alpha_{OF}(0.5)/2=1-\Phi(1.960/\sqrt{0.5})\). So \(c_1\) is exactly \(1.960/\sqrt{0.5}\):</p>
+\[ \begin{aligned} \alpha_{OF}(0.5)&=2-2\,\Phi\Big(\frac{1.960}{\sqrt{0.5}}\Big)=2-2\,\Phi(2.772)=0.0056\\ c_1&=z_{1-\alpha_{OF}(0.5)/2}\\ &=\frac{1.960}{\sqrt{0.5}}=2.772 \end{aligned} \]
+<p>The final boundary spends the rest, \(0.05-0.0056\). The snippet finds \(c_2=1.979\). The classic O'Brien–Fleming design with two equal looks has 2.796 and 1.977, almost the same.</p>
+<p>The looks do not have to be equal. For looks at 0.3, 0.65, and 1, the cumulative budget is 0.0003, 0.0151, and 0.05. The boundaries are 3.578, 2.435, and 2.011. The Pocock type with 5 equal looks gives boundaries near 2.4 at each look, close to \(c_P=2.413\).</p>
+<details><summary>MATLAB: Compute Lan–DeMets boundaries for two schedules of looks</summary>
+<pre>a = 0.05; z = norminv(1 - a/2);                       % overall two-sided level
+spend = @(s) 2 - 2*normcdf(z./sqrt(s));                   % O&#x27;Brien-Fleming-type spending function
+o = statset(&#x27;TolFun&#x27;, 1e-5);                         % mvncdf error below 1e-5
+for T = {[0.5 1], [0.3 0.65 1]}                       % two schedules of looks
+    t = T{1}; K = numel(t); c = zeros(1, K);
+    spent = spend(t)                                     % cumulative alpha at each look
+    c(1) = norminv(1 - spent(1)/2);                   % first look: a plain two-sided z-test
+    for k = 2:K
+        C = sqrt(min(t(1:k)&#x27;, t(1:k)) ./ max(t(1:k)&#x27;, t(1:k)));  % Theorem 19.9
+        stay = @(x) mvncdf(-[c(1:k-1) x], [c(1:k-1) x], zeros(1, k), C, o);
+        c(k) = fzero(@(x) 1 - stay(x) - spent(k), [1.5 5]);  % crossed by look k = spent(k)
+    end
+    c                                                 % the boundaries on the z scale
+end</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/fzero.html"><code>fzero</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.min.html"><code>min</code></a>, <a href="https://www.mathworks.com/help/stats/mvncdf.html"><code>mvncdf</code></a>, <a href="https://www.mathworks.com/help/stats/normcdf.html"><code>normcdf</code></a>, <a href="https://www.mathworks.com/help/stats/norminv.html"><code>norminv</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.numel.html"><code>numel</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/stats/statset.html"><code>statset</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">spent =
+    0.0056    0.0500
+c =
+    2.7718    1.9793
+spent =
+    0.0003    0.0151    0.0500
+c =
+    3.5784    2.4345    2.0107</pre>
+</details>
+<h4>The data monitoring committee <span class="r g">● easy</span></h4>
+<p>Who sees the interim results, and who decides to stop? A <span id="fm-data-monitoring-committee"></span>data monitoring committee (DMC) is a small independent group of clinicians and a statistician (Source: <a href="https://en.wikipedia.org/wiki/Data_monitoring_committee">Wikipedia</a>, and ICH E9, 4.5 and 4.6). It alone sees the unblinded results during the trial. The sponsor and the doctors stay blind. At each meeting, the committee recommends one of four actions:</p>
+<ul>
+<li>continue as planned,</li>
+<li>stop for benefit, when \(Z\) crosses the efficacy boundary,</li>
+<li>stop for harm, when the safety data show an unacceptable risk,</li>
+<li>stop for futility, when a useful result is now unlikely.</li>
+</ul>
+<p>The boundaries are guidelines for the committee, not automatic rules. The committee also weighs safety, other outcomes, and other trials.</p>
+<p>How does the committee judge "unlikely" for futility?</p>
+<div class="key"><p><span class="lab" id="L19-12">Definition 19.12.</span> <span id="fm-conditional-power"></span>(Conditional power.) Let a trial have data up to an interim look. The <b>conditional power</b> \(\mathrm{CP}(\lambda)\) is the probability that the final test rejects \(H_0\), given the data so far, if the true drift is \(\lambda\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>The independent increments of the walk give it. At time \(t\), the committee knows \(B(t)=b\). The rest, \(B(1)-B(t)\), is independent of \(b\), with mean \(\lambda(1-t)\) and variance \(1-t\). The final test rejects for benefit if \(B(1)\ge c\). Standardize the rest, and use \(1-\Phi(x)=\Phi(-x)\):</p>
+\[ \begin{aligned} \mathrm{CP}(\lambda)&=P\big(B(1)\ge c\mid B(t)=b\big)\\ &=P\big(B(1)-B(t)\ge c-b\big)\\ &=1-\Phi\Big(\frac{c-b-\lambda(1-t)}{\sqrt{1-t}}\Big) \end{aligned} \]
+<ul class="vars"><li>\(c\): the final boundary. \(b\): the observed value of the walk at time \(t\).</li></ul>
+<p>Take the single look of the example above. At \(t=0.5\), the committee sees \(Z=1.0\), so \(b=1.0\cdot\sqrt{0.5}=0.707\). The final boundary is \(c=1.979\).</p>
+<p>Under the planned drift \(\lambda=3.24\), the conditional power is 0.689. Under the current trend \(\lambda=b/t=1.414\), it is 0.212. Under \(H_0\), it is 0.036. Lan and Wittes call \(B(t)\) the B-value (Source: Lan and Wittes 1988, <a href="https://doi.org/10.2307/2531870">doi:10.2307/2531870</a>).</p>
+<p>A stop for futility does not spend \(\alpha\). A futility stop only removes trials that later cross the boundary. So the set of rejections with the futility rule is a subset of the set without it. Its probability under \(H_0\) is at most \(\alpha\).</p>
+<p>A stop for benefit has a hidden cost: it distorts the estimate. The snippet of <a class="xr" href="#s19-3">19.3</a> runs O'Brien–Fleming trials with the true drift \(\lambda=3.28\). Of these trials, 0.1% stop at look 1, 12.4% at look 2, 34.0% at look 3, and 28.2% at look 4. Another 15.2% reject at look 5.</p>
+<p>The trials that stop at look 2 have a mean estimate of 5.87. At look 3, it is 4.14. The trials that reject at the last look have a mean estimate of 2.56, below the truth.</p>
+<p>So a spending function keeps the level \(\alpha\) for looks at any times that do not depend on the data. Conditional power guides futility stops.</p>
+
+<p class="tie">Section <a class="xr" href="#s19-5">19.5</a> goes to the limit, and looks after every observation.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"The effect estimate at an early stop is unbiased." A trial stops early when the walk is high, partly by chance, so it overstates the effect.</p><p>"Alpha spending lets a committee add a look whenever the trend looks good." The budget holds only if the times of the looks do not depend on the observed differences.</p><p>"A stop for futility uses part of the false alarm budget." A futility rule only removes trials that later cross the boundary. So its rejections under \(H_0\) have a probability of at most \(\alpha\), by <a class="xr" href="#s19-4">19.4</a>.</p></div>
+<div class="selftest"><h4>Self-test 19.4</h4>
+<div class="quiz" id="ex-19-4-1"><p><a class="qn" href="#ex-19-4-1">Exercise 19.4.1</a> <span class="r b">■ medium</span> <p>A committee meets at \(t_1=0.25\), with \(\alpha=0.05\). Compute the spent level \(\alpha(0.25)\) and the first boundary \(c_1\). Do this for the O'Brien–Fleming type and for the Pocock type of <a class="xr" href="#s19-4">19.4</a>.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The first look is a plain two-sided z-test at level \(\alpha(t_1)\), so \(c_1=z_{1-\alpha(t_1)/2}\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>For the O'Brien–Fleming type, \(z_{0.975}/\sqrt{0.25}=1.960/0.5=3.920\):</p>\[ \begin{aligned} \alpha_{OF}(0.25)&=2-2\,\Phi(3.920)\\ &=8.9\cdot10^{-5}\\ c_1&=z_{1-\alpha_{OF}/2}=3.920 \end{aligned} \]<p>For the Pocock type, \(e-1=1.718\):</p>\[ \begin{aligned} \alpha_P(0.25)&=0.05\,\ln(1+1.718\cdot0.25)\\ &=0.05\,\ln1.4296\\ &=0.05\cdot0.3574=0.0179\\ c_1&=z_{1-0.0179/2}=z_{0.99107}=2.368 \end{aligned} \]<p>The O'Brien–Fleming type almost never stops this early. The Pocock type spends more than a third of \(\alpha\) at a quarter of the data.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-19-4-2"><p><a class="qn" href="#ex-19-4-2">Exercise 19.4.2</a> <span class="r b">■ medium</span> <p>At \(t=0.6\), a committee sees \(Z=2.0\). The final boundary is \(c=2.0\), and the planned drift is \(\lambda=3.24\). Compute the conditional power under the planned drift, under the current trend, and under \(H_0\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>First find \(b=Z\sqrt t\). The current trend is \(\lambda=b/t\). Then use \(\mathrm{CP}(\lambda)=1-\Phi\big((c-b-\lambda(1-t))/\sqrt{1-t}\big)\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(B(t)=\sqrt t\,Z(t)\) be the walk at the information fraction \(t\). Under the drift \(\lambda\), the increment \(B(1)-B(t)\) is normal with the mean \(\lambda(1-t)\) and the variance \(1-t\), independent of \(B(t)\). The conditional power is \(\mathrm{CP}(\lambda)=P\big(B(1)\gt c\mid B(0.6)=b\big)\), with the observed value \(b\).</p><p>The walk is at \(b=2.0\sqrt{0.6}=1.549\), and \(\sqrt{1-t}=\sqrt{0.4}=0.632\). So \(c-b=0.451\). Insert the three drifts:</p>\[ \begin{aligned} \lambda=3.24:\quad&\frac{0.451-3.24\cdot0.4}{0.632}=-1.337,&\ \mathrm{CP}&=0.909\\ \lambda=\frac{1.549}{0.6}=2.582:\quad&\frac{0.451-2.582\cdot0.4}{0.632}=-0.920,&\ \mathrm{CP}&=0.821\\ \lambda=0:\quad&\frac{0.451}{0.632}=0.713,&\ \mathrm{CP}&=0.238 \end{aligned} \]<p>The trial is likely to succeed under both the plan and the trend. A futility stop is not justified.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s19-5">19.5 Wald's sequential probability ratio test <a class="hl" href="#s19-5" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>? optional</span><span>40–50 min</span></p><p class="needs">Needs: <a href="#s19-3">19.3 Repeated looks inflate the false alarm rate</a>, <a href="04-tests.html#s4-4">4.4 Comparing models by likelihood: the likelihood ratio test and Wilks' theorem</a></p>
+<p class="secq">How can a test stop as soon as the evidence suffices?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://en.wikipedia.org/wiki/Sequential_probability_ratio_test">Wikipedia: Sequential probability ratio test</a>: a short account with examples.</li><li><a href="https://doi.org/10.1214/aoms/1177731118">Wald, 1945</a>: the original paper, long but clear. ◆&nbsp;hard</li></ul></aside>
+<p>The designs of <a class="xr" href="#s19-3">19.3</a> and <a class="xr" href="#s19-4">19.4</a> plan a largest sample size \(N\), and they look a few times before the end. Abraham Wald asked a different question. Take one observation at a time. After each one, decide to reject \(H_0\), to accept \(H_0\), or to take one more observation. When can such a test stop?</p>
+<p>The intuition is a running score of evidence. Each observation adds a little evidence for \(H_1\) or for \(H_0\). The test stops when the total is strong enough in either direction. Wald developed this test at the Statistical Research Group of Columbia University during World War II, for industrial quality control (Source: <a href="https://en.wikipedia.org/wiki/Sequential_analysis">Wikipedia</a>). He published it after the war (Source: Wald 1945, <a href="https://doi.org/10.1214/aoms/1177731118">doi:10.1214/aoms/1177731118</a>).</p>
+<h4>The evidence of one observation <span class="r b">■ medium</span></h4>
+<p>The score needs a measure of the evidence in one value. Take two simple hypotheses about values \(x_i\) with variance 1. Under \(H_0\), the mean is 0. Under \(H_1\), the mean is \(\delta\).</p>
+<p>The likelihood ratio \(\ell(x)=f_1(x)/f_0(x)\) of <a class="xr" href="12-diag.html#s12-2">12.2</a> measures the evidence of one value. The binormal model of <a class="xr" href="12-diag.html#s12-2">12.2</a>, with \(d'=\delta\), gives its logarithm. The factors \(1/\sqrt{2\pi}\) of the two densities cancel:</p>
+\[ \begin{aligned} z_i=\ln\ell(x_i)&=-\frac{(x_i-\delta)^2}{2}+\frac{x_i^2}{2}\\ &=\delta\,x_i-\frac{\delta^2}{2} \end{aligned} \]
+<ul class="vars"><li>\(\delta\): the mean under \(H_1\), in units of the noise standard deviation. \(x_i\): observation \(i\). \(z_i\): its log likelihood ratio, positive when \(x_i\) favors \(H_1\).</li></ul>
+<p>The values are independent, so their likelihoods multiply and their logarithms add. Read \(\Lambda_m\) as "the likelihood ratio of the first \(m\) values":</p>
+\[ \begin{aligned} \Lambda_m&=\prod_{i=1}^m\ell(x_i)\\ L_m&=\ln\Lambda_m=\sum_{i=1}^mz_i \end{aligned} \]
+<ul class="vars"><li>\(\prod\): "multiply all of them". \(\Lambda_m\): the likelihood ratio after \(m\) values, with \(H_1\) on top as in <a class="xr" href="12-diag.html#s12-2">12.2</a>. \(L_m\): its logarithm, the running sum of the evidence.</li></ul>
+<p>So \(L_m\) is a random walk, as in <a class="xr" href="#s19-3">19.3</a>. Each step has the variance \(\delta^2\). Under \(H_0\), the mean step is \(-\delta^2/2\), so the walk drifts down. Under \(H_1\), it is \(+\delta^2/2\), so the walk drifts up. A test can therefore wait until the walk leaves a band.</p>
+<div class="key"><p><span class="lab" id="L19-13">Definition 19.13.</span> <span id="fm-sequential-probability-ratio-test"></span>(Sequential probability ratio test, SPRT.) Let \(X_1,X_2,\dots\) be iid, with the density or probability function \(f_0\) under \(H_0\) and \(f_1\) under \(H_1\). Let \(0\lt B\lt1\lt A\), and let \(\Lambda_m=\prod_{i=1}^mf_1(X_i)/f_0(X_i)\). The <b>sequential probability ratio test</b> (SPRT) does the following after each value \(m=1,2,\dots\):</p>
+<ol><li>If \(\Lambda_m\ge A\), it rejects \(H_0\) and stops.</li><li>If \(\Lambda_m\le B\), it accepts \(H_0\) and stops.</li><li>Otherwise, it takes one more value.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>A tiny example shows the band at work. Let \(\delta=0.5\), \(\ln A=2.890\), and \(\ln B=-2.251\). The values 1.4, 0.2, 1.8, 1.1, 2.0, 0.9 arrive. Each step is \(0.5x_i-0.125\):</p>
+<table>
+<tr><th>\(m\)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th>\(z_m\)</th><td class="n">0.575</td><td class="n">−0.025</td><td class="n">0.775</td><td class="n">0.425</td><td class="n">0.875</td><td class="n">0.325</td></tr>
+<tr><th>\(L_m\)</th><td class="n">0.575</td><td class="n">0.550</td><td class="n">1.325</td><td class="n">1.750</td><td class="n">2.625</td><td class="n">2.950</td></tr>
+</table>
+<p>The walk passes \(\ln A=2.890\) at \(m=6\). So the test stops after six values and rejects \(H_0\).</p>
+<p>The statistic \(\Lambda_m\) is not new. By the Neyman–Pearson lemma (Theorem <a class="xr" href="12-diag.html#L12-8">12.8</a>), the best test of size \(\alpha\) for a fixed \(m\) rejects for a large \(\Lambda_m\). The SPRT uses the same statistic at every \(m\). The SPRT adds a second threshold, so that it can also stop for \(H_0\). Neyman and Pearson inspired Wald to treat the test as a sequential problem (Source: <a href="https://en.wikipedia.org/wiki/Sequential_probability_ratio_test">Wikipedia</a>).</p>
+<h4>Wald's thresholds <span class="r b">■ medium</span></h4>
+<p>Which thresholds \(A\) and \(B\) give the wanted error rates?</p>
+<div class="key"><p><span class="lab" id="L19-14">Theorem 19.14</span> (Wald's inequalities). Let an SPRT with the thresholds \(B\lt1\lt A\) stop with the probability 1 under \(H_0\) and under \(H_1\). Let \(\alpha\) be its probability to reject \(H_0\) under \(H_0\), and \(\beta\) its probability to accept \(H_0\) under \(H_1\), with \(0\lt\alpha\lt1\). Then:</p>
+<ol><li>\(A\le\dfrac{1-\beta}{\alpha}\).</li><li>\(B\ge\dfrac{\beta}{1-\alpha}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 19.14 <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must show the two bounds. The idea of the proof is to compare \(f_1\) with \(f_0\) on each path that stops.</p>
+<p><b>1.</b> Let \(R\) be the set of data paths that stop with a rejection. Take one such path. The path stops at some \(m\), with \(f_1(x_1,\dots,x_m)\ge A\,f_0(x_1,\dots,x_m)\). Sum, or integrate, this inequality over all paths in \(R\). The left side gives \(P_{H_1}(R)\), and the right side gives \(A\,P_{H_0}(R)\):</p>
+\[ \begin{aligned} 1-\beta&=P_{H_1}(R)\\ &\ge A\,P_{H_0}(R)\\ &=A\,\alpha \end{aligned} \]
+<p>Divide by \(\alpha\). This proves part 1.</p>
+<p><b>2.</b> Let \(Q\) be the set of data paths that stop with an acceptance. On each such path, \(f_1(x_1,\dots,x_m)\le B\,f_0(x_1,\dots,x_m)\). Sum, or integrate, over \(Q\). The test stops with the probability 1 under \(H_0\), so \(P_{H_0}(Q)=1-\alpha\), and \(P_{H_1}(Q)=\beta\):</p>
+\[ \begin{aligned} \beta&=P_{H_1}(Q)\\ &\le B\,P_{H_0}(Q)\\ &=B\,(1-\alpha) \end{aligned} \]
+<p>Divide by \(1-\alpha\).</p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>At the stop, the walk passes the threshold by a little, the overshoot. If the overshoot is ignored, the inequalities become equalities. So Wald sets the thresholds from the wanted error rates:</p>
+\[ A\approx\frac{1-\beta}{\alpha},\qquad B\approx\frac{\beta}{1-\alpha} \]
+<p>For \(\alpha=0.05\) and \(\beta=0.1\), this gives \(A=18\) and \(B=0.105\), so \(\ln A=2.890\) and \(\ln B=-2.251\). These are the thresholds of the tiny example. They need no distribution of a test statistic, only \(\alpha\) and \(\beta\).</p>
+<p>Does the approximation err on the safe side? Let \(\alpha'\) and \(\beta'\) be the true rates with these thresholds. They are the \(\alpha\) and \(\beta\) of the theorem, and \(\alpha\) and \(\beta\) now mean the target rates. The theorem gives \(A\alpha'\le1-\beta'\) and \(\beta'\le B(1-\alpha')\). Insert \(A\) and \(B\), and expand:</p>
+\[ \begin{aligned} (1-\beta)\,\alpha'&\le\alpha\,(1-\beta')\\ (1-\alpha)\,\beta'&\le\beta\,(1-\alpha')\\ \alpha'-\beta\alpha'+\beta'-\alpha\beta'&\le\alpha-\alpha\beta'+\beta-\beta\alpha'\\ \alpha'+\beta'&\le\alpha+\beta \end{aligned} \]
+<p>The third line adds the first two. The terms \(\beta\alpha'\) and \(\alpha\beta'\) cancel. So at most one of the two true rates exceeds its target, and their sum does not.</p>
+<h4>The expected sample size <span class="r b">■ medium</span></h4>
+<p>How many values does the SPRT need on average? The walk stops at a random time \(N\). The sum of a random number of steps needs an identity of Wald.</p>
+<div class="key"><p><span class="lab" id="L19-14a">Theorem 19.14a</span> (Wald's identity). Let \(z_1,z_2,\dots\) be iid random variables with a finite \(E|z_1|\). Let \(N\ge1\) be a random whole number with a finite \(E[N]\). For each \(i\), let the event \(N\ge i\) be independent of \(z_i\). Then \(E\big[z_1+\dots+z_N\big]=E[N]\,E[z_1]\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 19.14a <span class="r b" title="Proof: medium">■</span></summary>
+<p>We must find the average of a sum with a random number of terms. Let \(L_N=z_1+\dots+z_N\). With indicators, \(L_N=\sum_{i\ge1}z_i\,\mathbf 1\{N\ge i\}\). By hypothesis, \(\mathbf 1\{N\ge i\}\) is independent of \(z_i\). So \(E\big[|z_i|\,\mathbf 1\{N\ge i\}\big]=E|z_1|\,P(N\ge i)\).</p>
+<p>For a random whole number \(N\ge1\), \(N=\sum_{i\ge1}\mathbf 1\{N\ge i\}\), so \(\sum_{i\ge1}P(N\ge i)=E[N]\). So the sum of the absolute terms has the finite expectation \(E|z_1|\,E[N]\). This allows us to exchange the sum and the expectation (dominated convergence):</p>
+\[ E[L_N]=\sum_{i\ge1}E\big[z_i\,\mathbf 1\{N\ge i\}\big]=E[z_1]\sum_{i\ge1}P(N\ge i)=E[z_1]\,E[N] \]
+<p>This is the claim. ∎</p>
+</details>
+<p><b>Remark.</b> The condition holds if the decision to stop after \(i-1\) values uses only \(z_1,\dots,z_{i-1}\). The SPRT decides in this way.</p>
+<p><span id="fm-wald-s-identity"></span>By Theorem <a class="xr" href="#L19-14a">19.14a</a>, the mean of the walk at that time is (Source: <a href="https://en.wikipedia.org/wiki/Wald%27s_equation">Wikipedia</a>):</p>
+\[ E[L_N]=E[N]\,E[z] \]
+<ul class="vars"><li>\(N\): the number of values at the stop, a random number. \(E[z]\): the mean step, \(\pm\delta^2/2\) under the two hypotheses.</li></ul>
+<p>For the SPRT, \(E_i[N]\) is finite under both hypotheses, because \(N\) has an exponential tail (Sources: Stein 1946, A note on cumulative sums, Annals of Mathematical Statistics 17, pp. 498–499, and Wald, Sequential Analysis, 1947). So the identity applies.</p>
+<p>Without overshoot, \(L_N\) is \(\ln A\) or \(\ln B\). Under \(H_1\), it is \(\ln A\) with probability \(1-\beta\). Solve the identity for \(E[N]\):</p>
+\[ \begin{aligned} E_1[N]&\approx\frac{(1-\beta)\ln A+\beta\ln B}{\delta^2/2}\\ E_0[N]&\approx\frac{\alpha\ln A+(1-\alpha)\ln B}{-\delta^2/2} \end{aligned} \]
+<ul class="vars"><li>\(E_0[N]\), \(E_1[N]\): the mean sample size under \(H_0\) and under \(H_1\).</li></ul>
+<p>For \(\delta=0.5\), these give 19.0 under \(H_1\) and 16.0 under \(H_0\). A fixed-\(n\) one-sided z-test with the same \(\alpha\) and \(\beta\) needs \(n=\big((z_{0.95}+z_{0.9})/\delta\big)^2=34.3\), so 35 values, by <a class="xr" href="04-tests.html#s4-5">4.5</a>. Do the formulas hold with the overshoot? The snippet runs \(10^5\) tests under each truth:</p>
+<table>
+<tr><th>true mean</th><th>P(reject \(H_0\))</th><th>Wald's \(E[N]\)</th><th>simulated \(E[N]\)</th><th>95th percentile of \(N\)</th><th>fixed \(n\)</th></tr>
+<tr><td>0, \(H_0\)</td><td class="n">0.0382</td><td class="n">16.0</td><td class="n">18.8</td><td class="n">47</td><td class="n">35</td></tr>
+<tr><td>0.5, \(H_1\)</td><td class="n">0.9237</td><td class="n">19.0</td><td class="n">22.3</td><td class="n">52</td><td class="n">35</td></tr>
+<tr><td>0.25, between</td><td class="n">0.4480</td><td class="n">26.0</td><td class="n">32.6</td><td class="n">86</td><td class="n">35</td></tr>
+</table>
+<details><summary>MATLAB: Simulate the SPRT, and compare its sample size with a fixed-n test</summary>
+<pre>rng(107); R = 1e5; delta = 0.5; alpha = 0.05; beta = 0.1;  % runs, shift under H1, target error rates
+a = log((1 - beta)/alpha); b = log(beta/(1 - alpha));       % Wald&#x27;s thresholds on the log scale
+nFixed = ceil(((norminv(1 - alpha) + norminv(1 - beta))/delta)^2)  % one-sided z-test, same alpha and beta
+lnAlnB = [a, b]                                             % ln A and ln B
+EN1wald = ((1 - beta)*a + beta*b)/(delta^2/2)               % Wald&#x27;s approximation of E[N] under H1
+EN0wald = (alpha*a + (1 - alpha)*b)/(-delta^2/2)            % the same under H0
+ENmidWald = -a*b/delta^2                                    % the same at mu = delta/2, zero drift
+mus = [0, delta, delta/2]; res = zeros(3, 3);
+for j = 1:3
+    L = zeros(R, 1); N = zeros(R, 1); up = false(R, 1); on = true(R, 1);  % walk, stop time, decision
+    for m = 1:5000                                          % one new observation per step
+        x = mus(j) + randn(nnz(on), 1);                     % data of the runs that still go on
+        L(on) = L(on) + delta*x - delta^2/2;                % add the log likelihood ratio of 19.5
+        hitA = on &amp; L &gt;= a; hitB = on &amp; L &lt;= b;             % crossings of the two thresholds
+        up(hitA) = true; N(hitA | hitB) = m; on = on &amp; ~(hitA | hitB);
+        if ~any(on), break, end
+    end
+    res(j, :) = [mean(up), mean(N), prctile(N, 95)];        % P(reject H0), E[N], 95th percentile of N
+end
+rejectRateH0H1Mid = res(:, 1)&#x27;                              % realized alpha, power, and the middle case
+meanN = res(:, 2)&#x27;                                          % mean sample size under H0, H1, middle
+p95N = res(:, 3)&#x27;                                           % 95th percentile of N
+L = zeros(R, 1); crossed = false(R, 1);                     % one-sided: never accept H0, only reject
+for m = 1:2000
+    L = L + delta*randn(R, 1) - delta^2/2;                  % walk under H0
+    crossed = crossed | L &gt;= a;                             % ever above ln A
+end
+everCrossH0 = mean(crossed)                                 % at most 1/A = alpha/(1 - beta)
+boundOneOverA = exp(-a)                                     % the bound 1/A</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/any.html"><code>any</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.exp.html"><code>exp</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.log.html"><code>log</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/stats/norminv.html"><code>norminv</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/prctile.html"><code>prctile</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">nFixed =
+    35
+lnAlnB =
+    2.8904   -2.2513
+EN1wald =
+   19.0096
+EN0wald =
+   15.9537
+ENmidWald =
+   26.0283
+rejectRateH0H1Mid =
+    0.0382    0.9237    0.4480
+meanN =
+   18.7931   22.2634   32.5954
+p95N =
+    47    52    86
+everCrossH0 =
+    0.0408
+boundOneOverA =
+    0.0556</pre>
+</details>
+<p>The true rates are 0.0382 and \(1-0.9237=0.0763\), both below the targets 0.05 and 0.1. The overshoot also makes the mean \(N\) about 3 values larger than Wald's formula under \(H_0\) and \(H_1\). On average, the SPRT still uses only 54% of the fixed \(n\) under \(H_0\), and 64% under \(H_1\).</p>
+<p>The middle row is the worst case. At the mean \(\delta/2\), the drift is 0. A second identity of Wald gives \(E[L_N^2]=E[N]\,\delta^2\) for zero drift. Here the steps \(z_i\) have the mean 0 and the variance \(\delta^2\), and \(E[N]\) is finite. Then \(L_m\) and \(L_m^2-m\delta^2\) are martingales, so \(E[L_N]=0\) and \(E[L_N^2-N\delta^2]=0\) by the optional stopping theorem (Source: <a href="https://en.wikipedia.org/wiki/Optional_stopping_theorem">Wikipedia</a>).</p>
+<p>Without overshoot, \(L_N\) is \(\ln A\) with the probability \(P_{\text{up}}\), and \(\ln B\) otherwise. Then \(E[L_N]=0\) fixes \(P_{\text{up}}\), and the second moment follows:</p>
+\[ \begin{aligned} P_{\text{up}}\ln A+(1-P_{\text{up}})\ln B&=0\\ P_{\text{up}}&=\frac{-\ln B}{\ln A-\ln B}\\ E[L_N^2]&=P_{\text{up}}\ln^2A+(1-P_{\text{up}})\ln^2B\\ &=-\ln A\,\ln B \end{aligned} \]
+<p>So \(E[N]=-\ln A\,\ln B/\delta^2\).</p>
+<p>Without overshoot, this gives \(E[N]\approx-\ln A\,\ln B/\delta^2=26.0\). But at \(H_0\) and \(H_1\), the SPRT is optimal. No test with error rates at most those of the SPRT has a smaller \(E_0[N]\) or \(E_1[N]\). Wald and Wolfowitz proved this optimality (Source: Wald and Wolfowitz 1948, <a href="https://doi.org/10.1214/aoms/1177730197">doi:10.1214/aoms/1177730197</a>).</p>
+<h4>Why the many looks do not inflate the level <span class="r b">■ medium</span></h4>
+<p>Section <a class="xr" href="#s19-3">19.3</a> showed that a look after every value at 1.96 inflates the level toward 1. The SPRT looks after every value too. Why does it keep the level? The reason is the mean of the likelihood ratio under \(H_0\):</p>
+\[ \begin{aligned} E_0[\ell(X)]&=\int\frac{f_1(x)}{f_0(x)}\,f_0(x)\,dx\\ &=\int f_1(x)\,dx\\ &=1 \end{aligned} \]
+<p>So each new factor of \(\Lambda_m\) has the mean 1, and the ratio stays a fair game, a martingale (Source: <a href="https://en.wikipedia.org/wiki/Martingale_(probability_theory)">Wikipedia</a>). The chance that such a ratio ever reaches \(A\) is at most \(1/A\). Take \(R\) as the set of paths that reach \(A\) at some \(m\). The proof of part 1 of Theorem <a class="xr" href="#L19-14">19.14</a> gives \(1\ge P_{H_1}(R)\ge A\,P_{H_0}(R)\), so \(P_{H_0}(R)\le1/A\). This is also Ville's inequality for a martingale (Source: <a href="https://en.wikipedia.org/wiki/Ville%27s_inequality">Wikipedia</a>). In the snippet, a walk without the lower threshold runs 2000 values under \(H_0\). The walk crosses \(A\) with the probability 0.0408, below \(1/A=0.0556\).</p>
+<p>The same fact has a picture on the scale of the sum \(S_m=\sum x_i\) of <a class="xr" href="#s19-3">19.3</a>. There, the threshold is a straight line. Solve \(L_m\ge\ln A\) for \(S_m\):</p>
+\[ \begin{aligned} \delta S_m-\frac{m\delta^2}{2}&\ge\ln A\\ S_m&\ge\frac{\ln A}{\delta}+\frac{m\delta}{2} \end{aligned} \]
+<p>The naive rule of <a class="xr" href="#s19-3">19.3</a> uses \(S_m\ge1.96\sqrt m\). The line grows faster than \(\sqrt m\), so the walk under \(H_0\) escapes it only rarely. This is a picture, not a bound. The bound is the one above.</p>
+<h4>The detector twin and non-examples <span class="r b">■ medium</span></h4>
+<p>The electrical engineering twin is a sequential detector. Feed the log likelihood ratio of each sample into the integrator of <a class="xr" href="#s19-3">19.3</a>. Two comparators watch the output, one at \(\ln A\) and one at \(\ln B\).</p>
+<p>The first crossing ends the decision. A strong signal crosses fast. A weak or absent signal takes longer. This differs from the integrate-and-dump receiver of <a class="xr" href="#s19-3">19.3</a> in one point: the dump time is the first crossing, not a fixed time.</p>
+<p>A Schmitt trigger is a non-example. It also compares a signal with two thresholds (Source: <a href="https://en.wikipedia.org/wiki/Schmitt_trigger">Wikipedia</a>). But the trigger switches its output state and keeps running. The trigger ends no measurement, and it does not integrate evidence.</p>
+<p>The naive rule of <a class="xr" href="#s19-3">19.3</a> is a second non-example. It stops on \(|Z_m|\gt1.96\), not on the likelihood ratio, and it has no threshold to accept \(H_0\).</p>
+<p>So the SPRT adds the log likelihood ratio of each value and stops at the first crossing of \(\ln A\) or \(\ln B\). Wald's thresholds keep the error rates near \(\alpha\) and \(\beta\), and the mean sample size falls far below the fixed \(n\).</p>
+<p class="tie">One trial is rarely the last word. Section <a class="xr" href="20-meta.html">20</a> combines many.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"The SPRT always needs fewer values than a fixed-\(n\) test." Its mean is smaller at \(H_0\) and \(H_1\). But single runs are long. The 95th percentile of \(N\) is 47 under \(H_0\) and 86 in the middle, against 35. Practical designs truncate the test at a largest \(N\).</p><p>"The SPRT error rates equal \(\alpha\) and \(\beta\)." They are approximations. With observations in discrete steps, the overshoot makes the true rates smaller, here 0.0382 and 0.0763.</p></div>
+<div class="selftest"><h4>Self-test 19.5</h4>
+<div class="quiz" id="ex-19-5-1"><p><a class="qn" href="#ex-19-5-1">Exercise 19.5.1</a> <span class="r g">● easy</span> <p>An SPRT tests a mean of 0 against a mean of \(\delta=1\), with unit variance, \(\alpha=0.05\), and \(\beta=0.1\). So \(\ln A=2.890\) and \(\ln B=-2.251\). The values \(-0.3\), \(0.4\), \(-1.2\) arrive. Find the running sum \(L_m\) after each value, and the decision.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Each step is \(z_i=\delta x_i-\delta^2/2=x_i-0.5\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_1,X_2,\dots\) be independent \(N(\mu,1)\), with \(H_0:\mu=0\) and \(H_1:\mu=1\). The log likelihood ratio of \(X_i\) is \(z_i=\delta X_i-\delta^2/2\), and \(L_m=z_1+\dots+z_m\).</p><p>The steps are \(-0.8\), \(-0.1\), \(-1.7\). Add them up (by <a class="xr" href="#s19-5">19.5</a>):</p>\[ \begin{aligned} L_1&=-0.8\\ L_2&=-0.8-0.1=-0.9\\ L_3&=-0.9-1.7=-2.6 \end{aligned} \]<p>After two values, \(-2.251\lt L_m\lt2.890\), so the test continues. At \(m=3\), \(L_3=-2.6\le\ln B=-2.251\).</p><p>Answer: the test stops after three values and accepts \(H_0\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-19-5-2"><p><a class="qn" href="#ex-19-5-2">Exercise 19.5.2</a> <span class="r b">■ medium</span> <p>An SPRT tests a mean of 0 against \(\delta=1\), with unit variance, \(\alpha=0.01\), and \(\beta=0.05\). (a) Find \(\ln A\) and \(\ln B\) by Wald's approximations. (b) Approximate \(E_1[N]\) and \(E_0[N]\) by Wald's identity. (c) Compare with the fixed \(n\) of a one-sided z-test with the same \(\alpha\) and \(\beta\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use \(A\approx(1-\beta)/\alpha\), \(B\approx\beta/(1-\alpha)\), the mean step \(\pm\delta^2/2\), and \(n=\big((z_{1-\alpha}+z_{1-\beta})/\delta\big)^2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(N\) be the random number of values at which the test stops. \(E_1[N]\) is its mean under \(H_1\), and \(E_0[N]\) is its mean under \(H_0\).</p><p>(a) By Wald's approximations of <a class="xr" href="#s19-5">19.5</a>:</p>\[ \begin{aligned} \ln A&=\ln\frac{0.95}{0.01}=\ln95=4.554\\ \ln B&=\ln\frac{0.05}{0.99}=-2.986 \end{aligned} \]<p>(b) The mean step is \(\delta^2/2=0.5\) under \(H_1\) and \(-0.5\) under \(H_0\). Wald's identity gives:</p>\[ \begin{aligned} E_1[N]&\approx\frac{0.95\cdot4.554+0.05\cdot(-2.986)}{0.5}\\ &=\frac{4.326-0.149}{0.5}=8.35\\ E_0[N]&\approx\frac{0.01\cdot4.554+0.99\cdot(-2.986)}{-0.5}\\ &=\frac{0.046-2.956}{-0.5}=5.82 \end{aligned} \]<p>(c) The fixed test needs \((2.326+1.645)^2=15.77\), so 16 values (by <a class="xr" href="04-tests.html#s4-5">4.5</a>).</p><p>Answer: about 8.4 and 5.8 values on average, against 16. The overshoot makes the true means a little larger (by <a class="xr" href="#s19-5">19.5</a>).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-19-5-3"><p><a class="qn" href="#ex-19-5-3">Exercise 19.5.3</a> <span class="r k">◆ hard</span> <span class="tag">Short answer</span> <p>The naive rule of <a class="xr" href="#s19-3">19.3</a> looks after every value and stops at \(|Z_m|\gt1.96\). Its level grows toward 1. The SPRT also looks after every value. Explain why its level stays below \(1/A\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compute \(E_0[\ell(X)]\), and compare the two thresholds on the scale of the sum \(S_m\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_1,X_2,\dots\) be independent with the density \(f_0\) under \(H_0\) and \(f_1\) under \(H_1\). Write \(\ell(x)=f_1(x)/f_0(x)\) and \(\Lambda_m=\ell(X_1)\cdots\ell(X_m)\). For the normal means of <a class="xr" href="#s19-5">19.5</a>, let \(S_m=X_1+\dots+X_m\).</p><p>Under \(H_0\), one factor of the likelihood ratio has the mean \(\int(f_1/f_0)f_0\,dx=\int f_1\,dx=1\). So \(\Lambda_m\) is a martingale with the mean 1, and Ville's inequality bounds the chance that it ever reaches \(A\) by \(1/A\) (by <a class="xr" href="#s19-5">19.5</a>).</p><p>On the scale of the sum, the SPRT threshold is the line \(S_m\ge\ln A/\delta+m\delta/2\). It grows linearly in \(m\). The naive threshold \(1.96\sqrt m\) grows only like \(\sqrt m\). So the walk passes it again and again, by the law of the iterated logarithm (by <a class="xr" href="#s19-3">19.3</a>).</p><p>So the SPRT statistic is built so that its many looks cannot pile up false alarms, and \(Z_m\) is not.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>Randomization makes the groups comparable. Analyze people in the group to which they were assigned. Plan every look at the data in advance.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>ITT analysis</b></td><td><b>Per-protocol analysis</b></td><td>What happens to patients after randomization: the first keeps every patient in the assigned group, and the second drops patients for later events. (<a class="xr" href="#s19-1">19.1</a>)</td></tr><tr><td><b>A significant difference</b></td><td><b>A failed equivalence test</b></td><td>The null hypothesis. The ordinary test rejects \(\theta=0\), and TOST rejects \(|\theta|\ge\Delta\). (<a class="xr" href="#s19-2">19.2</a>)</td></tr><tr><td><b><span id="fm-alpha-spending-function"></span>The SPRT</b></td><td><b>Alpha spending (<a class="xr" href="#s19-4">19.4</a>)</b></td><td>A planned largest sample size. Alpha spending plans a largest information \(t=1\) and spends \(\alpha\) up to it. The SPRT has none. Both look many times and keep the level. (<a class="xr" href="#s19-5">19.5</a>)</td></tr><tr><td><b>Equivalence test</b></td><td><b>non-inferiority test</b></td><td>The number of sides of the null hypothesis. Equivalence rejects \(|\theta|\ge\Delta\), and non-inferiority rejects only \(\theta\le-\Delta\). The new antibiotic is non-inferior, because the lower end \(-0.0755\) lies above \(-0.10\), by <a class="xr" href="#s19-2">19.2</a>.</td></tr><tr><td><b>Pocock boundary</b></td><td><b>O'Brien–Fleming boundary</b></td><td>The scale on which the boundary is constant, the z scale or the walk \(B(t)\). For 5 looks, Pocock uses 2.413 at each look, and O'Brien–Fleming falls from 4.562 to 2.040 (<a class="xr" href="#s19-3">19.3</a>).</td></tr><tr><td><b>Group sequential design</b></td><td><b>alpha spending</b></td><td>The schedule of the looks. A group sequential design fixes \(K\) and the times \(t_k\) in advance, and alpha spending accepts unplanned times. Looks at 0.3, 0.65, and 1 get the boundaries 3.578, 2.435, and 2.011 (<a class="xr" href="#s19-4">19.4</a>).</td></tr><tr><td><b>Power</b></td><td><b>conditional power</b></td><td>The conditioning on the data so far, \(B(t)=b\). At \(t=0.5\) with \(Z=1.0\), the conditional power under the planned drift is 0.689 (<a class="xr" href="#s19-4">19.4</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a class=pv href="18-cox.html">← Section 18. The Cox model</a><a class=up href="index.html">Contents</a><a class=nx href="20-meta.html">Section 20. Meta-analysis →</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>
