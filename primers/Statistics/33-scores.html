@@ -77,7 +77,7 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p>The goal of this section is to read one test score correctly. It builds the IQ scale, puts an error band around a score, and asks what a score predicts. It is the first of two sections on intelligence testing. Read them after Section <a class="xr" href="21-meas.html">21</a>. They need the reliability of <a class="xr" href="21-meas.html#s21-1">21.1</a>, the normal distribution of <a class="xr" href="01-prob.html#s1-9">1.9</a>, and the regression to the mean of <a class="xr" href="13-corr.html#s13-6">13.6</a>.</p>
 <p class="src">The outputs of the snippets in Sections 30 and 31 come from GNU Octave 8.4, with <code>normcdf</code> and <code>norminv</code> defined by the error function of <a class="xr" href="01-prob.html#s1-10">1.10</a>. MATLAB draws other random numbers, so its last digits can differ.</p>
 <h3 id="s33-1">30.1 From a raw score to an IQ <a class="hl" href="#s33-1" aria-label="Link to this section">#</a></h3>
-<p class="meta"><span class="r g">● easy</span><span>! important</span><span>25–35 min</span></p>
+<p class="meta"><span class="r g">● easy</span><span>! important</span><span>25–35 min</span></p><p class="needs">Needs: <a href="01-prob.html#s1-9">1.9 The normal distribution</a></p>
 <p class="secq">What does the number 115 mean?</p>
 <aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://personality-project.org/r/book">Revelle, An Introduction to Psychometric Theory with Applications in R</a>, chapter 7: what the error of a score means.</li></ul></aside>
 <p class="tie">Section <a class="xr" href="21-meas.html">21</a> built the theory of measurement. This subsection applies it to one test score.</p>
@@ -157,7 +157,7 @@ raw 38: percentile  94.6, linear 121.6, normalized 124.1</pre>
 <details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>First, the norms are 20 years old in 2025, and raw scores can rise in the whole population during that time (the Flynn effect). Second, the pupils of 2025 are other persons, so the school may enroll a different group. A comparison needs current norms and comparable groups.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
 </div>
 <h3 id="s33-2">30.2 The error band around one score <a class="hl" href="#s33-2" aria-label="Link to this section">#</a></h3>
-<p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>35–45 min</span></p>
+<p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>35–45 min</span></p><p class="needs">Needs: <a href="#s33-1">30.1 From a raw score to an IQ</a>, <a href="21-meas.html#s21-1">21.1 Classical test theory and reliability</a></p>
 <p class="secq">How far can the true score be from the reported one?</p>
 <aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://en.wikipedia.org/wiki/Standard_error_of_measurement">Wikipedia: Standard error of measurement</a>: the band around a score.</li><li><a href="https://personality-project.org/r/book">Revelle, An Introduction to Psychometric Theory with Applications in R</a>, chapter 7: reliability and the standard error.</li></ul></aside>
 <p class="tie">Section <a class="xr" href="#s33-1">30.1</a> turned a raw score into an IQ.</p>
@@ -248,7 +248,7 @@ near 130: mean of the second score     127.0</pre>
 <details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The error variance is \(15^2\cdot0.1=22.5\). In the school, \(\operatorname{Var}(X)=100\), so the reliability there is \(1-22.5/100=0.775\).</p><p>General population: \(100+0.9\cdot30=127\). School: \(120+0.775\cdot10=127.75\).</p><p>Answer: 127 and 127.8. The group mean pulls the estimate. The higher mean and the lower reliability of the school almost cancel here.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
 </div>
 <h3 id="s33-3">30.3 Validity, and the trap of selected groups <a class="hl" href="#s33-3" aria-label="Link to this section">#</a></h3>
-<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>35–45 min</span></p>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>35–45 min</span></p><p class="needs">Needs: <a href="#s33-2">30.2 The error band around one score</a>, <a href="23-causal.html#s23-1">23.1 Potential outcomes and confounding</a></p>
 <p class="secq">Does the score predict anything, and why do selected groups hide it?</p>
 <aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://doi.org/10.1037/apl0001159">Sackett and coauthors, 2023</a>: validity and range restriction in selection for jobs.</li></ul></aside>
 <p class="tie">Section <a class="xr" href="#s33-2">30.2</a> measured the noise of a score.</p>
