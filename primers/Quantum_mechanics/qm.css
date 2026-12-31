@@ -85,3 +85,15 @@ h4 .r,.ri .r{font-size:14px;font-weight:600;white-space:nowrap}h4 .r{margin-left
 /* Groups of background topics under one letter */
 .grp{margin:56px 0 0;padding:18px 22px 14px;border-radius:6px;background:var(--lead)}.grp h2{margin:0 0 6px;font-size:26px}.grp p{margin:0}.grp+.sub{margin-top:28px}
 .secs li.gl,.stages li.gl,ul.bg li.gl{display:block;font-weight:700;padding:14px 0 4px;border:0}.side li.gl{font-weight:700;margin-top:8px}ul.bg li.gl{break-after:avoid}
+
+/* Print: page text only, all folds open, no blur, light colors. */
+@media print{
+:root{color-scheme:light}
+body{background:#fff!important;color:#000!important;font-size:11pt}
+.top,.bar,nav.side,.side,form.find,form.search,nav.pager,.pager,button,.theme,.theme-toggle,.foldall,.veil-cue,label.done,.hl{display:none!important}
+.wrap,main{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+.veil-body{filter:none!important}
+a{color:#000;text-decoration:underline}
+.box,details,figure,table,pre,.katex-display,mjx-container[display]{break-inside:avoid}
+h2,h3,h4{break-after:avoid}
+}

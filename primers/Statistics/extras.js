@@ -135,3 +135,8 @@ if($('fat')){
 }
 // Hard problems page: nothing else to do
 })();
+
+// Print: open every fold for printing, then restore the folds afterwards.
+(function(){var opened=[];
+addEventListener("beforeprint",function(){opened=[].filter.call(document.querySelectorAll("details:not([open])"),function(d){d.open=true;return true})});
+addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();

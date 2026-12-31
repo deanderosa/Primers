@@ -96,3 +96,15 @@ p.next{border-top:1px solid var(--line);padding-top:12px;margin-top:24px;color:v
 @media(max-width:1080px){.guide{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.guide{grid-template-columns:minmax(0,1fr);gap:12px}}
 .box.comp{background:none;border:1px solid var(--line);border-left:3px solid var(--sup);border-radius:6px;padding:12px 18px 8px;margin:14px 0 20px;font-size:16px;line-height:1.45}.box.comp h4{margin:0 0 6px;font-size:15px;color:var(--sup)}.box.comp ul{margin:0;padding-left:20px}.box.comp li{margin:0 0 5px}p.tie{margin:1em 0}p.bridge,p.tie.next{border:0;padding:0;color:inherit;margin:22px 0 14px}
 #start h3{margin:34px 0 10px}#start .stages{margin-top:12px}
+
+/* Print: page text only, all folds open, no blur, light colors. */
+@media print{
+:root{color-scheme:light}
+body{background:#fff!important;color:#000!important;font-size:11pt}
+.top,.bar,nav.side,.side,form.find,form.search,nav.pager,.pager,button,.theme,.theme-toggle,.foldall,.veil-cue,label.done,.hl{display:none!important}
+.wrap,main{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+.veil-body{filter:none!important}
+a{color:#000;text-decoration:underline}
+.box,details,figure,table,pre,.katex-display,mjx-container[display]{break-inside:avoid}
+h2,h3,h4{break-after:avoid}
+}

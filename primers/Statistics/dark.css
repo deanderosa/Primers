@@ -5,7 +5,7 @@
 .theme-toggle:hover{background:#e3ece6}.theme-toggle:focus-visible{outline:2px solid #2f5e43;outline-offset:2px}
 @media (min-width:75rem){.theme-toggle{position:fixed}}
 @media (max-width:52rem){p.crumb{padding-right:8.5rem}}
-@media print{.theme-toggle{display:none}}
+
 :root[data-theme=dark] body{color:#dfe7e1;background:#141916}
 :root[data-theme=dark] h2{border-bottom-color:#5f9675}
 :root[data-theme=dark] pre{background:#1d2520}

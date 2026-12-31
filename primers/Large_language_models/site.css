@@ -79,3 +79,15 @@ pre{background:var(--soft);padding:14px 18px;border-radius:6px;overflow-x:auto;f
 .secs a{padding:10px 0;text-decoration:none}.secs span:last-child{text-align:right;white-space:nowrap}
 main>.pager+.part{padding-top:6px}
 @media(max-width:600px){.secs li{grid-template-columns:minmax(0,1fr) 26px 20px 86px;gap:0 6px}.pager{gap:10px;font-size:14px}}
+
+/* Print: page text only, all folds open, no blur, light colors. */
+@media print{
+:root{color-scheme:light}
+body{background:#fff!important;color:#000!important;font-size:11pt}
+.top,.bar,nav.side,.side,form.find,form.search,nav.pager,.pager,button,.theme,.theme-toggle,.foldall,.veil-cue,label.done,.hl{display:none!important}
+.wrap,main{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+.veil-body{filter:none!important}
+a{color:#000;text-decoration:underline}
+.box,details,figure,table,pre,.katex-display,mjx-container[display]{break-inside:avoid}
+h2,h3,h4{break-after:avoid}
+}

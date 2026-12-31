@@ -116,3 +116,15 @@ mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!impor
 #start h3{font-size:1.5rem;margin:34px 0 10px}.mis{background:none;border:2px solid #b3402e;border-radius:6px;padding:12px 18px 6px;margin:20px 0}.mis .box-t{color:#b3402e}.keep{background:var(--soft);border-radius:6px;padding:12px 18px 6px;margin:28px 0 20px}.box-t{font-weight:700;margin:0 0 6px}
 .drill{background:var(--soft);border-radius:6px;padding:14px 20px 10px;margin:20px 0}.drill h4{margin:0 0 8px}.drill ol{margin:0 0 10px;padding-left:24px}
 :root[data-theme=dark] .mis{background:none}:root[data-theme=dark] .mis .box-t{color:#e08a75}
+
+/* Print: page text only, all folds open, no blur, light colors. */
+@media print{
+:root{color-scheme:light}
+body{background:#fff!important;color:#000!important;font-size:11pt}
+.top,.bar,nav.side,.side,form.find,form.search,nav.pager,.pager,button,.theme,.theme-toggle,.foldall,.veil-cue,label.done,.hl{display:none!important}
+.wrap,main{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+.veil-body{filter:none!important}
+a{color:#000;text-decoration:underline}
+.box,details,figure,table,pre,.katex-display,mjx-container[display]{break-inside:avoid}
+h2,h3,h4{break-after:avoid}
+}

@@ -114,3 +114,8 @@ for(const b of document.querySelectorAll('.copy'))b.onclick=()=>{const p=b.close
 if($('hero')){let h=[],seen=false;const still=matchMedia('(prefers-reduced-motion:reduce)').matches,pick=()=>{let s;do s=(2*Math.random()-1)*.75;while(Math.random()>slit(s,1.2,5.2,2));return[s,Math.random()]};for(let i=0;i<(still?6000:900);i++)h.push(pick());
 const f=cv('hero',(k,W,H)=>{k.fillStyle='#ffe28a';for(const[s,y]of h)k.fillRect(W/2+s/.75*W/2,8+y*(H-16),1.8,1.8)});vis('hero',x=>seen=x);if(!still){const tick=()=>{if(seen&&h.length<9000){for(let i=0;i<6;i++)h.push(pick());f()}requestAnimationFrame(tick)};tick()}}
 tname();addEventListener('hashchange',()=>{let e=target();while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement}})}
+
+// Print: open every fold for printing, then restore the folds afterwards.
+(function(){var opened=[];
+addEventListener("beforeprint",function(){opened=[].filter.call(document.querySelectorAll("details:not([open])"),function(d){d.open=true;return true})});
+addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();

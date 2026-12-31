@@ -133,3 +133,8 @@ const go=()=>at()?.scrollIntoView();if(location.hash.length>1){go();addEventList
 const s=document.querySelector('.side'),o=s?.querySelector('.on');if(o&&s.scrollHeight>s.clientHeight)s.scrollTop=Math.max(0,o.offsetTop-s.clientHeight/3)}
 {// Copy a program
 for(const b of document.querySelectorAll('button.copy'))b.addEventListener('click',async()=>{const p=b.closest('.code').querySelector('pre');try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1600)})}
+
+// Print: open every fold for printing, then restore the folds afterwards.
+(function(){var opened=[];
+addEventListener("beforeprint",function(){opened=[].filter.call(document.querySelectorAll("details:not([open])"),function(d){d.open=true;return true})});
+addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();

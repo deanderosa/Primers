@@ -72,3 +72,8 @@ const find=()=>{if(location.hash.length<2||at())return;const s=document.createEl
 find();addEventListener('hashchange',find);
 const go=()=>at()?.scrollIntoView();if(location.hash.length>1){go();addEventListener('load',go,{once:true});document.fonts?.ready.then(go)}
 const s=document.querySelector('.side'),o=s?.querySelector('.on');if(o&&s.scrollHeight>s.clientHeight)s.scrollTop=Math.max(0,o.offsetTop-s.clientHeight/3)}
+
+// Print: open every fold for printing, then restore the folds afterwards.
+(function(){var opened=[];
+addEventListener("beforeprint",function(){opened=[].filter.call(document.querySelectorAll("details:not([open])"),function(d){d.open=true;return true})});
+addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]})})();
