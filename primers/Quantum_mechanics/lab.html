@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Section 17. The computing laboratory</title>
+<meta name="claude:search" content="A textbook-style quantum mechanics course, from two slits to semiconductors and quantum computing. Readers follow numbered sections with proofs, drills, exercises with hidden hints and solutions, and interactive figures for slits, boxes, wells and tunneling. Sodium yellow and deep teal, serif text, light and dark mode. Quantum physics primer, course notes, book.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{const t=localStorage.getItem('qm-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="qm.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+<script defer src="qm.js"></script></head><body>
+<div class=bar><a class=home href="index.html">What the electron does</a><form role=search onsubmit="return false"><input id=q type=search placeholder="Search" aria-label="Search the book" autocomplete=off><ol id=hits></ol></form><button type=button id=theme>Dark mode</button></div>
+<div class=wrap><nav class=side aria-label="This section"><ol><li><a href="#lab1">17.1 A matrix for every potential</a></li><li><a href="#lab2">17.2 A packet hits a wall</a></li><li><a href="#lab3">17.3 Hydrogen from a computer</a></li><li><a href="#lab4">17.4 Bands in two ways</a></li><li><a href="#lab5">17.5 Bounds that close in</a></li><li><a href="#lab6">17.6 A quantum computer in thirty lines</a></li><li><a href="#lab7">17.7 Real data: the Rydberg constant</a></li><li><a href="#lab8">17.8 Rolling dice for the ground state</a></li></ol></nav><main><nav class=pager aria-label="Sections"><a href="paths.html">← Section 16</a><a href="index.html">Contents</a><a href="part16.html">Section 18 →</a></nav><header class=ph><h1>Section 17. The computing laboratory</h1><p class=meta><span class="r b">■ medium</span></p><p>Eight short programs that you can run and change.</p><button type=button class=foldall>Open every fold on this page</button></header><p>Until now, you worked on paper. Most problems of quantum mechanics cannot be solved on paper. But each of them can be brought to a form that a computer handles in a second, and the programs are short. This section has eight of them. None is longer than about 35 lines.</p>
+<p><b>How to work here.</b> Before you run a program, write what you expect. Then run it, and compare. Then change one thing. A program that agrees with a formula you trust can be trusted a little further, at a place where you have no formula. So every program here is first tested on a case with a known answer.</p>
+<div class="box note"><p><b>What you need.</b> Python 3 with NumPy and SciPy <span class=nw>(<code>pip install numpy scipy</code>).</span> Under each program stands the output that it really gave, with NumPy 2.5. The first two programs also come in MATLAB. The MATLAB versions were run in GNU Octave, and not in MATLAB itself.</p></div>
+<div class=scroll><table class=stack><thead><tr><th>Python</th><th>MATLAB</th><th>What it does</th></tr></thead><tbody><tr><td data-l="Python"><code>eigh_tridiagonal(d, e)</code></td><td data-l="MATLAB"><code>eigs(spdiags(...), k, 0)</code></td><td data-l="What it does">A few eigenvalues of a matrix with three diagonals</td></tr><tr><td data-l="Python"><code>np.linalg.eigvalsh(H)</code></td><td data-l="MATLAB"><code>eig(H)</code></td><td data-l="What it does">All eigenvalues of a Hermitian matrix</td></tr><tr><td data-l="Python"><code>np.fft.fft(psi)</code></td><td data-l="MATLAB"><code>fft(psi)</code></td><td data-l="What it does">The same convention, without a factor in the forward direction</td></tr><tr><td data-l="Python"><span class=nw><code>A @ B</code>,</span> <code>a*b</code></td><td data-l="MATLAB"><span class=nw><code>A*B</code>,</span> <code>a.*b</code></td><td data-l="What it does">Matrix product, and product of the entries</td></tr><tr><td data-l="Python"><code>np.tensordot(...)</code></td><td data-l="MATLAB"><span class=nw><code>reshape</code>,</span> <span class=nw><code>permute</code>,</span> <code>*</code></td><td data-l="What it does">A gate on one part of a large state</td></tr><tr><td data-l="Python"><span class=nw><code>x[0]</code>,</span> <code>x[-1]</code></td><td data-l="MATLAB"><span class=nw><code>x(1)</code>,</span> <code>x(end)</code></td><td data-l="What it does">Python counts from 0</td></tr></tbody></table></div>
+<section class=sub id="lab1"><h3>17.1 A matrix for every potential <a class=hl href="#lab1" aria-label="Link to this subsection">#</a></h3><p class=meta><span class="r g">● easy</span><span>!! very important</span><span>40–60 min</span></p><p class=gq>How does a computer find the levels of any well?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://www-users.york.ac.uk/~mijp1/teaching/3rd_year_CQM/comp_qm_ch1.pdf">Probert, Computational Quantum Mechanics</a>, Chapter 1: numerical solutions of the time-independent equation.</li><li><a href="https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/pages/video-lectures/part-2">MIT 8.04 videos</a>, L12.6: the shooting method, another way to find the same levels.</li></ul></aside><p>The earlier subsections solved a few potentials on paper. This program solves all the others, with the matrix of <a class=x href="part0.html#m-numerics">F.2</a>.</p>
+<p><b>Intuition.</b> Cut the line into points with the distance <span class=nw>$h$.</span> The wavefunction becomes a list of numbers <span class=nw>$\psi_j$.</span> The second derivative becomes a difference of neighbors, which follows from the Taylor series:</p>
+<div class=eq>$$\psi''(x_j)=\frac{\psi_{j+1}-2\psi_j+\psi_{j-1}}{h^2}+O(h^2)$$</div>
+<p>So the Schrödinger equation $-\frac{\hbar^2}{2m}\psi''+V\psi=E\psi$ becomes a matrix equation. With <span class=nw>$K=\hbar^2/2m$,</span> the matrix has $\frac{2K}{h^2}+V(x_j)$ on the diagonal, and $-\frac K{h^2}$ beside it. All else is zero. Its eigenvalues are the levels, and its eigenvectors are the wavefunctions.</p>
+<p><b>The test.</b> For the box, we know the levels (<a class=x href="part3.html#T3-1">Theorem 3.1</a>). Then we ask for the finite well of 5 eV and 1 nm.</p>
+<div class=code><div class=ch><b>levels.py</b><button type=button class=copy>Copy</button></div><pre tabindex=0 aria-label="Program levels.py">import numpy as np
+from scipy.linalg import eigh_tridiagonal
+
+K = 0.0380998                      # hbar^2/2m in eV nm^2
+
+def levels(V, a, b, n, count):
+    &quot;&quot;&quot;Lowest energies of -K psi&#x27;&#x27; + V psi on n points between a and b.&quot;&quot;&quot;
+    x, h = np.linspace(a, b, n, retstep=True)
+    main = 2*K/h**2 + V(x)
+    side = np.full(n - 1, -K/h**2)
+    return eigh_tridiagonal(main, side, select=&#x27;i&#x27;,
+                            select_range=(0, count - 1))[0]
+
+box  = lambda x: 0*x
+well = lambda x: 5.0*(abs(x) &gt; 0.5)
+
+exact = K*np.pi**2*np.arange(1, 4)**2
+for n in (50, 100, 200):
+    h = 1/(n + 1)
+    E = levels(box, -0.5 + h, 0.5 - h, n, 3)     # psi = 0 one step outside
+    print(n, &quot;points, box errors:&quot;, np.round((E - exact)*1000, 3), &quot;meV&quot;)
+
+print(&quot;finite well:&quot;, np.round(levels(well, -3, 3, 12001, 4), 3), &quot;eV&quot;)</pre><div class=ch><b>What it prints</b></div><pre tabindex=0 class=out aria-label="Output of levels.py">50 points, box errors: [-0.119 -1.902 -9.62 ] meV
+100 points, box errors: [-0.03  -0.485 -2.455] meV
+200 points, box errors: [-0.008 -0.122 -0.62 ] meV
+finite well: [0.272 1.076 2.377 4.056] eV</pre></div>
+<p><b>What to see.</b> Twice as many points make the error four times smaller. This is the $h^2$ of the formula above, and you should look for it in every program of this kind. If the error does not fall like this, something is wrong.</p>
+<p>The higher levels have larger errors, because their waves are shorter, and the same points describe them worse. The four levels of the finite well agree with the exact ones (0.272, 1.077, 2.379 and 4.059 eV) to about 0.003 eV. The error is larger than for the box, because a wall that jumps between two points is not where you think it is.</p>
+<p><b>The usual slip:</b> The first and the last point are not the walls. The walls are one step outside, where <span class=nw>$\psi=0$.</span> If you place the points <em>on</em> the walls, the box is too wide by two steps, and the error falls only like <span class=nw>$h$.</span></p>
+<div class=code><div class=ch><b>levels.m</b><button type=button class=copy>Copy</button></div><pre tabindex=0 aria-label="Program levels.m">K = 0.0380998;                     % hbar^2/2m in eV nm^2
+x = linspace(-3, 3, 6001)&#x27;;  h = x(2) - x(1);  n = numel(x);
+V = 5.0*(abs(x) &gt; 0.5);
+e = ones(n, 1);
+H = spdiags([-K/h^2*e, 2*K/h^2 + V, -K/h^2*e], -1:1, n, n);
+E = sort(eigs(H, 4, 0));           % the four eigenvalues closest to 0
+fprintf(&#x27;finite well: %s eV\n&#x27;, num2str(E&#x27;, &#x27;%8.3f&#x27;))</pre><div class=ch><b>What it prints</b></div><pre tabindex=0 class=out aria-label="Output of levels.m">finite well: 0.271   1.076   2.375   4.054 eV</pre></div>
+<div class="box warn"><h4>Common misconception</h4><p>“More points always give a better result.” Down to a limit. The program subtracts numbers that are nearly equal and divides by <span class=nw>$h^2$.</span> The rounding error, about <span class=nw>$10^{-16}$,</span> is divided by $h^2$ too. If $h$ is too small, the result gets worse again.</p></div>
+<h4 class=st>Self-test 17.1 <span class="r g">● easy</span><span class=rto> to </span><span class="r b">■ medium</span></h4><div class=q id="ex-17-1-1"><p class=qh><a href="#ex-17-1-1">Exercise 17.1.1</a> <span class="r g">● easy</span></p><p>Predict the output for the oscillator $V=Kx^2$ with $x$ in nm. Then run it, with the walls at ±12 nm.</p><details><summary>Hint</summary><div><p>Compare $-K\psi''+Kx^2\psi$ with the oscillator in its natural units.</p></div></details><details><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=vb><p>The equation is <span class=nw>$-\psi''+x^2\psi=\frac EK\psi$,</span> with <span class=nw>$\frac EK=2n+1$.</span> So $E=0.0381,\ 0.1143,\ 0.1905,\ 0.2667$ eV. The program gives 0.03810, 0.11430, 0.19050 and 0.26670 eV.</p></div><span class=vc>Click to reveal</span></div></details></div>
+<div class=q id="ex-17-1-2"><p class=qh><a href="#ex-17-1-2">Exercise 17.1.2</a> <span class="r b">■ medium</span></p><p>Put a wall of 0.1 nm width into the middle of the box of 1 nm. What happens to the first four levels for a height of 5 eV and of 50 eV? Predict it, then run it.</p><details><summary>Hint</summary><div><p>Which states have a node in the middle?</p></div></details><details><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=vb><p>The program gives 1.01, 1.53, 4.32, 6.13 eV for 5 eV. It gives 1.637, 1.658, 6.527, 6.624 eV for 50 eV. Without the wall, the levels are 0.376, 1.504, 3.384, 6.016 eV. The odd states have a node in the middle and hardly feel the wall. The even ones rise until each one lies just below its odd neighbor. The pairs are the two wells of a molecule, and the small distance in a pair is the tunneling through the wall.</p></div><span class=vc>Click to reveal</span></div></details></div><p>The levels agree with the box and the well. The next program adds time, and sends a packet against a wall.</p>
+<label class=done><input type=checkbox data-tick="lab1"> Worked on paper</label></section>
+<section class=sub id="lab2"><h3>17.2 A packet hits a wall <a class=hl href="#lab2" aria-label="Link to this subsection">#</a></h3><p class=meta><span class="r b">■ medium</span><span>!! very important</span><span>50–70 min</span></p><p class=gq>How do you move a wavefunction without losing any of it?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/pages/video-lectures/part-2">MIT 8.04 videos</a>, L16.4 to L16.6: packets that hit a step, with formulas.</li><li><a href="https://www-users.york.ac.uk/~mijp1/teaching/3rd_year_CQM/comp_qm_ch3.pdf">Probert, Computational Quantum Mechanics</a>, Chapter 3: which schemes are stable, and why.</li><li><a class=x href="part16.html#books">Shankar</a>, 5.4: what the packet should do. Compare it with your output.</li><li><a href="https://en.wikipedia.org/wiki/Crank%E2%80%93Nicolson_method">Wikipedia, Crank–Nicolson method</a>: another stable scheme. Compare it with the one used here.</li></ul></aside><p><a class=x href="#lab1">17.1</a> found states that stand still. This program moves a packet, and compares the result with the formula of <a class=x href="part4.html#barrier">4.4</a>.</p>
+<p><b>Intuition.</b> One could step the Schrödinger equation forward with <span class=nw>$\psi(t+dt)=\psi-\frac i\hbar\hat H\psi\,dt$.</span> This fails quickly, because the step is not unitary, and the total probability grows without limit. A better way is to split the motion:</p>
+<div class=eq>$$e^{-i\hat H\,dt/\hbar}\approx e^{-iV\,dt/2\hbar}\;e^{-i\hat p^2dt/2m\hbar}\;e^{-iV\,dt/2\hbar}$$</div>
+<p>Each factor is only a phase, if you choose the right basis. The potential is a phase at each place. The kinetic energy is a phase for each momentum, and the fast Fourier transform moves you between the two. Phases never change the size of a number, so the total probability stays 1. This is the same splitting that led to the path integral (<a class=x href="paths.html#T16-2">Theorem 16.2</a>).</p>
+<p><b>The test.</b> The probability on the right side at the end must agree with $T(E)$ from <a class=x href="part4.html#T4-4">Theorem 4.4</a>, averaged over the energies in the packet.</p>
+<div class=code><div class=ch><b>packet.py</b><button type=button class=copy>Copy</button></div><pre tabindex=0 aria-label="Program packet.py">import numpy as np
+
+K, HBAR = 0.0380998, 0.658212      # eV nm^2, eV fs
+
+def T_exact(E, V0, L):
+    k = np.sqrt(np.asarray(E, complex)/K)
+    q = np.sqrt((E - V0)/K + 0j)
+    return 1/abs(np.cos(q*L) - 0.5j*(q/k + k/q)*np.sin(q*L))**2
+
+dx = 0.5/16                        # the barrier covers 16 whole cells
+x = (np.arange(8192) - 4096 + 0.5)*dx
+k = 2*np.pi*np.fft.fftfreq(x.size, dx)
+
+V0, L, E0, s = 1.0, 0.5, 0.8, 4.0  # barrier, mean energy, width
+V = V0*((x &gt; 0) &amp; (x &lt; L))
+k0 = np.sqrt(E0/K)
+psi = np.exp(-(x + 40)**2/(4*s*s) + 1j*k0*x)
+psi /= np.sqrt(np.sum(abs(psi)**2)*dx)
+weight = abs(np.fft.fft(psi))**2;  weight /= weight.sum()
+
+dt, steps = 0.02, 8000
+half = np.exp(-0.5j*V*dt/HBAR)
+move = np.exp(-1j*K*k*k*dt/HBAR)
+for _ in range(steps):             # half a step of V, a step of p, half of V
+    psi = half*np.fft.ifft(move*np.fft.fft(half*psi))
+
+P = abs(psi)**2*dx
+right = k &gt; 0
+print(&quot;total probability  &quot;, round(P.sum(), 10))
+print(&quot;found on the right &quot;, round(P[x &gt; L].sum(), 4))
+print(&quot;exact, mean energy &quot;, round(float(T_exact(E0, V0, L)), 4))
+print(&quot;exact, whole packet&quot;,
+      round(float(np.sum(weight[right]*T_exact(K*k[right]**2, V0, L))), 4))</pre><div class=ch><b>What it prints</b></div><pre tabindex=0 class=out aria-label="Output of packet.py">total probability   1.0
+found on the right  0.243
+exact, mean energy  0.2427
+exact, whole packet 0.2439</pre></div>
+<p><b>What to see.</b> The total stays 1 to ten digits. The result, 0.2430, lies close to the exact number for the whole packet, 0.2439. The rest of the difference comes from the grid and from the step in time.</p>
+<p><b>The usual slip:</b> The first version of this program gave 0.2687, although nothing in it looked wrong. The grid had a point distance that did not fit the barrier. So the barrier in the computer was 0.476 nm wide and not 0.5 nm.</p>
+<p>In tunneling, a width stands in the exponent. Now, the barrier consists of 16 whole cells. <em>A program can be free of bugs, and still solve another problem than yours.</em></p>
+<div class=code><div class=ch><b>packet.m</b><button type=button class=copy>Copy</button></div><pre tabindex=0 aria-label="Program packet.m">K = 0.0380998;  HBAR = 0.658212;   % eV nm^2, eV fs
+dx = 0.5/16;  N = 8192;
+x = ((0:N-1) - N/2 + 0.5)*dx;
+k = 2*pi/(N*dx)*[0:N/2-1, -N/2:-1];
+V0 = 1.0;  L = 0.5;  E0 = 0.8;  s = 4.0;
+V = V0*(x &gt; 0 &amp; x &lt; L);
+psi = exp(-(x + 40).^2/(4*s^2) + 1i*sqrt(E0/K)*x);
+psi = psi/sqrt(sum(abs(psi).^2)*dx);
+dt = 0.02;
+half = exp(-0.5i*V*dt/HBAR);
+move = exp(-1i*K*k.^2*dt/HBAR);
+for j = 1:8000
+    psi = half.*ifft(move.*fft(half.*psi));
+end
+P = abs(psi).^2*dx;
+fprintf(&#x27;total %.6f, on the right %.4f\n&#x27;, sum(P), sum(P(x &gt; L)))</pre><div class=ch><b>What it prints</b></div><pre tabindex=0 class=out aria-label="Output of packet.m">total 1.000000, on the right 0.2430</pre></div>
+<h4 class=st>Self-test 17.2 <span class="r b">■ medium</span></h4><div class=q id="ex-17-2-1"><p class=qh><a href="#ex-17-2-1">Exercise 17.2.1</a> <span class="r b">■ medium</span></p><p>Send a packet with 1.5 eV over the barrier of 1 eV. A classical particle would always pass. What do you expect, and what do you get?</p><details><summary>Hint</summary><div><p>Above the barrier, there is still reflection (<a class=x href="part4.html#D4-3">Definition 4.3</a>).</p></div></details><details><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=vb><p>The program gives 0.7577, and the exact average is 0.7596. Nearly a quarter is reflected, although the energy is large enough. At 2.2 eV, 0.988 pass.</p></div><span class=vc>Click to reveal</span></div></details></div>
+<div class=q id="ex-17-2-2"><p class=qh><a href="#ex-17-2-2">Exercise 17.2.2</a> <span class="r b">■ medium</span></p><p>Make the packet narrower, $s=1$ nm in place of 4 nm. The transmission grows from 0.243 to 0.260. Why?</p><details><summary>Hint</summary><div><p>What happens to the spread of the momenta?</p></div></details><details><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=vb><p>A narrow packet has a wide spread of momenta (<a class=x href="part2.html#T2-13">Theorem 2.13</a>), and so also of energies. $T(E)$ rises steeply and is curved, so the fast part gains more than the slow part loses. The exact average for this packet is 0.2604, and the program gives 0.2595.</p></div><span class=vc>Click to reveal</span></div></details></div><p>The packet tunnels as the formula says. The next program returns to levels, and takes on the hydrogen atom.</p>
+<label class=done><input type=checkbox data-tick="lab2"> Worked on paper</label></section>
+<section class=sub id="lab3"><h3>17.3 Hydrogen from a computer <a class=hl href="#lab3" aria-label="Link to this subsection">#</a></h3><p class=meta><span class="r b">■ medium</span><span>!! very important</span><span>40–60 min</span></p><p class=gq>Does the machine know about the accidental degeneracy?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a class=x href="part16.html#books">Griffiths</a>, 4.1.3, 4.2.1: the radial equation that the program solves.</li><li><a href="https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/pages/video-lectures/part-3">MIT 8.04 videos</a>, L23.2: the degeneracy that the program finds.</li></ul></aside><p><a class=x href="#lab1">17.1</a> worked on a line, and <a class=x href="part6.html#radial">6.4</a> turned a round atom into a line. So the same program finds the levels of hydrogen.</p>
+<p><b>Intuition.</b> The radial equation for $u=rR$ is one-dimensional (<a class=x href="part6.html#T6-5">Theorem 6.5</a>), so the first program works here too. In Bohr radii and Rydberg energies, it is</p>
+<div class=eq>$$-u''+\Big[\frac{l(l+1)}{r^2}-\frac2r\Big]u=Eu,\qquad u(0)=0$$</div>
+<p><b>The test.</b> <span class=nw>$E=-1/n^2$,</span> and <span class=nw>$\langle r\rangle=\frac12\big[3n^2-l(l+1)\big]$.</span></p>
+<div class=code><div class=ch><b>hydrogen.py</b><button type=button class=copy>Copy</button></div><pre tabindex=0 aria-label="Program hydrogen.py">import numpy as np
+from scipy.linalg import eigh_tridiagonal
+
+def radial(l, count, R=120.0, n=24000):
+    &quot;&quot;&quot;Energies in Rydberg: -u&#x27;&#x27; + (l(l+1)/r^2 - 2/r) u = E u, u(0)=0.&quot;&quot;&quot;
+    h = R/(n + 1)
+    r = h*np.arange(1, n + 1)
+    E, u = eigh_tridiagonal(2/h**2 + l*(l + 1)/r**2 - 2/r,
+                            np.full(n - 1, -1/h**2),
+                            select=&#x27;i&#x27;, select_range=(0, count - 1))
+    mean_r = (r[:, None]*u**2).sum(0)
+    return E, mean_r
+
+for l in range(3):
+    E, mr = radial(l, 3)
+    for j in range(3):
+        n = j + l + 1
+        print(f&quot;l={l} n={n}  E={E[j]:.5f}  -1/n^2={-1/n**2:.5f}&quot;
+              f&quot;  &lt;r&gt;={mr[j]:.3f}  theory={(3*n*n - l*(l + 1))/2}&quot;)</pre><div class=ch><b>What it prints</b></div><pre tabindex=0 class=out aria-label="Output of hydrogen.py">l=0 n=1  E=-0.99999  -1/n^2=-1.00000  &lt;r&gt;=1.500  theory=1.5
+l=0 n=2  E=-0.25000  -1/n^2=-0.25000  &lt;r&gt;=6.000  theory=6.0
+l=0 n=3  E=-0.11111  -1/n^2=-0.11111  &lt;r&gt;=13.500  theory=13.5
+l=1 n=2  E=-0.25000  -1/n^2=-0.25000  &lt;r&gt;=5.000  theory=5.0
+l=1 n=3  E=-0.11111  -1/n^2=-0.11111  &lt;r&gt;=12.500  theory=12.5
+l=1 n=4  E=-0.06250  -1/n^2=-0.06250  &lt;r&gt;=23.000  theory=23.0
+l=2 n=3  E=-0.11111  -1/n^2=-0.11111  &lt;r&gt;=10.500  theory=10.5
+l=2 n=4  E=-0.06250  -1/n^2=-0.06250  &lt;r&gt;=21.000  theory=21.0
+l=2 n=5  E=-0.04000  -1/n^2=-0.04000  &lt;r&gt;=34.500  theory=34.5</pre></div>
+<p><b>What to see.</b> The same energy, −0.11111, appears for <span class=nw>$l=0$,</span> 1 and 2, and it comes from three different matrices. Nothing in the program says that they should agree. This is the hidden symmetry of the $1/r$ potential. Change the potential a little, and the agreement is gone.</p>
+<p><b>The usual slip:</b> The wall at $R=120$ must be far outside the atom. A state with $n=10$ extends to about 200 Bohr radii. This program would squeeze it, and give an energy that is too high, without any warning.</p>
+<h4 class=st>Self-test 17.3 <span class="r b">■ medium</span></h4><div class=q id="ex-17-3-1"><p class=qh><a href="#ex-17-3-1">Exercise 17.3.1</a> <span class="r b">■ medium</span></p><p>In a plasma, the other charges screen the nucleus: <span class=nw>$V=-\frac2re^{-r/D}$.</span> Find the lowest level for <span class=nw>$D=10$,</span> 2, 1 and 0.8 Bohr radii. Does the atom always survive?</p><details><summary>Hint</summary><div><p>Take the wall at $R=200$ and 60 000 points. A level above zero is not bound. It is only held by the wall.</p></div></details><details><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=vb><p>The program gives −0.814, −0.296 and −0.021 Rydberg for <span class=nw>$D=10$,</span> 2 and 1. At <span class=nw>$D=0.8$,</span> the lowest eigenvalue is <span class=nw>$+0.0002$,</span> so there is no bound state. The limit lies near <span class=nw>$D=0.84$.</span> In three dimensions, a potential that is too weak and too short does not bind, unlike in one dimension. In a metal, the electrons screen the nuclei so strongly that the outer levels disappear. This is one way to say why a metal has free electrons.</p></div><span class=vc>Click to reveal</span></div></details></div><p>The program gives $-\frac1{n^2}$ without knowing the theory of <a class=x href="part7.html#hsolve">7.2</a>. The next program goes from one atom to a crystal.</p>
+<label class=done><input type=checkbox data-tick="lab3"> Worked on paper</label></section>
+<section class=sub id="lab4"><h3>17.4 Bands in two ways <a class=hl href="#lab4" aria-label="Link to this subsection">#</a></h3><p class=meta><span class="r b">■ medium</span><span>! important</span><span>50–70 min</span></p><p class=gq>Can two different methods agree to the last digit?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a class=x href="part16.html#books">Griffiths</a>, 5.3.2: the formula of the first method.</li><li><a href="https://davidtong.org/pdfs/teaching/solid-state-physics/solidstate2.pdf">Tong, Solid State Physics, Chapter 2</a>: nearly free electrons, the second method.</li></ul></aside><p><a class=x href="part9.html#kpsec">9.2</a> and <a class=x href="part9.html#gap">9.4</a> gave two views of the bands in a crystal. This program computes both, and lets them check each other.</p>
+<p><b>Intuition.</b> First method: carry $(\psi,\psi')$ through one period with the transfer matrix (<a class=x href="part4.html#T4-5">Theorem 4.5</a>). An energy is allowed if half of the trace lies between −1 and 1 (<a class=x href="part9.html#kpsec">9.2</a>). Second method: write the Bloch wave as a sum of plane waves with the wave numbers <span class=nw>$k+\frac{2\pi n}a$.</span> The kinetic energy is then diagonal, and the potential mixes the plane waves through its Fourier coefficients.</p>
+<p><b>The test.</b> The two methods share no line of code. The edges of the bands from the first one must be the energies at $k=0$ and $k=\pi/a$ from the second one.</p>
+<div class=code><div class=ch><b>bands.py</b><button type=button class=copy>Copy</button></div><pre tabindex=0 aria-label="Program bands.py">import numpy as np
+
+K = 0.0380998
+a, b, V0 = 0.5, 0.05, 8.0          # period, barrier width and height
+
+def half_trace(E):
+    q = np.sqrt(E/K + 0j)
+    p = np.sqrt((E - V0)/K + 0j)
+    def layer(k, d):
+        return np.array([[np.cos(k*d), np.sin(k*d)/k],
+                         [-k*np.sin(k*d), np.cos(k*d)]])
+    return np.trace(layer(p, b) @ layer(q, a - b)).real/2
+
+def plane_waves(ka, M=60):
+    n = np.arange(-M, M + 1)
+    d = n[:, None] - n[None, :]
+    V = V0*b/a*np.sinc(d*b/a)      # Fourier coefficients of the barrier
+    return np.linalg.eigvalsh(np.diag(K*((ka + 2*np.pi*n)/a)**2) + V)
+
+E = np.linspace(1e-4, 14, 140001)
+ok = np.array([abs(half_trace(e)) &lt;= 1 for e in E])
+edge = E[1:][ok[1:] != ok[:-1]]
+print(&quot;bands from the trace:&quot;)
+for lo, hi in zip(edge[::2], edge[1::2]):
+    print(f&quot;   {lo:.3f} to {hi:.3f} eV&quot;)
+bottom, top = plane_waves(0.0)[:3], plane_waves(np.pi)[:3]
+print(&quot;k = 0    :&quot;, np.round(bottom, 3))
+print(&quot;k = pi/a :&quot;, np.round(top, 3))</pre><div class=ch><b>What it prints</b></div><pre tabindex=0 class=out aria-label="Output of bands.py">bands from the trace:
+   0.578 to 1.517 eV
+   2.824 to 6.066 eV
+   7.531 to 13.646 eV
+k = 0    : [0.578 6.066 7.531]
+k = pi/a : [ 1.517  2.824 13.646]</pre></div>
+<p><b>What to see.</b> All six edges agree to 0.001 eV. When two independent ways give the same number, you may believe it much more than when one way gives it twice. The edges alternate: 0.578 is at <span class=nw>$k=0$,</span> 1.517 and 2.824 at <span class=nw>$k=\pi/a$,</span> 6.066 and 7.531 at $k=0$ again.</p>
+<h4 class=st>Self-test 17.4 <span class="r b">■ medium</span><span class=rto> to </span><span class="r k">◆ hard</span></h4><div class=q id="ex-17-4-1"><p class=qh><a href="#ex-17-4-1">Exercise 17.4.1</a> <span class="r b">■ medium</span></p><p>Make the barriers twice as wide, $b=0.10$ nm. What do you expect for the first band and the first gap?</p><details><summary>Hint</summary><div><p>Which happens to tunneling through a wider barrier?</p></div></details><details><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=vb><p>The first band is now from 0.971 to 1.594 eV. Its width shrinks from 0.94 to 0.62 eV, because it is harder to tunnel from cell to cell. The gap grows from 1.31 to 2.31 eV. A narrow band means a large effective mass (<a class=x href="part9.html#D9-5">Definition 9.5</a>).</p></div><span class=vc>Click to reveal</span></div></details></div>
+<div class=q id="ex-17-4-2"><p class=qh><a href="#ex-17-4-2">Exercise 17.4.2</a> <span class="r k">◆ hard</span></p><p>Take weak barriers, $V_0=0.4$ eV and $b=0.05$ nm. Compare the first two gaps with <a class=x href="part9.html#T9-4">Theorem 9.4</a>.</p><details><summary>Hint</summary><div><p>The Fourier coefficient is <span class=nw>$V_n=\dfrac{V_0b}a\dfrac{\sin(\pi nb/a)}{\pi nb/a}$,</span> and the gap is <span class=nw>$2|V_n|$.</span></p></div></details><details><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=vb><p>$\frac{V_0b}a=0.04$ eV. The formula gives $2\times0.0393=0.0787$ eV and $2\times0.0374=0.0748$ eV. The program gives $1.583-1.505=0.078$ eV and $6.094-6.019=0.075$ eV. For weak barriers, the simple theory is excellent.</p></div><span class=vc>Click to reveal</span></div></details></div><p>Two methods that agree are worth more than one. The next program compares numbers with a proof: each new basis function must lower the energy.</p>
+<label class=done><input type=checkbox data-tick="lab4"> Worked on paper</label></section>
+<section class=sub id="lab5"><h3>17.5 Bounds that close in <a class=hl href="#lab5" aria-label="Link to this subsection">#</a></h3><p class=meta><span class="r b">■ medium</span><span>! important</span><span>40–60 min</span></p><p class=gq>How good is a guess, if you allow many guesses at once?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a class=x href="part16.html#books">Griffiths</a>, 8.1: the principle behind the bounds.</li><li><a href="https://www-users.york.ac.uk/~mijp1/teaching/3rd_year_CQM/comp_qm_ch4.pdf">Probert, Computational Quantum Mechanics</a>, Chapter 4: the variational method with a matrix.</li></ul></aside><p><a class=x href="part15.html#variation">15.2</a> proved that energies from a finite basis lie above the true ones. This program watches the bounds approach the truth.</p>
+<p><b>Intuition.</b> The potential $V=x^4$ has no solution in known functions. Take the first $M$ states of the harmonic oscillator. Look for the best mixture of them. By <a class=x href="part15.html#T15-3">Theorem 15.3</a>, the eigenvalues of the $M\times M$ matrix lie above the true levels, and each new state can only lower them.</p>
+<div class=code><div class=ch><b>ritz.py</b><button type=button class=copy>Copy</button></div><pre tabindex=0 aria-label="Program ritz.py">import numpy as np
+
+def bound(M):
+    &quot;&quot;&quot;Levels of p^2/2 + x^4 in the first M oscillator states.&quot;&quot;&quot;
+    N = M + 4                                  # a few extra for the products
+    a = np.diag(np.sqrt(np.arange(1, N)), 1)
+    x = (a + a.T)/np.sqrt(2)
+    p2 = -((a - a.T) @ (a - a.T))/2
+    H = p2/2 + x @ x @ x @ x
+    return np.linalg.eigvalsh(H[:M, :M])       # cut only at the very end
+
+for M in (2, 4, 8, 16, 32):
+    print(f&quot;{M:3d} states:&quot;, np.round(bound(M)[:3], 5))</pre><div class=ch><b>What it prints</b></div><pre tabindex=0 class=out aria-label="Output of ritz.py">  2 states: [1.  4.5]
+  4 states: [ 0.6967   2.78532 11.3033 ]
+  8 states: [0.67279 2.40215 5.19116]
+ 16 states: [0.66802 2.39463 4.7035 ]
+ 32 states: [0.66799 2.39364 4.69681]</pre></div>
+<p><b>What to see.</b> Read the first column from top to bottom: 1, 0.6967, 0.67279, 0.66802, 0.66799. It never rises. Four states already give the ground state to 4 %. The higher levels need more states, because they reach farther out.</p>
+<p><b>The usual slip:</b> The products $\hat x\hat x\hat x\hat x$ must be made with matrices that are larger than <span class=nw>$M$,</span> and cut only at the end. If you cut first, the last rows of the products are wrong, and some eigenvalues may fall <em>below</em> the true ones. The bound is lost, and you do not notice it.</p>
+<h4 class=st>Self-test 17.5 <span class="r b">■ medium</span></h4><div class=q id="ex-17-5-1"><p class=qh><a href="#ex-17-5-1">Exercise 17.5.1</a> <span class="r b">■ medium</span></p><p>Take $\hat H=\frac{p^2}2+\frac{x^2}2+g\,x^4$ for <span class=nw>$g=0.01$,</span> 0.1 and 1. Compare the ground state with first-order perturbation theory, <span class=nw>$E\approx\frac12+\frac34g$.</span></p><details><summary>Hint</summary><div><p>Use <span class=nw>$M=40$.</span></p></div></details><details><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=vb><p>The computer gives 0.50726, 0.55915 and 0.80377. Perturbation theory gives 0.5075, 0.575 and 1.25. For <span class=nw>$g=0.01$,</span> the error is 0.0002, for $g=0.1$ it is 3 %, and for <span class=nw>$g=1$,</span> first order is useless. It always lies above the true value, as it must, because first order is the variational method with the undisturbed state.</p></div><span class=vc>Click to reveal</span></div></details></div><p>The bounds close in quickly, because the basis was well chosen. The next program needs no approximation at all, because its space is finite.</p>
+<label class=done><input type=checkbox data-tick="lab5"> Worked on paper</label></section>
+<section class=sub id="lab6"><h3>17.6 A quantum computer in thirty lines <a class=hl href="#lab6" aria-label="Link to this subsection">#</a></h3><p class=meta><span class="r b">■ medium</span><span>! important</span><span>50–70 min</span></p><p class=gq>How do you apply a gate to one qubit out of eight?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a class=x href="part16.html#books">Nielsen and Chuang</a>, 4.2, 4.3: gates on one qubit and controlled gates as matrices.</li><li><a href="https://arxiv.org/abs/2507.11536">Watrous</a>, Lesson 3: circuits, with the order of the wires.</li></ul></aside><p>Section 10 described gates and circuits on paper. This program stores the whole state in an array, and runs the search of <a class=x href="part10.html#grover">10.4</a>.</p>
+<p><b>Intuition.</b> The state of $n$ qubits has $2^n$ amplitudes. Store them as an array with $n$ indices, each 0 or 1. A gate on one qubit is then a matrix that acts on one index, for all values of the others at once. Never store the $2^n\times2^n$ matrix.</p>
+<p><b>The test.</b> The Bell state, and the search of <a class=x href="part10.html#T10-6">Theorem 10.6</a> among 256 items, which should need about $\frac\pi4\sqrt{256}\approx12.6$ rounds.</p>
+<div class=code><div class=ch><b>qsim.py</b><button type=button class=copy>Copy</button></div><pre tabindex=0 aria-label="Program qsim.py">import numpy as np
+
+def apply(gate, qubits, state):
+    &quot;&quot;&quot;Apply a 2^m x 2^m gate to the listed qubits of a state vector.&quot;&quot;&quot;
+    m, n = len(qubits), state.ndim
+    gate = gate.reshape([2]*(2*m))
+    state = np.tensordot(gate, state, (range(m, 2*m), qubits))
+    return np.moveaxis(state, range(m), qubits)
+
+H = np.array([[1, 1], [1, -1]])/np.sqrt(2)
+CNOT = np.eye(4)[[0, 1, 3, 2]]
+
+bell = np.zeros((2, 2));  bell[0, 0] = 1
+bell = apply(CNOT, [0, 1], apply(H, [0], bell))
+print(&quot;Bell state:&quot;, np.round(bell.ravel(), 3))
+
+n, marked = 8, 77                              # search among 256
+psi = np.zeros([2]*n);  psi[(0,)*n] = 1
+for q in range(n):
+    psi = apply(H, [q], psi)
+for step in range(1, 19):
+    psi.flat[marked] *= -1                     # the black box
+    psi = 2*psi.mean() - psi                   # mirror at the mean
+    if step in (1, 6, 12, 18):
+        print(f&quot;round {step:2d}: chance {psi.flat[marked]**2:.4f}&quot;)</pre><div class=ch><b>What it prints</b></div><pre tabindex=0 class=out aria-label="Output of qsim.py">Bell state: [0.707 0.    0.    0.707]
+round  1: chance 0.0348
+round  6: chance 0.5276
+round 12: chance 0.9999
+round 18: chance 0.5421</pre></div>
+<p><b>What to see.</b> After 12 rounds, the chance is 0.9999. After 18, it is back to 0.54. The search turns the state like a clock hand, and it does not stop by itself when it points at the answer.</p>
+<p><b>The usual slip:</b> The first version of this program printed 0.0039 = 1/256 after every round. The search did nothing.</p>
+<p>The line <code>psi.ravel()[marked] *= -1</code> looked right, but after <span class=nw><code>moveaxis</code>,</span> NumPy must <em>copy</em> the array to flatten it. So the sign was changed in a copy, and the program discarded the copy. <code>psi.flat</code> writes to the original. The Bell state passed its test. <em>Test each section on a case that needs it.</em></p>
+<h4 class=st>Self-test 17.6 <span class="r g">● easy</span><span class=rto> to </span><span class="r b">■ medium</span></h4><div class=q id="ex-17-6-1"><p class=qh><a href="#ex-17-6-1">Exercise 17.6.1</a> <span class="r b">■ medium</span></p><p>Mark two items. How many rounds are best now, and how large is the chance to find one of the two?</p><details><summary>Hint</summary><div><p>The angle per round grows with the square root of the number of marked items.</p></div></details><details><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=vb><p>The best number falls by <span class=nw>$\sqrt2$,</span> to <span class=nw>$\frac\pi4\sqrt{128}\approx8.9$,</span> minus one half. The computer gives 0.9956 after 8 rounds, 0.9878 after 9, and only 0.64 after 12. If you do not know the number of marked items, you do not know when to stop.</p></div><span class=vc>Click to reveal</span></div></details></div>
+<div class=q id="ex-17-6-2"><p class=qh><a href="#ex-17-6-2">Exercise 17.6.2</a> <span class="r g">● easy</span></p><p>How much memory does the state of 30 qubits need, and of 50 qubits, at 16 bytes per amplitude?</p><details><summary>Hint</summary><div><p><span class=nw>$2^{10}\approx10^3$.</span></p></div></details><details><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=vb><p>$2^{30}\times16$ bytes = 17 GB, which is a large laptop. $2^{50}\times16$ bytes = 18 million GB, which is more than any computer has. This is why nobody can check a large quantum computer by brute force.</p></div><span class=vc>Click to reveal</span></div></details></div><p>The success probability follows the formula, and it falls again if you do not stop. The next program leaves the theory, and fits measured data.</p>
+<label class=done><input type=checkbox data-tick="lab6"> Worked on paper</label></section>
+<section class=sub id="lab7"><h3>17.7 Real data: the Rydberg constant <a class=hl href="#lab7" aria-label="Link to this subsection">#</a></h3><p class=meta><span class="r b">■ medium</span><span>!! very important</span><span>50–70 min</span></p><p class=gq>What do seven colors say about the electron?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a class=x href="part16.html#books">Griffiths</a>, 4.2.2: the Rydberg formula.</li><li><a href="https://www.feynmanlectures.caltech.edu/I_38.html">Feynman Lectures I, 38-5</a>: how energy levels follow from spectral lines.</li></ul></aside><p>The other programs computed what the theory predicts. This one starts from measured wavelengths, and tests the formula of <a class=x href="part7.html#hspectrum">7.4</a>.</p>
+<p><b>Intuition.</b> Here are seven measured wavelengths of hydrogen, the lines that end on $n=2$ <a href="https://en.wikipedia.org/wiki/Balmer_series"></a><a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm"></a>. The values are from Wikipedia (Balmer series), and they are close to those of the NIST Handbook. The theory says <span class=nw>$\dfrac1\lambda=R\Big(\dfrac14-\dfrac1{n^2}\Big)$.</span> So $1/\lambda$ against $1/n^2$ must be a straight line.</p>
+<p><b>A detail that matters.</b> The values were measured in air, where light is slower by the factor 1.00028. The theory holds in vacuum. So convert first.</p>
+<p><b>An honest test.</b> Do not begin by assuming the theory. First fit any straight line, <span class=nw>$y=c_0+c_1/n^2$,</span> with two free numbers. If the theory is right, the ratio $-c_1/c_0$ must be 4.</p>
+<div class=code><div class=ch><b>rydberg.py</b><button type=button class=copy>Copy</button></div><pre tabindex=0 aria-label="Program rydberg.py">import numpy as np
+
+# measured wavelengths in air, nm (Balmer series, n -&gt; 2)
+n   = np.array([3, 4, 5, 6, 7, 8, 9])
+air = np.array([656.279, 486.135, 434.0472, 410.1734,
+                397.0075, 388.9064, 383.5397])
+vac = air*1.00028                              # refractive index of air
+y = 1/vac                                      # 1/nm
+
+A = np.c_[np.ones(n.size), 1/n**2]             # model: y = c0 + c1/n^2
+c, *_ = np.linalg.lstsq(A, y, rcond=None)
+print(&quot;limit of the series &quot;, round(1/c[0], 3), &quot;nm&quot;)
+print(&quot;Rydberg from slope  &quot;, round(-1/c[1], 4), &quot;nm&quot;)
+print(&quot;ratio -c1/c0        &quot;, round(-c[1]/c[0], 5), &quot;(theory: 4)&quot;)
+
+R = (y/(1/4 - 1/n**2)).mean()                  # now assume the theory
+print(&quot;Rydberg constant    &quot;, round(1/R, 4), &quot;nm&quot;)
+print(&quot;energy hcR          &quot;, round(1239.842*R, 4), &quot;eV&quot;)
+print(&quot;residuals, nm       &quot;, np.round(1/(R*(1/4 - 1/n**2)) - vac, 3))</pre><div class=ch><b>What it prints</b></div><pre tabindex=0 class=out aria-label="Output of rydberg.py">limit of the series  364.701 nm
+Rydberg from slope   91.175 nm
+ratio -c1/c0         4.00001 (theory: 4)
+Rydberg constant     91.1754 nm
+energy hcR           13.5984 eV
+residuals, nm        [ 0.    -0.002 -0.     0.001  0.001 -0.     0.   ]</pre></div>
+<p><b>What to see.</b> The ratio is 4.00001. The theory had no freedom there. Then one single number, <span class=nw>$R$,</span> describes all seven lines to about 0.002 nm.</p>
+<p>The energy is 13.598 eV, the ionization energy of hydrogen, found without ionizing anything. The value 91.1754 nm lies within 0.001 nm of the known one for hydrogen, 91.1763 nm. What is left comes from the rough value for the air.</p>
+<p><b>What do the residuals say?</b> The largest is that of the red line, −0.002 nm. This line is really a group of lines that lie close together, because of the fine structure (<a class=x href="part13.html#spinorbit">13.3</a>). The list gives only one value for the group.</p>
+<h4 class=st>Self-test 17.7 <span class="r b">■ medium</span></h4><div class=q id="ex-17-7-1"><p class=qh><a href="#ex-17-7-1">Exercise 17.7.1</a> <span class="r b">■ medium</span></p><p>Forget the air, and use the wavelengths as they are. By how much does the energy change? Does the ratio $-c_1/c_0$ warn you?</p><details><summary>Hint</summary><div><p>All values change by the same factor.</p></div></details><details><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=vb><p>All $1/\lambda$ grow by the factor 1.00028, and the energy becomes 13.602 eV. The ratio stays 4.00001, because the factor cancels. An error that is common to all data does not appear in the fit. You can find it only by knowing how the data were taken.</p></div><span class=vc>Click to reveal</span></div></details></div>
+<div class=q id="ex-17-7-2"><p class=qh><a href="#ex-17-7-2">Exercise 17.7.2</a> <span class="r b">■ medium</span></p><p>In deuterium, the nucleus is twice as heavy. Predict the shift of the red line. Urey found deuterium in this way in 1931.</p><details><summary>Hint</summary><div><p><span class=nw>$R\propto\mu=\dfrac{m_e}{1+m_e/M}$.</span> Use $M_p=1836.15\,m_e$ and <span class=nw>$M_d=3670.48\,m_e$.</span></p></div></details><details><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=vb><p>The wavelength goes as <span class=nw>$1/\mu$:</span></p>
+<div class=eq>$$\frac{\lambda_D}{\lambda_H}=\frac{\mu_H}{\mu_D}=\frac{1+1/3670.48}{1+1/1836.15}=1-2.72\times10^{-4}$$</div>
+<p>The shift is $-0.179$ nm, to the blue. This is ninety times the residual of our fit, so it is easy to see with a good spectrometer.</p></div><span class=vc>Click to reveal</span></div></details></div><p>Seven lines are enough to find the Rydberg energy to a few parts in a million. The last program uses chance itself as a tool.</p>
+<label class=done><input type=checkbox data-tick="lab7"> Worked on paper</label></section>
+<section class=sub id="lab8"><h3>17.8 Rolling dice for the ground state <a class=hl href="#lab8" aria-label="Link to this subsection">#</a></h3><p class=meta><span class="r b">■ medium</span><span>! important</span><span>60–80 min</span></p><p class=gq>Can chance solve the Schrödinger equation?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://www-users.york.ac.uk/~mijp1/teaching/3rd_year_CQM/comp_qm_ch9.pdf">Probert, Computational Quantum Mechanics</a>, Chapter 9: variational and diffusion Monte Carlo.</li><li><a class=x href="part16.html#books">Shankar</a>, 21.2: imaginary time, the idea behind the program.</li></ul></aside><p><a class=x href="paths.html#imagtime">16.2</a> turned quantum mechanics into a sum of positive weights. This program lets random numbers perform the sum.</p>
+<p><b>Intuition.</b> In imaginary time, a particle is like a wiggling string, and each shape has the weight $e^{-S_E/\hbar}$ (<a class=x href="paths.html#imagtime">16.2</a>). So let chance make the shapes. Take a point of the string, propose a small move.</p>
+<p>Compute the change <span class=nw>$\Delta S$.</span> If the action falls, accept the move. If it rises, accept it with the chance <span class=nw>$e^{-\Delta S}$,</span> and otherwise leave the point where it was. This is the Metropolis rule. After many moves, the shapes appear with the right weights, and an average over them is an average in the ground state.</p>
+<p><b>The test.</b> For the oscillator, $\langle x^2\rangle=\frac12$ in natural units. We even know the exact answer for each step $\varepsilon$ (first problem of <a class=x href="paths.html#hard16">Hard set 16</a>). So we can separate the error of the lattice from the error of chance.</p>
+<div class=code><div class=ch><b>paths.py</b><button type=button class=copy>Copy</button></div><pre tabindex=0 aria-label="Program paths.py">import numpy as np
+
+def sweep(x, eps, width, rng):
+    &quot;&quot;&quot;Metropolis steps for S = sum (dx)^2/(2 eps) + eps x^2/2.&quot;&quot;&quot;
+    N = x.shape[1]
+    for start in (0, 1):                       # even and odd points in turn
+        i = np.arange(start, N, 2)
+        side = x[:, i - 1] + x[:, (i + 1) % N]
+        old = x[:, i]
+        new = old + width*rng.uniform(-1, 1, old.shape)
+        dS = ((new**2 - old**2)*(1/eps + eps/2) - (new - old)*side/eps)
+        x[:, i] = np.where(rng.random(old.shape) &lt; np.exp(-dS), new, old)
+
+for eps in (0.5, 0.25):
+    rng = np.random.default_rng(1)
+    N = int(20/eps)                            # imaginary time 20/omega
+    x = np.zeros((400, N))                     # 400 paths at once
+    samples = []
+    for t in range(12000):
+        sweep(x, eps, 1.6*np.sqrt(eps), rng)
+        if t &gt;= 2000 and t % 10 == 0:
+            samples.append((x**2).mean())
+    s = np.array(samples).reshape(20, -1).mean(1)
+    print(f&quot;step {eps}: &lt;x^2&gt; = {s.mean():.4f} +- {s.std()/19**0.5:.4f}&quot;
+          f&quot;   exact for this step {1/(2*np.sqrt(1 + eps**2/4)):.4f}&quot;)
+print(&quot;quantum mechanics: 0.5000&quot;)</pre><div class=ch><b>What it prints</b></div><pre tabindex=0 class=out aria-label="Output of paths.py">step 0.5: &lt;x^2&gt; = 0.4858 +- 0.0003   exact for this step 0.4851
+step 0.25: &lt;x^2&gt; = 0.4962 +- 0.0005   exact for this step 0.4961
+quantum mechanics: 0.5000</pre></div>
+<p><b>What to see.</b> There are two different errors. The number after ± comes from chance, and it falls if you run longer.</p>
+<p>The distance to 0.5 comes from the lattice, and it does <em>not</em> fall if you run longer. It falls if $\varepsilon$ is smaller. A small ± tells you nothing about the second error. This is worth remembering for every simulation, and for every poll.</p>
+<p><b>Why it matters.</b> For one particle, this method is slow. The matrix of the first program is thousands of times faster. But a matrix for ten particles in space would need more numbers than there are atoms on Earth. The method of the string still needs only ten strings. The masses of the proton and of other particles made of quarks are computed in this way.</p>
+<h4 class=st>Self-test 17.8 <span class="r k">◆ hard</span></h4><div class=q id="ex-17-8-1"><p class=qh><a href="#ex-17-8-1">Exercise 17.8.1</a> <span class="r k">◆ hard</span></p><p>Change the potential to <span class=nw>$V=x^4$.</span> Compare with the exact value 0.28734 from the matrices of <a class=x href="#lab5">17.5</a>.</p><details><summary>Hint</summary><div><p>Only the term with the potential changes: <span class=nw>$\varepsilon\,(x_{\text{new}}^4-x_{\text{old}}^4)$.</span> The term $\frac\varepsilon2$ in the bracket vanishes.</p></div></details><details><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=vb><p><code>dS = (new**2 - old**2)/eps - (new - old)*side/eps + eps*(new**4 - old**4)</code><wbr>. The program gives 0.2846 ± 0.0001 for <span class=nw>$\varepsilon=0.25$,</span> and 0.2869 ± 0.0002 for <span class=nw>$\varepsilon=0.125$.</span> The error falls from 0.0027 to 0.0004, which is in line with $\varepsilon^2$ within the statistical errors. Extended to <span class=nw>$\varepsilon\to0$,</span> this gives <span class=nw>$0.2869+\frac13(0.2869-0.2846)=0.2877$,</span> close to the exact value.</p></div><span class=vc>Click to reveal</span></div></details></div><p>Eight programs now cover levels, motion, crystals, circuits, data and chance. The next subsection is the reference, and it starts with questions that test all of this.</p>
+<label class=done><input type=checkbox data-tick="lab8"> Worked on paper</label></section>
+<section class=sub id="pairs17"><div class="box pairs"><h4>Confusion pairs in this section</h4><div class=scroll><table class=stack><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td data-l="One thing">Error of the grid</td><td data-l="The other">Error of chance</td><td data-l="What separates them">The first falls with a finer grid, the second with a longer run.</td></tr><tr><td data-l="One thing">A program without bugs</td><td data-l="The other">A program that solves your problem</td><td data-l="What separates them">The barrier in the computer may not be the barrier on paper.</td></tr><tr><td data-l="One thing">Agreement of two methods</td><td data-l="The other">Agreement of two runs</td><td data-l="What separates them">Two methods can share only the truth. Two runs share all mistakes.</td></tr><tr><td data-l="One thing">Eigenvalue of the matrix</td><td data-l="The other">Bound level</td><td data-l="What separates them">The walls of the computer bind everything. A level counts only if it does not move when the walls move.</td></tr></tbody></table></div></div></section>
+<nav class=pager aria-label="Sections"><a href="paths.html">← Section 16</a><a href="index.html">Contents</a><a href="part16.html">Section 18 →</a></nav></main></div></body></html>

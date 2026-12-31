@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30. Test scores | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a href="29-taildec.html">Previous: Section 29. Decisions under fat tails</a><a class="up" href="index.html">Contents</a><a href="34-ability.html">Next: Section 31. Models of ability</a></nav>
+
+<h2 id="scores">Section 30. Test scores <a class="hl" href="#scores" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">What does an IQ say about one person? Norms, error bands, and validity</p>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>1.5–2 h</span></p>
+<nav class="subs"><ul><li><a href="#s33-1">30.1 From a raw score to an IQ</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">25–35 min</small></li><li><a href="#s33-2">30.2 The error band around one score</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">35–45 min</small></li><li><a href="#s33-3">30.3 Validity, and the trap of selected groups</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">35–45 min</small></li></ul></nav>
+<p>The goal of this section is to read one test score correctly. It builds the IQ scale, puts an error band around a score, and asks what a score predicts. It is the first of two sections on intelligence testing. Read them after Section <a class="xr" href="21-meas.html">21</a>. They need the reliability of <a class="xr" href="21-meas.html#s21-1">21.1</a>, the normal distribution of <a class="xr" href="01-prob.html#s1-9">1.9</a>, and the regression to the mean of <a class="xr" href="13-corr.html#s13-6">13.6</a>.</p>
+<p class="src">The outputs of the snippets in Sections 30 and 31 come from GNU Octave 8.4, with <code>normcdf</code> and <code>norminv</code> defined by the error function of <a class="xr" href="01-prob.html#s1-10">1.10</a>. MATLAB draws other random numbers, so its last digits can differ.</p>
+<h3 id="s33-1">30.1 From a raw score to an IQ <a class="hl" href="#s33-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>! important</span><span>25–35 min</span></p>
+<p class="secq">What does the number 115 mean?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://personality-project.org/r/book">Revelle, An Introduction to Psychometric Theory with Applications in R</a>, chapter 7: what the error of a score means.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="21-meas.html">21</a> built the theory of measurement. This subsection applies it to one test score.</p>
+<p>A person solves 32 of 40 puzzles. Is that good? The count alone cannot say, because it depends on how hard the puzzles are. A voltmeter reading has a unit with a physical definition. A count of puzzles has no such unit. So a test gives the count a meaning by a comparison with other people.</p>
+<div class="key"><p><span class="lab" id="L33-1">Definition 30.1</span> (norm group and percentile rank). A <b>norm group</b> is a large sample of \(n\) persons who took a test under the same rules. The <b>percentile rank</b> of a raw score \(x\) is the number \(\big(n_\lt+\tfrac12n_=\big)/n\). Here \(n_\lt\) persons of the norm group have a score below \(x\), and \(n_=\) persons have exactly the score \(x\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>Suppose that 1386 persons in a norm group of 2000 score below 32, and 140 score exactly 32. The percentile rank of 32 is \((1386+70)/2000=0.728\). So this person did better than about 73% of the group. Now the count has a meaning.</p>
+<p>Test users want a scale with a mean and a standard deviation, so that scores of different tests compare. The normal curve of <a class="xr" href="01-prob.html#s1-9">1.9</a> supplies one. Let \(\Phi\) be the standard normal CDF. Read \(\Phi^{-1}(P)\) as "the z-value that has the share \(P\) below it".</p>
+<div class="key"><p><span class="lab" id="L33-2">Definition 30.2</span> (deviation IQ). Let a raw score have the percentile rank \(P\) with \(0\lt P\lt1\). Its <b>deviation IQ</b> is \(\mathrm{IQ}=100+15\,\Phi^{-1}(P)\), where \(\Phi\) is the standard normal CDF.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(P\): the percentile rank, between 0 and 1. \(100\): the chosen mean. \(15\): the chosen standard deviation, in IQ points. Both numbers are conventions, like the 32 of the Fahrenheit scale.</li></ul>
+<p>For the person above, \(\Phi^{-1}(0.728)=0.607\), so the IQ is \(100+15\cdot0.607=109.1\). The formula has one step up for each step in rank. It works backward too. An IQ of 130 is \(z=2\), and \(\Phi(2)=0.977\). So 2.3% of the group score higher, about 1 person in 44.</p>
+<figure>
+<svg viewBox="0 0 680 270" role="img" aria-label="Normal curve of IQ scores with the percentile below each multiple of 15 points" style="width:100%;height:auto" font-family="Source Serif 4, Georgia, serif" font-size="14"><path d="M251.2,103.2 L254.1,100.0 L257.1,96.8 L260.0,93.6 L262.9,90.4 L265.9,87.2 L268.8,84.1 L271.7,81.1 L274.7,78.0 L277.6,75.1 L280.5,72.2 L283.5,69.4 L286.4,66.7 L289.3,64.1 L292.3,61.6 L295.2,59.2 L298.1,56.9 L301.1,54.7 L304.0,52.7 L306.9,50.8 L309.9,49.0 L312.8,47.4 L315.7,46.0 L318.7,44.7 L321.6,43.6 L324.5,42.6 L327.5,41.8 L330.4,41.2 L333.3,40.8 L336.3,40.5 L339.2,40.4 L342.1,40.5 L345.1,40.8 L348.0,41.2 L350.9,41.8 L353.9,42.6 L356.8,43.6 L359.7,44.7 L362.7,46.0 L365.6,47.4 L368.5,49.0 L371.5,50.8 L374.4,52.7 L377.3,54.7 L380.3,56.9 L383.2,59.2 L386.1,61.6 L389.1,64.1 L392.0,66.7 L394.9,69.4 L397.9,72.2 L400.8,75.1 L403.7,78.0 L406.7,81.1 L409.6,84.1 L412.5,87.2 L415.5,90.4 L418.4,93.6 L421.3,96.8 L424.3,100.0 L427.2,103.2 L427.2,200 L251.2,200 Z" fill="#dcebe1"/><path d="M40.0,199.5 L45.0,199.4 L50.0,199.3 L55.0,199.1 L59.9,199.0 L64.9,198.8 L69.9,198.5 L74.9,198.2 L79.9,197.9 L84.9,197.5 L89.9,197.1 L94.9,196.6 L99.8,196.1 L104.8,195.4 L109.8,194.7 L114.8,193.8 L119.8,192.9 L124.8,191.8 L129.8,190.6 L134.7,189.3 L139.7,187.8 L144.7,186.1 L149.7,184.3 L154.7,182.3 L159.7,180.1 L164.7,177.7 L169.7,175.1 L174.6,172.2 L179.6,169.2 L184.6,165.9 L189.6,162.4 L194.6,158.6 L199.6,154.7 L204.6,150.5 L209.5,146.1 L214.5,141.5 L219.5,136.7 L224.5,131.7 L229.5,126.6 L234.5,121.4 L239.5,116.0 L244.5,110.6 L249.4,105.1 L254.4,99.7 L259.4,94.2 L264.4,88.8 L269.4,83.5 L274.4,78.3 L279.4,73.4 L284.3,68.6 L289.3,64.1 L294.3,59.9 L299.3,56.0 L304.3,52.5 L309.3,49.4 L314.3,46.7 L319.3,44.5 L324.2,42.7 L329.2,41.4 L334.2,40.7 L339.2,40.4 L344.2,40.7 L349.2,41.4 L354.2,42.7 L359.1,44.5 L364.1,46.7 L369.1,49.4 L374.1,52.5 L379.1,56.0 L384.1,59.9 L389.1,64.1 L394.1,68.6 L399.0,73.4 L404.0,78.3 L409.0,83.5 L414.0,88.8 L419.0,94.2 L424.0,99.7 L429.0,105.1 L433.9,110.6 L438.9,116.0 L443.9,121.4 L448.9,126.6 L453.9,131.7 L458.9,136.7 L463.9,141.5 L468.9,146.1 L473.8,150.5 L478.8,154.7 L483.8,158.6 L488.8,162.4 L493.8,165.9 L498.8,169.2 L503.8,172.2 L508.7,175.1 L513.7,177.7 L518.7,180.1 L523.7,182.3 L528.7,184.3 L533.7,186.1 L538.7,187.8 L543.7,189.3 L548.6,190.6 L553.6,191.8 L558.6,192.9 L563.6,193.8 L568.6,194.7 L573.6,195.4 L578.6,196.1 L583.5,196.6 L588.5,197.1 L593.5,197.5 L598.5,197.9 L603.5,198.2 L608.5,198.5 L613.5,198.8 L618.5,199.0 L623.4,199.1 L628.4,199.3 L633.4,199.4 L638.4,199.5" fill="none" stroke="#2f5e43" stroke-width="2"/><line x1="40" x2="639" y1="200" y2="200" stroke="#3d4f45"/><line x1="75" x2="75" y1="198" y2="206" stroke="#3d4f45" stroke-opacity=".5"/><text x="75" y="223" text-anchor="middle" font-weight="600" fill="#1f2a26">55</text><text x="75" y="243" text-anchor="middle" fill="#4a5a51">0.1%</text><line x1="163" x2="163" y1="178" y2="206" stroke="#3d4f45" stroke-opacity=".5"/><text x="163" y="223" text-anchor="middle" font-weight="600" fill="#1f2a26">70</text><text x="163" y="243" text-anchor="middle" fill="#4a5a51">2.3%</text><line x1="251" x2="251" y1="103" y2="206" stroke="#3d4f45" stroke-opacity=".5"/><text x="251" y="223" text-anchor="middle" font-weight="600" fill="#1f2a26">85</text><text x="251" y="243" text-anchor="middle" fill="#4a5a51">15.9%</text><line x1="339" x2="339" y1="155" y2="206" stroke="#3d4f45" stroke-opacity=".5"/><text x="339" y="223" text-anchor="middle" font-weight="600" fill="#1f2a26">100</text><text x="339" y="243" text-anchor="middle" fill="#4a5a51">50%</text><line x1="427" x2="427" y1="103" y2="206" stroke="#3d4f45" stroke-opacity=".5"/><text x="427" y="223" text-anchor="middle" font-weight="600" fill="#1f2a26">115</text><text x="427" y="243" text-anchor="middle" fill="#4a5a51">84.1%</text><line x1="515" x2="515" y1="178" y2="206" stroke="#3d4f45" stroke-opacity=".5"/><text x="515" y="223" text-anchor="middle" font-weight="600" fill="#1f2a26">130</text><text x="515" y="243" text-anchor="middle" fill="#4a5a51">97.7%</text><line x1="603" x2="603" y1="198" y2="206" stroke="#3d4f45" stroke-opacity=".5"/><text x="603" y="223" text-anchor="middle" font-weight="600" fill="#1f2a26">145</text><text x="603" y="243" text-anchor="middle" fill="#4a5a51">99.9%</text><text x="339" y="140" text-anchor="middle" fill="#1f2a26">68% of the group</text><text x="340" y="264" text-anchor="middle" fill="#4a5a51">IQ, and the share of the group below it</text></svg>
+<figcaption>The IQ scale is a standard normal scale with new labels. Each step of 15 points is one standard deviation.</figcaption></figure>
+<p>The normal shape of IQ scores is therefore not a discovery about people. The next theorem shows that the formula creates it.</p>
+<div class="key"><p><span class="lab" id="L33-3">Theorem 30.3</span> (the normal shape is built in). Let the raw score \(X\) have a CDF \(F\) that is continuous and strictly increasing on \(\mathbb R\). Then \(100+15\,\Phi^{-1}(F(X))\sim N(100,15^2)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 30.3 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must find the distribution of \(\Phi^{-1}(F(X))\).</p>
+<p>Let \(Z=\Phi^{-1}(F(X))\), and take any real number \(z\). Both \(\Phi\) and \(F\) are increasing, so each step keeps the direction of the inequality:</p>
+\[ \begin{aligned} P(Z\le z)&=P\big(\Phi^{-1}(F(X))\le z\big)\\ &=P\big(F(X)\le\Phi(z)\big) &&\text{apply }\Phi\\ &=P\big(X\le F^{-1}(\Phi(z))\big) &&\text{apply }F^{-1}\\ &=F\big(F^{-1}(\Phi(z))\big) &&\text{definition of }F\\ &=\Phi(z) \end{aligned} \]
+<p>So \(Z\sim N(0,1)\). By Theorem <a class="xr" href="01-prob.html#L1-19">1.19</a>, \(100+15Z\sim N(100,15^2)\).</p>
+<p class="src"></p>
+<p>This proves Theorem 30.3. ∎</p>
+</details>
+<p><b>Remark.</b> The theorem holds for every shape of \(F\). So the normal curve of IQ scores comes from the scale, and it is not a discovery about persons.</p>
+
+<p>A simpler formula skips the ranks and only shifts and stretches the raw scores, \(100+15(x-\bar x)/s\). It keeps the shape of the raw scores. The snippet below compares both for a test with many easy items, whose raw scores have a long left tail.</p>
+<details><summary>MATLAB: Turn raw scores into linear and normalized IQ scores</summary>
+<pre>rng(1); n = 2000;                               % a norming sample
+theta = randn(n, 1);                            % hidden ability
+b = linspace(-2.5, 1, 40);                      % 40 items, most of them easy
+raw = sum(rand(n, 40) &lt; 1./(1 + exp(-1.5*(theta - b))), 2);   % items solved
+z = (raw - mean(raw))/std(raw);
+fprintf(&#x27;raw: mean %.1f, SD %.1f, skewness %.2f\n&#x27;, mean(raw), std(raw), mean(z.^3));
+for r = [15 25 32 38]
+    P = (sum(raw &lt; r) + 0.5*sum(raw == r))/n;   % percentile rank, ties split
+    lin = 100 + 15*(r - mean(raw))/std(raw);    % linear scale
+    nrm = 100 + 15*norminv(P);                  % normalized scale
+    fprintf(&#x27;raw %d: percentile %5.1f, linear %5.1f, normalized %5.1f\n&#x27;, r, 100*P, lin, nrm);
+end</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/stats/norminv.html"><code>norminv</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a></p>
+<pre class="out">raw: mean 25.8, SD 8.4, skewness -0.41
+raw 15: percentile  11.6, linear  80.8, normalized  82.1
+raw 25: percentile  42.5, linear  98.5, normalized  97.2
+raw 32: percentile  72.8, linear 111.0, normalized 109.1
+raw 38: percentile  94.6, linear 121.6, normalized 124.1</pre>
+</details>
+<p>For 38 of 40 correct, the linear score is 121.6 and the normalized score is 124.1. The two differ most in the tails. The ranks are the same, but the distances are not.</p>
+<div class="pat miscon"><p><span class="pat-t">Common misconception.</span> "A person with an IQ of 140 is twice as intelligent as a person with an IQ of 70." The scale has no true zero, so ratios mean nothing. Even equal distances are a convention. The step from 100 to 115 and the step from 130 to 145 are equal in \(z\). But nothing shows that they are equal amounts of ability. Only the order comes from the test.</p></div>
+<p>The old definition is a non-example of a deviation score. Early tests divided a "mental age" by the age in years and multiplied by 100. That quotient gave the name IQ, but modern tests do not use it (Source: <a href="https://en.wikipedia.org/wiki/Intelligence_quotient">Wikipedia</a>).</p>
+<h4>Norms have an error and an age <span class="r g">● easy</span></h4>
+<p>The norm group is a sample, so its mean has a standard error. With 200 persons in one age group, the standard error of the mean is \(15/\sqrt{200}=1.06\) points, by <a class="xr" href="02-est.html#s2-1">2.1</a>. This error shifts the scores of all persons of that age together. A longer test does not remove it.</p>
+<p>Norms also become old. During the 20th century, average raw scores rose in many countries by about 3 IQ points per decade. This is the Flynn effect.</p>
+<p>Some countries later show slower gains or losses (Source: <a href="https://en.wikipedia.org/wiki/Flynn_effect">Wikipedia</a>). Take a gain of 3 points per decade and norms that are 15 years old. An average person of today then scores about \(100+3\cdot1.5=104.5\) on the old norms. So two IQ values compare only with the same norms.</p>
+<p>So an IQ is a rank in a named group, written on a normal scale. Section <a class="xr" href="#s33-2">30.2</a> asks how much of that number is noise.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"The bell curve of IQ scores is a fact about brains." The normalization of Theorem <a class="xr" href="#L33-3">30.3</a> gives every raw score distribution this shape.</p></div>
+<div class="selftest"><h4>Self-test 30.1</h4>
+<div class="quiz" id="ex-33-1-1"><p><a class="qn" href="#ex-33-1-1">Exercise 30.1.1</a> <span class="r g">● easy</span></p><p>A test has the mean 100 and the standard deviation 15. Which share of the norm group scores below 85, and which share scores between 85 and 130?</p>
+<details class="hint"><summary>Hint</summary><div><p>Convert both scores to z-values.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The z-values are \((85-100)/15=-1\) and \((130-100)/15=2\). By Definition <a class="xr" href="#L33-2">30.2</a>, the shares below are \(\Phi(-1)=0.159\) and \(\Phi(2)=0.977\).</p><p>Answer: 15.9% score below 85, and \(0.977-0.159=0.818\), or 81.8%, score between 85 and 130.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-33-1-2"><p><a class="qn" href="#ex-33-1-2">Exercise 30.1.2</a> <span class="r b">■ medium</span></p><p>In a norm group of 500 persons, 440 score below 27 points, and 20 score exactly 27 points. Find the percentile rank and the IQ of 27 points. Use \(\Phi^{-1}(0.9)=1.282\).</p>
+<details class="hint"><summary>Hint</summary><div><p>Persons with the same score count one half.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The percentile rank is \(P=(440+10)/500=0.9\).</p><p>By Definition <a class="xr" href="#L33-2">30.2</a>, the IQ is \(100+15\cdot1.282=119.2\). Answer: 0.9 and about 119.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-33-1-3"><p><a class="qn" href="#ex-33-1-3">Exercise 30.1.3</a> <span class="r g">● easy</span> <span class="tag">True or false</span></p><p>The bell shape of a histogram of IQ scores is evidence that intelligence is normally distributed.</p>
+<details class="hint"><summary>Hint</summary><div><p>Which raw score distributions does Theorem <a class="xr" href="#L33-3">30.3</a> allow?</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False. By Theorem <a class="xr" href="#L33-3">30.3</a>, the normalized score is normal for every continuous raw score distribution. The shape comes from the formula, so it cannot be evidence about ability.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-33-1-4"><p><a class="qn" href="#ex-33-1-4">Exercise 30.1.4</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span></p><p>A school tests its pupils in 2005 and in 2025 with the same test and the same norms from 2005. The mean rises from 100 to 104. Give two explanations that do not need a better school.</p>
+<details class="hint"><summary>Hint</summary><div><p>One explanation concerns the norms. The other concerns the sample.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>First, the norms are 20 years old in 2025, and raw scores can rise in the whole population during that time (the Flynn effect). Second, the pupils of 2025 are other persons, so the school may enroll a different group. A comparison needs current norms and comparable groups.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s33-2">30.2 The error band around one score <a class="hl" href="#s33-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>35–45 min</span></p>
+<p class="secq">How far can the true score be from the reported one?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://en.wikipedia.org/wiki/Standard_error_of_measurement">Wikipedia: Standard error of measurement</a>: the band around a score.</li><li><a href="https://personality-project.org/r/book">Revelle, An Introduction to Psychometric Theory with Applications in R</a>, chapter 7: reliability and the standard error.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="#s33-1">30.1</a> turned a raw score into an IQ.</p>
+<p>A person scores 130 today. Next month, a parallel form gives 124. Which one is right?</p>
+<p>Neither number is wrong. Each one is the true score plus noise, as in the model \(X=T+E\) of <a class="xr" href="21-meas.html#s21-1">21.1</a>. There, the reliability \(\rho\) is the share of the variance that belongs to \(T\). This section turns \(\rho\) into a band in IQ points.</p>
+<div class="key"><p><span class="lab" id="L33-4">Definition 30.4</span> (standard error of measurement). Let \(X=T+E\) be the score of classical test theory, Definition <a class="xr" href="21-meas.html#L21-1">21.1</a>. The <b>standard error of measurement</b> (SEM) is \(\sigma_E\), the standard deviation of the error \(E\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> With the reliability \(\rho=\sigma_T^2/\sigma_X^2\), it is \(\sigma_X\sqrt{1-\rho}\).</p>
+<p>The error variance is the part that the true score does not explain:</p>
+\[ \begin{aligned} \mathrm{SEM}^2&=\operatorname{Var}(E)\\ &=\operatorname{Var}(X)-\operatorname{Var}(T) &&\text{uncorrelated parts}\\ &=\sigma^2-\rho\,\sigma^2 &&\text{Definition }21.2\\ \mathrm{SEM}&=\sigma\sqrt{1-\rho} \end{aligned} \]
+<ul class="vars"><li>\(\sigma\): the standard deviation of the scores, 15 for an IQ. \(\rho\): the reliability of the test, between 0 and 1. \(\mathrm{SEM}\): in IQ points.</li></ul>
+<table><tr><th>Reliability \(\rho\)</th><th>SEM in IQ points</th><th>\(\pm1.96\,\mathrm{SEM}\)</th></tr><tr><td>0.97</td><td>2.6</td><td>5.1</td></tr><tr><td>0.95</td><td>3.4</td><td>6.6</td></tr><tr><td>0.90</td><td>4.7</td><td>9.3</td></tr><tr><td>0.80</td><td>6.7</td><td>13.1</td></tr></table>
+<p>The total score of a long individual test has a high reliability. A review of the WAIS-IV reports an internal consistency of 0.97 to 0.98 for the full scale (Source: <a href="https://www.ux1.eiu.edu/~glcanivez/Adobe%20pdf/Publications-Papers/Canivez%20(2010)%20Buros%20MMY%20WAIS-IV%20Review.pdf">Canivez 2010</a>). A short subtest is noisier. Even the reliability 0.97 leaves a band about 10 points wide. The step from 0.90 to 0.97 looks small, but it almost halves the SEM.</p>
+<div class="pat miscon"><p><span class="pat-t">Common misconception.</span> "The band contains all sources of error." The internal consistency sees only the noise between items of one sitting. A bad night, practice, another examiner, and old norms add errors that it does not see. The same review reports lower correlations between two sittings for the composite scores.</p></div>
+<h4>Two questions, two bands <span class="r g">● easy</span></h4>
+<p>The band \(X\pm1.96\,\mathrm{SEM}\) answers a question about the method: how often does it hold the true score, over all persons? A psychologist asks another question. This person scored 130. Where is the true score, given this 130? High scores contain more good luck than bad luck on average. This is the regression to the mean of <a class="xr" href="13-corr.html#s13-6">13.6</a>.</p>
+<div class="key"><p><span class="lab" id="L33-5">Theorem 30.5</span> (estimated true score). Let \(X=T+E\) with independent and normal \(T\) and \(E\), \(E[T]=\mu\) and \(E[E]=0\). Let \(\sigma^2=\operatorname{Var}(X)\gt0\), and let \(\rho=\operatorname{Var}(T)/\sigma^2\) be the reliability. Then, given \(X=x\), the true score \(T\) is normal with:</p>
+<ol><li>the mean \(E[T\mid X=x]=\mu+\rho\,(x-\mu)\).</li><li>the standard deviation \(\sigma\sqrt{\rho(1-\rho)}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(\mu\) is the mean of the group of the person. The standard deviation in part 2 is the <b>standard error of estimation</b>.</li></ul>
+<details><summary>Proof: Theorem 30.5 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must find a conditional distribution.</p>
+<p>The pair \((T,X)\) is jointly normal, because both are linear in the independent normal values \(T\) and \(E\). Its covariance is</p>
+\[ \begin{aligned} \operatorname{Cov}(T,X)&=\operatorname{Cov}(T,T+E)\\ &=\operatorname{Var}(T)\\ &=\rho\,\sigma^2 \end{aligned} \]
+<p>Insert it into the conditional normal distribution of Theorem <a class="xr" href="01-prob.html#L1-23">1.23</a>:</p>
+\[ \begin{aligned} E[T\mid X=x]&=\mu+\frac{\rho\sigma^2}{\sigma^2}\,(x-\mu)\\ &=\mu+\rho\,(x-\mu)\\ \operatorname{Var}(T\mid X=x)&=\rho\sigma^2-\frac{(\rho\sigma^2)^2}{\sigma^2}\\ &=\rho\sigma^2-\rho^2\sigma^2\\ &=\sigma^2\rho(1-\rho) \end{aligned} \]
+
+<p>This proves Theorem 30.5. ∎</p>
+</details>
+
+<p>Take \(x=130\) and \(\rho=0.9\). The estimated true score is \(100+0.9\cdot30=127\), and its standard deviation is \(15\sqrt{0.09}=4.5\).</p>
+<figure>
+<svg viewBox="0 0 580 190" role="img" aria-label="Two error bands for an observed IQ of 130 with reliability 0.9" style="width:100%;height:auto" font-family="Source Serif 4, Georgia, serif" font-size="14"><line x1="215" x2="485" y1="45" y2="45" stroke="#8a5a00" stroke-width="4"/><circle cx="350" cy="45" r="6" fill="#8a5a00"/><text x="215" y="31" fill="#1f2a26">Around the observed score 130: 120.7 to 139.3</text><line x1="179" x2="434" y1="100" y2="100" stroke="#2f5e43" stroke-width="4"/><circle cx="306" cy="100" r="6" fill="#2f5e43"/><text x="179" y="86" fill="#1f2a26">Around the estimated true score 127: 118.2 to 135.8</text><line x1="60" x2="553" y1="140" y2="140" stroke="#3d4f45"/><line x1="60" x2="60" y1="140" y2="146" stroke="#3d4f45"/><text x="60" y="164" text-anchor="middle" fill="#1f2a26">110</text><line x1="132" x2="132" y1="140" y2="146" stroke="#3d4f45"/><text x="132" y="164" text-anchor="middle" fill="#1f2a26">115</text><line x1="205" x2="205" y1="140" y2="146" stroke="#3d4f45"/><text x="205" y="164" text-anchor="middle" fill="#1f2a26">120</text><line x1="278" x2="278" y1="140" y2="146" stroke="#3d4f45"/><text x="278" y="164" text-anchor="middle" fill="#1f2a26">125</text><line x1="350" x2="350" y1="140" y2="146" stroke="#3d4f45"/><text x="350" y="164" text-anchor="middle" fill="#1f2a26">130</text><line x1="422" x2="422" y1="140" y2="146" stroke="#3d4f45"/><text x="422" y="164" text-anchor="middle" fill="#1f2a26">135</text><line x1="495" x2="495" y1="140" y2="146" stroke="#3d4f45"/><text x="495" y="164" text-anchor="middle" fill="#1f2a26">140</text><text x="306" y="184" text-anchor="middle" fill="#4a5a51">IQ</text></svg>
+<figcaption>Two 95% bands for one person with an observed IQ of 130 and the reliability 0.9. The lower band uses the group mean 100, so its center moves toward 100.</figcaption></figure>
+<p>The formula is the shrinkage of <a class="xr" href="22-multi.html#s22-1">22.1</a>. It is also a Bayesian posterior, with the group as the prior, as in Theorem <a class="xr" href="26-bayes.html#L26-9">26.9</a>.</p>
+<details><summary>MATLAB: Check both error bands for persons who score near 130</summary>
+<pre>rng(2); N = 1e6; rho = 0.9; mu = 100; s = 15;
+T = mu + s*sqrt(rho)*randn(N, 1);               % true scores
+X = T + s*sqrt(1 - rho)*randn(N, 1);            % observed scores
+sem = s*sqrt(1 - rho);                          % 4.743
+see = s*sqrt(rho*(1 - rho));                    % 4.5
+fprintf(&#x27;X +- 1.96 SEM holds T, all persons:    %.3f\n&#x27;, mean(abs(X - T) &lt; 1.96*sem));
+k = abs(X - 130) &lt; 1;                           % persons who scored near 130
+Th = mu + rho*(X - mu);                         % estimated true score
+fprintf(&#x27;near 130: mean of T %.1f, SD of T %.2f\n&#x27;, mean(T(k)), std(T(k)));
+fprintf(&#x27;near 130: X +- 1.96 SEM holds T:       %.3f\n&#x27;, mean(abs(X(k) - T(k)) &lt; 1.96*sem));
+fprintf(&#x27;near 130: Th +- 1.96 SEE holds T:      %.3f\n&#x27;, mean(abs(Th(k) - T(k)) &lt; 1.96*see));
+fprintf(&#x27;near 130: share with T &gt;= 130:         %.3f\n&#x27;, mean(T(k) &gt;= 130));
+X2 = T + s*sqrt(1 - rho)*randn(N, 1);           % a second, parallel test
+fprintf(&#x27;SD of X - X2 %.2f, share above 13.1:   %.3f\n&#x27;, std(X - X2), mean(abs(X - X2) &gt; 13.1));
+fprintf(&#x27;near 130: mean of the second score     %.1f\n&#x27;, mean(X2(k)));</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a></p>
+<pre class="out">X +- 1.96 SEM holds T, all persons:    0.950
+near 130: mean of T 126.9, SD of T 4.50
+near 130: X +- 1.96 SEM holds T:       0.917
+near 130: Th +- 1.96 SEE holds T:      0.954
+near 130: share with T &gt;= 130:         0.250
+SD of X - X2 6.71, share above 13.1:   0.051
+near 130: mean of the second score     127.0</pre>
+</details>
+<p>Over all persons, \(X\pm1.96\,\mathrm{SEM}\) holds the true score in 95.0% of the cases. But among the persons who scored near 130, it holds only 91.7%. The band around the estimated true score holds 95.4% of them. The second test of these persons has the mean 127.0, not 130.</p>
+<h4>Cutoffs and differences <span class="r g">● easy</span></h4>
+<p>A program admits persons with an IQ of at least 130. How sure is it that a person with exactly 130 has a true score of at least 130? By Theorem <a class="xr" href="#L33-5">30.5</a>, with \(\rho=0.9\):</p>
+\[ \begin{aligned} P(T\ge130\mid X=130)&=1-\Phi\Big(\frac{130-127}{4.5}\Big)\\ &=1-\Phi(0.667)\\ &=0.25 \end{aligned} \]
+<p>So only one in four such persons has a true score above the cutoff. The simulation gives 0.250. A fixed cutoff on one noisy score decides much by luck near the cutoff.</p>
+<p>The difference of two scores has two errors. For two tests with the same reliability and independent errors, the variances add by <a class="xr" href="01-prob.html#s1-2">1.2</a>, so the standard error of a difference is \(\sqrt2\,\mathrm{SEM}\). With \(\rho=0.9\), this is 6.7 points. A 95% threshold for a difference is \(1.96\cdot6.7=13.1\) points. The fall from 130 to 124 at the start of this section is well inside the noise.</p>
+<div class="pat nonex"><p><span class="pat-t">Non-example.</span> A difference of 14 points between two subtests is larger than 13.1, so noise alone rarely produces it. But that does not make it rare among healthy persons. True scores of different abilities differ too. "Reliable" compares a difference with the noise, and "unusual" compares it with other persons.</p></div>
+<p class="tie">Section <a class="xr" href="#s33-3">30.3</a> asks if the score says anything about life outside the test.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"An IQ is a fixed property of a person, like the height." It is a rank in one norm group, on one day, with a standard error of a few points.</p><p>"The 95% band around an observed 130 holds the true score with 95% for a person who scored 130." With \(\rho=0.9\), the simulation gives 91.7%, because extreme scores contain luck.</p></div>
+<div class="selftest"><h4>Self-test 30.2</h4>
+<div class="quiz" id="ex-33-2-1"><p><a class="qn" href="#ex-33-2-1">Exercise 30.2.1</a> <span class="r g">● easy</span></p><p>A test has the reliability 0.84 and the standard deviation 15. Compute the SEM and the 95% band around an observed score of 90.</p>
+<details class="hint"><summary>Hint</summary><div><p>Take \(\sqrt{1-0.84}\) first.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(\mathrm{SEM}=15\sqrt{0.16}=15\cdot0.4=6\) points.</p><p>The band is \(90\pm1.96\cdot6=90\pm11.8\). Answer: 6 points, and about 78 to 102.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-33-2-2"><p><a class="qn" href="#ex-33-2-2">Exercise 30.2.2</a> <span class="r b">■ medium</span></p><p>Use the test of Exercise 30.2.1. Find the estimated true score for \(x=70\) and the 95% band around it.</p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L33-5">30.5</a> with \(\mu=100\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The estimate is \(100+0.84\cdot(70-100)=74.8\). The standard error of estimation is \(15\sqrt{0.84\cdot0.16}=15\cdot0.3666=5.50\).</p><p>Answer: 74.8, with the band \(74.8\pm10.8\), or 64.0 to 85.6. The estimate moves up, toward the mean, because the score is below it.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-33-2-3"><p><a class="qn" href="#ex-33-2-3">Exercise 30.2.3</a> <span class="r b">■ medium</span> <span class="tag">Multiple choice</span></p><p>The reliability of a test rises from 0.75 to 0.9375. What happens to the SEM?<br>A. It falls by 19%.<br>B. It falls to one half.<br>C. It falls to one quarter.</p>
+<details class="hint"><summary>Hint</summary><div><p>The SEM contains \(\sqrt{1-\rho}\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>B. The error share falls from 0.25 to 0.0625, a factor of one quarter. The square root turns this into one half.</p><p>A compares the reliabilities themselves. C forgets the square root.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-33-2-4"><p><a class="qn" href="#ex-33-2-4">Exercise 30.2.4</a> <span class="r k">◆ hard</span></p><p>Two children have the observed score 130 on a test with \(\rho=0.9\). One comes from the general population with the mean 100. The other comes from a school with the mean 120 and the same error variance, but the standard deviation 10. Find both estimated true scores.</p>
+<details class="hint"><summary>Hint</summary><div><p>The error variance stays the same, but the reliability in the school is lower. See the end of <a class="xr" href="21-meas.html#s21-1">21.1</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The error variance is \(15^2\cdot0.1=22.5\). In the school, \(\operatorname{Var}(X)=100\), so the reliability there is \(1-22.5/100=0.775\).</p><p>General population: \(100+0.9\cdot30=127\). School: \(120+0.775\cdot10=127.75\).</p><p>Answer: 127 and 127.8. The group mean pulls the estimate. The higher mean and the lower reliability of the school almost cancel here.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s33-3">30.3 Validity, and the trap of selected groups <a class="hl" href="#s33-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>35–45 min</span></p>
+<p class="secq">Does the score predict anything, and why do selected groups hide it?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://doi.org/10.1037/apl0001159">Sackett and coauthors, 2023</a>: validity and range restriction in selection for jobs.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="#s33-2">30.2</a> measured the noise of a score.</p>
+<p>A bathroom scale can report the same wrong weight every day. It is reliable but not valid. Reliability asks whether the test agrees with itself. Validity asks whether the score supports the use that people make of it. One part of that question is prediction, and a correlation measures it.</p>
+<div class="key"><p><span class="lab" id="L33-6">Definition 30.6</span> (predictive validity). Let \(X\) be the score of a test, and let the criterion \(Y\) be a later outcome of the same person. The <b>predictive validity</b> of the test for this criterion is the correlation \(\rho_{XY}=\operatorname{Corr}(X,Y)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Example.</b> Criteria are grades or job performance.</p>
+<p>Reliability limits validity. The attenuation formula of <a class="xr" href="21-meas.html#s21-1">21.1</a> says that \(\rho_{XY}\) is the true-score correlation times \(\sqrt{\rho_{XX'}\rho_{YY'}}\). No correlation exceeds 1, so</p>
+\[ |\rho_{XY}|\le\sqrt{\rho_{XX'}\,\rho_{YY'}} \]
+<ul class="vars"><li>\(\rho_{XX'}\) and \(\rho_{YY'}\): the reliabilities of the test and of the criterion.</li></ul>
+<p>A supervisor rating with the reliability 0.5 and a test with the reliability 0.9 cannot correlate above \(\sqrt{0.45}=0.67\). This holds even if the two true scores are identical.</p>
+<h4>What a validity of 0.5 means for one person <span class="r g">● easy</span></h4>
+<p>Let \(X\) and \(Y\) be standardized and jointly normal with the correlation 0.5. A person with \(x=1\), an IQ of 115, has the expected outcome 0.5. The outcomes of such persons still spread with the standard deviation \(\sqrt{1-0.5^2}=0.87\), by Theorem <a class="xr" href="01-prob.html#L1-23">1.23</a>. The chance of an outcome above the average is \(\Phi(0.5/0.87)=0.72\), against 0.50 without the test. So the test helps to predict the average of a group, but one person can still land almost anywhere.</p>
+<h4>Range restriction <span class="r b">■ medium</span></h4>
+<p>A university admits by a test. Later it finds that the test hardly correlates with the grades of its students. Is the test useless?</p>
+<p>Look at a basketball league. Among the players, height correlates weakly with points. That does not show that height is irrelevant, because all short persons are missing. Selection narrows the range of \(X\), and a narrow range lowers a correlation.</p>
+<div class="key"><p><span class="lab" id="L33-7">Theorem 30.7</span> (direct range restriction). In the full population, let \(Y=\alpha+\beta X+\varepsilon\) with \(E[\varepsilon\mid X]=0\) and a constant \(\operatorname{Var}(\varepsilon\mid X)=\sigma_\varepsilon^2\gt0\). Let the selection of persons depend on \(X\) alone. Let \(\sigma_X\gt0\) and \(s_X\gt0\) be the SDs of \(X\) before and after the selection, and \(u=\sigma_X/s_X\). Let \(\rho\) and \(r\) be the correlations of \(X\) and \(Y\) before and after the selection. Then</p>
+\[ \rho=\frac{u\,r}{\sqrt{1-r^2+u^2r^2}} \]
+<p class="src">(Source: Harrer and others, <a href="https://doing-meta.guide/effects">Doing Meta-Analysis in R</a>, 3.4.3, the formula.)</p>
+</div>
+<details><summary>Proof: Theorem 30.7 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find \(\rho\) from \(r\) and \(u\). The idea is that a selection on \(X\) does not change the line or the scatter around it.</p>
+<p>The selection depends on \(X\) alone. Given \(X\), it says nothing about \(\varepsilon\). So \(\beta\) and \(\sigma_\varepsilon^2\) are the same in both groups.</p>
+<p>Only the variance of \(X\) changes. The squared correlation is the explained share of the variance. In the selected group:</p>
+\[ \begin{aligned} r^2&=\frac{\beta^2s_X^2}{\beta^2s_X^2+\sigma_\varepsilon^2}\\ r^2\big(\beta^2s_X^2+\sigma_\varepsilon^2\big)&=\beta^2s_X^2\\ r^2\sigma_\varepsilon^2&=\beta^2s_X^2(1-r^2)\\ \frac{\beta^2}{\sigma_\varepsilon^2}&=\frac{r^2}{s_X^2(1-r^2)} \end{aligned} \]
+<p>In the full population, divide the numerator and the denominator by \(\sigma_\varepsilon^2\), and insert the last line:</p>
+\[ \begin{aligned} \rho^2&=\frac{\beta^2\sigma_X^2}{\beta^2\sigma_X^2+\sigma_\varepsilon^2}\\ &=\frac{(\beta^2/\sigma_\varepsilon^2)\,\sigma_X^2}{(\beta^2/\sigma_\varepsilon^2)\,\sigma_X^2+1}\\ &=\frac{u^2r^2/(1-r^2)}{u^2r^2/(1-r^2)+1}\\ &=\frac{u^2r^2}{u^2r^2+1-r^2} \end{aligned} \]
+<p>Take the root. The sign of \(\rho\) is the sign of \(\beta\), which is the sign of \(r\).</p>
+<p>This proves Theorem 30.7. ∎</p>
+</details>
+
+<p>Example: the students have \(s_X=10\) IQ points in place of 15, so \(u=1.5\). The correlation with the grades is \(r=0.25\). Then</p>
+\[ \begin{aligned} \rho&=\frac{1.5\cdot0.25}{\sqrt{1-0.0625+2.25\cdot0.0625}}\\ &=\frac{0.375}{\sqrt{1.0781}}\\ &=0.36 \end{aligned} \]
+<details><summary>MATLAB: Select the top persons, and correct the correlation</summary>
+<pre>rng(3); N = 1e6; rho = 0.5;
+X = randn(N, 1); Y = rho*X + sqrt(1 - rho^2)*randn(N, 1);
+fix = @(r, u) u*r./sqrt(1 - r.^2 + u^2*r.^2);   % the correction, u = SD ratio
+for q = [0.5 0.3 0.1]
+    k = X &gt; norminv(1 - q);                     % admit the top share q on X
+    C = corrcoef(X(k), Y(k)); r = C(1, 2); u = 1/std(X(k));
+    fprintf(&#x27;top %2.0f%%: SD of X %.3f, r %.3f, corrected %.3f\n&#x27;, 100*q, std(X(k)), r, fix(r, u));
+end
+W = 0.5*X + 0.7*Y + 0.4*randn(N, 1);            % admission by an interview that also tracks Y
+k = W &gt; norminv(0.7)*std(W);
+C = corrcoef(X(k), Y(k)); r = C(1, 2); u = 1/std(X(k));
+fprintf(&#x27;top 30%% on W: SD of X %.3f, r %.3f, corrected %.3f\n&#x27;, std(X(k)), r, fix(r, u));</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/stats/norminv.html"><code>norminv</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.corrcoef.html"><code>corrcoef</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a></p>
+<pre class="out">top 50%: SD of X 0.602, r 0.327, corrected 0.498
+top 30%: SD of X 0.513, r 0.283, corrected 0.498
+top 10%: SD of X 0.409, r 0.229, corrected 0.499
+top 30% on W: SD of X 0.756, r 0.048, corrected 0.064</pre>
+</details>
+<p>The true correlation is 0.5. Among the top 10%, the sample shows only 0.229, and the formula recovers 0.499. The last line is the warning. There, an interview selects the persons, and the interview also sees part of \(Y\). The correlation falls to 0.048. The formula gives 0.064, far from 0.5, because the selection no longer depends on \(X\) alone.</p>
+<p>This assumption matters in practice. A summary from 1998 put the corrected validity of general cognitive ability tests for job performance at 0.51. Sackett and coauthors argued in 2022 that many of its range corrections were too large, and gave 0.31. A later analysis of studies from this century gave 0.22 (Source: <a href="https://doi.org/10.1037/apl0001159">Sackett and coauthors 2023</a>). Other researchers reject the lower values (Source: <a href="https://www.cambridge.org/core/product/5C25EFD82F603039E111FFAF299B1B0F/core-reader">Ones and Viswesvaran 2023</a>). Much of the dispute is about the size of the range correction, that is, about \(u\).</p>
+<div class="pat miscon"><p><span class="pat-t">Common misconception.</span> "A low correlation inside a selected group shows that the selection was useless." The group exists because of the selection. The formula of Theorem <a class="xr" href="#L33-7">30.7</a> answers the question for the applicants, if its assumptions hold.</p></div>
+<p class="tie">Section <a class="xr" href="34-ability.html">31</a> looks inside the test, and models each item.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A high reliability shows that the test measures intelligence." It shows only that the test agrees with itself.</p><p>"A weak correlation among admitted students shows a weak test." Selection narrows the range.</p></div>
+<div class="selftest"><h4>Self-test 30.3</h4>
+<div class="quiz" id="ex-33-3-1"><p><a class="qn" href="#ex-33-3-1">Exercise 30.3.1</a> <span class="r g">● easy</span> <span class="tag">True or false</span></p><p>A test with the reliability 0.95 must have a high predictive validity.</p>
+<details class="hint"><summary>Hint</summary><div><p>Think of the bathroom scale.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False. The reliability gives only an upper limit, \(\sqrt{\rho_{XX'}\rho_{YY'}}\). A very reliable measure of shoe size predicts exam grades badly.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-33-3-2"><p><a class="qn" href="#ex-33-3-2">Exercise 30.3.2</a> <span class="r b">■ medium</span></p><p>In a selected group, \(r=0.3\), and the standard deviation of the test is half of the population value. Correct the correlation.</p>
+<details class="hint"><summary>Hint</summary><div><p>Here \(u=2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Theorem <a class="xr" href="#L33-7">30.7</a>:</p>\[ \begin{aligned} \rho&=\frac{2\cdot0.3}{\sqrt{1-0.09+4\cdot0.09}}\\ &=\frac{0.6}{\sqrt{1.27}}\\ &=0.53 \end{aligned} \]<p>Answer: 0.53, if the test alone selected the group.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-33-3-3"><p><a class="qn" href="#ex-33-3-3">Exercise 30.3.3</a> <span class="r b">■ medium</span></p><p>A test has the validity 0.3 for a standardized normal outcome. Find the chance that a person with \(x=1\) has an outcome above the average.</p>
+<details class="hint"><summary>Hint</summary><div><p>The outcome given \(x=1\) has the mean 0.3 and the variance \(1-0.3^2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The conditional standard deviation is \(\sqrt{0.91}=0.954\). So the chance is \(\Phi(0.3/0.954)=\Phi(0.314)=0.62\).</p><p>Answer: 0.62, against 0.50 without the test.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-33-3-4"><p><a class="qn" href="#ex-33-3-4">Exercise 30.3.4</a> <span class="r k">◆ hard</span> <span class="tag">Short answer</span></p><p>A company hires by a test and by an interview. Both predict performance. Among the employees, the test and the interview correlate negatively, although they do not among the applicants. Explain why.</p>
+<details class="hint"><summary>Hint</summary><div><p>Which persons are missing from the employees? See the selection bias in <a class="xr" href="23-causal.html#s23-1">23.1</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>A person with a low test score enters only with a very good interview, and the reverse. Persons who are weak in both are missing. So among the employees, a low value of one goes with a high value of the other. The selection creates the correlation. This is why Theorem <a class="xr" href="#L33-7">30.7</a> needs selection by \(X\) alone.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>An IQ score is a rank on a normal scale. Every score has an error band. A selected group hides the correlation that was used to select it.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Percentile rank</b></td><td><b>percent correct</b></td><td>The comparison. The first compares a person with other persons, and the second compares a person with the items. 32 of 40 correct is 80% correct, but the percentile rank 73 (<a class="xr" href="#s33-1">30.1</a>).</td></tr><tr><td><b>Standard error of measurement</b></td><td><b>standard error of estimation</b></td><td>What is held fixed. The first is the spread of observed scores for one true score, and the second is the spread of true scores for one observed score. For \(\rho=0.9\), they are 4.7 and 4.5 (<a class="xr" href="#s33-2">30.2</a>).</td></tr><tr><td><b>Reliability</b></td><td><b>validity</b></td><td>The partner of the correlation, a parallel form of the test or an outside criterion (<a class="xr" href="#s33-3">30.3</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a href="29-taildec.html">Previous: Section 29. Decisions under fat tails</a><a class="up" href="index.html">Contents</a><a href="34-ability.html">Next: Section 31. Models of ability</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

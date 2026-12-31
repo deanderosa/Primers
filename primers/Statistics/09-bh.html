@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Benjamini–Hochberg | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a href="08-mw.html">Previous: Section 8. Mann–Whitney</a><a class="up" href="index.html">Contents</a><a href="10-cp.html">Next: Section 10. Clopper–Pearson</a></nav>
+
+<h2 id="bh">Section 9. Benjamini–Hochberg <a class="hl" href="#bh" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">Many tests at once: false discoveries</p>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>60–80 min</span></p>
+<nav class="subs"><ul><li><a href="#s9-1">9.1 Two error rates: FWER and FDR</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="very important">!!</span> <small class="time">10–15 min</small></li><li><a href="#s9-2">9.2 The Benjamini–Hochberg procedure</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="very important">!!</span> <small class="time">5–10 min</small></li><li><a href="#s9-3">9.3 Why the procedure controls the FDR</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">15–25 min</small></li><li><a href="#s9-4">9.4 Estimating the share of true nulls</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="optional">?</span> <small class="time">10–15 min</small></li><li><a href="#s9-5">9.5 Misuse: data dredging and p-hacking</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="very important">!!</span> <small class="time">15–20 min</small></li></ul></nav>
+<p>One test at level 0.05 has a 5% false alarm rate. Many tests together have many false alarms. This section defines two ways to control them and proves the Benjamini–Hochberg (BH) procedure. It ends with an estimate that makes BH less conservative.</p>
+<h3 id="s9-1">9.1 Two error rates: FWER and FDR <a class="hl" href="#s9-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>!! very important</span><span>10–15 min</span></p>
+<p class="secq">What does a false alarm rate mean for many tests?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://www.statlearning.com">James and others, An Introduction to Statistical Learning</a>, chapter 13: many tests at once, at a gentle pace.</li><li><a href="https://web.stanford.edu/~hastie/CASI_files/PDF/casi_corrected_11102017.pdf">Efron and Hastie, Computer Age Statistical Inference</a>, chapter 15: many tests at once, and false discovery rates.</li><li><a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Benjamini and Hochberg, 1995</a>: the original paper, short and clear.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="04-tests.html">4</a> controlled the error of one test. A study of many genes or many chips makes thousands of tests.</p>
+<p>If you run \(M=1000\) tests at \(\alpha=0.05\) and every null is true, you expect 50 false positives. Two error rates measure this problem.</p>
+<div class="key"><p><span class="lab" id="L9-1">Definition 9.1.</span> <span id="fm-false-discovery-rate"></span>(FWER and FDR.) Test \(M\ge1\) null hypotheses. Let \(R\) be the number of rejected hypotheses, and \(V\) the number of rejected hypotheses that are true.</p>
+<ol><li>The <b>family-wise error rate</b> (FWER) is the probability \(P(V\ge1)\).</li><li>The <b>false discovery rate</b> (FDR) is the expectation \(E\Big[\dfrac{V}{\max(R,1)}\Big]\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> The term \(\max(R,1)\) avoids a division by 0 when \(R=0\).</p>
+<p>Each rate has a method that controls it:</p>
+<table>
+<tr><th>Rate</th><th>Meaning</th><th>Typical method</th></tr>
+<tr><td>family-wise error rate (FWER)</td><td>the probability of at least one false positive</td><td>Bonferroni: reject when \(p_i\le\alpha/M\) (Source: <a href="https://en.wikipedia.org/wiki/Bonferroni_correction">Wikipedia</a>)</td></tr>
+<tr><td>false discovery rate (FDR)</td><td>the expected share of false positives among the rejections</td><td>Benjamini–Hochberg (BH)</td></tr>
+</table>
+<ul class="vars"><li>\(V\): the number of false positives. \(R\): the number of rejections. \(M_0\): the number of true nulls.</li></ul>
+<p>Benjamini and Hochberg sort the \(M\) tests into four counts (their Table 1). The table has the same layout as a confusion matrix, a table of the true class against the decided class:</p>
+<table>
+<tr><th></th><th>not rejected</th><th>rejected</th><th>total</th></tr>
+<tr><td>true null</td><td class="n">\(U\)</td><td class="n">\(V\)</td><td class="n">\(M_0\)</td></tr>
+<tr><td>false null</td><td class="n">\(T\)</td><td class="n">\(S\)</td><td class="n">\(M-M_0\)</td></tr>
+<tr><td>total</td><td class="n">\(M-R\)</td><td class="n">\(R\)</td><td class="n">\(M\)</td></tr>
+</table>
+<p>In this table, \(U\), \(T\), and \(S\) are counts. They are not the Mann–Whitney \(U\) of section 8 or the sample standard deviation \(S\). Of these counts, you see only \(R\).</p>
+<div class="key"><p><span class="lab" id="L9-2">Definition 9.2</span> (false discovery proportion). With \(V\) and \(R\) as in Definition <a class="xr" href="#L9-1">9.1</a>, the <b>false discovery proportion</b> is the random variable \(Q\) with \(Q=V/R\) if \(R\ge1\), and \(Q=0\) if \(R=0\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> The FDR is the expectation \(E[Q]\).</p>
+<p> Two facts follow from the table (Benjamini and Hochberg 1995, section 2.1):</p>
+<ul><li>If every null is true, then \(S=0\) and \(R=V\), so \(Q=1\) when \(V\ge1\) and \(Q=0\) otherwise. So \(Q\) takes only the values 0 and 1:
+\[ \begin{aligned} \mathrm{FDR} &= E[Q] \\ &= 1\cdot P(V\ge1)+0\cdot P(V=0) \\ &= P(V\ge1) \\ &= \mathrm{FWER} \end{aligned} \]</li>
+<li>In general \(Q\le1\) when \(V\ge1\) and \(Q=0\) when \(V=0\), so \(Q\le\mathbf 1\{V\ge1\}\). Here \(\mathbf 1\{V\ge1\}\) is the indicator of <a class="xr" href="01-prob.html#s1-5">1.5</a>. The indicator is 1 if \(V\ge1\) and 0 otherwise. Take the expectation, which keeps the inequality:
+\[ \begin{aligned} \mathrm{FDR} &= E[Q] \\ &\le E\big[\mathbf 1\{V\ge1\}\big] \\ &= P(V\ge1) \\ &= \mathrm{FWER} \end{aligned} \]</li></ul>
+<p>So a method that controls the FWER also controls the FDR, but not the reverse. That is the sense in which FDR control is weaker.</p>
+<p>FDR control is still useful when you screen many candidates and accept a few false leads (Source: <a href="https://en.wikipedia.org/wiki/False_discovery_rate">Wikipedia</a>).</p>
+
+<p class="tie">Section <a class="xr" href="#s9-2">9.2</a> gives a procedure that controls the second rate.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"FDR control is stronger than FWER control." \(\mathrm{FDR}\le\mathrm{FWER}\) always holds. So a method that controls the FWER also controls the FDR, but not the reverse.</p></div>
+<div class="selftest"><h4>Self-test 9.1</h4>
+<div class="quiz" id="ex-9-1-1"><p><a class="qn" href="#ex-9-1-1">Exercise 9.1.1</a> <span class="r g">● easy</span> <p>In a study with \(M=20\) tests, \(M_0=12\) nulls are true. The procedure gives \(V=2\) and \(S=6\). Insert \(U\), \(T\), and \(R\), and compute \(Q\). Which of these counts does the analyst see?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the row and column totals of the table of Benjamini and Hochberg in <a class="xr" href="#s9-1">9.1</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The true-null row adds to \(M_0=12\), so \(U=12-2=10\), by <a class="xr" href="#s9-1">9.1</a>.</p><p>The false-null row adds to \(M-M_0=8\), so \(T=8-6=2\).</p><p>The rejected column gives \(R=V+S=2+6=8\).</p><p>The false discovery proportion is \(Q=V/R=2/8=0.25\).</p><p>Answer: \(U=10\), \(T=2\), \(R=8\), and \(Q=0.25\). The analyst sees only \(R\), by <a class="xr" href="#s9-1">9.1</a>.</p><p class="src">(Source: Benjamini and Hochberg (1995), <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Controlling the false discovery rate: a practical and powerful approach to multiple testing</a>, JRSS B 57(1))</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-9-1-2"><p><a class="qn" href="#ex-9-1-2">Exercise 9.1.2</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span> <p>Explain why a method that controls the FWER at level \(\alpha\) also controls the FDR at level \(\alpha\), but not the reverse.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compare the false discovery proportion \(Q\) with the indicator \(\mathbf 1\{V\ge1\}\), once for \(V=0\) and once for \(V\ge1\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Among the \(M\) tests of one study, let \(V\) be the number of false rejections and \(R\) the number of all rejections. Both are random. Let \(Q=V/R\) be the false discovery proportion, with \(Q=0\) when \(R=0\) (by <a class="xr" href="#s9-1">9.1</a>).</p><p>When \(V=0\), \(Q=0\). When \(V\ge1\), \(R\ge V\ge1\), so \(Q=V/R\le1\). So \(Q\le\mathbf 1\{V\ge1\}\) for every outcome.</p><p>An average keeps the inequality:</p>\[ \begin{aligned} \mathrm{FDR}&=E[Q]\\ &\le E\big[\mathbf 1\{V\ge1\}\big] &&\text{an average keeps }\le\\ &=P(V\ge1)\\ &=\mathrm{FWER} \end{aligned} \]<p>A bound on the FWER is therefore also a bound on the FDR.</p><p>The reverse fails. A small average share of false positives still allows a large chance of at least one false positive. So FDR control is the weaker guarantee.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s9-2">9.2 The Benjamini–Hochberg procedure <a class="hl" href="#s9-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>!! very important</span><span>5–10 min</span></p>
+<p class="secq">Which of many tests to call discoveries?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://youtu.be/K8LQSvtjcEo">Video: StatQuest, False discovery rates</a>: the procedure in pictures.</li><li><a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Benjamini and Hochberg, 1995</a>: the procedure with an example from medicine.</li><li><a href="https://web.stanford.edu/~hastie/CASI_files/PDF/casi_corrected_11102017.pdf">Efron and Hastie, Computer Age Statistical Inference</a>, chapter 15: the procedure on thousands of genes.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="#s9-1">9.1</a> defined the false discovery rate. This subsection gives a rule that keeps it below a chosen level.</p>
+<div class="key"><p><span class="lab" id="L9-3">Definition 9.3</span> (Benjamini–Hochberg procedure). Let \(p_1,\dots,p_M\) be the p-values of \(M\) hypotheses, with the sorted values \(p_{(1)}\le\dots\le p_{(M)}\), and let \(0\lt\alpha\lt1\). The <b>Benjamini–Hochberg procedure</b> (BH) at the level \(\alpha\) finds the largest \(k\in\{1,\dots,M\}\) with \(p_{(k)}\le\dfrac kM\,\alpha\). It rejects the \(k\) hypotheses with the smallest p-values. If no such \(k\) exists, it rejects nothing.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>As in <a class="xr" href="01-prob.html#s1-7">1.7</a>, the subscript in parentheses marks a rank: \(p_{(k)}\) is the \(k\)-th smallest p-value.</p>
+<p>Intuition: under the null, p-values are uniform (<a class="xr" href="04-tests.html#s4-2">4.2</a>). So among \(M\) null p-values, about \(M t\) fall below a threshold \(t\). If you reject everything below \(t=k\alpha/M\) and that gives \(k\) rejections, then the expected false share is at most \(Mt/k\). Insert \(t=k\alpha/M\):</p>
+\[ \begin{aligned} \frac{Mt}{k} &= \frac{M}{k}\cdot\frac{k\alpha}{M} \\ &= \alpha \end{aligned} \]
+<p>Example with \(M=10\) and \(\alpha=0.05\). The table shows the 7 smallest of the 10 p-values:</p>
+<table>
+<tr><th>rank \(k\)</th><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">4</td><td class="n">5</td><td class="n">6</td><td class="n">7</td></tr>
+<tr><th>\(p_{(k)}\)</th><td class="n">0.001</td><td class="n">0.008</td><td class="n">0.012</td><td class="n">0.019</td><td class="n">0.024</td><td class="n">0.200</td><td class="n">0.350</td></tr>
+<tr><th>\(k\alpha/M\)</th><td class="n">0.005</td><td class="n">0.010</td><td class="n">0.015</td><td class="n">0.020</td><td class="n">0.025</td><td class="n">0.030</td><td class="n">0.035</td></tr>
+</table>
+<p>The largest \(k\) that passes is 5, so BH rejects 5 hypotheses. Bonferroni rejects only 1, because only 0.001 is below 0.005.</p>
+
+<figure class="lab2"><canvas id="bhc" role="img" aria-label="Twenty sorted p-values against the Benjamini-Hochberg line. Filled points are discoveries"></canvas>
+<div class="ctl2"><button class="x" type="button" id="bh-b">New data</button><label for="bh-t">Real effects among 20: <output id="bh-to">6</output><input id="bh-t" type="range" min="0" max="20" value="6"></label><label for="bh-a">α = <output id="bh-ao">0.10</output><input id="bh-a" type="range" min="0.01" max="0.3" step="0.01" value="0.1"></label></div>
+<p class="say2" id="bh-s" aria-live="polite"></p><figcaption>Everything up to the <i>last</i> point below the line is a discovery, also a point above the line in between. The average false share stays below α, and it is lower when many effects are real. In one data set it can be much higher.</figcaption></figure>
+<details class="steps" id="m-bh"><summary>Steps: the Benjamini–Hochberg procedure</summary>
+<p><b>Use it when</b> you ran many tests, and accept that a small share of the discoveries is false.</p>
+<ol><li>Decide which tests belong together, before you see the results.</li><li>Sort the \(M\) p-values from small to large.</li><li>Next to the \(k\)-th one, write \(k\alpha/M\).</li><li>Go from the <i>bottom</i> of the list upward. Stop at the first p-value that is at most its limit. Call its rank \(K\).</li><li>All tests with rank 1 to \(K\) are discoveries.</li><li>Report \(M\), \(\alpha\), and all the p-values.</li></ol>
+<p><b>Example.</b> The table above: \(K=5\).</p>
+<p><b>The usual slip:</b> stopping at the first failure from the top. That can miss discoveries.</p>
+<p><b>In MATLAB:</b> <code>mafdr(p,'BHFDR',true) &lt;= alpha</code></p>
+</details>
+
+<p>The code applies the rule to five p-values. The second one lies above its own line, and the rule still rejects it. The simulation then checks the FDR of <a class="xr" href="#s9-3">9.3</a>.</p>
+<details class="code"><summary>Python: The Benjamini–Hochberg procedure, and a check of its FDR</summary>
+<pre>import numpy as np
+from scipy.stats import norm
+
+def benjamini_hochberg(p, alpha):
+    """Return a mask of the rejected hypotheses (Definition 9.3)."""
+    p = np.asarray(p)
+    M = len(p)
+    order = np.argsort(p)                     # sort, and remember the places
+    line = alpha * np.arange(1, M + 1) / M    # the line alpha*i/M
+    below = np.nonzero(p[order] &lt;= line)[0]   # ranks at or below the line
+    reject = np.zeros(M, dtype=bool)
+    if len(below):
+        reject[order[:below[-1] + 1]] = True  # all ranks up to the LAST one
+    return reject
+
+p = [0.001, 0.021, 0.022, 0.028, 0.60]        # rank 2 lies above its line 0.02
+print(benjamini_hochberg(p, 0.05))
+
+rng = np.random.default_rng(1)                # check the FDR by simulation
+M, M0, fdp = 100, 80, []                      # 80 true nulls, 20 real effects
+for _ in range(20000):
+    z = rng.standard_normal(M)
+    z[M0:] += 3                               # the real effects shift z by 3
+    r = benjamini_hochberg(norm.sf(z), 0.05)
+    fdp.append(r[:M0].sum() / max(r.sum(), 1))
+print("mean FDP", round(np.mean(fdp), 4), " theory", 0.05 * M0 / M)</pre>
+<pre class="out">[ True  True  True  True False]
+mean FDP 0.0402  theory 0.04</pre></details>
+<p class="tie">Section <a class="xr" href="#s9-3">9.3</a> proves that the rule works.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"BH rejects a hypothesis only when its own p-value passes its own threshold \(k\alpha/M\)." BH finds the largest passing rank \(k\) and rejects all \(k\) smallest p-values.</p></div>
+<div class="selftest"><h4>Self-test 9.2</h4>
+<div class="quiz" id="ex-9-2-1"><p><a class="qn" href="#ex-9-2-1">Exercise 9.2.1</a> <span class="r b">■ medium</span> <p>You have \(M=8\) p-values: 0.004, 0.011, 0.040, 0.046, 0.051, 0.090, 0.30, 0.62. Apply BH at \(\alpha=0.10\). How many hypotheses does it reject? How many does Bonferroni reject?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compare each sorted \(p_{(k)}\) with \(k\alpha/M\). BH uses the largest passing \(k\), not the first failing one.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The thresholds \(k\alpha/M=k\cdot0.0125\) are 0.0125, 0.025, 0.0375, 0.05, 0.0625, 0.075, 0.0875, 0.10 (<a class="xr" href="#s9-2">9.2</a>).</p><p>Ranks 1, 2, 4, and 5 pass. Rank 3 fails, because \(0.040\gt0.0375\). Ranks 6, 7, and 8 fail.</p><p>The largest passing \(k\) is 5. So BH rejects the 5 smallest p-values, and this includes rank 3 (<a class="xr" href="#s9-2">9.2</a>).</p><p>Bonferroni uses \(\alpha/M=0.0125\). Only 0.004 and 0.011 are below it.</p><p>Answer: BH rejects 5 hypotheses. Bonferroni rejects 2.</p><p class="src">(Source: Benjamini and Hochberg (1995), <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Controlling the false discovery rate: a practical and powerful approach to multiple testing</a>, JRSS B 57(1). <a href="https://en.wikipedia.org/wiki/Bonferroni_correction">Wikipedia, Bonferroni correction</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-9-2-2"><p><a class="qn" href="#ex-9-2-2">Exercise 9.2.2</a> <span class="r b">■ medium</span> <p>BH at \(\alpha=0.05\) with \(M=1000\) tests gives \(k=40\) rejections. Use the intuition of <a class="xr" href="#s9-2">9.2</a> to find the threshold \(t\) and a bound on the expected false share.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The threshold is \(t=k\alpha/M\). About \(Mt\) null p-values fall below \(t\), because null p-values are uniform (<a class="xr" href="04-tests.html#s4-2">4.2</a>).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By <a class="xr" href="#s9-2">9.2</a>, the threshold is \(t=k\alpha/M\):</p>\[ \begin{aligned} t &= \frac{40\cdot0.05}{1000} \\ &= \frac{2}{1000} \\ &= 0.002 \end{aligned} \]<p>Null p-values are uniform (<a class="xr" href="04-tests.html#s4-2">4.2</a>). There are at most 1000 nulls, so at most \(Mt=1000\cdot0.002=2\) null p-values fall below \(t\) on average.</p><p>The expected false share among the 40 rejections is at most \(Mt/k\):</p>\[ \begin{aligned} \frac{Mt}{k} &= \frac{2}{40} \\ &= 0.05 \end{aligned} \]<p>Answer: \(t=0.002\), and the false share is at most \(0.05=\alpha\).</p><p class="src">(Source: Benjamini and Hochberg (1995), <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Controlling the false discovery rate: a practical and powerful approach to multiple testing</a>, JRSS B 57(1))</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-9-2-3"><p><a class="qn" href="#ex-9-2-3">Exercise 9.2.3</a> <span class="r b">■ medium</span> <span class="tag">MATLAB</span> Write a MATLAB script that runs the Benjamini-Hochberg procedure by hand with \(q = 0.1\) on 100 one-sided z-tests. Give 20 of them the true effect 3. Repeat 2000 times and estimate the false discovery rate.</p>
+<details class="hint"><summary>Hint</summary><div>Use randn, normcdf, sort, and find(ps \(\le\) (1:m)'/m*q, 1, 'last'). The FDP is the number of false rejections divided by max(R, 1).</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><pre><code>rng(0)
+m = 100; m1 = 20; q = 0.1; reps = 2000; fdp = zeros(reps, 1);
+for r = 1:reps
+    z = randn(m, 1); z(1:m1) = z(1:m1) + 3;
+    p = 1 - normcdf(z);
+    [ps, idx] = sort(p);
+    k = find(ps &lt;= (1:m)'/m*q, 1, 'last');
+    rej = false(m, 1); rej(idx(1:k)) = true;
+    fdp(r) = sum(rej(m1+1:end)) / max(sum(rej), 1);
+end
+fprintf('estimated FDR %.4f, bound q*m0/m = %.4f\n', mean(fdp), q*(m-m1)/m)</code></pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/find.html"><code>find</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/stats/normcdf.html"><code>normcdf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sort.html"><code>sort</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p><p>Output:</p><pre><code>estimated FDR 0.0798, bound q*m0/m = 0.0800</code></pre><p>The estimated FDR is 0.0798 and so stays below \(q = 0.1\). It matches the exact value \(q\, m_0/m = 0.08\) for independent tests, which confirms the theorem of the subsection.</p><p class="src">(Source: Benjamini and Hochberg (1995), <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Controlling the false discovery rate: a practical and powerful approach to multiple testing</a>, JRSS B 57(1))</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s9-3">9.3 Why the procedure controls the FDR <a class="hl" href="#s9-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>15–25 min</span></p>
+<p class="secq">Why is the expected share of false discoveries at most α?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Benjamini and Hochberg, 1995</a>: Appendix A has the original proof. ◆&nbsp;hard</li></ul></aside>
+<p class="tie">The line of <a class="xr" href="#s9-2">9.2</a> looks like a guess. This proof explains its slope.</p>
+<div class="key"><p><span class="lab" id="L9-4">Theorem 9.4</span> (BH controls the FDR). Let \(M\) hypotheses have independent p-values. Let \(M_0\) of the hypotheses be true, and let the p-values of these true hypotheses be uniform on \([0,1]\). Then BH at the level \(\alpha\) has \(\mathrm{FDR}=\dfrac{M_0}M\,\alpha\le\alpha\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 9.4 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<p>We must compute the FDR of BH. Let \(H_0\) be the set of the indices of the \(M_0\) true hypotheses.</p>
+<p><b>Step 1, split the FDR.</b> Let \(\mathbf 1[\cdot]\) be the indicator of an event. \(V\) counts the rejected true nulls, so \(V\) is a sum of indicators. A rejected \(i\) implies \(R\ge1\), so then \(\max(R,1)=R\). Split each term by the value \(k\) of \(R\):</p>
+\[ \begin{aligned} \mathrm{FDR} &= E\Big[\frac{V}{\max(R,1)}\Big] \\ &= E\Big[\sum_{i\in H_0}\frac{\mathbf 1[i\text{ rejected}]}{\max(R,1)}\Big] \\ &= \sum_{i\in H_0}\sum_{k=1}^{M}\frac1k\,E\big[\mathbf 1[i\text{ rejected}]\,\mathbf 1[R=k]\big] \\ &= \sum_{i\in H_0}\sum_{k=1}^{M}\frac1k\,P\big(R=k,\ i\text{ rejected}\big) \end{aligned} \]
+<p><b>Step 2, BH as a count.</b> Let \(N(t)\) be the number of p-values at most \(t\). The \(k\)-th smallest p-value is at most \(t\) exactly when at least \(k\) p-values are at most \(t\). So \(p_{(k)}\le k\alpha/M\) is the same as \(N(k\alpha/M)\ge k\), and \(R\) is the largest \(k\) with \(N(k\alpha/M)\ge k\).</p>
+<p>If \(R=k\), then \(i\) is rejected exactly when \(p_i\le k\alpha/M\). The value \(k\) passes, so \(N(k\alpha/M)\ge k\). The value \(k+1\) fails, so \(N(k\alpha/M)\le N((k+1)\alpha/M)\le k\). So exactly \(k\) p-values are at most \(k\alpha/M\). They are the \(k\) smallest, which are the rejected ones.</p>
+<p><b>Step 3, omit one p-value.</b> Fix \(i\in H_0\). Let \(N_{-i}(t)\) count the other \(M-1\) p-values that are at most \(t\). The subscript \(-i\) reads "with \(p_i\) omitted". Let \(R_{-i}\) be the largest \(j\) in \(0,\dots,M-1\) with \(N_{-i}((j+1)\alpha/M)\ge j\). The value \(j=0\) always passes. \(R_{-i}\) uses only the other p-values, so it does not depend on \(p_i\).</p>
+<p>Claim: on the event \(p_i\le k\alpha/M\), the event \(R=k\) is the same as \(R_{-i}=k-1\). On this event, \(p_i\le m\alpha/M\) for every \(m\ge k\). So \(N(m\alpha/M)=N_{-i}(m\alpha/M)+1\) for every \(m\ge k\).</p>
+<ul>
+<li>Let \(R=k\). Then \(N(k\alpha/M)\ge k\), so \(N_{-i}(k\alpha/M)\ge k-1\), and \(j=k-1\) passes. For \(j\ge k\), the value \(m=j+1\) fails for \(R\). So \(N((j+1)\alpha/M)\le j\), and \(N_{-i}((j+1)\alpha/M)\le j-1\lt j\). So every \(j\ge k\) fails, and \(R_{-i}=k-1\).</li>
+<li>Let \(R_{-i}=k-1\). Then \(N_{-i}(k\alpha/M)\ge k-1\), so \(N(k\alpha/M)\ge k\), and \(k\) passes. For \(m\gt k\), the value \(j=m-1\gt k-1\) fails for \(R_{-i}\). So \(N_{-i}(m\alpha/M)\le m-2\), and \(N(m\alpha/M)\le m-1\lt m\). So every \(m\gt k\) fails, and \(R=k\).</li>
+</ul>
+<p><b>Step 4, use independence.</b> On the event \(p_i\le k\alpha/M\), first replace \(R=k\) by \(R_{-i}=k-1\). Then the two events depend on different p-values, so the probability factors. A uniform \(p_i\) has \(P(p_i\le t)=t\):</p>
+\[ \begin{aligned} P(R=k,\ p_i\le k\alpha/M) &= P(R_{-i}=k-1,\ p_i\le k\alpha/M) \\ &= P(p_i\le k\alpha/M)\,P(R_{-i}=k-1) \\ &= \frac{k\alpha}{M}\,P(R_{-i}=k-1) \end{aligned} \]
+<p>Insert this in the first sum, with "\(i\) rejected" replaced by \(p_i\le k\alpha/M\). The \(k\) cancels. \(R_{-i}\) takes exactly one of the values \(0,\dots,M-1\), so the sum of its probabilities is 1. Add over the \(M_0\) true nulls:</p>
+\[ \begin{aligned} \mathrm{FDR} &= \sum_{i\in H_0}\sum_{k=1}^{M}\frac1k\,P\big(R=k,\ p_i\le k\alpha/M\big) \\ &= \sum_{i\in H_0}\sum_{k=1}^{M}\frac1k\cdot\frac{k\alpha}{M}\,P(R_{-i}=k-1) \\ &= \sum_{i\in H_0}\frac\alpha M\sum_{k=1}^{M}P(R_{-i}=k-1) \\ &= \sum_{i\in H_0}\frac\alpha M \\ &= \frac{M_0}{M}\,\alpha \end{aligned} \]
+
+<p>This proves Theorem 9.4. ∎</p>
+</details>
+
+<p>The original paper proves the same bound in another way. It uses induction on \(M\), with a condition on the largest null p-value (Source: <a href="https://www.stat.purdue.edu/~doerge/BIOINFORM.D/FALL06/Benjamini%20and%20Y%20FDR.pdf">Benjamini and Hochberg 1995</a>, Appendix A). The leave-one-out proof above is shorter and gives the equality \(\mathrm{FDR}=M_0\alpha/M\), where the paper gives \(\le\).</p>
+<p>A simulation with \(M=10\), \(M_0=6\), and \(\alpha=0.05\) gives an FDR of 0.0300, against \(M_0\alpha/M=0.030\).</p>
+<div class="key"><p><span class="lab" id="L9-5">Definition 9.5</span> (BH-adjusted p-value). Let p-values \(p_1,\dots,p_M\) be given. The <b>BH-adjusted p-value</b> of a hypothesis is the smallest number \(q\in[0,1]\), such that BH at every level above \(q\) rejects this hypothesis.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>MATLAB: The BH cut and mafdr</summary>
+<pre>p = [0.001 0.008 0.012 0.019 0.024 0.200 0.35 0.5 0.7 0.9];
+M = numel(p); s = sort(p);
+k = find(s &lt;= 0.05*(1:M)/M, 1, &#x27;last&#x27;)        % the BH cut
+q = mafdr(p, &#x27;BHFDR&#x27;, true);                   % BH adjusted p-values
+[sum(q &lt;= 0.05), sum(p &lt;= 0.05/M)]             % BH against Bonferroni</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/find.html"><code>find</code></a>, <a href="https://www.mathworks.com/help/bioinfo/ref/mafdr.html"><code>mafdr</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.numel.html"><code>numel</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sort.html"><code>sort</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p>
+<pre class="out">k =
+     5
+ans =
+     5     1</pre>
+</details>
+
+<p class="tie">By this theorem, the rule is too strict when many nulls are false. Section <a class="xr" href="#s9-4">9.4</a> uses this gap.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A BH-adjusted p-value of 0.03 does not mean that this one finding is false with probability 0.03." The FDR is an average over the whole list of rejections.</p><p>"BH at level \(\alpha\) gives an FDR of exactly \(\alpha\)." For independent p-values, it gives \(M_0\alpha/M\). So BH is conservative when many effects are real.</p></div>
+<div class="selftest"><h4>Self-test 9.3</h4>
+<div class="quiz" id="ex-9-3-1"><p><a class="qn" href="#ex-9-3-1">Exercise 9.3.1</a> <span class="r g">● easy</span> <p>A screen has \(M=50\) independent tests, and \(M_0=40\) nulls are true. BH runs at \(\alpha=0.10\). What is the FDR?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Theorem <a class="xr" href="#L9-4">9.4</a> gives the FDR as an exact formula in \(M_0\), \(M\), and \(\alpha\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The p-values are independent, so Theorem <a class="xr" href="#L9-4">9.4</a> applies.</p><p>\(\mathrm{FDR}=\dfrac{M_0}{M}\alpha=\dfrac{40}{50}\cdot0.10=0.08\).</p><p>Answer: the FDR is 0.08, which is below the nominal 0.10.</p><p class="src">(Source: Benjamini and Hochberg (1995), <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Controlling the false discovery rate: a practical and powerful approach to multiple testing</a>, JRSS B 57(1))</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-9-3-2"><p><a class="qn" href="#ex-9-3-2">Exercise 9.3.2</a> <span class="r b">■ medium</span> <p>A paper reports a gene with a BH-adjusted p-value of 0.02 and states that this gene is a false discovery with probability 0.02. Is this an example or a non-example of a correct reading? Which step of the proof of Theorem <a class="xr" href="#L9-4">9.4</a> uses independence?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Ask what the FDR averages over. For the second part, look for the step that multiplies two probabilities.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The BH-adjusted p-value is the smallest FDR level at which BH rejects the gene (<a class="xr" href="#s9-3">9.3</a>).</p><p>The FDR is the expected share of false positives over the whole list of rejections (<a class="xr" href="#s9-1">9.1</a>). It is not a probability for one gene.</p><p>So the statement is a non-example. It is the misconception that 9.3 names.</p><p>The proof of <a class="xr" href="#s9-3">9.3</a> uses independence. It writes \(P(R_{-i}=k-1,\ p_i\le k\alpha/M)\) as the product \(\frac{k\alpha}{M}P(R_{-i}=k-1)\). A product of two probabilities needs \(p_i\) to be independent of \(R_{-i}\). The uniform \(p_i\) then gives the factor \(k\alpha/M\):</p>\[ \begin{aligned} P(R_{-i}=k-1,\ p_i\le k\alpha/M) &= P(p_i\le k\alpha/M)\,P(R_{-i}=k-1) \\ &= \frac{k\alpha}{M}\,P(R_{-i}=k-1) \end{aligned} \]<p>Answer: a non-example, and the independence enters where the proof factors the probability.</p><p class="src">(Source: Benjamini and Hochberg (1995), <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Controlling the false discovery rate: a practical and powerful approach to multiple testing</a>, JRSS B 57(1))</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-9-3-3"><p><a class="qn" href="#ex-9-3-3">Exercise 9.3.3</a> <span class="r k">◆ hard</span> <p>All \(M=20\) nulls are true, and the p-values are independent. BH runs at \(\alpha=0.05\). (a) Find the FDR by Theorem <a class="xr" href="#L9-4">9.4</a>. (b) Show that under this global null the FDR equals the family-wise error rate \(P(V\ge1)\). (c) Compare with the family-wise error rate of Bonferroni. Where does the power gain of BH come from?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>If every null is true, every rejection is false. Compare \(V\) and \(R\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>(a) Here \(M_0=M\), so Theorem <a class="xr" href="#L9-4">9.4</a> gives \(\mathrm{FDR}=\alpha=0.05\).</p><p>(b) Let \(R\) be the number of rejections, and let \(V\) be the number of false rejections. Both are random variables. Every rejection is a false one, so \(V=R\). Then \(V/\max(R,1)\) is 1 if \(R\ge1\), and 0 otherwise. Its average is \(P(R\ge1)=P(V\ge1)\).</p><p>(c) Bonferroni tests each p-value at \(0.05/20=0.0025\):</p>\[ \begin{aligned} P(V\ge1)&=1-(1-0.0025)^{20}\\ &=0.0488 \end{aligned} \]<p>Both methods have a family-wise error rate near 0.05 under the global null. BH gains power only when some nulls are false. Real effects give small p-values, raise \(k\), and so raise the threshold \(k\alpha/M\) for the other hypotheses.</p><p class="src">(Source: Benjamini and Hochberg 1995, doi:10.1111/j.2517-6161.1995.tb02031.x)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-9-3-4"><p><a class="qn" href="#ex-9-3-4">Exercise 9.3.4</a> <span class="r k">◆◆ very hard</span> <p>Theorem <a class="xr" href="#L9-4">9.4</a> assumes independent p-values. Build two null p-values \(p_1\) and \(p_2\), each \(\mathrm{Uniform}(0,1)\), for which BH at \(\alpha=0.1\) has an FDR above \(\alpha\). Then name the step of the leave-one-out proof that fails.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>With \(M=2\), BH rejects at least one hypothesis if \(p_{(1)}\le0.05\) or \(p_{(2)}\le0.1\). Split \([0,1]\) into \(I_1=[0,0.05]\), \(I_2=(0.05,0.1]\), and \(I_3=(0.1,1]\). Make the rejection events as disjoint as the uniform margins allow.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Put the pair \((p_1,p_2)\) uniformly in four blocks, with these masses: \(I_1\times I_3\) with 0.05, \(I_3\times I_1\) with 0.05, \(I_2\times I_2\) with 0.05, and \(I_3\times I_3\) with 0.85.</p><p>Check the margins. \(p_1\) falls in \(I_1\) with mass 0.05, in \(I_2\) with mass 0.05, and in \(I_3\) with mass \(0.05+0.85=0.9\). These are the lengths of the intervals, so \(p_1\) is uniform. The same holds for \(p_2\).</p><p>In the first two blocks, \(p_{(1)}\le0.05\), so BH rejects one hypothesis. In the third block, \(p_{(2)}\le0.1\), so BH rejects both. In the last block, BH rejects none. Both nulls are true, so by the previous exercise \(\mathrm{FDR}=P(R\ge1)=0.15=1.5\alpha\). A simulation with 400,000 pairs gives 0.150.</p><p>The step that fails is the factorization \(P(R_{-i}=k-1,\ p_i\le k\alpha/M)=P(p_i\le k\alpha/M)\,P(R_{-i}=k-1)\). It needs \(p_i\) independent of the other p-values. Under arbitrary dependence, the FDR of BH is at most \(\alpha\sum_{k=1}^M1/k\). For \(M=2\), this bound is \(1.5\alpha\), and the example reaches it.</p><p class="src">(Source: Benjamini and Yekutieli 2001, Annals of Statistics 29, 1165–1188)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s9-4">9.4 Estimating the share of true nulls <a class="hl" href="#s9-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>? optional</span><span>10–15 min</span></p>
+<p class="secq">How many of the hypotheses are really null?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://doi.org/10.1111/1467-9868.00346">Storey, 2002</a>: the estimate of the share of true nulls. ◆&nbsp;hard</li><li><a href="https://web.stanford.edu/~hastie/CASI_files/PDF/casi_corrected_11102017.pdf">Efron and Hastie, Computer Age Statistical Inference</a>, chapter 15: the empirical Bayes view of the FDR.</li></ul></aside>
+<p>The result of <a class="xr" href="#s9-3">9.3</a> is \(\mathrm{FDR}=\pi_0\alpha\), with \(\pi_0=M_0/M\), the <span id="fm-share-of-true-nulls"></span>share of true nulls. Read \(\pi_0\) as "pi-nought". Here \(\pi\) names a share, not the number 3.14. So BH at level \(\alpha\) is conservative when many effects are real. With a known \(\pi_0\), BH at the level \(\alpha/\pi_0\) gives the FDR \(\alpha\) exactly, and it rejects more. Insert the level \(\alpha/\pi_0\) in the result of <a class="xr" href="#s9-3">9.3</a>:</p>
+\[ \begin{aligned} \mathrm{FDR} &= \pi_0\cdot\frac{\alpha}{\pi_0} \\ &= \alpha \end{aligned} \]
+<p> Storey's idea estimates \(\pi_0\) from the p-values themselves (Source: <a href="https://doi.org/10.1111/1467-9868.00346">Storey 2002</a>).</p>
+<p>The idea uses the shape of the p-value histogram. Null p-values are uniform on \([0,1]\), by <a class="xr" href="04-tests.html#s4-2">4.2</a>. Real effects give small p-values, so they rarely land above a cut \(\lambda\) such as 0.5. So the count above \(\lambda\) comes almost only from nulls. Each null p-value lands above \(\lambda\) with the probability \(1-\lambda\). So the count is near \(M_0(1-\lambda)\), and a division by \(M(1-\lambda)\) gives \(\pi_0\):</p>
+\[ \begin{aligned} \frac{M_0(1-\lambda)}{M(1-\lambda)} &= \frac{M_0}{M} \\ &= \pi_0 \end{aligned} \]
+<div class="key"><p><span class="lab" id="L9-6">Definition 9.6</span> (storey estimate). Let \(p_1,\dots,p_M\) be p-values, let \(\pi_0\) be the share of the true null hypotheses among the \(M\) hypotheses, and let \(0\lt\lambda\lt1\). The <b>Storey estimate</b> of \(\pi_0\) with the cut \(\lambda\) is the number</p>
+\[ \hat\pi_0=\frac{\#\{i:p_i\gt\lambda\}+1}{M(1-\lambda)} \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(\hat\pi_0\): "pi-nought hat", the guess of \(\pi_0\) from the data. \(\lambda\) (Greek lambda): the cut, often 0.5. Here \(\lambda\) is not the Poisson rate or the noncentrality of <a class="xr" href="04-tests.html#s4-5">4.5</a>. \(\#\{i:p_i\gt\lambda\}\): the number of p-values above the cut. The \(+1\) keeps \(\hat\pi_0\) above 0 and helps the FDR proof.</li></ul>
+<p>Example: \(M=1000\) tests give 401 p-values above 0.5. Adaptive BH runs BH at the level \(\alpha/\hat\pi_0\) in place of 0.05:</p>
+\[ \begin{aligned} \hat\pi_0 &= \frac{401+1}{1000\cdot(1-0.5)} \\ &= \frac{402}{500}=0.804 \\ \frac{\alpha}{\hat\pi_0} &= \frac{0.05}{0.804}=0.062 \end{aligned} \]
+<p> A \(\hat\pi_0\) above 1 is cut to 1.</p>
+<p>The estimate is biased upward. A few real effects also land above \(\lambda\), so the count is a bit too large. This is the safe direction: a large \(\hat\pi_0\) gives a smaller level and fewer rejections. Storey, Taylor, and Siegmund study a version of adaptive BH with the \(+1\). They prove that it controls the FDR for independent p-values (Source: <a href="https://doi.org/10.1111/j.1467-9868.2004.00439.x">Storey, Taylor, and Siegmund 2004</a>). For dependent p-values, the guarantee is weaker than the guarantee of BH.</p>
+<p>A simulation has \(M=1000\) one-sided z-tests, with 800 true nulls and 200 effects of size 3. Over 2000 runs, \(\hat\pi_0\) has the mean 0.802. BH rejects 148.6 hypotheses on average, with the FDR 0.040. Adaptive BH rejects 157.2, with the FDR 0.050.</p>
+<details><summary>MATLAB: Estimate the share of true nulls, and compare BH with adaptive BH</summary>
+<pre>rng(5); M = 1000; M0 = 800; R = 2000; alpha = 0.05; lambda = 0.5;
+pi0 = zeros(R, 1); fdp = zeros(R, 2); nrej = zeros(R, 2);
+for r = 1:R
+    z = [randn(M0, 1); 3 + randn(M - M0, 1)];   % 200 real effects
+    p = 1 - normcdf(z);                         % one-sided p-values
+    pi0(r) = (sum(p &gt; lambda) + 1)/(M*(1 - lambda));  % Storey estimate
+    [s, k] = sort(p);
+    a = alpha./[1, min(pi0(r), 1)];             % BH, then adaptive BH
+    for j = 1:2
+        last = find(s &lt;= (1:M)&#x27;/M*a(j), 1, &#x27;last&#x27;);
+        rej = k(1:max([last, 0]));
+        nrej(r, j) = numel(rej);
+        fdp(r, j) = sum(rej &lt;= M0)/max(numel(rej), 1);
+    end
+end
+mean(pi0)                     % near the true share 0.8, a bit above
+mean(nrej)                    % adaptive BH rejects more
+mean(fdp)                     % FDR: BH near 0.8*0.05 = 0.04, adaptive near 0.05</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/find.html"><code>find</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.min.html"><code>min</code></a>, <a href="https://www.mathworks.com/help/stats/normcdf.html"><code>normcdf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.numel.html"><code>numel</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sort.html"><code>sort</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">ans =
+    0.8017
+ans =
+  148.5940  157.1820
+ans =
+    0.0402    0.0504</pre>
+</details>
+<div class="key"><p><span class="lab" id="L9-7">Definition 9.7.</span> <span id="fm-q-value"></span>(q-value.) Let \(\hat\pi_0\) be an estimate of the share of the true null hypotheses. The <b>q-value</b> of a hypothesis is its BH-adjusted p-value (Definition <a class="xr" href="#L9-5">9.5</a>) multiplied by \(\hat\pi_0\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p> So it is smaller than the BH-adjusted p-value by the factor \(\hat\pi_0\).</p>
+
+<p class="tie">All these corrections need an honest count of the tests. Section <a class="xr" href="#s9-5">9.5</a> shows what happens without one.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"\(\hat\pi_0\) is the probability that one given hypothesis is null." It is a share of the whole list. Like the FDR, it says nothing about one finding alone.</p></div>
+<div class="selftest"><h4>Self-test 9.4</h4>
+<div class="quiz" id="ex-9-4-1"><p><a class="qn" href="#ex-9-4-1">Exercise 9.4.1</a> <span class="r g">● easy</span> <p>\(M=200\) tests give 70 p-values above \(\lambda=0.5\). (a) Find \(\hat\pi_0\). (b) At which level does adaptive BH run, for \(\alpha=0.05\)?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the formula of <a class="xr" href="#s9-4">9.4</a>, with the \(+1\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(\hat\pi_0=(70+1)/(200\cdot0.5)=0.71\).</p><p>The level is \(\alpha/\hat\pi_0=0.05/0.71=0.070\).</p><p>Answer: \(\hat\pi_0=0.71\), and adaptive BH runs at the level 0.070.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-9-4-2"><p><a class="qn" href="#ex-9-4-2">Exercise 9.4.2</a> <span class="r b">■ medium</span> <p>All \(M\) nulls are true. (a) What is the expected count of p-values above \(\lambda=0.5\)? (b) What is then \(\hat\pi_0\) on average? (c) Why do the simulations of <a class="xr" href="#s9-4">9.4</a> cap \(\hat\pi_0\) at 1?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Null p-values are uniform (<a class="xr" href="04-tests.html#s4-2">4.2</a>).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(N\) be the number of the \(M\) p-values above 0.5. Each null p-value is uniform (<a class="xr" href="04-tests.html#s4-2">4.2</a>), so it lands above 0.5 with the probability 0.5. So \(E[N]=M/2\).</p><p>With \(\lambda=0.5\), the estimator is \(\hat\pi_0=(N+1)/(M/2)\). It is linear in \(N\), so its mean follows from \(E[N]\):</p>\[ \begin{aligned} E[\hat\pi_0]=\frac{M/2+1}{M/2} &= \frac{M/2}{M/2}+\frac{1}{M/2} \\ &= 1+\frac{2}{M} \end{aligned} \]<p>A value above 1 gives a level below \(\alpha\), which is stricter than BH with no gain. A share above 1 also has no meaning.</p><p>Answer: (a) \(M/2\). (b) \(1+2/M\), a little above 1. (c) The cap keeps adaptive BH at least as strong as BH.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-9-4-3"><p><a class="qn" href="#ex-9-4-3">Exercise 9.4.3</a> <span class="r g">● easy</span> <span class="tag">Matching</span> <p>Match each quantity on the left with its description on the right.</p><ol><li>\(\pi_0\)</li><li>\(\hat\pi_0=\dfrac{\#\{i:p_i\gt\lambda\}+1}{M(1-\lambda)}\)</li><li>\(\alpha/\hat\pi_0\)</li><li>the q-value</li></ol><ol type="A"><li>The level at which adaptive BH runs.</li><li>The share of true nulls among the \(M\) tests.</li><li>The BH-adjusted p-value multiplied by \(\hat\pi_0\).</li><li>The Storey estimate, built from the p-values above the cut \(\lambda\).</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>Null p-values are uniform, so the p-values above \(\lambda\) come almost only from nulls.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>1-B, 2-D, 3-A, 4-C.</p><p>1-B: \(\pi_0=M_0/M\) is the share of true nulls (by <a class="xr" href="#s9-4">9.4</a>).</p><p>2-D: the count above \(\lambda\) is near \(M_0(1-\lambda)\), so the division by \(M(1-\lambda)\) estimates \(\pi_0\) (by <a class="xr" href="#s9-4">9.4</a>).</p><p>3-A: BH at level \(\alpha/\pi_0\) gives the FDR \(\pi_0\cdot\alpha/\pi_0=\alpha\), so adaptive BH uses \(\alpha/\hat\pi_0\) (by <a class="xr" href="#s9-4">9.4</a>).</p><p>4-C: Storey and Tibshirani define the q-value as the BH-adjusted p-value times \(\hat\pi_0\) (by <a class="xr" href="#s9-4">9.4</a>).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s9-5">9.5 Misuse: data dredging and p-hacking <a class="hl" href="#s9-5" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>!! very important</span><span>15–20 min</span></p>
+<p class="secq">How do many hidden choices fake a discovery?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://youtu.be/HDCOUXE3HMM">Video: StatQuest, p-hacking</a>: how it happens to honest people.</li><li><a href="http://www.stat.columbia.edu/~gelman/research/unpublished/forking.pdf">Gelman and Loken, 2013, The garden of forking paths</a>: how honest analysts also get false results.</li><li><a href="https://doi.org/10.1080/00031305.2016.1154108">Wasserstein and Lazar, 2016</a>: the statement of the ASA on p-values.</li></ul></aside>
+<p>Bonferroni (<a class="xr" href="#s9-1">9.1</a>) and BH (<a class="xr" href="#s9-2">9.2</a>) correct for the number \(M\) of tests. The correction is only as good as the count. If a study runs many tests but reports only one, the reader sees \(M=1\), and no correction happens. This subsection names the common ways to hide tests, measures their effect by simulation, and lists the remedies.</p>
+<div class="key"><p><span class="lab" id="L9-8">Definition 9.8</span> (data dredging). <b>Data dredging</b> (data snooping, p-hacking) is a procedure that makes many tests on one data set. It then reports only the significant ones, as if each had been the only test.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>Example: a study measures 20 outcomes that the treatment does not affect, and tests each at \(\alpha=0.05\). The tests are independent. Each test makes no false alarm with probability 0.95, and the probabilities of independent events multiply (<a class="xr" href="01-prob.html#s1-2">1.2</a>):</p>
+\[ \begin{aligned} P(\text{no false alarm})&=0.95^{20}\\ &=0.358\\ P(\text{at least one false alarm})&=1-0.358\\ &=0.642 \end{aligned} \]
+<ul class="vars"><li>\(\alpha\): the level of each test (<a class="xr" href="04-tests.html#s4-1">4.1</a>). 20: the number \(M\) of tests. The second line is the FWER of <a class="xr" href="#s9-1">9.1</a>.</li></ul>
+<p>So 64% of such studies find an "effect" of the treatment. A report that names only the one significant outcome shows a p-value below 0.05 and hides a false alarm rate of 0.64. Bonferroni at \(0.05/20\) brings the rate back to 0.05, but only if the report gives \(M=20\).</p>
+<div class="key"><p><span class="lab" id="L9-9">Definition 9.9</span> (researcher degrees of freedom). The <b>researcher degrees of freedom</b> of a study are the choices of the analysis that are still open after the data arrive.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Example.</b> The choice of the outcome, of the sample size, of the covariates, and of the exclusions. P-hacking uses these choices to get \(p\lt0.05\).</p>
+<p>Each choice is a hidden test. The tests of one data set are correlated, so the inflation is smaller than \(1-0.95^M\). But it is still large. The simulation below has no true effect anywhere, and 20 values per group:</p>
+<table>
+<tr><th>Analysis</th><th>False alarm rate</th></tr>
+<tr><td>one outcome, fixed in advance</td><td class="n">0.048</td></tr>
+<tr><td>the best of two outcomes with correlation 0.5, and their mean</td><td class="n">0.096</td></tr>
+<tr><td>the same, plus 10 more values per group if no test is significant</td><td class="n">0.148</td></tr>
+<tr><td>one outcome, a look after every 10 values per group, up to 100</td><td class="n">0.197</td></tr>
+</table>
+<p>The first row is the non-example: one analysis, fixed before the data arrive, keeps the level 0.05 of Theorem <a class="xr" href="04-tests.html#L4-5">4.5</a>.</p>
+<div class="key"><p><span class="lab" id="L9-10">Definition 9.10</span> (optional stopping). <b>Optional stopping</b> is a procedure that tests again and again while the data arrive, and that stops at the first \(p\lt\alpha\).</p>
+<p class="src">(Source: Lakens, <a href="https://lakens.github.io/statistical_inferences/02-errorcontrol.html">Improving Your Statistical Inferences</a>, chapter 2.)</p>
+</div>
+<p><b>Remark.</b> The last row of the table is an example. Section 19.3 derives its error rate, and 19.4 gives designs that keep the level.</p>
+<div class="key"><p><span class="lab" id="L9-11">Definition 9.11</span> (HARKing). <b>HARKing</b> (hypothesizing after the results are known) presents a hypothesis that came from the data as if it had been stated before the data.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>HARKing hides the tests too. The data suggest the hypothesis, so the same data tend to favor it. The test of that hypothesis on the same data is not a test.</p>
+<p>The EE twin is the false alarm rate of a radar. A radar tests each of 1000 range cells against a threshold with a false alarm probability of 0.001 per cell. The noise of different cells is independent. The probability of no false alarm in a sweep follows as above:</p>
+\[ \begin{aligned} 0.999^{1000}&=e^{1000\,\ln0.999}\\ &=e^{1000\cdot(-0.0010005)}\\ &=e^{-1.0005}\\ &=0.368 \end{aligned} \]
+<p>So a sweep of pure noise shows at least one target with probability 0.632. Physics calls this the look-elsewhere effect. A peak search over many energies needs a global p-value, not the local p-value of the best energy (Source: <a href="https://en.wikipedia.org/wiki/Look-elsewhere_effect">Wikipedia</a>).</p>
+<div class="key"><p><span class="lab" id="L9-12">Definition 9.12</span> (type M and Type S errors). Let \(\hat\theta\) be an estimate of a true effect \(\theta\ne0\), and let the result be significant.</p>
+<ol><li>A <b>Type M error</b> (magnitude) is a significant estimate with \(|\hat\theta|\gt|\theta|\).</li><li>A <b>Type S error</b> (sign) is a significant estimate with the wrong sign.</li><li>The <b>exaggeration ratio</b> is the expectation of \(|\hat\theta|/|\theta|\) over the significant results.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>Low power (<a class="xr" href="04-tests.html#s4-5">4.5</a>) causes both errors. Example: the true difference of means is \(d=0.3\) standard deviations, with 20 values per group. The standard error of the difference is</p>
+\[ \begin{aligned} \mathrm{SE}&=\sqrt{\frac1{20}+\frac1{20}}\\ &=\sqrt{0.1}\\ &=0.316 \end{aligned} \]
+<p>The t-test with 38 df rejects when \(|\hat\theta|/\mathrm{SE}\gt2.024\). So a significant estimate is at least about \(2.024\cdot0.316=0.640\), more than twice the true 0.3. In the simulation the power is 0.154, the exaggeration ratio is 2.6, and 1.4% of the significant estimates have the wrong sign. This is the winner's curse of science: the studies that pass the filter of significance are the lucky ones. <span id="fm-publication-bias"></span>Publication bias (<a class="xr" href="20-meta.html#s20-4">20.4</a>) applies the same filter to a whole field.</p>
+<details><summary>MATLAB: Simulate hidden tests, optional stopping, and the exaggeration ratio</summary>
+<pre>rng(100); R = 20000; n = 20;                      % R studies, n values per group, all nulls true
+[~, p] = ttest2(randn(n, 20*R), randn(n, 20*R));  % 20 tests per study
+fwer = mean(any(reshape(p &lt; 0.05, 20, R), 1))     % share of studies with a &quot;finding&quot;, theory 0.642
+fwerBonf = mean(any(reshape(p &lt; 0.05/20, 20, R), 1))  % Bonferroni level 0.05/20
+x1 = randn(n+10, R); x2 = 0.5*x1 + sqrt(0.75)*randn(n+10, R);  % two outcomes, correlation 0.5
+y1 = randn(n+10, R); y2 = 0.5*y1 + sqrt(0.75)*randn(n+10, R);
+P = [pf(x1, y1, n); pf(x2, y2, n); pf((x1+x2)/2, (y1+y2)/2, n)];  % outcome 1, outcome 2, their mean
+oneOutcome = mean(P(1, :) &lt; 0.05)
+pickOutcome = mean(any(P &lt; 0.05, 1))
+P = [P; pf(x1, y1, n+10); pf(x2, y2, n+10); pf((x1+x2)/2, (y1+y2)/2, n+10)];  % add 10 values per group
+pickAndAdd = mean(any(P &lt; 0.05, 1))
+x = randn(100, R); y = randn(100, R); hit = false(1, R);  % optional stopping: look after every 10
+for k = 10:10:100, hit = hit | pf(x, y, k) &lt; 0.05; end
+optionalStop = mean(hit)
+d = 0.3; x = randn(n, R) + d; y = randn(n, R);    % a true effect of 0.3 standard deviations
+[h, ~] = ttest2(x, y); est = mean(x) - mean(y);
+pw = mean(h)                                      % power of the t-test at d = 0.3
+exaggeration = mean(abs(est(h == 1)))/d           % Type M: significant estimates overstate d
+wrongSign = mean(est(h == 1) &lt; 0)                 % Type S: share of significant estimates with the wrong sign
+function p = pf(x, y, k)                           % p-values of the first k values of each group
+[~, p] = ttest2(x(1:k, :), y(1:k, :));
+end</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/any.html"><code>any</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.reshape.html"><code>reshape</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/stats/ttest2.html"><code>ttest2</code></a></p>
+<pre class="out">fwer =
+    0.6425
+fwerBonf =
+    0.0502
+oneOutcome =
+    0.0476
+pickOutcome =
+    0.0960
+pickAndAdd =
+    0.1475
+optionalStop =
+    0.1972
+pw =
+    0.1540
+exaggeration =
+    2.6018
+wrongSign =
+    0.0136</pre>
+</details>
+<p>The remedies make the count of tests visible, or fix it before the data arrive:</p>
+<ul>
+<li>Preregistration records the hypotheses, the outcome, the sample size, and the analysis before the study starts (Source: <a href="https://en.wikipedia.org/wiki/Preregistration_(science)">Wikipedia</a>).</li>
+<li>Report every test, and correct for all of them with Bonferroni (<a class="xr" href="#s9-1">9.1</a>) or BH (<a class="xr" href="#s9-2">9.2</a>).</li>
+<li>Explore on one part of the data, and confirm on a holdout part that the exploration did not see.</li>
+<li>For repeated looks, spend \(\alpha\) over the looks, as in <a class="xr" href="19-trials.html#s19-4">19.4</a>.</li>
+<li>Report the estimate with its confidence interval (<a class="xr" href="04-tests.html#s4-3">4.3</a>), not only the p-value. A p-value does not measure the size of an effect (Source: <a href="https://doi.org/10.1080/00031305.2016.1154108">Wasserstein and Lazar 2016, the ASA statement on p-values</a>).</li>
+</ul>
+<p>Non-example of misuse: an exploratory analysis that reports itself as exploratory and counts its tests. It generates hypotheses for a new study, and it claims no confirmation. Text mining of published p-values finds signs of p-hacking in many fields (Source: <a href="https://doi.org/10.1371/journal.pbio.1002106">Head et al. 2015</a>).</p>
+
+<p class="tie">Section <a class="xr" href="10-cp.html">10</a> returns to one proportion, and asks for an interval that is safe for small counts.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"P-hacking needs fraud or many explicit tests." Each choice can look reasonable, and a researcher can run only one analysis. Suppose that a different data set leads to a different choice. Then the hidden count is still above 1 (Source: <a href="http://www.stat.columbia.edu/~gelman/research/unpublished/forking.pdf">Gelman and Loken 2013, The garden of forking paths</a>).</p><p>"Each test at level 0.05 keeps the chance of a false finding at 0.05." With 20 independent null tests, at least one false alarm has the probability \(1-0.95^{20}=0.642\), by <a class="xr" href="#s9-5">9.5</a>.</p><p>"Correlated hidden tests cause no inflation." Correlation makes the inflation smaller than \(1-0.95^M\), but it stays large. The best of two outcomes and their mean gives a false alarm rate of 0.096.</p><p>"A significant result from a small study gives an accurate effect size." Significance filters the lucky estimates. At the power 0.154, the significant estimates overstate the true effect by the factor 2.6.</p></div>
+<div class="selftest"><h4>Self-test 9.5</h4>
+<div class="quiz" id="ex-9-5-1"><p><a class="qn" href="#ex-9-5-1">Exercise 9.5.1</a> <span class="r b">■ medium</span> <p>A true effect is \(d=0.2\) standard deviations, with 20 values per group and \(\sigma=1\). The two-sample test with 38 df rejects when the estimated difference is more than 2.024 standard errors away from 0. Find the smallest significant estimate in absolute value, and compare it with \(d\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Name the values of each group, the two group means, and their difference. Find the standard error of the difference first.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write \(X_{gj}\sim N(\mu_g,1)\) for value \(j\) of group \(g\), with \(g=1,2\) and \(j=1,\dots,20\), all independent. The means \(\mu_1\) and \(\mu_2\) are fixed numbers, with \(\mu_1-\mu_2=d=0.2\). The estimator is the random difference \(\hat\theta=\bar X_1-\bar X_2\).</p><p>The variances of independent means add (by <a class="xr" href="01-prob.html#s1-2">1.2</a>). With \(\sigma=1\), the SE is a fixed number:</p>\[ \begin{aligned} \operatorname{Var}(\hat\theta)&=\operatorname{Var}(\bar X_1)+\operatorname{Var}(\bar X_2)\\ &=\frac1{20}+\frac1{20}=0.1\\ \mathrm{SE}&=\sqrt{0.1}=0.316 \end{aligned} \]<p>The test rejects when \(|\hat\theta|/\mathrm{SE}\gt2.024\). So the smallest significant estimate is:</p>\[ 2.024\cdot0.316=0.640 \]<p>The ratio is \(0.640/0.2=3.2\). So every significant estimate overstates the true effect by a factor of at least 3.2 in absolute value.</p><p>Answer: 0.640, at least 3.2 times \(d\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-9-5-2"><p><a class="qn" href="#ex-9-5-2">Exercise 9.5.2</a> <span class="r b">■ medium</span> <p>Explain why HARKing makes a test meaningless, with the level \(\alpha\) of <a class="xr" href="04-tests.html#s4-1">4.1</a>.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The level is a probability over repeats of the study, with the hypothesis fixed in advance.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(D\) be the random data of a study. For a hypothesis \(H_0\) and a test fixed in advance, the level is \(\alpha=P_{H_0}(\text{reject }H_0)\), a probability over many repeats of the study (by <a class="xr" href="04-tests.html#s4-1">4.1</a>).</p><p>HARKing picks the hypothesis after it sees the data. Write \(\hat H(D)\) for the chosen hypothesis, the pattern that looks strongest in \(D\). The chosen hypothesis is then a random variable that depends on \(D\). Over repeats, some pattern almost always looks strong, so the test of \(\hat H(D)\) almost always rejects. So the probability of a rejection under a true null is far above \(\alpha\), and the reported p-value does not measure it.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>If you run many tests, some succeed by luck. Benjamini–Hochberg limits the expected share of false discoveries. No correction repairs a hidden search for significance.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>P-hacking</b></td><td><b>HARKing</b></td><td>What is changed to fit: the analysis is changed to fit the hypothesis, or the hypothesis is changed to fit the result. (<a class="xr" href="#s9-5">9.5</a>)</td></tr><tr><td><b>FWER</b></td><td><b>FDR</b></td><td>What counts as an error. The FWER is the probability of at least one false positive. The FDR is the expected false share of the rejections. They are equal when every null is true (<a class="xr" href="#s9-1">9.1</a>).</td></tr><tr><td><b>False discovery proportion</b></td><td><b>FDR</b></td><td>Random value against average. \(Q=V/R\) varies from experiment to experiment, and the FDR is \(E[Q]\), by <a class="xr" href="#s9-1">9.1</a>.</td></tr><tr><td><b>BH-adjusted p-value</b></td><td><b>q-value</b></td><td>The factor \(\hat\pi_0\). The q-value is the BH-adjusted p-value multiplied by \(\hat\pi_0\), by <a class="xr" href="#s9-4">9.4</a>.</td></tr><tr><td><b>\(\pi_0\)</b></td><td><b>\(\hat\pi_0\)</b></td><td>True value against estimate from the data. With \(\pi_0=0.8\) in the simulation, the Storey estimate has the mean 0.802, a bit above (<a class="xr" href="#s9-4">9.4</a>).</td></tr><tr><td><b>Type M error</b></td><td><b>Type S error</b></td><td>Size against sign. With \(d=0.3\) and 20 values per group, the exaggeration ratio is 2.6, and 1.4% of the significant estimates have the wrong sign (<a class="xr" href="#s9-5">9.5</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a href="08-mw.html">Previous: Section 8. Mann–Whitney</a><a class="up" href="index.html">Contents</a><a href="10-cp.html">Next: Section 10. Clopper–Pearson</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

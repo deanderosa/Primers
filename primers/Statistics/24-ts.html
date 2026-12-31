@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24. Time series | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a href="23-causal.html">Previous: Section 23. Causal inference</a><a class="up" href="index.html">Contents</a><a href="25-gmm.html">Next: Section 25. GMM and the bootstrap</a></nav>
+
+<h2 id="ts">Section 24. Time series <a class="hl" href="#ts" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">Data in time order</p>
+<p class="meta"><span class="r k">◆ hard</span><span>2–2.5 h</span></p>
+<nav class="subs"><ul><li><a href="#s24-1">24.1 Stationarity, the autocorrelation function, and the long-run variance</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">40–50 min</small></li><li><a href="#s24-2">24.2 AR and MA models: noise through sampled filters</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">40–50 min</small></li><li><a href="#s24-3">24.3 Unit roots, spurious regression, and cointegration</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">20–25 min</small></li><li><a href="#s24-4">24.4 VAR models, Granger causality, and GARCH</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="optional">?</span> <small class="time">25–30 min</small></li></ul></nav>
+<p>The goal of this section is to analyze data that come in time order, where neighbors are correlated. The section builds the <span id="fm-autocorrelation-function"></span>autocorrelation function, the spectral density, ARMA models as filters on white noise, <span id="fm-unit-root"></span>unit root and <span id="fm-cointegration"></span>cointegration tests, <span id="fm-var-model"></span>VAR models, and GARCH.</p>
+<h3 id="s24-1">24.1 Stationarity, the autocorrelation function, and the long-run variance <a class="hl" href="#s24-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>40–50 min</span></p>
+<p class="secq">How does a correlated series change the error of a mean?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://otexts.com/fpp3/arima.html">Hyndman and Athanasopoulos, Forecasting: Principles and Practice, chapter 9</a>: stationary series and autocorrelation.</li><li><a href="https://en.wikipedia.org/wiki/Spectral_density_estimation">Wikipedia: Spectral density estimation</a>: the frequency view for a signals background.</li><li><a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Grandell, Time Series Analysis</a>, pp. 2–3, 11, 19: lecture notes with proofs. ◆&nbsp;hard</li></ul></aside>
+<p>Most sections so far assumed iid data, as in <a class="xr" href="02-est.html#s2-1">2.1</a>. Read iid as 'independent and identically distributed': each value is a new draw from the same distribution. Many data come in time order instead. Examples are the samples of a noise voltage, a daily stock price, and the monthly unemployment rate.</p>
+<p>Such a sequence \(x_1,x_2,\dots,x_n\) is a time series (Source: <a href="https://en.wikipedia.org/wiki/Time_series">Wikipedia</a>). The subscript counts the samples in time order, so read \(x_t\) as 'the value at time \(t\)'. Today's value often tells something about tomorrow's value, so the values are not independent. How does this change the variance of a mean?</p>
+<p>A tiny example gives a first answer. Take two values with the same variance \(\gamma_0\) and the correlation \(\rho_1=0.5\). The variance rule for a sum in <a class="xr" href="01-prob.html#s1-2">1.2</a> gives the variance of their mean:</p>
+\[ \begin{aligned} \operatorname{Var}\Big(\frac{x_1+x_2}{2}\Big)&=\frac14\big[\operatorname{Var}(x_1)+\operatorname{Var}(x_2)+2\operatorname{Cov}(x_1,x_2)\big]\\ &=\frac14\big[\gamma_0+\gamma_0+2\rho_1\gamma_0\big]\\ &=\frac{\gamma_0(1+\rho_1)}{2}\\ &=0.75\,\gamma_0 \end{aligned} \]
+<ul class="vars"><li>\(\gamma_0\): the variance of one value. \(\rho_1\): the correlation of two neighbors.</li></ul>
+<p>The iid formula \(\sigma^2/n\) of <a class="xr" href="02-est.html#s2-1">2.1</a> gives \(0.5\,\gamma_0\), so it is too small by a factor 1.5. This subsection finds the factor for a long series. The factor needs a model with some stability over time. Otherwise one series of data cannot teach anything about the rule that made it.</p>
+<div class="key"><p><span class="lab" id="L24-1">Definition 24.1</span> (weakly stationary series). A series of random variables \(x_t\), \(t=\dots,-1,0,1,\dots\), with finite variances is <b>weakly stationary</b> (covariance stationary) if two conditions hold:</p>
+<ol><li>The mean \(E[x_t]=\mu\) is the same for all times \(t\).</li><li>For every whole number \(h\), the covariance \(\gamma(h)=\operatorname{Cov}(x_t,x_{t+h})\) is the same for all times \(t\).</li></ol>
+<p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Definition 1.4 (p. 2).)</p>
+</div>
+<ul class="vars"><li>The number \(h\) is the lag. The function \(\gamma\) is the autocovariance, with \(\gamma(0)=\operatorname{Var}(x_t)\) and \(\gamma(-h)=\gamma(h)\). For \(\gamma(0)\gt0\), the ratio \(\rho(h)=\gamma(h)/\gamma(0)\) is the <b>autocorrelation function</b> (ACF), with \(\rho(0)=1\).</li></ul>
+<p><span id="fm-weak-stationarity"></span>Weak stationarity is the wide-sense stationarity of random signals. The autocorrelation \(R_{xx}(\tau)\) of a signal with mean 0 is \(\gamma(h)\), with the lag \(h\) as \(\tau\). Statistics divides by \(\gamma(0)\) to get a correlation between \(-1\) and 1.</p>
+<p>The data estimate \(\gamma(h)\) by an average over the \(n-h\) pairs at lag \(h\). The sum is divided by \(n\), not by \(n-h\), so that the estimate of the ACF is always a valid ACF:</p>
+\[ \hat\gamma(h)=\frac1n\sum_{t=1}^{n-h}(x_t-\bar x)(x_{t+h}-\bar x),\qquad \hat\rho(h)=\frac{\hat\gamma(h)}{\hat\gamma(0)} \]
+<ul class="vars"><li>The hat in \(\hat\gamma\) marks a value estimated from the data. The bar in \(\bar x\) means 'the average of the data'. \(\sum_{t=1}^{n-h}\) means 'add up over \(t\) from 1 to \(n-h\)'. \(\hat\gamma(h)\): the sample autocovariance. \(\hat\rho(h)\): the sample ACF. MATLAB computes it with <code>autocorr</code>.</li></ul>
+<p>The simplest stationary series is the hiss of a resistor, whose values are uncorrelated with each other.</p>
+<div class="key"><p><span class="lab" id="L24-2">Definition 24.2</span> (white noise). A weakly stationary series \(e_t\) is <b>white noise</b> with the variance \(\sigma^2\) if \(E[e_t]=0\), \(\gamma(0)=\sigma^2\), and \(\gamma(h)=0\) for every \(h\ne0\).</p>
+<p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Definition 1.6 (p. 3).)</p>
+</div>
+<p><b>Remark.</b> White noise is uncorrelated. It does not have to be independent or normal.</p>
+<p>The iid \(N(0,\sigma^2)\) samples of thermal noise are white noise. Read \(N(0,\sigma^2)\) as 'normal with mean 0 and variance \(\sigma^2\)'.</p>
+<p>A random walk \(x_t=x_{t-1}+e_t\) with \(x_0=0\) is not stationary (Source: <a href="https://en.wikipedia.org/wiki/Random_walk">Wikipedia</a>). It is the sum \(x_t=e_1+\dots+e_t\). By <a class="xr" href="01-prob.html#s1-2">1.2</a>, the variances of the independent terms add, so \(\operatorname{Var}(x_t)=t\sigma^2\) (Source: Wooldridge, Introductory Econometrics, 11.3). The variance grows with \(t\). A series with a trend in its mean is not stationary either.</p>
+<p>The tiny example shows that the variance of a mean adds all the autocovariances. Such sums are easier to handle in frequency.</p>
+<p>A time series is often a sampled signal. Sample a continuous signal \(x(t)\) every \(T\) seconds, and write \(x_k=x(kT)\). The sampled signal is a train of impulses, \(x_s(t)=\sum_k x_k\,\delta(t-kT)\). Its Fourier transform is a sum, because each impulse picks out one value:</p>
+\[ \begin{aligned} X_s(\Omega)&=\int_{-\infty}^{\infty}\sum_k x_k\,\delta(t-kT)\,e^{-i\Omega t}\,dt\\ &=\sum_k x_k\,e^{-i\Omega kT}\\ &=\sum_k x_k\,e^{-i\omega k},\qquad \omega=\Omega T \end{aligned} \]
+<ul class="vars"><li>\(T\): the sampling interval, in seconds. \(\Omega\): the angular frequency, in radians per second. \(\omega=\Omega T\): the angular frequency in radians per sample. \(\delta\): the Dirac impulse (Source: <a href="https://en.wikipedia.org/wiki/Dirac_delta_function">Wikipedia</a>).</li></ul>
+<div class="key"><p><span class="lab" id="L24-3">Definition 24.3</span> (discrete-time Fourier transform). Let \(x_k\), for all whole numbers \(k\), be numbers with a finite sum \(\sum_k|x_k|\). Their <b>discrete-time Fourier transform</b> (DTFT) is the function \(X(\omega)=\sum_{k=-\infty}^\infty x_k\,e^{-i\omega k}\) of the angular frequency \(\omega\in[-\pi,\pi]\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>Oppenheim and Willsky, Signals and Systems, 5.6, and <a href="https://en.wikipedia.org/wiki/Discrete-time_Fourier_transform#Table_of_discrete-time_Fourier_transforms">Wikipedia</a> give tables of DTFT pairs and properties.</p>
+<p>The sum repeats with the period \(2\pi\) in \(\omega\), so \(\omega\) from \(-\pi\) to \(\pi\) covers all frequencies. The upper end \(\omega=\pi\) is the Nyquist frequency, half the sampling rate (Source: <a href="https://en.wikipedia.org/wiki/Nyquist_frequency">Wikipedia</a>). \(X_s\) is the sum of copies of the spectrum of \(x(t)\), shifted by multiples of \(2\pi/T\). Power of \(x(t)\) above the Nyquist frequency lands on a lower frequency. This is aliasing (Sources: <a href="https://en.wikipedia.org/wiki/Aliasing">Wikipedia</a>, Oppenheim and Willsky, Signals and Systems, 7.3).</p>
+<p>A spectrum analyzer shows the noise power of a circuit per unit of frequency. A time series has the same picture.</p>
+<div class="key"><p><span class="lab" id="L24-4">Definition 24.4</span> (spectral density). Let a weakly stationary series have the autocovariance \(\gamma\) with a finite sum \(\sum_h|\gamma(h)|\). Its <b>spectral density</b> is the DTFT of \(\gamma\):</p>
+\[ S(\omega)=\sum_{h=-\infty}^{\infty}\gamma(h)\,e^{-i\omega h}\qquad\text{for }\omega\in[-\pi,\pi] \]
+<p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, equation 2.1 (p. 11).)</p>
+</div>
+<ul class="vars"><li>The frequency \(\omega\) is in radians per sample. The value \(S(\omega)\) is real and at least 0.</li></ul>
+<p><b>Remark.</b> The inverse transform is \(\gamma(h)=\frac1{2\pi}\int_{-\pi}^{\pi}S(\omega)\,e^{i\omega h}\,d\omega\). At \(h=0\), it says that the variance is the area under \(S\), divided by \(2\pi\). So \(S\) shows how the variance splits over frequency.</p>
+<p>White noise has \(S(\omega)=\sigma^2\) at every frequency. The spectrum is flat, like white light, and this gives the name. A series with \(\rho(1)\gt0\) has more power at low frequencies.</p>
+<p>The spectral density also has a direct meaning in terms of the data. It is the expected power in the DTFT of a long record. This is the discrete form of the Wiener–Khinchin theorem.</p>
+<div class="key"><p><span class="lab" id="L24-5">Theorem 24.5</span> (Wiener–Khinchin). Let \(x_t\) be weakly stationary with the mean \(\mu\), the autocovariance \(\gamma\) with a finite sum \(\sum_h|\gamma(h)|\), and the spectral density \(S\). For \(n\ge1\), let \(X_n(\omega)=\sum_{t=1}^n(x_t-\mu)e^{-i\omega t}\). Then for every \(\omega\in[-\pi,\pi]\):</p>
+<ol><li>\(\dfrac1nE\big[|X_n(\omega)|^2\big]=\displaystyle\sum_{|h|\lt n}\Big(1-\frac{|h|}{n}\Big)\gamma(h)\,e^{-i\omega h}\).</li><li>\(\dfrac1nE\big[|X_n(\omega)|^2\big]\to S(\omega)\) as \(n\to\infty\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(\sum_h|\gamma(h)|\lt\infty\) reads 'the sum of all \(|\gamma(h)|\) is finite'. \(\sum_{|h|\lt n}\) means 'add up over all lags from \(-(n-1)\) to \(n-1\)'. The arrow \(\longrightarrow\) reads 'approaches'. \(X_n(\omega)\): the Fourier transform of the first \(n\) values, after the mean is removed. \(|X_n|^2/n\) is the periodogram (Source: <a href="https://en.wikipedia.org/wiki/Periodogram">Wikipedia</a>). The factor \(1-|h|/n\) is a triangle window.</li></ul>
+<details><summary>Proof: Theorem 24.5 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must compute an expectation, and then its limit.</p>
+<p><b>1.</b> Let \(y_t=x_t-\mu\). The squared magnitude of a complex number is the number times its conjugate. So \(|X_n|^2\) is a double sum over all pairs of times:</p>
+\[ \begin{aligned} |X_n(\omega)|^2&=\Big(\sum_{t=1}^n y_te^{-i\omega t}\Big)\Big(\sum_{s=1}^n y_se^{i\omega s}\Big)\\ &=\sum_{t=1}^n\sum_{s=1}^n y_ty_s\,e^{-i\omega(t-s)} \end{aligned} \]
+<p>Take the expectation. By Definition <a class="xr" href="#L24-1">24.1</a>, \(E[y_ty_s]=\gamma(t-s)\). Group the pairs by the lag \(h=t-s\). For a lag \(h\) with \(|h|\lt n\), exactly \(n-|h|\) pairs \((t,s)\) in the \(n\times n\) grid have \(t-s=h\):</p>
+\[ \begin{aligned} E\big[|X_n(\omega)|^2\big]&=\sum_{t=1}^n\sum_{s=1}^n\gamma(t-s)\,e^{-i\omega(t-s)}\\ &=\sum_{|h|\lt n}(n-|h|)\,\gamma(h)\,e^{-i\omega h} \end{aligned} \]
+<p>Divide by \(n\). This proves part 1.</p>
+<p><b>2.</b> Subtract the sum in part 1 from \(S(\omega)\). Two kinds of terms are left: the lags with \(|h|\ge n\), and the part \(|h|/n\) of each weight. Each factor \(e^{-i\omega h}\) has magnitude 1, so the triangle inequality gives</p>
+\[ \Big|S(\omega)-\sum_{|h|\lt n}\Big(1-\frac{|h|}{n}\Big)\gamma(h)\,e^{-i\omega h}\Big|\le\sum_{|h|\ge n}|\gamma(h)|+\sum_{|h|\lt n}\frac{|h|}{n}\,|\gamma(h)| \]
+<p>Fix a lag \(K\lt n\), and split the last sum at \(|h|=K\). For \(|h|\le K\), the factor \(|h|/n\) is at most \(K/n\). For \(|h|\gt K\), the factor is at most 1:</p>
+\[ \sum_{|h|\lt n}\frac{|h|}{n}\,|\gamma(h)|\le\frac{K}{n}\sum_h|\gamma(h)|+\sum_{|h|\gt K}|\gamma(h)| \]
+<p>As \(n\to\infty\), the first tail and the term with \(K/n\) go to 0, because \(\sum_h|\gamma(h)|\) is finite. So for every fixed \(K\), the difference has a limit at most \(\sum_{|h|\gt K}|\gamma(h)|\). This tail of a convergent series goes to 0 as \(K\) grows. So the limit is \(S(\omega)\).</p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>This answers the question of the subsection. The error of the mean is the Fourier transform at zero frequency, divided by \(n\): \(\bar x-\mu=X_n(0)/n\). So \(\operatorname{Var}(\bar x)=E\big[|X_n(0)|^2\big]/n^2\).</p>
+<div class="key"><p><span class="lab" id="L24-6">Theorem 24.6</span> (variance of the sample mean of a series). Let \(x_t\) be weakly stationary with a finite sum \(\sum_h|\gamma(h)|\) and \(\gamma(0)\gt0\). Let \(\bar x\) be the mean of \(x_1,\dots,x_n\), and \(S(0)=\sum_{h=-\infty}^\infty\gamma(h)\) the spectral density at the frequency 0. Then:</p>
+<ol><li>\(n\operatorname{Var}(\bar x)=\displaystyle\sum_{|h|\lt n}\Big(1-\frac{|h|}{n}\Big)\gamma(h)\).</li><li>\(n\operatorname{Var}(\bar x)\to S(0)\) as \(n\to\infty\).</li><li>\(S(0)=\gamma(0)\Big[1+2\displaystyle\sum_{h=1}^\infty\rho(h)\Big]\).</li></ol>
+<p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Theorem 3.1 (p. 19).)</p>
+</div>
+<ul class="vars"><li>\(S(0)\): the <span id="fm-long-run-variance"></span>long-run variance, the spectral density at zero frequency. \(1+2\sum\rho(h)\): the long-run factor. It plays the role of the design effect \(\mathrm{deff}\) of <a class="xr" href="07-mice.html#s7-4">7.4</a>. \(n_{\mathrm{eff}}=n/(1+2\sum\rho(h))\) is the effective sample size.</li></ul>
+<details><summary>Proof: Theorem 24.6 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find the variance of the mean and its limit.</p>
+<p><b>1.</b> Use Theorem <a class="xr" href="#L24-5">24.5</a> at \(\omega=0\), where every factor \(e^{-i\omega h}\) is 1. There, \(X_n(0)=\sum_{t=1}^n(x_t-\mu)=n(\bar x-\mu)\). So \(\frac1nE\big[|X_n(0)|^2\big]=nE\big[(\bar x-\mu)^2\big]=n\operatorname{Var}(\bar x)\). Part 1 of that theorem is the claim. This proves part 1.</p>
+<p><b>2.</b> This is part 2 of Theorem <a class="xr" href="#L24-5">24.5</a> at \(\omega=0\). This proves part 2.</p>
+<p><b>3.</b> The autocovariance is symmetric, \(\gamma(-h)=\gamma(h)\), and \(\gamma(h)=\gamma(0)\rho(h)\). So \(S(0)=\gamma(0)+2\sum_{h\ge1}\gamma(h)=\gamma(0)\big[1+2\sum_{h\ge1}\rho(h)\big]\). This proves part 3. ∎</p>
+</details>
+<p><b>Remark.</b> For white noise, all \(\rho(h)\) with \(h\ne0\) are 0, and part 1 gives the usual \(\operatorname{Var}(\bar x)=\sigma^2/n\).</p>
+
+<p>The link to 7.4 is direct. In 7.4, each neuron was correlated with the \(m-1\) other neurons of its mouse. Here each value is correlated with its neighbors at every lag. In both cases, the variance of a mean adds all the covariances, by <a class="xr" href="01-prob.html#s1-2">1.2</a>.</p>
+<p>For example, take a series with \(\rho(h)=0.5^h\). Section <a class="xr" href="#s24-2">24.2</a> shows that the AR(1) model with \(\phi=0.5\) has this ACF. The geometric series \(\sum_{h\ge1}0.5^h=1\) gives the factor:</p>
+\[ \begin{aligned} 1+2\sum_{h=1}^\infty 0.5^h&=1+2\cdot1\\ &=3 \end{aligned} \]
+<p>So the true standard error of \(\bar x\) is \(\sqrt3=1.73\) times the iid value. Does the formula hold for a short series? A simulation with \(n=100\) and \(10^4\) series gives the standard error 0.1985. The iid formula gives 0.1155, and the exact finite-\(n\) formula of Theorem <a class="xr" href="#L24-6">24.6</a> gives 0.1987.</p>
+<details><summary>MATLAB: See the variance of the mean grow under serial correlation</summary>
+<pre>rng(0); n = 100; phi = 0.5; R = 1e4;
+x = filter(1, [1 -phi], randn(n+200, R));      % AR(1): white noise through an IIR filter
+x = x(201:end, :);                              % drop the start-up transient
+g0 = 1/(1-phi^2);                               % gamma(0), the variance of one value
+[std(mean(x)), sqrt(g0/n)]                      % true SE of the mean against the iid formula
+h = 1:n-1;
+v = g0*(1 + 2*sum((1-h/n).*phi.^h));            % n times Var(mean), exact for finite n
+sqrt(v/n)                                       % matches the simulated SE
+(1+phi)/(1-phi)                                 % the long-run factor for large n
+acf = autocorr(filter(1, [1 -phi], randn(1e5, 1)), &#x27;NumLags&#x27;, 3)&#x27;  % near 1, 0.5, 0.25, 0.125</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/econ/autocorr.html"><code>autocorr</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/filter.html"><code>filter</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p>
+<pre class="out">ans =
+    0.1985    0.1155
+ans =
+    0.1987
+ans =
+     3
+acf =
+    1.0000    0.5003    0.2512    0.1260</pre>
+</details>
+<p>Theorem <a class="xr" href="#L24-6">24.6</a> also gives the central limit theorem for time series. For a stationary series whose correlations die out fast enough, \(\sqrt n(\bar x-\mu)\) is approximately \(N\big(0,S(0)\big)\) (Source: Wooldridge, Introductory Econometrics, 11.1). So a test or interval for \(\mu\) uses \(S(0)\) in place of \(\sigma^2\). Otherwise it is too narrow when the sum of the \(\rho(h)\) is positive.</p>
+<p>So the data must estimate \(S(0)\). A computer evaluates the transform of the data only at a finite set of frequencies.</p>
+<div class="key"><p><span class="lab" id="L24-7">Definition 24.7</span> (discrete Fourier transform). Let \(y_1,\dots,y_n\) be numbers. Their <b>discrete Fourier transform</b> (DFT) is the list of the \(n\) numbers \(X_j=\sum_{t=1}^{n}y_t\,e^{-i2\pi jt/n}\) for \(j=0,1,\dots,n-1\). The number \(\omega_j=2\pi j/n\) is the Fourier frequency of \(X_j\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(X_j\): the DFT value at the Fourier frequency \(\omega_j\). \(X_0=\sum_t y_t\) is the value at zero frequency. MATLAB's <code>fft</code> computes all \(X_j\) in about \(n\log_2n\) operations (Source: <a href="https://en.wikipedia.org/wiki/Fast_Fourier_transform">Wikipedia</a>). The function counts \(t\) from 0, which changes the phase of \(X_j\) but not \(|X_j|\).</li></ul>
+<p>The \(n\) values \(X_j\) determine the \(n\) values \(y_t\). The proof uses a geometric sum. For a whole number \(m\) that is not a multiple of \(n\), the ratio \(r=e^{i2\pi m/n}\) is not 1, and \(r^n=1\):</p>
+\[ \begin{aligned} \sum_{j=0}^{n-1}e^{i2\pi jm/n}&=\sum_{j=0}^{n-1}r^j\\ &=\frac{1-r^n}{1-r}\\ &=0 \end{aligned} \]
+<p>For a multiple of \(n\), each term is 1, and the sum is \(n\). Put the DFT into the inverse sum, and swap the two sums. Only the term \(t=s\) survives:</p>
+\[ \begin{aligned} \frac1n\sum_{j=0}^{n-1}X_j\,e^{i2\pi js/n}&=\frac1n\sum_{j=0}^{n-1}\sum_{t=1}^{n}y_t\,e^{-i2\pi jt/n}e^{i2\pi js/n}\\ &=\frac1n\sum_{t=1}^{n}y_t\sum_{j=0}^{n-1}e^{i2\pi j(s-t)/n}\\ &=\frac1n\,y_s\cdot n\\ &=y_s \end{aligned} \]
+<p>For example, <code>fft([1 2 3 4])</code> gives \(10,\ -2+2i,\ -2,\ -2-2i\). The periodogram \(|X_j|^2/n\) at the four Fourier frequencies is 25, 2, 1, 2. By Theorem <a class="xr" href="#L24-5">24.5</a>, its mean at \(\omega_j\) approaches \(S(\omega_j)\). But its variance does not shrink as \(n\) grows. So the periodogram is not a consistent estimate of \(S\) (Source: Oppenheim and Schafer, Discrete-Time Signal Processing, 10.5).</p>
+<p>At zero frequency the plain estimate fails completely. The sum of all \(\hat\gamma(h)\) with \(|h|\lt n\) is the periodogram at \(\omega=0\) of the centered data. It is exactly 0, because the centered values sum to 0. Also the estimates at large lags are pure noise. So spectral estimates average neighboring frequencies or weight the lags with a window.</p>
+<div class="key"><p><span class="lab" id="L24-8">Definition 24.8.</span> <span id="fm-newey-west-estimator"></span>(Newey–West estimator.) Let \(x_1,\dots,x_n\) be data from a weakly stationary series, with the sample autocovariances \(\hat\gamma(h)=\frac1n\sum_{t=1}^{n-h}(x_t-\bar x)(x_{t+h}-\bar x)\). Let \(0\le g\lt n\). The <b>Newey–West estimator</b> of \(S(0)\) with \(g\) lags is</p>
+\[ \hat S(0)=\hat\gamma(0)+2\sum_{h=1}^{g}\Big(1-\frac{h}{g+1}\Big)\hat\gamma(h) \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(g\): the number of lags, the bandwidth. \(1-h/(g+1)\): the Bartlett weight, a triangle that falls from 1 to 0.</li></ul>
+<p>The triangle is a window in the sense of spectral estimation. Its Fourier transform is the Fejér <span class="ipa" title="pronunciation">(Hungarian [ˈfɛjeːr])</span> kernel, which is never negative (Source: <a href="https://en.wikipedia.org/wiki/Fej%C3%A9r_kernel">Wikipedia</a>). So \(\hat S(0)\) is never negative. A plain cut of the sum at lag \(g\) is a rectangle window, and that estimate can be negative.</p>
+<p>The HAC (Newey–West) standard error of Section <a class="xr" href="14-reg.html">14</a> is this estimator. For a regression slope, it is applied to the products of the residuals with the centered regressor (Source: Wooldridge, Introductory Econometrics, 12.5). Then it replaces the iid variance in the slope variance formula.</p>
+<p>So serial correlation multiplies the variance of a mean by the long-run factor, and Newey–West estimates the factor from the data. The next subsection builds models whose factor has a closed form.</p>
+
+<div class="mis"><p class="box-t">Common misconception</p><p>"White noise means independent and normal values." White noise asks only for zero correlation. Section <a class="xr" href="#s24-4">24.4</a> shows a white noise series whose values are dependent.</p><p>"More samples per second always give more information." Take a slow sensor drift with \(\rho(1)=0.9\) per second. Theorem <a class="xr" href="#L24-13">24.13</a> below gives the factor \((1+\phi)/(1-\phi)=19\). Sample 10 times faster. Then \(\rho(1)=0.9^{0.1}=0.98952\) per sample, and the factor becomes 189.8. The effective sample size goes from \(n/19=0.0526\,n\) to \(10n/189.8=0.0527\,n\). The faster sampling adds almost nothing.</p><p>"With a large \(n\), the iid standard error of a mean is good enough." Serial correlation multiplies the variance by \(1+2\sum\rho(h)\), and this factor does not shrink with \(n\). For \(\rho(h)=0.5^h\), the SE is 0.1985, not 0.1155.</p><p>"An estimate of \(S(0)\) can sum all sample autocovariances." The estimates at large lags are pure noise. Newey–West keeps \(g\) lags with triangle weights, so its \(\hat S(0)\) is never negative.</p><p>"The periodogram converges to the spectral density as \(n\) grows." Its mean approaches \(S(\omega)\), but its variance does not shrink. So the periodogram is not a consistent estimate of \(S\), by <a class="xr" href="#s24-1">24.1</a>.</p></div>
+<div class="selftest"><h4>Self-test 24.1</h4>
+<div class="quiz" id="ex-24-1-1"><p><a class="qn" href="#ex-24-1-1">Exercise 24.1.1</a> <span class="r g">● easy</span> <p>A stationary series has \(\gamma(0)=1.25\), \(\rho(1)=0.4\), and \(\rho(h)=0\) for \(h\ge2\). You average \(n=400\) values. Find the approximate variance and standard error of the sample mean. Find the effective sample size. Then find the standard error that the iid formula gives.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the long-run factor \(1+2\sum_{h\ge1}\rho(h)\) of Theorem <a class="xr" href="#L24-6">24.6</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_1,\dots,X_{400}\) be the stationary series, and let \(\bar X=\frac1n\sum_tX_t\) be the sample mean. It is a random variable. By Theorem <a class="xr" href="#L24-6">24.6</a>, \(\operatorname{Var}(\bar X)\approx\gamma(0)\,\big(1+2\sum_{h\ge1}\rho(h)\big)/n\). Only lag 1 adds to the factor:</p>\[ \begin{aligned} 1+2\sum_{h\ge1}\rho(h)&=1+2\cdot0.4=1.8\\ \operatorname{Var}(\bar X)&\approx\frac{1.25\cdot1.8}{400}=0.005625\\ \mathrm{SE}&=\sqrt{0.005625}=0.075\\ n_{\mathrm{eff}}&=\frac{400}{1.8}=222.2 \end{aligned} \]<p>The iid formula of <a class="xr" href="02-est.html#s2-1">2.1</a> gives \(\sqrt{1.25/400}=0.0559\). It is too small by the factor \(\sqrt{1.8}=1.34\).</p><p>Answer: the variance is 0.005625, the SE is 0.075, \(n_{\mathrm{eff}}=222\), and the iid SE is 0.0559.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-24-1-2"><p><a class="qn" href="#ex-24-1-2">Exercise 24.1.2</a> <span class="r b">■ medium</span> <p>The data are 1, 3, 2, 4, 5, in time order. Compute \(\hat\gamma(0)\), \(\hat\gamma(1)\), and \(\hat\rho(1)\). Then compute the Newey–West estimate \(\hat S(0)\) with \(g=1\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Subtract the mean first. Divide each sum by \(n=5\), also at lag 1. The Bartlett weight for \(h=1\) and \(g=1\) is \(1-1/2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The mean is 3, so the deviations are \(-2,0,-1,1,2\). The four lag-1 products are \(0,0,-1,2\):</p>\[ \begin{aligned} \hat\gamma(0)&=\frac{4+0+1+1+4}{5}=2\\ \hat\gamma(1)&=\frac{0+0-1+2}{5}=0.2\\ \hat\rho(1)&=\frac{0.2}{2}=0.1\\ \hat S(0)&=\hat\gamma(0)+2\Big(1-\frac12\Big)\hat\gamma(1)\\ &=2+0.2=2.2 \end{aligned} \]<p>Answer: \(\hat\gamma(0)=2\), \(\hat\gamma(1)=0.2\), \(\hat\rho(1)=0.1\), and \(\hat S(0)=2.2\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-24-1-3"><p><a class="qn" href="#ex-24-1-3">Exercise 24.1.3</a> <span class="r b">■ medium</span> <span class="tag">True or false</span> <p>True or false: a slow sensor drift has \(\rho(1)=0.9\) per second. Sampling it 10 times faster gives about 10 times the effective sample size.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the long-run factor \((1+\phi)/(1-\phi)\) with \(\phi=0.9\) and with \(\phi=0.9^{0.1}\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False.</p><p>The effective sample size is \(n/(1+2\sum\rho(h))\) (by <a class="xr" href="#s24-1">24.1</a>). At one sample per second, the factor is \((1+0.9)/(1-0.9)=19\). At 10 samples per second, \(\rho(1)=0.9^{0.1}=0.98952\), and the factor becomes 189.8. So the effective size goes only from \(0.0526\,n\) to \(0.0527\,n\). The new samples are almost copies of their neighbors, so they add almost no information.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s24-2">24.2 AR and MA models: noise through sampled filters <a class="hl" href="#s24-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>40–50 min</span></p>
+<p class="secq">Which filter turns white noise into the series?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://otexts.com/fpp3/arima.html">Hyndman and Athanasopoulos, Forecasting: Principles and Practice, chapter 9</a>: AR and MA models, with plots.</li><li><a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Grandell, Time Series Analysis</a>, pp. 12–15, 41: lecture notes with proofs. ◆&nbsp;hard</li></ul></aside>
+<p class="tie">Section <a class="xr" href="#s24-1">24.1</a> described the correlation inside a series. This subsection builds models that produce it.</p>
+<p>Where do stationary series with correlated values come from? Most come from one recipe: white noise passes through a linear time-invariant filter (Source: <a href="https://en.wikipedia.org/wiki/Linear_time-invariant_system">Wikipedia</a>). This subsection starts from the RC low-pass filter in continuous time. The subsection then samples the filter and arrives at the AR(1) model.</p>
+<p>The RC low-pass filter with the input \(x(t)\) and the output \(y(t)\) obeys a first-order differential equation (Source: <a href="https://en.wikipedia.org/wiki/RC_circuit">Wikipedia</a>):</p>
+\[ \frac{dy}{dt}=-\frac{y(t)-x(t)}{\tau},\qquad H(s)=\frac{1}{1+s\tau} \]
+<ul class="vars"><li>\(\tau=RC\): the time constant, in seconds. \(H(s)\): the transfer function, with one pole at \(s=-1/\tau\) in the left half-plane.</li></ul>
+<p>Now sample every \(T\) seconds, and hold the input at the constant value \(x_k\) during each interval from \((k-1)T\) to \(kT\). This is a zero-order hold (Source: <a href="https://en.wikipedia.org/wiki/Zero-order_hold">Wikipedia</a>). During one interval, the gap \(u(t)=y(t)-x_k\) obeys \(du/dt=-u/\tau\), because \(x_k\) is constant. So the gap decays by the factor \(e^{-T/\tau}\) over the interval:</p>
+\[ \begin{aligned} y_k-x_k&=e^{-T/\tau}\,(y_{k-1}-x_k)\\ y_k&=a\,y_{k-1}-a\,x_k+x_k\\ y_k&=a\,y_{k-1}+(1-a)\,x_k,\qquad a=e^{-T/\tau} \end{aligned} \]
+<ul class="vars"><li>\(y_k=y(kT)\): the sampled output. \(a\): the decay factor per sample. For \(\tau\gt0\), it lies between 0 and 1.</li></ul>
+<p>This is a <span id="fm-difference-equation"></span>difference equation, the sampled form of the differential equation (Sources: <a href="https://en.wikipedia.org/wiki/Recurrence_relation">Wikipedia</a>, Oppenheim and Willsky, Signals and Systems, 2.4). Each new output is a weighted mix of the old output and the new input.</p>
+<p>Let the input be white noise, scaled as \(x_k=e_k/(1-a)\). Then the difference equation becomes</p>
+\[ y_k=a\,y_{k-1}+e_k \]
+<p>This is the AR(1) model below, with the coefficient \(\phi=a=e^{-T/\tau}\). For example, \(\phi=0.8\) means \(T/\tau=-\ln0.8=0.223\). The filter forgets slowly compared to the sampling interval.</p>
+<p>The impulse response gives a second description of the filter. The continuous filter computes its output by the convolution integral \(y(t)=\int_0^\infty h(u)\,x(t-u)\,du\). Sampled, the integral becomes a sum over past samples, as in a Riemann sum:</p>
+\[ y_k=\sum_{j=0}^{\infty}h_j\,x_{k-j} \]
+<ul class="vars"><li>\(h_j\): the impulse response of the sampled filter, its output at sample \(j\) after a unit pulse at sample 0.</li></ul>
+<p>For the sampled RC filter, put the difference equation into itself again and again. Each step moves one sample further back:</p>
+\[ \begin{aligned} y_k&=a\,y_{k-1}+(1-a)\,x_k\\ &=a\big[a\,y_{k-2}+(1-a)\,x_{k-1}\big]+(1-a)\,x_k\\ &=a^2y_{k-2}+(1-a)\,(x_k+a\,x_{k-1})\\ &=(1-a)\sum_{j=0}^{\infty}a^j\,x_{k-j} \end{aligned} \]
+<p>So \(h_j=(1-a)a^j\), the sampled form of the decaying exponential \(h(t)=e^{-t/\tau}/\tau\). The last line assumes that \(a^m y_{k-m}\) goes to 0 for large \(m\), which holds for \(0\lt a\lt1\).</p>
+<p>Two kinds of sampled filters follow. The first uses only inputs, such as \(y_k=x_k+0.5\,x_{k-1}\). The second feeds back its own past output, as the sampled RC filter does.</p>
+<div class="key"><p><span class="lab" id="L24-9">Definition 24.9.</span> <span id="fm-iir-filter"></span><span id="fm-fir-filter"></span>(FIR and IIR filters.) A linear filter with the impulse response \(h_0,h_1,h_2,\dots\) maps an input series \(u_t\) to the output \(x_t=\sum_{k\ge0}h_ku_{t-k}\).</p>
+<ol><li>It is an <b>FIR filter</b> (finite impulse response) if only finitely many \(h_k\) are not 0.</li><li>Otherwise, it is an <b>IIR filter</b> (infinite impulse response).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> A recursive filter feeds back its own past output. Its impulse response usually never ends, so it is an IIR filter.</p>
+<p>So the sampled RC filter is IIR (Source: Oppenheim and Willsky, Signals and Systems, 3.11).</p>
+<p>A filter with feedback is easiest to analyze with the <span id="fm-z-transform"></span>z-transform, which plays the role of the Laplace transform for samples. Take the Laplace transform of the sampled signal \(x_s(t)=\sum_k x_k\,\delta(t-kT)\) of <a class="xr" href="#s24-1">24.1</a>. Name \(z=e^{sT}\) (Sources: <a href="https://en.wikipedia.org/wiki/Z-transform#Relationship_to_Laplace_transform">relationship to the Laplace transform</a>, Oppenheim and Schafer, Discrete-Time Signal Processing, 7.2.1):</p>
+\[ \begin{aligned} X_s(s)&=\int_0^{\infty}\sum_k x_k\,\delta(t-kT)\,e^{-st}\,dt\\ &=\sum_k x_k\,e^{-skT}\\ &=\sum_k x_k\,z^{-k}=X(z) \end{aligned} \]
+<ul class="vars"><li>\(s\): the Laplace variable. \(z=e^{sT}\): the z variable. A delay by one sample multiplies the transform by \(e^{-sT}=z^{-1}\).</li></ul>
+<div class="key"><p><span class="lab" id="L24-10">Definition 24.10</span> (z-transform). The <b>z-transform</b> of the numbers \(x_k\) is the function \(X(z)=\sum_kx_k\,z^{-k}\) of the complex numbers \(z\) for which the sum converges absolutely.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>The map \(z=e^{sT}\) sends the left half-plane into the unit disk. Write \(s=\sigma_s+i\Omega\). Then the magnitude of \(z\) depends only on the real part:</p>
+\[ \begin{aligned} |z|&=|e^{\sigma_sT}|\cdot|e^{i\Omega T}|\\ &=e^{\sigma_sT}\cdot1\\ &\lt1\quad\text{exactly when }\sigma_s\lt0 \end{aligned} \]
+<ul class="vars"><li>\(\sigma_s\): the real part of \(s\). The imaginary axis \(\sigma_s=0\) maps to the unit circle \(|z|=1\), and \(z=e^{i\omega}\) on it.</li></ul>
+<p>So a stable continuous pole, with \(\operatorname{Re}s\lt0\), becomes a sampled pole inside the unit circle. The RC pole \(s=-1/\tau\) maps to \(z=e^{-T/\tau}=a\). Transform the difference equation term by term, and solve for the ratio of output to input:</p>
+\[ \begin{aligned} Y(z)&=a\,z^{-1}Y(z)+(1-a)\,X(z)\\ Y(z)\,(1-a\,z^{-1})&=(1-a)\,X(z)\\ H(z)&=\frac{1-a}{1-a\,z^{-1}}=\frac{(1-a)\,z}{z-a} \end{aligned} \]
+<p>The pole is at \(z=a\), as the map predicts. On the unit circle, \(H(e^{i\omega})\) is the DTFT of \(h_j\), the frequency response. The output spectrum is \(S_y(\omega)=|H(e^{i\omega})|^2S_x(\omega)\), as in continuous time. Tables of z-transform pairs and properties are in <a href="https://en.wikipedia.org/wiki/Z-transform#Table_of_common_Z-transform_pairs">Wikipedia</a> and Oppenheim and Willsky, Signals and Systems, 10.5 and 10.6.</p>
+<p>These tools give the ACF of any filtered white noise. White noise \(e_t\) passes through a filter with the impulse response \(h_k\), so \(x_t=\sum_k h_ke_{t-k}\), and \(S_x(\omega)=|H(e^{i\omega})|^2\sigma^2\).</p>
+<p>The autocovariance of the output follows from 1.2. The \(e_t\) are uncorrelated, so only the terms with the same noise sample survive:</p>
+\[ \begin{aligned} \gamma(h)&=\operatorname{Cov}\Big(\sum_k h_ke_{t-k},\ \sum_j h_je_{t+h-j}\Big)\\ &=\sum_k h_k\,h_{k+h}\,\sigma^2 \end{aligned} \]
+<ul class="vars"><li>\(h_k\): the impulse response of the filter (here \(h\) is also the lag, and the subscript makes the difference clear). The pair \((k,j)\) gives the same noise sample when \(t-k=t+h-j\), that is \(j=k+h\).</li></ul>
+<p>The simplest such filter has no feedback.</p>
+<div class="key"><p><span class="lab" id="L24-11">Definition 24.11</span> (moving-average model). Let \(e_t\) be white noise and \(q\ge1\). In the <b>moving-average model</b> of order \(q\), MA(\(q\)), \(x_t=e_t+\theta_1e_{t-1}+\dots+\theta_qe_{t-q}\) with constants \(\theta_1,\dots,\theta_q\).</p>
+<p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Definition 2.5 (p. 12).)</p>
+</div>
+<p><b>Remark.</b> It is white noise after an FIR filter with \(q+1\) taps.</p>
+<p>The MA(1) model is</p>
+\[ x_t=e_t+\theta e_{t-1} \]
+<ul class="vars"><li>\(\theta\): the MA coefficient, the second tap. The first tap is 1 by convention.</li></ul>
+<p>The formula for \(\gamma(h)\) with the taps \(h_0=1\) and \(h_1=\theta\) gives three cases:</p>
+\[ \begin{aligned} \gamma(0)&=(1+\theta^2)\sigma^2\\ \gamma(1)&=\theta\sigma^2\\ \gamma(h)&=0\quad\text{for } h\ge2\\ \rho(1)&=\frac{\theta}{1+\theta^2} \end{aligned} \]
+<p>For \(\theta=0.5\), \(\rho(1)=0.5/1.25=0.4\) (Source: Wooldridge, Introductory Econometrics, 11.1). Does the sample ACF show the cut after lag 1? A simulation of \(10^4\) values gives 0.395 at lag 1 and \(-0.007\) at lag 2. The ACF of an MA(\(q\)) model is exactly 0 beyond lag \(q\), because the filter has no memory beyond \(q\) samples.</p>
+<p>The second filter feeds its output back, as the sampled RC filter does.</p>
+<div class="key"><p><span class="lab" id="L24-12">Definition 24.12</span> (autoregressive model). Let \(e_t\) be white noise. In the <b>autoregressive model</b> of order 1, AR(1), \(x_t=\phi x_{t-1}+e_t\) with a constant \(\phi\).</p>
+<p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Definition 2.8 (p. 14).)</p>
+</div>
+<ul class="vars"><li>The transfer function from \(e_t\) to \(x_t\) is \(H(z)=1/(1-\phi z^{-1})=z/(z-\phi)\), from the z-transform of both sides. It has one pole, at \(z=\phi\).</li></ul>
+<p>This is the sampled RC filter with \(a=\phi\), up to the input scale. The AR(1) model is a one-pole IIR filter. Its impulse response is \(h_k=\phi^k\). For \(\phi=0.8\), MATLAB's <code>filter</code> gives 1, 0.8, 0.64, 0.512, 0.4096. The filter is stable if and only if the pole lies inside the unit circle, \(|\phi|\lt1\). Then the impulse response dies out.</p>
+<div class="key"><p><span class="lab" id="L24-13">Theorem 24.13.</span> (Properties of the AR(1) model.) Let \(|\phi|\lt1\), and let \(e_t\) be white noise with the variance \(\sigma^2\gt0\). Then \(x_t=\sum_{k\ge0}\phi^ke_{t-k}\) is a weakly stationary solution of the AR(1) model \(x_t=\phi x_{t-1}+e_t\), and it has:</p>
+<ol><li>\(\gamma(0)=\dfrac{\sigma^2}{1-\phi^2}\).</li><li>\(\rho(h)=\phi^{|h|}\) for every whole number \(h\).</li><li>\(S(\omega)=\dfrac{\sigma^2}{1-2\phi\cos\omega+\phi^2}\).</li><li>\(\dfrac{S(0)}{\gamma(0)}=\dfrac{1+\phi}{1-\phi}\).</li></ol>
+<p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Example 2.1 (p. 15), for the autocovariance.)</p>
+</div>
+<ul class="vars"><li>The last ratio is the long-run factor of Theorem <a class="xr" href="#L24-6">24.6</a>.</li></ul>
+<details><summary>Proof: Theorem 24.13 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must show that \(x_t\) solves the model, and find its autocovariance and spectral density. The sum \(\sum_k|\phi|^k\) is finite, so the series for \(x_t\) converges in mean square.</p>
+<p><b>The solution.</b> Take the first term out of the sum: \(x_t=e_t+\phi\sum_{k\ge0}\phi^ke_{t-1-k}=e_t+\phi x_{t-1}\). The mean of \(x_t\) is 0. For \(h\ge0\), only equal times of the noise have a covariance, so</p>
+\[ \gamma(h)=\operatorname{Cov}(x_t,x_{t+h})=\sigma^2\sum_{k\ge0}\phi^k\phi^{k+h}=\phi^h\,\sigma^2\sum_{k\ge0}\phi^{2k}=\phi^h\,\frac{\sigma^2}{1-\phi^2} \]
+<p>This does not depend on \(t\), so the series is weakly stationary.</p>
+<p><b>1.</b> Take \(h=0\) in the formula. This proves part 1.</p>
+<p><b>2.</b> Divide \(\gamma(h)\) by \(\gamma(0)\), and use \(\gamma(-h)=\gamma(h)\). This proves part 2.</p>
+<p><b>3.</b> Let \(q=\phi e^{-i\omega}\), so \(|q|\lt1\). The terms \(h\) and \(-h\) of \(S(\omega)\) are complex conjugates. So the sum is a geometric series and its conjugate:</p>
+\[ \begin{aligned} S(\omega)&=\gamma(0)\Big[1+2\operatorname{Re}\sum_{h\ge1}q^h\Big]\\ &=\gamma(0)\operatorname{Re}\Big[1+\frac{2q}{1-q}\Big]\\ &=\gamma(0)\operatorname{Re}\frac{1+q}{1-q}\\ &=\gamma(0)\,\frac{1-|q|^2}{|1-q|^2} &&\text{multiply by }\frac{1-\bar q}{1-\bar q}\\ &=\frac{\sigma^2}{1-\phi^2}\cdot\frac{1-\phi^2}{1-2\phi\cos\omega+\phi^2} \end{aligned} \]
+<p>The last line uses \(|q|=|\phi|\) and \(|1-q|^2=(1-\phi\cos\omega)^2+\phi^2\sin^2\omega=1-2\phi\cos\omega+\phi^2\). This proves part 3.</p>
+<p><b>4.</b> At \(\omega=0\), part 3 gives \(S(0)=\sigma^2/(1-\phi)^2\). Divide by \(\gamma(0)\), and use \(1-\phi^2=(1-\phi)(1+\phi)\). This proves part 4. ∎</p>
+</details>
+<p><b>Remark.</b> A second route to part 1 uses stationarity. Take the variance of both sides of the model: \(\gamma(0)=\phi^2\gamma(0)+\sigma^2\). Then solve for \(\gamma(0)\).</p>
+
+<p>For \(\phi=0.8\) and \(\sigma=1\), the theorem gives \(\gamma(0)=1/0.36=2.78\) and the ACF 0.8, 0.64, 0.512 at lags 1 to 3. A simulation of \(10^4\) values gives the sample variance 2.92 and the sample ACF 0.809, 0.654, 0.527. The spectrum is low-pass: \(S(0)=1/0.2^2=25\) and \(S(\pi)=1/1.8^2=0.309\).</p>
+<p>For \(\phi=0.5\), the long-run factor is \(1.5/0.5=3\), the factor of the example in <a class="xr" href="#s24-1">24.1</a>. For \(\phi=0.9\), the ACF dies out slowly: it is 0.590, 0.349, and 0.122 at lags 5, 10, and 20 (Source: Wooldridge, Introductory Econometrics, 11.1).</p>
+<p>The data estimate \(\phi\) by a regression of \(x_t\) on \(x_{t-1}\), as in Section 14. With normal noise, this is the maximum likelihood estimate of <a class="xr" href="02-est.html#s2-4">2.4</a>, given the first value. MATLAB's <code>arima</code> and <code>estimate</code> give \(\hat\phi=0.8094\) for the simulated series above.</p>
+<details><summary>MATLAB: See the AR(1) filter, its pole, and its ACF</summary>
+<pre>rng(1); phi = 0.8; n = 1e4;
+filter(1, [1 -phi], [1 0 0 0 0])                % impulse response phi^k of H(z) = 1/(1-0.8z^-1)
+roots([1 -phi])                                 % the pole: z = 0.8, inside the unit circle
+x = filter(1, [1 -phi], randn(n, 1));           % AR(1): white noise through the IIR filter
+[var(x), 1/(1-phi^2)]                           % sample variance against sigma^2/(1-phi^2)
+acfAR = autocorr(x, &#x27;NumLags&#x27;, 3)&#x27;              % geometric decay: 0.8, 0.64, 0.51
+ma = filter([1 0.5], 1, randn(n, 1));           % MA(1): FIR filter with the taps 1 and 0.5
+acfMA = autocorr(ma, &#x27;NumLags&#x27;, 3)&#x27;             % rho(1) near 0.4, then near 0
+EstMdl = estimate(arima(1, 0, 0), x, &#x27;Display&#x27;, &#x27;off&#x27;);
+EstMdl.AR{1}                                    % the estimate of phi, near 0.8</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/econ/arima.html"><code>arima</code></a>, <a href="https://www.mathworks.com/help/econ/autocorr.html"><code>autocorr</code></a>, <a href="https://www.mathworks.com/help/econ/arima.estimate.html"><code>estimate</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/filter.html"><code>filter</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/roots.html"><code>roots</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.var.html"><code>var</code></a></p>
+<pre class="out">ans =
+    1.0000    0.8000    0.6400    0.5120    0.4096
+ans =
+    0.8000
+ans =
+    2.9191    2.7778
+acfAR =
+    1.0000    0.8093    0.6536    0.5270
+acfMA =
+    1.0000    0.3948   -0.0069   -0.0012
+ans =
+    0.8094</pre>
+</details>
+<p>The general models follow the same filter picture. An AR(\(p\)) model is an all-pole filter with \(p\) poles. An ARMA(\(p,q\)) model has \(p\) poles and \(q\) zeros, a rational transfer function (Source: <a href="https://en.wikipedia.org/wiki/Autoregressive_moving-average_model">Wikipedia</a>).</p>
+<div class="key"><p><span class="lab" id="L24-14">Theorem 24.14</span> (stationary solution of an ARMA model). Let \(e_t\) be white noise with the variance \(\sigma^2\). Let all roots of the polynomial \(z^p-\phi_1z^{p-1}-\dots-\phi_p\) have an absolute value less than 1. Then the ARMA model</p>
+\[ x_t-\phi_1x_{t-1}-\dots-\phi_px_{t-p}=e_t+\theta_1e_{t-1}+\dots+\theta_qe_{t-q} \]
+<p>has a weakly stationary solution \(x_t=\sum_{k\ge0}\psi_ke_{t-k}\) with \(\sum_k|\psi_k|\lt\infty\).</p>
+<p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Theorem 2.3 (p. 14).)</p>
+</div>
+<ul class="vars"><li>The solution is <b>causal</b>: it depends only on the present and the past noise. The roots are the poles of the filter.</li></ul>
+<details><summary>Proof: Theorem 24.14 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<p>We must find the numbers \(\psi_k\). Let \(r_1,\dots,r_p\) be the roots. For a complex number \(w\), let \(a(w)=1-\phi_1w-\dots-\phi_pw^p\) and \(b(w)=1+\theta_1w+\dots+\theta_qw^q\). Then \(a(w)=(1-r_1w)\cdots(1-r_pw)\).</p>
+<p><b>The numbers \(\psi_k\).</b> By hypothesis \(|r_j|\lt1\). So \(1/(1-r_jw)=\sum_kr_j^kw^k\) is a geometric series that converges absolutely for \(|w|\le1\). A product of absolutely convergent series is absolutely convergent. So \(b(w)/a(w)=\sum_{k\ge0}\psi_kw^k\) with \(\sum_k|\psi_k|\lt\infty\).</p>
+<p><b>The solution.</b> Let \(x_t=\sum_{k\ge0}\psi_ke_{t-k}\), which converges in mean square. The power series satisfy \(a(w)\sum_k\psi_kw^k=b(w)\). Compare the factors of \(w^k\) on both sides. The same comparison for \(e_{t-k}\) shows that \(x_t\) solves the model.</p>
+<p><b>Stationarity.</b> The mean of \(x_t\) is 0. For \(h\ge0\), \(\operatorname{Cov}(x_t,x_{t+h})=\sigma^2\sum_{k\ge0}\psi_k\psi_{k+h}\), and this does not depend on \(t\). This proves the claim. ∎</p>
+</details>
+<p>Many econometrics books state the same rule with the lag polynomial \(1-\phi_1w-\dots-\phi_pw^p\). Its roots are \(w=1/z\), so they must lie outside the unit circle. Both statements say the same thing.</p>
+<p>This is the stability rule of a causal filter, the sampled form of poles in the left half-plane. A stable filter has an impulse response that dies out, so the sum in the formula for \(\gamma\) converges.</p>
+<p>The ACF of an <span id="fm-ar-model"></span>AR model never reaches 0, so it does not show the order \(p\). A second tool does.</p>
+<div class="key"><p><span class="lab" id="L24-15">Definition 24.15</span> (partial autocorrelation). Let \(x_t\) be weakly stationary with the mean 0, and \(h\ge1\). The <b>partial autocorrelation</b> at the lag \(h\) is the coefficient \(\beta_h\) of \(x_{t-h}\) in the best linear prediction \(\beta_1x_{t-1}+\dots+\beta_hx_{t-h}\) of \(x_t\). Best means the smallest mean squared error.</p>
+<p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Definition 5.5 and Theorem 5.2 (p. 41).)</p>
+</div>
+<p>It is 0 beyond lag \(p\) for an AR(\(p\)) model.</p>
+<table><tr><th>Model</th><th>Filter</th><th>ACF</th><th>Partial ACF</th></tr>
+<tr><td>MA(\(q\))</td><td>FIR, zeros only</td><td>0 beyond lag \(q\)</td><td>dies out slowly</td></tr>
+<tr><td>AR(\(p\))</td><td>IIR, poles only</td><td>dies out geometrically</td><td>0 beyond lag \(p\)</td></tr>
+<tr><td>ARMA(\(p,q\))</td><td>poles and zeros</td><td>dies out</td><td>dies out</td></tr></table>
+<p>The stability rule fails at \(\phi=1\). The pole lies on the unit circle at \(z=1\). Then \(H(z)=1/(1-z^{-1})\) is the sampled integrator, an accumulator, and \(x_t\) is the random walk of <a class="xr" href="#s24-1">24.1</a>. Its variance \(t\sigma^2\) grows without bound, so no stationary solution exists. With \(\phi=1.05\), the pole lies outside the circle, and the series explodes.</p>
+<p>So the random walk is integrated white noise. An integrator with a noisy input drifts, and its output variance grows linearly in time. In continuous time, this limit is Brownian motion, the Wiener process (Source: <a href="https://en.wikipedia.org/wiki/Wiener_process">Wikipedia</a>).</p>
+<p>Differencing undoes the integrator. Read \(\Delta x_t\) as 'the change of \(x\) since the last sample'. The difference \(\Delta x_t=x_t-x_{t-1}\) is the filter \(1-z^{-1}\), with a zero at \(z=1\) that cancels the pole. An ARIMA(\(p,d,q\)) model says that the \(d\)-th difference of \(x_t\) is an ARMA(\(p,q\)) series (Source: <a href="https://en.wikipedia.org/wiki/Autoregressive_integrated_moving_average">Wikipedia</a>). The I stands for integrated. ARIMA(0,1,0) is the random walk.</p>
+<div class="key"><p><span class="lab" id="L24-16">Definition 24.16</span> (series of order 0 and 1).</p>
+<ol><li>A series is <b>I(0)</b>, integrated of order 0, if it is weakly stationary with a finite sum \(\sum_h|\gamma(h)|\) and \(S(0)\gt0\).</li><li>A series \(x_t\) is <b>I(1)</b> if its first difference \(\Delta x_t=x_t-x_{t-1}\) is I(0). An I(1) series has a <b>unit root</b>, a pole at \(z=1\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> The condition \(S(0)\gt0\) excludes the difference of a series that is already I(0).</p>
+<p>So a stationary ARMA series is white noise through a stable rational filter, and a unit root is a pole on the unit circle. The next subsection shows that a unit root breaks the usual regression.</p>
+
+<div class="mis"><p class="box-t">Common misconception</p><p>"The AR(1) ACF is 0 beyond lag 1, because the model uses only one lag." The ACF is \(\phi^h\), which is never 0. The value at lag 1 feeds into lag 2, and so on. Only the partial ACF stops at lag 1.</p></div>
+<div class="selftest"><h4>Self-test 24.2</h4>
+<div class="quiz" id="ex-24-2-1"><p><a class="qn" href="#ex-24-2-1">Exercise 24.2.1</a> <span class="r b">■ medium</span> <p>An AR(1) series has \(\phi=-0.5\) and \(\sigma=1\). Find \(\gamma(0)\), \(\rho(1)\), \(\rho(2)\), \(S(0)\), \(S(\pi)\), and the long-run factor. Is the filter low-pass or high-pass?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L24-13">24.13</a>. At \(\omega=\pi\), \(\cos\pi=-1\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The model is \(x_t=\phi x_{t-1}+e_t\), with \(\phi=-0.5\) and \(e_t\) white noise with the variance \(\sigma^2=1\). By Theorem <a class="xr" href="#L24-13">24.13</a>:</p>\[ \begin{aligned} \gamma(0)&=\frac{1}{1-0.25}=1.333\\ \rho(1)&=-0.5,\qquad\rho(2)=0.25\\ S(0)&=\frac{1}{(1-\phi)^2}=\frac1{2.25}=0.444\\ S(\pi)&=\frac{1}{(1+\phi)^2}=\frac1{0.25}=4\\ \frac{1+\phi}{1-\phi}&=\frac{0.5}{1.5}=0.333 \end{aligned} \]<p>The pole at \(z=-0.5\) gives more power at high frequency, so the filter is high-pass. The factor below 1 means that the mean is more precise than the iid formula says.</p><p>Answer: \(\gamma(0)=1.333\), \(\rho(1)=-0.5\), \(\rho(2)=0.25\), \(S(0)=0.444\), \(S(\pi)=4\), the factor is 1/3, and the filter is high-pass.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-24-2-2"><p><a class="qn" href="#ex-24-2-2">Exercise 24.2.2</a> <span class="r k">◆ hard</span> <p>Find the poles of (a) \(x_t=1.2x_{t-1}-0.35x_{t-2}+e_t\) and (b) \(x_t=0.5x_{t-1}+0.5x_{t-2}+e_t\). Which model is stationary? For the other one, write the model of \(\Delta x_t\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>By Theorem <a class="xr" href="#L24-14">24.14</a>, the poles are the roots of \(z^2-\phi_1z-\phi_2\). A root at \(z=1\) is a unit root.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>(a) Factor the polynomial:</p>\[ \begin{aligned} z^2-1.2z+0.35&=(z-0.5)(z-0.7) \end{aligned} \]<p>Both poles lie inside the unit circle, so (a) is stationary by Theorem <a class="xr" href="#L24-14">24.14</a>.</p><p>(b) Factor the polynomial:</p>\[ \begin{aligned} z^2-0.5z-0.5&=(z-1)(z+0.5) \end{aligned} \]<p>The pole at \(z=1\) is a unit root, so (b) is I(1). Subtract \(x_{t-1}\) from both sides:</p>\[ \begin{aligned} x_t-x_{t-1}&=-0.5x_{t-1}+0.5x_{t-2}+e_t\\ &=-0.5(x_{t-1}-x_{t-2})+e_t\\ \Delta x_t&=-0.5\,\Delta x_{t-1}+e_t \end{aligned} \]<p>Answer: (a) has the poles 0.5 and 0.7 and is stationary. (b) has the poles 1 and \(-0.5\). Its difference is a stationary AR(1) with \(\phi=-0.5\), so (b) is ARIMA(1,1,0).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-24-2-3"><p><a class="qn" href="#ex-24-2-3">Exercise 24.2.3</a> <span class="r g">● easy</span> <span class="tag">Multiple choice</span> <p>An AR(1) series has \(\phi=0.8\). Which pattern do its ACF and its partial ACF show?</p><ol type="A"><li>The ACF is 0 beyond lag 1, and the partial ACF dies out slowly.</li><li>The ACF dies out geometrically, and the partial ACF is 0 beyond lag 1.</li><li>Both are 0 beyond lag 1.</li><li>Both die out, and neither stops.</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>Ask whether the model feeds back its past output. Recall \(\rho(h)=\phi^{|h|}\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>B.</p><p>An AR(1) model feeds its past output back, so it is an IIR filter with one pole. Its ACF is \(\phi^{|h|}\), here 0.8, 0.64, 0.512, and it is never 0 (by <a class="xr" href="#s24-2">24.2</a>). Its partial ACF is the last coefficient of a regression on \(h\) lags, and it is 0 beyond lag 1. A describes an MA(1) model, an FIR filter with no memory beyond one sample. C fails, because the value at lag 1 feeds into lag 2, and so on. D describes an ARMA model with both poles and zeros.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s24-3">24.3 Unit roots, spurious regression, and cointegration <a class="hl" href="#s24-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>20–25 min</span></p>
+<p class="secq">Why do two random walks look related?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://otexts.com/fpp3/arima.html">Hyndman and Athanasopoulos, Forecasting: Principles and Practice, chapter 9</a>: differences and unit roots.</li><li><a href="https://en.wikipedia.org/wiki/Cointegration">Wikipedia: Cointegration</a>: the idea, and the usual tests.</li><li><a href="https://doi.org/10.1016/0304-4076(74)90034-7">Granger and Newbold, 1974</a>: the paper that showed spurious regressions.</li></ul></aside>
+<p>Section <a class="xr" href="14-reg.html">14</a> fits a line by least squares and tests the slope with a t statistic. The t test assumes errors without serial correlation. What happens when both series are random walks?</p>
+<p>Take two random walks \(x_t\) and \(y_t\), built from independent noise. They have no relation at all. Regress \(y_t\) on \(x_t\), and test the slope at the 5% level. Granger and Newbold found by simulation that the test rejects far more often than 5% (Source: <a href="https://doi.org/10.1016/0304-4076(74)90034-7">Granger and Newbold 1974</a>).</p>
+<div class="key"><p><span class="lab" id="L24-17">Definition 24.17.</span> <span id="fm-spurious-regression"></span>(Spurious regression.) Let two series be independent. A regression of one on the other is a <b>spurious regression</b> if its usual t test finds a significant slope with a high probability.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Example.</b> Two independent random walks give a spurious regression.</p>
+<p>How often does the test reject? A simulation with 2000 pairs of walks gives 67.1% for \(n=50\) and 84.9% for \(n=250\). Wooldridge reports 66.2% and 84.7% from a larger simulation (Source: Wooldridge, Introductory Econometrics, 18.3). The regression of the differences \(\Delta y_t\) on \(\Delta x_t\) rejects 5.1% and 5.05% of the time, close to the nominal 5%.</p>
+<details><summary>MATLAB: See a spurious regression on two independent random walks</summary>
+<pre>rng(2); R = 2000;
+for n = [50 250]
+  rejLevel = 0; rejDiff = 0;
+  for r = 1:R
+    x = cumsum(randn(n, 1)); y = cumsum(randn(n, 1));     % two independent random walks
+    m = fitlm(x, y); rejLevel = rejLevel + (m.Coefficients.pValue(2) &lt; 0.05);
+    m = fitlm(diff(x), diff(y)); rejDiff = rejDiff + (m.Coefficients.pValue(2) &lt; 0.05);
+  end
+  [n, rejLevel/R, rejDiff/R]                    % rejection rates of a 5% t-test: levels, differences
+end</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.cumsum.html"><code>cumsum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.diff.html"><code>diff</code></a>, <a href="https://www.mathworks.com/help/stats/fitlm.html"><code>fitlm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a></p>
+<pre class="out">ans =
+   50.0000    0.6705    0.0510
+ans =
+  250.0000    0.8490    0.0505</pre>
+</details>
+<p>The reason follows from 24.1. Under \(H_0\), the slope is 0, so the error of the regression is \(y_t\) minus a constant. That error is a random walk. Its ACF stays near 1, so the long-run factor of Theorem <a class="xr" href="#L24-6">24.6</a> has no finite value. The usual standard error assumes the factor 1, and the t statistic grows without bound as \(n\) grows. The rejection rate rises with \(n\), as the simulation shows.</p>
+<p>Serial correlation alone does not cause this failure. Regress two independent stationary AR(1) series with \(\phi=0.5\). Their errors have a finite long-run factor, so the HAC standard error of <a class="xr" href="#s24-1">24.1</a> repairs the test as \(n\) grows. In a simulation with 2000 pairs, the usual t test rejects 13.2% of the time at \(n=100\) and 13.0% at \(n=1000\).</p>
+<p>The Newey–West test with \(g=\lfloor4(n/100)^{2/9}\rfloor\) rejects 9.7% and 7.3% of the time. The brackets \(\lfloor u\rfloor\) mean 'round \(u\) down to a whole number'.</p>
+<p>So the first question for a series is whether it has a unit root. The <span id="fm-dickey-fuller-test"></span>Dickey–Fuller test answers it (Sources: <a href="https://en.wikipedia.org/wiki/Dickey%E2%80%93Fuller_test">Wikipedia</a>, <a href="https://doi.org/10.1080/01621459.1979.10482531">Dickey and Fuller 1979</a>). Start from the AR(1) model with a constant, and subtract \(y_{t-1}\) from both sides:</p>
+\[ \begin{aligned} y_t&=\alpha+\phi y_{t-1}+e_t\\ y_t-y_{t-1}&=\alpha+(\phi-1)\,y_{t-1}+e_t\\ \Delta y_t&=\alpha+\theta\,y_{t-1}+e_t \end{aligned} \]
+<ul class="vars"><li>\(\alpha\): a constant. \(\theta=\phi-1\). As in Section <a class="xr" href="04-tests.html">4</a>, \(H_0\) is the null hypothesis, the claim that the test tries to reject, and \(H_1\) is the alternative. The unit root \(\phi=1\) is \(\theta=0\). \(H_0:\theta=0\) (unit root), against \(H_1:\theta\lt0\) (stationary).</li></ul>
+<p>The test statistic is the usual t statistic \(t=\hat\theta/\mathrm{SE}(\hat\theta)\) of the regression of \(\Delta y_t\) on \(y_{t-1}\). But under \(H_0\), it does not have the t or normal distribution, even for a large \(n\). Its limit is the Dickey–Fuller distribution, which lies to the left of \(N(0,1)\).</p>
+<p>The cause is the size of the regressor. Under \(H_0\), \(y_{t-1}\) is a random walk with \(\operatorname{Var}(y_{t-1})=(t-1)\sigma^2\), by <a class="xr" href="#s24-1">24.1</a>. Sum the expected squares, with \(y_0=0\):</p>
+\[ \begin{aligned} E\Big[\sum_{t=1}^{n}y_{t-1}^2\Big]&=\sum_{t=1}^{n}(t-1)\,\sigma^2\\ &=\frac{n(n-1)}{2}\,\sigma^2 \end{aligned} \]
+<p>This sum grows like \(n^2\), not like \(n\) as in the iid case. So \(\hat\theta\) shrinks like \(1/n\), not like \(1/\sqrt n\). Both the top and the bottom of the t statistic stay random in the limit. They converge to integrals of Brownian motion, and their ratio is not normal (Dickey and Fuller 1979).</p>
+<div class="key"><p><span class="lab" id="L24-18">Theorem 24.18</span> (Dickey–Fuller distribution). Let \(x_t=x_{t-1}+e_t\) with iid \(e_t\) that have the mean 0 and a finite variance \(\sigma^2\gt0\). Fit \(\Delta x_t=\alpha+\theta x_{t-1}+e_t\) by OLS to \(n\) values, and let \(t_n\) be the t statistic of \(\theta\). Then \(t_n\) converges in distribution to a fixed law, the <b>Dickey–Fuller distribution</b>, which does not depend on \(\sigma\). This law is not normal. Its quantiles at 1%, 2.5%, 5% and 10% are \(-3.43\), \(-3.12\), \(-2.86\) and \(-2.57\).</p>
+<p>This theorem is stated, not proved here (Dickey and Fuller 1979).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>Does the asymptotic value hold for a finite series? A simulation of \(10^4\) random walks with \(n=200\) gives the 5% point \(-2.84\). The normal cutoff \(-1.645\) rejects a true unit root 45.6% of the time, not 5%.</p>
+<p>The augmented Dickey–Fuller (ADF) test adds lagged differences \(\Delta y_{t-1},\dots,\Delta y_{t-p}\) to the regression. They absorb the short-term correlation of \(\Delta y_t\), and the critical values stay the same (Source: <a href="https://en.wikipedia.org/wiki/Augmented_Dickey%E2%80%93Fuller_test">Wikipedia</a>). MATLAB's <code>adftest</code> runs it. For a simulated random walk with \(n=200\), the p-value is 0.427. For an AR(1) series with \(\phi=0.9\), it is 0.0098.</p>
+<p>A unit root does not exclude a real relation. Interest rates for 3 and 6 months each wander like random walks, but their difference stays near a fixed level (Source: Wooldridge, Introductory Econometrics, 18.4).</p>
+<div class="key"><p><span class="lab" id="L24-19">Definition 24.19</span> (cointegration). Two I(1) series \(x_t\) and \(y_t\) are <b>cointegrated</b> if there is a number \(\beta\ne0\) such that \(y_t-\beta x_t\) is an I(0) series.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(\beta\): the cointegration coefficient. \(y_t-\beta x_t\): the equilibrium error, which keeps returning to its mean.</li></ul>
+<p>A phase-locked loop gives the engineering picture (Source: <a href="https://en.wikipedia.org/wiki/Phase-locked_loop">Wikipedia</a>). The phase of each free oscillator drifts like a random walk, because of phase noise. The loop feeds the phase error back, so the error stays bounded. The two locked phases are cointegrated with \(\beta=1\).</p>
+<p>The Engle–Granger test has two steps. First, regress \(y_t\) on \(x_t\) by least squares to get \(\hat\beta\) and the residuals \(\hat u_t\). Second, run the Dickey–Fuller test on \(\hat u_t\). The null hypothesis is no cointegration, a unit root in \(u_t\).</p>
+<p>The critical values are more negative than in Theorem <a class="xr" href="#L24-18">24.18</a>. The reason is that least squares picks the \(\hat\beta\) whose residuals look most stationary. The asymptotic 5% value is \(-3.34\) for two series without a trend (Source: Wooldridge, Introductory Econometrics, 18.4).</p>
+<p>For example, let \(x_t\) be a random walk and \(y_t=2x_t+\varepsilon_t\) with white noise \(\varepsilon_t\), with \(n=200\). MATLAB's <code>egcitest</code> gives the statistic \(-15.56\), against the 5% value \(-3.37\) for this \(n\). The p-value is 0.001, the smallest value of its table. If \(y_t\) is a second, independent random walk instead, the p-value is 0.739.</p>
+<details><summary>MATLAB: See the Dickey–Fuller distribution and the Engle–Granger test</summary>
+<pre>rng(3); n = 200; R = 1e4;
+Y = cumsum(randn(n, R)); dY = diff(Y); L = Y(1:end-1, :);   % random walks: H0 is true
+Lc = L - mean(L); b = sum(Lc.*dY)./sum(Lc.^2);              % OLS slope of dY on [1, L]
+res = dY - mean(dY) - b.*Lc; s2 = sum(res.^2)/(n-3);
+t = b./sqrt(s2./sum(Lc.^2));                                % the Dickey-Fuller t statistic
+[quantile(t, 0.05), mean(t &lt; -1.645)]           % 5% point near -2.86, and the rejection rate of the normal cutoff
+[~, pRW] = adftest(cumsum(randn(n, 1)), &#x27;Model&#x27;, &#x27;ARD&#x27;)              % random walk: large p-value
+[~, pAR] = adftest(filter(1, [1 -0.9], randn(n, 1)), &#x27;Model&#x27;, &#x27;ARD&#x27;) % AR(1), phi = 0.9
+x = cumsum(randn(n, 1));
+[~, pCo, tCo, cv] = egcitest([2*x + randn(n, 1), x]) % cointegrated pair: small p-value
+[~, pSp] = egcitest([cumsum(randn(n, 1)), x])   % independent walks: large p-value</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/econ/adftest.html"><code>adftest</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.cumsum.html"><code>cumsum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.diff.html"><code>diff</code></a>, <a href="https://www.mathworks.com/help/econ/egcitest.html"><code>egcitest</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/filter.html"><code>filter</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/quantile.html"><code>quantile</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p>
+<pre class="out">ans =
+   -2.8446    0.4560
+pRW =
+    0.4270
+pAR =
+    0.0098
+pCo =
+   1.0000e-03
+tCo =
+  -15.5638
+cv =
+   -3.3669
+pSp =
+    0.7394</pre>
+</details>
+<p>A cointegrated pair keeps returning to its equilibrium. A model of the changes can show this pull.</p>
+<div class="key"><p><span class="lab" id="L24-20">Definition 24.20.</span> <span id="fm-error-correction-model"></span>(Error correction model.) Let \(x_t\) and \(y_t\) be cointegrated with the coefficient \(\beta\). An <b>error correction model</b> for \(y_t\) is \(\Delta y_t=\alpha+\lambda\,(y_{t-1}-\beta x_{t-1})+\delta\,\Delta x_t+e_t\) with white noise \(e_t\) and constants \(\alpha\), \(\delta\) and \(\lambda\lt0\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(\lambda\): the speed of the correction. A negative \(\lambda\) pulls \(y\) back toward \(\beta x\). \(\delta\): the short-term effect of a change in \(x\).</li></ul>
+<p>All terms in this model are I(0). So the usual regression tools of Section <a class="xr" href="14-reg.html">14</a> apply, and the model avoids the spurious regression. In the phase-locked loop, \(\lambda\) is the loop gain on the phase error.</p>
+<p>So a regression of I(1) series is valid only after differencing, or when the series are cointegrated. The tests of this subsection tell the cases apart.</p>
+
+<p class="tie">Section <a class="xr" href="#s24-4">24.4</a> models several series together.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A large p-value proves a unit root." It shows only that the data cannot tell \(\phi=1\) from a \(\phi\) near 1. A simulation of \(2\times10^4\) series with \(n=100\) shows how weak the test is near \(\phi=1\). The 5% Dickey–Fuller test rejects 8.5% of the time for \(\phi=0.97\), and 33% of the time for \(\phi=0.9\). This is low power in the sense of <a class="xr" href="04-tests.html#s4-5">4.5</a>.</p><p>"A significant slope between two wandering series shows a relation." Two independent random walks give a spurious regression. The test rejects 67.1% of the time at \(n=50\) and 84.9% at \(n=250\), by <a class="xr" href="#s24-3">24.3</a>.</p><p>"The Dickey–Fuller t statistic can use the normal cutoff." Under a unit root, its distribution is not normal. The cutoff \(-1.645\) rejects a true unit root 45.6% of the time, not 5%.</p></div>
+<div class="selftest"><h4>Self-test 24.3</h4>
+<div class="quiz" id="ex-24-3-1"><p><a class="qn" href="#ex-24-3-1">Exercise 24.3.1</a> <span class="r g">● easy</span> <p>A Dickey–Fuller regression with a constant on 123 quarterly interest rates gives \(\hat\theta=-0.091\) with the standard error 0.037. Test for a unit root at the 5% and 10% levels. What does the normal cutoff \(-1.645\) say?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compare the t statistic with the critical values of Theorem <a class="xr" href="#L24-18">24.18</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(y_t\) be the rate in quarter \(t\). The regression is \(\Delta y_t=\alpha+\theta y_{t-1}+e_t\), with \(\theta=\phi-1\). The null hypothesis of a unit root is \(H_0:\theta=0\). The t statistic and the estimate of \(\phi\) are:</p>\[ \begin{aligned} t&=\frac{-0.091}{0.037}=-2.46\\ \hat\phi&=1+\hat\theta=0.909 \end{aligned} \]<p>By Theorem <a class="xr" href="#L24-18">24.18</a>, the 5% value is \(-2.86\) and the 10% value is \(-2.57\). The statistic \(-2.46\) lies above both, so the test does not reject the unit root. The normal cutoff \(-1.645\) rejects, but it is the wrong distribution under \(H_0\).</p><p>Answer: no rejection at 5% or 10%. The data do not exclude a unit root, but they do not prove it either.</p><p class="src">(Source: Wooldridge, Introductory Econometrics, 18.2, Example 18.2)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-24-3-2"><p><a class="qn" href="#ex-24-3-2">Exercise 24.3.2</a> <span class="r b">■ medium</span> <span class="tag">MATLAB</span> <p>Write a MATLAB script with <code>rng(7)</code> that simulates 2000 pairs of independent random walks of length \(n=100\). Report the share of 5% slope tests that reject, for the regression in levels and for the regression in differences.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use <code>cumsum(randn(n, 1))</code> for a walk and <code>fitlm</code> for the regression. The p-value of the slope is <code>m.Coefficients.pValue(2)</code>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><pre><code>rng(7); R = 2000; n = 100; rejL = 0; rejD = 0;
+for r = 1:R
+    x = cumsum(randn(n, 1)); y = cumsum(randn(n, 1));
+    m = fitlm(x, y);             rejL = rejL + (m.Coefficients.pValue(2) &lt; 0.05);
+    m = fitlm(diff(x), diff(y)); rejD = rejD + (m.Coefficients.pValue(2) &lt; 0.05);
+end
+fprintf('levels %.4f, differences %.4f\n', rejL/R, rejD/R)</code></pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.cumsum.html"><code>cumsum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.diff.html"><code>diff</code></a>, <a href="https://www.mathworks.com/help/stats/fitlm.html"><code>fitlm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a></p><p>Output:</p><pre><code>levels 0.7525, differences 0.0490</code></pre><p>The levels regression rejects 75% of the time, between the rates for \(n=50\) and \(n=250\) in <a class="xr" href="#s24-3">24.3</a>. The differences are white noise, so their test keeps its 5% level.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-24-3-3"><p><a class="qn" href="#ex-24-3-3">Exercise 24.3.3</a> <span class="r b">■ medium</span> <span class="tag">Matching</span> <p>Match each regression or test to its behavior.</p><ol><li>The t test of the slope of one independent random walk on another</li><li>The t test of the slope of their differences</li><li>The Dickey–Fuller t statistic under a unit root, with the normal cutoff \(-1.645\)</li><li>The Engle–Granger critical values</li></ol><ol type="A"><li>Rejects about 5% of the time</li><li>More negative than the Dickey–Fuller values</li><li>Rejects far more often than 5%, and more so as \(n\) grows</li><li>Rejects a true unit root about 46% of the time</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>A random walk has no finite long-run factor. Its difference is white noise.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>1-C, 2-A, 3-D, 4-B.</p><p>1-C: the error is a random walk, so the usual SE is far too small, and the t statistic grows with \(n\) (by <a class="xr" href="#s24-3">24.3</a>).</p><p>2-A: the differences are white noise, so the assumptions of the t test hold (by <a class="xr" href="#s24-3">24.3</a>).</p><p>3-D: the Dickey–Fuller distribution lies to the left of \(N(0,1)\), and the simulation gives 45.6% (by <a class="xr" href="#s24-3">24.3</a>).</p><p>4-B: least squares picks the \(\hat\beta\) whose residuals look most stationary (by <a class="xr" href="#s24-3">24.3</a>).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s24-4">24.4 VAR models, Granger causality, and GARCH <a class="hl" href="#s24-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>? optional</span><span>25–30 min</span></p>
+<p class="secq">How do several series, and their volatility, move together?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://otexts.com/fpp3/advanced.html">Hyndman and Athanasopoulos, Forecasting: Principles and Practice, chapter 12</a>: vector autoregressions.</li><li><a href="https://en.wikipedia.org/wiki/Autoregressive_conditional_heteroskedasticity">Wikipedia: ARCH and GARCH</a>: the family of models.</li><li><a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Grandell, Time Series Analysis</a>, pp. 92–98: lecture notes with proofs. ◆&nbsp;hard</li></ul></aside>
+<p class="tie">Section <a class="xr" href="#s24-2">24.2</a> modeled one series with its own past.</p>
+<p>How do several series act on each other over time? Examples are inflation and unemployment, or the outputs of two coupled sensors. One model treats them together.</p>
+<div class="key"><p><span class="lab" id="L24-21">Definition 24.21</span> (vector autoregression). Let \(\mathbf x_t\) be a vector of \(k\) series. In the <b>vector autoregression</b> of order 1, VAR(1), \(\mathbf x_t=A\,\mathbf x_{t-1}+\mathbf e_t\) with a constant \(k\times k\) matrix \(A\). The noise vectors \(\mathbf e_t\) have the mean 0 and the same covariance matrix, and they are uncorrelated between different times.</p>
+<p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Definition 9.5 (p. 92), for the general model.)</p>
+</div>
+<ul class="vars"><li>So each series can depend on the past of all \(k\) series.</li></ul>
+<p>A network of coupled RC stages, each driven by its own noise, is a VAR. Sampling gives one difference equation per stage, coupled through \(A\). Repeated substitution gives \(\mathbf x_t=\sum_k A^k\mathbf e_{t-k}\). This sum converges, and the VAR is stationary, if all eigenvalues of \(A\) lie inside the unit circle. The eigenvalues of \(A\) are the poles of the vector filter.</p>
+<p>For example, take \(A=\begin{pmatrix}0.5&0.3\\0&0.4\end{pmatrix}\). The second series feeds the first, but the first does not feed the second. Can the data recover \(A\)? A simulation of 500 values, fit with MATLAB's <code>varm</code> and <code>estimate</code>, gives</p>
+\[ \hat A=\begin{pmatrix}0.522&0.340\\0.026&0.448\end{pmatrix} \]
+<p>The eigenvalues of \(\hat A\) are 0.586 and 0.384, both inside the unit circle.</p>
+<p>The zero in \(A\) raises a question: does one series help to forecast another? This is the idea of <span id="fm-granger-causality"></span>Granger causality (Sources: <a href="https://en.wikipedia.org/wiki/Granger_causality">Wikipedia</a>, <a href="https://doi.org/10.2307/1912791">Granger 1969</a>).</p>
+<div class="key"><p><span class="lab" id="L24-22">Definition 24.22</span> (Granger causality). Let \(y_t\) and \(z_t\) be two series with finite means. The series \(z\) <b>Granger-causes</b> \(y\) if the past of \(z\) changes the prediction of \(y_t\) from the past of \(y\):</p>
+\[ E[y_t\mid y_{t-1},z_{t-1},y_{t-2},z_{t-2},\dots]\ne E[y_t\mid y_{t-1},y_{t-2},\dots]\quad\text{with a positive probability} \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> The word is about prediction. It does not say that \(z\) is a cause of \(y\).</p>
+<p>In a VAR, \(z\) does not Granger-cause \(y\) exactly when all coefficients of the lags of \(z\) in the equation of \(y\) are 0. The test of this \(H_0\) is a likelihood ratio or Wald test. By Theorem <a class="xr" href="04-tests.html#L4-8">4.8</a>, its statistic is approximately \(\chi^2_r\), with \(r\) the number of zero coefficients. Read \(\chi^2_r\) as 'the chi-squared distribution with \(r\) degrees of freedom'.</p>
+<p>In the example, \(r=1\) for each direction. The test that the second series Granger-causes the first gives the p-value \(1.05\times10^{-17}\). The test in the other direction gives 0.469. Both results match the true \(A\).</p>
+<p>The models so far describe the mean of a series. The last model describes its variance. Financial returns show volatility clustering: large changes tend to follow large changes, of either sign (Source: <a href="https://en.wikipedia.org/wiki/Volatility_clustering">Wikipedia</a>).</p>
+<div class="key"><p><span class="lab" id="L24-23">Definition 24.23.</span> (GARCH(1,1) model.) Let \(\varepsilon_t\) be iid with the mean 0 and the variance 1. In the <b>GARCH(1,1) model</b>, the return is \(r_t=\sigma_t\varepsilon_t\) with \(\sigma_t^2=\omega+\alpha\,r_{t-1}^2+\beta\,\sigma_{t-1}^2\), \(\sigma_t\gt0\), and constants \(\omega\gt0\), \(\alpha\ge0\), \(\beta\ge0\). Every \(\varepsilon_t\) is independent of the values of the model before the time \(t\).</p>
+<p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, Definition 10.2 (p. 98).)</p>
+</div>
+<ul class="vars"><li>\(\sigma_t^2\) is the conditional variance of \(r_t\), known from the past. The case \(\beta=0\) is the ARCH model.</li></ul>
+<p>The engineering picture is amplitude modulation. White noise \(\varepsilon_t\) gets a slowly varying envelope \(\sigma_t\). The envelope is a low-pass filter of the past squared output.</p>
+<div class="key"><p><span class="lab" id="L24-24">Theorem 24.24.</span> (Properties of the GARCH(1,1) model.) Let \(r_t\) be a weakly stationary series from the GARCH(1,1) model with \(\alpha+\beta\lt1\). Then:</p>
+<ol><li>\(r_t\) is white noise with the variance \(\omega/(1-\alpha-\beta)\).</li><li>Let \(\alpha\gt0\), let \(\varepsilon_t^2\) not be constant, and let \(r_t^2\) be weakly stationary with a finite variance. Then \(\operatorname{Cov}(r_t^2,r_{t+h}^2)\gt0\) for every \(h\ge1\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 24.24 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find the covariances of the returns and of their squares.</p>
+<p><b>1.</b> The mean is \(E[r_t]=E[\sigma_t]\,E[\varepsilon_t]=0\). The noise \(\varepsilon_t\) is independent of the past, and \(\sigma_t\) and \(r_{t-h}\) depend only on the past. So the expectation of the product splits, for \(h\ge1\):</p>
+\[ \begin{aligned} E[r_tr_{t-h}]&=E[\varepsilon_t\,\sigma_tr_{t-h}]\\ &=E[\varepsilon_t]\,E[\sigma_tr_{t-h}]\\ &=0 \end{aligned} \]
+<p>Now the variance. \(E[r_t^2]=E[\sigma_t^2]\,E[\varepsilon_t^2]=E[\sigma_t^2]\). Call this value \(v\), the same at all times by stationarity. Take the expectation of the variance equation:</p>
+\[ \begin{aligned} v&=\omega+\alpha v+\beta v\\ (1-\alpha-\beta)\,v&=\omega\\ v&=\frac{\omega}{1-\alpha-\beta} \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> Let \(\nu_t=r_t^2-\sigma_t^2=\sigma_t^2(\varepsilon_t^2-1)\). Given the past, \(\sigma_t^2\) is fixed and \(E[\varepsilon_t^2-1]=0\). So \(E[\nu_t\mid\text{past}]=0\).</p>
+<p>By Adam's law, \(\nu_t\) has mean 0 and is uncorrelated with every value of the past, including \(\nu_s\) for \(s\lt t\). So \(\nu_t\) is white noise, with a variance \(\sigma_\nu^2\). This variance is positive, because \(\varepsilon_t^2\) is not constant. Replace \(\sigma_{t-1}^2\) by \(r_{t-1}^2-\nu_{t-1}\) in the variance equation, and add \(\nu_t\) to both sides:</p>
+\[ \begin{aligned} r_t^2&=\sigma_t^2+\nu_t\\ &=\omega+\alpha r_{t-1}^2+\beta\,(r_{t-1}^2-\nu_{t-1})+\nu_t\\ &=\omega+(\alpha+\beta)\,r_{t-1}^2+\nu_t-\beta\nu_{t-1} \end{aligned} \]
+<p>This is an ARMA(1,1) model for \(r_t^2\), with the pole at \(\phi=\alpha+\beta\lt1\). Its autocovariances \(\gamma(h)\) follow from the model. Write \(y_t=r_t^2-v\), so that \(y_t=\phi y_{t-1}+\nu_t-\beta\nu_{t-1}\). The noise \(\nu_t\) is uncorrelated with the past value \(y_{t-1}\). The value \(y_{t-1}\) contains \(\nu_{t-1}\) once, so \(\operatorname{Cov}(y_{t-1},\nu_{t-1})=\sigma_\nu^2\). Take the variance of both sides, and then the covariance with \(y_{t-1}\):</p>
+\[ \begin{aligned} \gamma(0)&=\phi^2\gamma(0)+\sigma_\nu^2+\beta^2\sigma_\nu^2-2\phi\beta\sigma_\nu^2 &&\text{variance of the three terms}\\ \gamma(0)&=\sigma_\nu^2\,\frac{1+\beta^2-2\phi\beta}{1-\phi^2}\\ \gamma(1)&=\phi\gamma(0)-\beta\sigma_\nu^2 &&\text{covariance with }y_{t-1}\\ &=\sigma_\nu^2\,\frac{\phi(1+\beta^2-2\phi\beta)-\beta(1-\phi^2)}{1-\phi^2}\\ &=\sigma_\nu^2\,\frac{(\phi-\beta)(1-\phi\beta)}{1-\phi^2} &&\text{expand both sides to check}\\ &=\sigma_\nu^2\,\frac{\alpha\,(1-\phi\beta)}{1-\phi^2} &&\phi-\beta=\alpha \end{aligned} \]
+<p>Both \(\phi\) and \(\beta\) are less than 1, so \(1-\phi\beta\gt0\) and \(1-\phi^2\gt0\). So \(\gamma(1)\gt0\) when \(\alpha\gt0\). For \(h\ge2\), the noise terms are uncorrelated with \(y_{t-h}\), so \(\gamma(h)=\phi\,\gamma(h-1)\). So \(\gamma(h)=\phi^{h-1}\gamma(1)\gt0\) for all \(h\ge1\).</p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>The persistence \(\alpha+\beta\) is the pole of the variance. With \(\alpha+\beta=0.95\), a shock to the variance loses half of its effect after \(\ln0.5/\ln0.95=13.5\) periods.</p>
+<p>For example, take \(\omega=0.05\), \(\alpha=0.1\), and \(\beta=0.85\), so the variance is \(0.05/0.05=1\). Does the series look like white noise? A simulation of \(10^4\) values gives the sample ACF \(-0.004\) at lag 1 for \(r_t\), but 0.196 for \(r_t^2\). MATLAB's <code>garch</code> and <code>estimate</code> give \(\hat\omega=0.049\), \(\hat\alpha=0.114\), and \(\hat\beta=0.842\).</p>
+<details><summary>MATLAB: See a VAR with a Granger test, and a GARCH series</summary>
+<pre>rng(4); n = 500; A = [0.5 0.3; 0 0.4];          % x2 feeds x1, x1 does not feed x2
+x = zeros(n, 2); e = randn(n, 2);
+for t = 2:n, x(t, :) = (A*x(t-1, :)&#x27;)&#x27; + e(t, :); end
+Mdl = estimate(varm(2, 1), x, &#x27;Display&#x27;, &#x27;off&#x27;);
+Mdl.AR{1}                                       % estimate of A
+eig(Mdl.AR{1})                                  % both eigenvalues inside the unit circle: stationary
+[~, s] = gctest(Mdl, &#x27;Display&#x27;, false);
+pGranger = num2str(s.PValue&#x27;, 3)                % Granger tests: x2 to x1, then x1 to x2
+G = garch(&#x27;Constant&#x27;, 0.05, &#x27;GARCH&#x27;, 0.85, &#x27;ARCH&#x27;, 0.1);
+[~, r] = simulate(G, 1e4);                      % returns with a changing variance
+acfR = autocorr(r, &#x27;NumLags&#x27;, 2)&#x27;               % near 0: no serial correlation in r
+acfR2 = autocorr(r.^2, &#x27;NumLags&#x27;, 2)&#x27;           % clearly positive: the variance has memory
+Est = estimate(garch(1, 1), r, &#x27;Display&#x27;, &#x27;off&#x27;);
+[Est.Constant, Est.ARCH{1}, Est.GARCH{1}]       % near 0.05, 0.10, 0.85</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/econ/autocorr.html"><code>autocorr</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/eig.html"><code>eig</code></a>, <a href="https://www.mathworks.com/help/econ/arima.estimate.html"><code>estimate</code></a>, <a href="https://www.mathworks.com/help/econ/garch.html"><code>garch</code></a>, <a href="https://www.mathworks.com/help/econ/gctest.html"><code>gctest</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/num2str.html"><code>num2str</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/econ/arima.simulate.html"><code>simulate</code></a>, <a href="https://www.mathworks.com/help/econ/varm.html"><code>varm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">ans =
+    0.5222    0.3403
+    0.0260    0.4483
+ans =
+    0.5864
+    0.3841
+pGranger =
+    &#x27;1.05e-17     0.469&#x27;
+acfR =
+    1.0000   -0.0040    0.0066
+acfR2 =
+    1.0000    0.1955    0.1734
+ans =
+    0.0494    0.1136    0.8424</pre>
+</details>
+<p>This example is the dependent white noise that 24.1 promised. Zero correlation does not mean independence, just as in the example of <a class="xr" href="01-prob.html#s1-2">1.2</a>.</p>
+<p>Iid noise does not cluster. Its squares are also uncorrelated, so it is the <span id="fm-garch-model"></span>GARCH model with \(\alpha=\beta=0\).</p>
+<p>For a regression with GARCH errors, least squares stays consistent. The robust standard errors of Section <a class="xr" href="14-reg.html">14</a> handle the changing variance (Source: Wooldridge, Introductory Econometrics, 12.6). GARCH adds a model of the variance itself, which risk forecasts need.</p>
+<p>So a series can be white noise in its mean and still be predictable in its variance. GARCH models this second layer.</p>
+<p class="tie">Section <a class="xr" href="25-gmm.html">25</a> returns to estimation, for models that give only a few moment conditions.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"Granger causality is causality." It is only a statement about forecasts. Non-example: a common cause \(w\) drives \(z\) after one period and \(y\) after two periods. Then past \(z\) predicts \(y\), so \(z\) Granger-causes \(y\). But a change of \(z\) by itself does nothing to \(y\).</p></div>
+<div class="selftest"><h4>Self-test 24.4</h4>
+<div class="quiz" id="ex-24-4-1"><p><a class="qn" href="#ex-24-4-1">Exercise 24.4.1</a> <span class="r g">● easy</span> <p>A GARCH(1,1) model has \(\omega=0.02\), \(\alpha=0.08\), and \(\beta=0.9\). Find the unconditional variance and the half-life of a variance shock. Yesterday \(r_{t-1}=3\) and \(\sigma_{t-1}^2=1\). Find \(\sigma_t^2\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L24-24">24.24</a>. The half-life solves \((\alpha+\beta)^k=0.5\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The model is \(r_t=\sigma_t\varepsilon_t\), with \(\varepsilon_t\) iid with mean 0 and variance 1, and \(\sigma_t^2=\omega+\alpha r_{t-1}^2+\beta\sigma_{t-1}^2\). The unconditional variance is \(v=E[r_t^2]\). The conditional variance \(\sigma_t^2\) is a known number, given the past values \(r_{t-1}=3\) and \(\sigma_{t-1}^2=1\). By Theorem <a class="xr" href="#L24-24">24.24</a> and the variance equation:</p>\[ \begin{aligned} v&=\frac{0.02}{1-0.08-0.9}=\frac{0.02}{0.02}=1\\ k&=\frac{\ln0.5}{\ln0.98}=34.3\\ \sigma_t^2&=0.02+0.08\cdot3^2+0.9\cdot1\\ &=0.02+0.72+0.9=1.64 \end{aligned} \]<p>Answer: the variance is 1, the half-life is 34.3 periods, and \(\sigma_t^2=1.64\). One large return raises the next variance by 64%.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-24-4-2"><p><a class="qn" href="#ex-24-4-2">Exercise 24.4.2</a> <span class="r b">■ medium</span> <p>Two VAR(1) models have (a) \(A=\begin{pmatrix}0.9&0.5\\0&0.8\end{pmatrix}\) and (b) \(A=\begin{pmatrix}0.6&0.4\\0.4&0.6\end{pmatrix}\). For each, find the eigenvalues and decide whether the VAR is stationary. In (a), which series Granger-causes the other? In (b), find a combination of \(x_1\) and \(x_2\) that is stationary.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>A triangular matrix has its diagonal as eigenvalues. For (b), try the vectors \((1,1)\) and \((1,-1)\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Each model is \(x_t=Ax_{t-1}+e_t\), with \(x_t=(x_{1,t},x_{2,t})'\) and white noise \(e_t=(e_{1,t},e_{2,t})'\).</p><p>(a) The matrix is triangular, so the eigenvalues are 0.9 and 0.8. Both lie inside the unit circle, so the VAR is stationary. The equation of \(x_1\) has the coefficient 0.5 on \(x_{2,t-1}\), so \(x_2\) Granger-causes \(x_1\). The equation of \(x_2\) has 0 on \(x_{1,t-1}\), so \(x_1\) does not Granger-cause \(x_2\).</p><p>(b) Apply \(A\) to the two vectors:</p>\[ \begin{aligned} A\begin{pmatrix}1\\1\end{pmatrix}&=\begin{pmatrix}1\\1\end{pmatrix},\qquad A\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}0.2\\-0.2\end{pmatrix} \end{aligned} \]<p>So the eigenvalues are 1 and 0.2. The eigenvalue 1 is a unit root, so the VAR is not stationary. Subtract the two equations:</p>\[ \begin{aligned} x_{1,t}-x_{2,t}&=(0.6-0.4)x_{1,t-1}+(0.4-0.6)x_{2,t-1}+e_{1,t}-e_{2,t}\\ &=0.2\,(x_{1,t-1}-x_{2,t-1})+e_{1,t}-e_{2,t} \end{aligned} \]<p>This is a stationary AR(1) with \(\phi=0.2\). So \(x_1\) and \(x_2\) are cointegrated with \(\beta=1\), by Definition <a class="xr" href="#L24-19">24.19</a>.</p><p>Answer: (a) is stationary, and \(x_2\) Granger-causes \(x_1\) only. (b) has a unit root, and \(x_1-x_2\) is stationary.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-24-4-3"><p><a class="qn" href="#ex-24-4-3">Exercise 24.4.3</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span> <p>A common cause \(w\) drives \(z\) after one period and \(y\) after two periods. Explain why \(z\) Granger-causes \(y\), although a change of \(z\) by itself does nothing to \(y\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Recall that Granger causality is a statement about forecasts.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Take the simple system \(z_t=w_{t-1}+u_t\) and \(y_t=w_{t-2}+v_t\), where \(w_t\), \(u_t\), and \(v_t\) are independent white noise series. No term of \(z\) enters the equation of \(y\).</p><p>Granger causality asks only whether the past of \(z\) improves the forecast of \(y_t\), given the past of \(y\) (by <a class="xr" href="#s24-4">24.4</a>). The past of \(y\) holds only \(w_{t-3},w_{t-4},\dots\) and noise, and these are independent of \(y_t\). So the past of \(y\) alone gives the forecast 0. The past of \(z\) holds \(z_{t-1}=w_{t-2}+u_{t-1}\), which is correlated with \(y_t\):</p>\[ \begin{aligned} \operatorname{Cov}(y_t,z_{t-1})&=\operatorname{Cov}\big(w_{t-2}+v_t,\;w_{t-2}+u_{t-1}\big)\\ &=\operatorname{Var}(w_{t-2})\gt0 &&\text{independence} \end{aligned} \]<p>So the forecast of \(y_t\) improves, and \(z\) Granger-causes \(y\). But no path runs from \(z\) to \(y\). A change of \(z\) by itself, for example in \(u_t\), leaves \(y\) unchanged.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>Values close in time are not independent. Remove a unit root before you use regression. Two unrelated random walks often look strongly related.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b><span id="fm-ma-model"></span>AR</b></td><td><b>MA</b></td><td>Feedback. An AR model feeds past outputs back, so it has poles and an infinite memory. An MA model uses only past inputs, so its memory ends after \(q\) samples. (<a class="xr" href="#s24-2">24.2</a>)</td></tr><tr><td><b>The ACF</b></td><td><b>the partial ACF</b></td><td>Whether the regression holds the intermediate lags fixed. For an AR(1) series, the ACF is \(\phi^h\), but the partial ACF is 0 beyond lag 1 (<a class="xr" href="#s24-2">24.2</a>).</td></tr><tr><td><b>The variance \(\gamma(0)\)</b></td><td><b>the long-run variance \(S(0)\)</b></td><td>Whether the autocovariances at all lags enter. For an AR(1) series, \(S(0)/\gamma(0)=(1+\phi)/(1-\phi)\), which is 19 for \(\phi=0.9\), by <a class="xr" href="#s24-2">24.2</a>.</td></tr><tr><td><b>A spurious regression</b></td><td><b>a cointegrating regression</b></td><td>Whether some \(y_t-\beta x_t\) is I(0). For \(y_t=2x_t+\varepsilon_t\), egcitest gives the p-value 0.001, and for an independent walk 0.739 (<a class="xr" href="#s24-3">24.3</a>).</td></tr><tr><td><b>An I(0) series</b></td><td><b>an I(1) series</b></td><td>Whether the series itself or only its first difference is stationary. The random walk is I(1), with a pole at \(z=1\), by <a class="xr" href="#s24-2">24.2</a>.</td></tr><tr><td><b>The conditional variance \(\sigma_t^2\)</b></td><td><b>the unconditional variance \(\omega/(1-\alpha-\beta)\)</b></td><td>Whether the variance uses the past. With \(\omega=0.02\), \(\alpha=0.08\), \(\beta=0.9\), \(r_{t-1}=3\), and \(\sigma_{t-1}^2=1\), they are 1.64 and 1 (<a class="xr" href="#s24-4">24.4</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a href="23-causal.html">Previous: Section 23. Causal inference</a><a class="up" href="index.html">Contents</a><a href="25-gmm.html">Next: Section 25. GMM and the bootstrap</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

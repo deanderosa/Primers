@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21. Measurement | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a href="20-meta.html">Previous: Section 20. Meta-analysis</a><a class="up" href="index.html">Contents</a><a href="22-multi.html">Next: Section 22. Multilevel models</a></nav>
+
+<h2 id="meas">Section 21. Measurement <a class="hl" href="#meas" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">Does a questionnaire measure well? Reliability, principal components, and factor analysis</p>
+<p class="meta"><span class="r b">■ medium</span><span>1.5–2 h</span></p>
+<nav class="subs"><ul><li><a href="#s21-1">21.1 Classical test theory and reliability</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">20–25 min</small></li><li><a href="#s21-2">21.2 Cronbach's alpha</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="optional">?</span> <small class="time">20–30 min</small></li><li><a href="#s21-3">21.3 Covariance matrices and the variance of a weighted sum</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li><li><a href="#s21-4">21.4 Principal components</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">20–30 min</small></li><li><a href="#s21-5">21.5 Factor analysis</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="optional">?</span> <small class="time">20–30 min</small></li></ul></nav>
+<p>The goal of this section is to measure a hidden trait with noisy items, and find the structure in many correlated variables. The section builds reliability, <span id="fm-cronbach-s-alpha"></span>Cronbach's <span class="ipa" title="pronunciation inferred from the spelling">(inferred: /ˈkrɒnbæk/)</span> alpha, principal components, and <span id="fm-factor-analysis"></span>factor analysis from the variance of a sum.</p>
+<p>Many quantities of the social sciences cannot be measured directly. Examples are anxiety, reading skill, and trust in a government. A questionnaire measures them with noise, through many items.</p>
+<p>An item is one question, and its score is one number. This section asks three questions. How much of a score is noise? Which weighted sum of many items carries the most information? Which hidden variables explain the covariances of the items?</p>
+
+<h3 id="s21-1">21.1 Classical test theory and reliability <a class="hl" href="#s21-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>20–25 min</span></p>
+<p class="secq">How much of a score is noise?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://personality-project.org/r/book">Revelle, An Introduction to Psychometric Theory with Applications in R</a>, chapter 7: reliability, with examples in R.</li></ul></aside>
+<p class="tie">Most earlier sections trusted each measured value. This section asks how good a measurement is.</p>
+<p>How much of a test score is noise, and how can this share be found when the true value is hidden? A voltmeter reading is the true voltage plus a random error. <span id="fm-classical-test-theory"></span>Classical test theory applies this model to a test score.</p>
+<div class="key"><p><span class="lab" id="L21-1">Definition 21.1</span> (classical test theory). In <b>classical test theory</b>, the observed score of a randomly selected person is \(X=T+E\). The <b>true score</b> \(T\) is the mean of the scores of this person over many repeats of the test. The <b>error</b> \(E\) is a random variable with the mean 0 and \(\operatorname{Cov}(T,E)=0\). Both have finite variances \(\sigma_T^2\) and \(\sigma_E^2\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>So the variance of \(X\) is \(\sigma_X^2=\sigma_T^2+\sigma_E^2\). The variances are over the population of persons.</li></ul>
+<p>The second line follows from 1.2, because the covariance term is 0.</p>
+<div class="key"><p><span class="lab" id="L21-2">Definition 21.2</span> (reliability). In classical test theory, let \(\sigma_X^2\gt0\). The <b>reliability</b> of the score \(X\) is the number \(\rho_{XX'}=\sigma_T^2/\sigma_X^2\in[0,1]\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>Read \(\rho_{XX'}\) as "rho X X-prime". The value 0 is pure noise, and 1 is no noise.</li></ul>
+<p><b>Remark.</b> The \(X'\) in the symbol is a second, parallel form of the test. Theorem <a class="xr" href="#L21-4">21.4</a> explains it.</p>
+<p>The running example has \(\sigma_T^2=9\) and \(\sigma_E^2=1\). Then \(\rho_{XX'}=9/10=0.9\).</p>
+<p>In signal terms, the reliability is a function of the signal-to-noise ratio, here \(\mathrm{SNR}=\sigma_T^2/\sigma_E^2\) (Source: <a href="https://en.wikipedia.org/wiki/Signal-to-noise_ratio">Wikipedia</a>). Divide the numerator and the denominator of the reliability by \(\sigma_E^2\):</p>
+\[ \begin{aligned} \rho_{XX'}&=\frac{\sigma_T^2/\sigma_E^2}{\sigma_T^2/\sigma_E^2+\sigma_E^2/\sigma_E^2}\\ &=\frac{\mathrm{SNR}}{\mathrm{SNR}+1} \end{aligned} \]
+<p>In the example, \(\mathrm{SNR}=9\), or \(10\log_{10}9=9.54\) dB.</p>
+<p>The same ratio appeared in <a class="xr" href="07-mice.html#s7-4">7.4</a>. The intraclass correlation of Definition <a class="xr" href="07-mice.html#L7-3">7.3</a> is \(\sigma_b^2/(\sigma_b^2+\sigma_w^2)\). A person plays the role of a mouse, and the repeats of a test play the role of its neurons. So the reliability of one test is the intraclass correlation of repeated tests.</p>
+<p>But \(T\) is hidden, so \(\sigma_T^2\) cannot be read from one score. Two tests of one person share \(T\), and their covariance isolates it.</p>
+<div class="key"><p><span class="lab" id="L21-3">Definition 21.3.</span> <span id="fm-parallel-forms"></span>(Parallel forms.) Two tests with the scores \(X=T+E\) and \(X'=T+E'\) are <b>parallel forms</b> if three conditions hold:</p>
+<ol><li>They have the same true score \(T\).</li><li>The errors have the mean 0 and the same variance \(\sigma_E^2\).</li><li>\(T\), \(E\) and \(E'\) are uncorrelated.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<div class="key"><p><span class="lab" id="L21-4">Theorem 21.4</span> (reliability is the correlation of parallel forms). Let \(X\) and \(X'\) be parallel forms with \(\sigma_X^2\gt0\). Then \(\operatorname{Corr}(X,X')=\sigma_T^2/\sigma_X^2\), the reliability of \(X\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 21.4 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must find the covariance of \(X\) and \(X'\), and divide it by the two SDs.</p>
+<p>The covariance is linear in each argument, by <a class="xr" href="01-prob.html#s1-2">1.2</a>. All covariances with an error are 0, so only \(\operatorname{Cov}(T,T)\) is left:</p>
+\[ \begin{aligned} \operatorname{Cov}(X,X')&=\operatorname{Cov}(T+E,\;T+E')\\ &=\operatorname{Cov}(T,T)+\operatorname{Cov}(T,E')+\operatorname{Cov}(E,T)+\operatorname{Cov}(E,E')\\ &=\sigma_T^2+0+0+0\\ &=\sigma_T^2 \end{aligned} \]
+<p>The two forms have the same variance \(\sigma_X^2\). Divide by \(\sigma_X\sigma_{X'}=\sigma_X^2\):</p>
+\[ \begin{aligned} \operatorname{Corr}(X,X')&=\frac{\sigma_T^2}{\sigma_X^2}\\ &=\rho_{XX'} \end{aligned} \]
+<p class="src"></p>
+<p>This proves Theorem 21.4. ∎</p>
+</details>
+
+<p>Without parallel forms, the proof fails. Let a person take one test twice in one hour. The person remembers the answers, so \(\operatorname{Cov}(E,E')\gt0\) in the proof, and the correlation overstates the reliability.</p>
+<p>The same covariance algebra answers a second question: how much does noise weaken the correlation of two different traits? Let \(X=T_X+E_X\) and \(Y=T_Y+E_Y\), with errors uncorrelated with everything else. Then \(\operatorname{Cov}(X,Y)=\operatorname{Cov}(T_X,T_Y)\). By Definition <a class="xr" href="#L21-2">21.2</a>, \(\sigma_X=\sigma_{T_X}/\sqrt{\rho_{XX'}}\), and the same holds for \(Y\). Insert both into the correlation:</p>
+\[ \begin{aligned} \operatorname{Corr}(X,Y)&=\frac{\operatorname{Cov}(T_X,T_Y)}{\sigma_X\sigma_Y}\\ &=\frac{\operatorname{Cov}(T_X,T_Y)}{\sigma_{T_X}\sigma_{T_Y}}\sqrt{\rho_{XX'}\rho_{YY'}}\\ &=\operatorname{Corr}(T_X,T_Y)\sqrt{\rho_{XX'}\rho_{YY'}} \end{aligned} \]
+<p>This is Spearman's <span id="fm-attenuation"></span>attenuation formula (Sources: <a href="https://doi.org/10.2307/1412159">Spearman 1904</a>, <a href="https://en.wikipedia.org/wiki/Correction_for_attenuation">Wikipedia</a>). For example, true scores with the correlation 0.6, measured with the reliabilities 0.8 and 0.7, give the observed correlation \(0.6\sqrt{0.56}=0.449\).</p>
+<p>How many items does a test need? A longer test has a higher reliability, because its errors partly cancel. Let a test be the sum \(S=X_1+\dots+X_k\) of \(k\) parallel items \(X_j=T+E_j\). Each item has the reliability \(\rho\).</p>
+<div class="key"><p><span class="lab" id="L21-5">Theorem 21.5</span> (Spearman–Brown formula). Let \(k\ge1\) items \(X_j=T+E_j\) be parallel forms of each other, with uncorrelated errors and the reliability \(\rho\). Then the sum \(X_1+\dots+X_k\) has the reliability \(\rho_k=\dfrac{k\rho}{1+(k-1)\rho}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 21.5 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must find the share of the variance of the sum \(S\) that comes from its true part. The sum is \(S=kT+(E_1+\dots+E_k)\). The true part \(kT\) has the variance \(k^2\sigma_T^2\). The \(k\) errors are uncorrelated, so their variances add to \(k\sigma_E^2\). Let \(\sigma_X^2=\sigma_T^2+\sigma_E^2\) be the variance of one item, so \(\sigma_T^2=\rho\sigma_X^2\) and \(\sigma_E^2=(1-\rho)\sigma_X^2\):</p>
+\[ \begin{aligned} \rho_k&=\frac{k^2\sigma_T^2}{k^2\sigma_T^2+k\sigma_E^2}\\ &=\frac{k\sigma_T^2}{k\sigma_T^2+\sigma_E^2} &&\text{divide by }k\\ &=\frac{k\rho}{k\rho+1-\rho} &&\text{divide by }\sigma_X^2\\ &=\frac{k\rho}{1+(k-1)\rho} \end{aligned} \]
+<p>This is the claim. ∎</p>
+</details>
+<p><b>Remark.</b> In terms of the signal-to-noise ratio \(\mathrm{SNR}=\sigma_T^2/\sigma_E^2\), the sum of \(k\) items has \(k\) times the SNR of one item.</p>
+
+<p>For example, four items with \(\rho=0.5\) give \(\rho_4=2/2.5=0.8\). The proof is signal averaging. The sum of \(k\) noisy readings raises the SNR by the factor \(k\), or \(10\log_{10}k\) dB.</p>
+<p>The denominator \(1+(k-1)\rho\) is also the design effect of Theorem <a class="xr" href="07-mice.html#L7-4">7.4</a>, with \(m=k\). Both formulas come from the variance of a sum of \(k\) values that share one random part.</p>
+<p>A simulation checks Theorems <a class="xr" href="#L21-4">21.4</a> and <a class="xr" href="#L21-5">21.5</a> on the running example, and on items with the reliability 0.5.</p>
+<details><summary>MATLAB: Parallel forms and the Spearman–Brown formula</summary>
+<pre>rng(1); n = 1e5;
+T = 3*randn(n, 1);                   % true scores, Var(T) = 9
+X1 = T + randn(n, 1);                % form 1: true score plus noise, Var(E) = 1
+X2 = T + randn(n, 1);                % form 2: same true score, new noise
+var(T)/var(X1)                       % reliability: near 9/10 = 0.9
+corr(X1, X2)                         % correlation of parallel forms: also near 0.9
+Y1 = T + 3*randn(n, 4);              % 4 items, each with reliability 9/18 = 0.5
+Y2 = T + 3*randn(n, 4);              % 4 parallel items with new noise
+corr(Y1(:,1), Y2(:,1))               % one item: near 0.5
+corr(sum(Y1, 2), sum(Y2, 2))         % sum of 4 items: near Spearman-Brown 0.8</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/corr.html"><code>corr</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.var.html"><code>var</code></a></p>
+<pre class="out">ans =
+    0.9007
+ans =
+    0.9001
+ans =
+    0.5001
+ans =
+    0.8013</pre>
+</details>
+<p>The snippet gives the reliability 0.9007 and the parallel-form correlation 0.9001. One item gives the correlation 0.5001, and the sum of four items gives 0.8013, near the predicted 0.8.</p>
+<p>The reliability has two limits. First, it covers random error only. Validity asks whether \(T\) is the quantity that the test claims to measure (Source: <a href="https://en.wikipedia.org/wiki/Validity_(statistics)">Wikipedia</a>). A scale that always reads 5 kg too high is perfectly reliable but not valid. In EE terms, reliability is precision, and validity is accuracy.</p>
+<p>Second, the reliability is not a fixed property of the test. It also depends on the population, through \(\sigma_T^2\). The test of the running example has \(\sigma_E^2=1\). In a group of similar persons with \(\sigma_T^2=1\), its reliability is only \(1/2\).</p>
+<p>So parallel forms measure the reliability, and more items raise it. Section <a class="xr" href="#s21-2">21.2</a> estimates it from one test.</p>
+
+<div class="mis"><p class="box-t">Common misconception</p><p>"One test taken twice in one hour gives its reliability." The person remembers the answers, so the two errors correlate positively. The correlation then overstates the reliability.</p><p>"A weak observed correlation shows that two traits are weakly related." Noise attenuates the correlation by the factor \(\sqrt{\rho_{XX'}\rho_{YY'}}\). True scores with the correlation 0.6 and the reliabilities 0.8 and 0.7 give only 0.449.</p><p>"Twice as many items give twice the reliability." The sum of \(k\) items multiplies the SNR by \(k\), not the reliability. Four items with \(\rho=0.5\) give 0.8, and the reliability 0.9 takes 9 items.</p></div>
+<div class="selftest"><h4>Self-test 21.1</h4>
+<div class="quiz" id="ex-21-1-1"><p><a class="qn" href="#ex-21-1-1">Exercise 21.1.1</a> <span class="r g">● easy</span> <p>Observed test scores have the variance 25, and the test has the reliability 0.8. (a) Find the variance of the true scores and the variance of the errors. (b) Find the SNR, in dB.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Definition <a class="xr" href="#L21-2">21.2</a> and \(\sigma_X^2=\sigma_T^2+\sigma_E^2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write the observed score as \(X=T+E\), with the true score \(T\) and the error \(E\) uncorrelated. Then \(\sigma_X^2=\sigma_T^2+\sigma_E^2=25\), and the reliability is \(\rho_{XX'}=\sigma_T^2/\sigma_X^2=0.8\).</p><p>(a) By Definition <a class="xr" href="#L21-2">21.2</a>, \(\sigma_T^2=\rho_{XX'}\sigma_X^2\). The rest is error:</p>\[ \begin{aligned} \sigma_T^2&=0.8\cdot25=20\\ \sigma_E^2&=25-20=5 \end{aligned} \]<p>(b) The SNR is the ratio of the two variances:</p>\[ \begin{aligned} \mathrm{SNR}&=\frac{20}{5}=4\\ 10\log_{10}4&=6.02\text{ dB} \end{aligned} \]<p>Check: \(\mathrm{SNR}/(\mathrm{SNR}+1)=4/5=0.8\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-21-1-2"><p><a class="qn" href="#ex-21-1-2">Exercise 21.1.2</a> <span class="r b">■ medium</span> <p>One item has the reliability 0.5. How many parallel items does a test need to reach the reliability 0.9?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Solve the Spearman–Brown formula of Theorem <a class="xr" href="#L21-5">21.5</a> for \(k\). The SNR form is easier.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write item \(j=1,\dots,k\) as \(X_j=T+E_j\), with one true score \(T\) and uncorrelated errors of equal variance \(\sigma_E^2\). The sum \(\sum_jX_j=kT+\sum_jE_j\) has the true variance \(k^2\sigma_T^2\) and the error variance \(k\sigma_E^2\).</p><p>By <a class="xr" href="#s21-1">21.1</a>, the SNR is \(\rho/(1-\rho)\). One item has \(0.5/0.5=1\). The target has \(0.9/0.1=9\). The sum of \(k\) items has the SNR \(k\) times that of one item:</p>\[ \begin{aligned} k\cdot1&=9\\ k&=9 \end{aligned} \]<p>Check with Theorem <a class="xr" href="#L21-5">21.5</a>:</p>\[ \begin{aligned} \rho_9&=\frac{9\cdot0.5}{1+8\cdot0.5}\\ &=\frac{4.5}{5}=0.9 \end{aligned} \]<p>Answer: 9 items.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-21-1-3"><p><a class="qn" href="#ex-21-1-3">Exercise 21.1.3</a> <span class="r g">● easy</span> <span class="tag">Short answer</span> <p>A test has the error variance \(\sigma_E^2=1\). In a broad population with \(\sigma_T^2=9\), its reliability is 0.9. Explain why the same test has a lower reliability in a group of similar persons.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Write the reliability as a share of the score variance.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write the score of a randomly chosen person as \(X=T+E\), with the true score \(T\) and the error \(E\). They are uncorrelated, with \(\operatorname{Var}(T)=\sigma_T^2\) and \(\operatorname{Var}(E)=\sigma_E^2\) (by <a class="xr" href="#s21-1">21.1</a>). The reliability is the share of the score variance that comes from the true score:</p>\[ \frac{\sigma_T^2}{\sigma_T^2+\sigma_E^2}=\frac{9}{9+1}=0.9 \]<p>The variance \(\sigma_T^2\) belongs to the population of persons, not to the test. In a group of similar persons, \(\sigma_T^2\) is small, but the error variance stays 1. With \(\sigma_T^2=1\), the reliability is only \(1/(1+1)=1/2\). So reliability depends on the test and on the population together.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s21-2">21.2 Cronbach's alpha <a class="hl" href="#s21-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>? optional</span><span>20–30 min</span></p>
+<p class="secq">Do the items of a test measure one thing?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://personality-project.org/r/book">Revelle, An Introduction to Psychometric Theory with Applications in R</a>, chapter 7: alpha, omega and their limits.</li><li><a href="https://doi.org/10.1007/BF02310555">Cronbach, 1951</a>: the original paper.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="#s21-1">21.1</a> measured the reliability with a second, parallel test.</p>
+<p>Usually no parallel form exists. How can the reliability be found from one test of \(k\) items? Cronbach's alpha estimates it from the covariances of the items alone (Sources: <a href="https://doi.org/10.1007/BF02310555">Cronbach 1951</a>, <a href="https://en.wikipedia.org/wiki/Cronbach%27s_alpha">Wikipedia</a>).</p>
+<p>The items share only the true score. So the covariance of two different items is pure signal, and the variance of one item is signal plus noise. The parallel items of <a class="xr" href="#s21-1">21.1</a> are too strict for real tests, so relax them.</p>
+<div class="key"><p><span class="lab" id="L21-6">Definition 21.6.</span> <span id="fm-tau-equivalent-items"></span>(Tau-equivalent items.) Items with the scores \(X_1,\dots,X_k\) are <b>tau-equivalent</b> if \(X_j=\mu_j+T+E_j\) for constants \(\mu_j\) and one true score \(T\) with a finite variance. The errors \(E_j\) have the mean 0, are uncorrelated with \(T\) and with each other, and have the variances \(\sigma_j^2\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The means \(\mu_j\) and the error variances \(\sigma_j^2\) can differ between the items.</li></ul>
+<p>Compute the variance of the sum \(S\), and the sum of the item variances:</p>
+\[ \begin{aligned} \operatorname{Var}(S)&=\operatorname{Var}\Big(kT+\sum_jE_j\Big)=k^2\sigma_T^2+\sum_j\sigma_j^2\\ \sum_j\operatorname{Var}(X_j)&=\sum_j\big(\sigma_T^2+\sigma_j^2\big)=k\sigma_T^2+\sum_j\sigma_j^2 \end{aligned} \]
+<ul class="vars"><li>\(\sum_j\) means "add up over all items \(j\)". \(k\): the number of items. \(\mu_j\): the mean of item \(j\), for example a hard item has a low mean. \(\sigma_j^2\): the error variance of item \(j\). \(S=\sum_jX_j\): the test score.</li></ul>
+<p>Subtract the second line from the first. The unknown error variances cancel:</p>
+\[ \begin{aligned} \operatorname{Var}(S)-\sum_j\operatorname{Var}(X_j)&=k^2\sigma_T^2-k\sigma_T^2\\ &=k(k-1)\,\sigma_T^2 \end{aligned} \]
+<p>The true part of \(S\) is \(kT\), with the variance \(k^2\sigma_T^2\). Insert \(\sigma_T^2\) from the line above into the reliability of \(S\):</p>
+\[ \begin{aligned} \rho_{SS'}&=\frac{k^2\sigma_T^2}{\operatorname{Var}(S)}\\ &=\frac{k^2}{k(k-1)}\cdot\frac{\operatorname{Var}(S)-\sum_j\operatorname{Var}(X_j)}{\operatorname{Var}(S)}\\ &=\frac{k}{k-1}\Big(1-\frac{\sum_j\operatorname{Var}(X_j)}{\operatorname{Var}(S)}\Big) \end{aligned} \]
+<p>The last line contains only observable variances. It defines alpha.</p>
+<div class="key"><p><span class="lab" id="L21-7">Definition 21.7</span> (Cronbach's alpha). Let \(k\ge2\) items have the scores \(X_1,\dots,X_k\), with the sum \(S=X_1+\dots+X_k\) and \(\operatorname{Var}(S)\gt0\). <b>Cronbach's alpha</b> is the number</p>
+\[ \alpha=\frac{k}{k-1}\Big(1-\frac{\sum_{j=1}^k\operatorname{Var}(X_j)}{\operatorname{Var}(S)}\Big) \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> The sample alpha uses sample variances in place of the variances. This \(\alpha\) is not the significance level.</p>
+<p>For three tau-equivalent items with \(\sigma_T^2=1\) and \(\sigma_j^2=1\), \(\operatorname{Var}(S)=9+3=12\) and \(\sum_j\operatorname{Var}(X_j)=6\). So \(\alpha=1.5\cdot(1-6/12)=0.75\). The true part has the variance 9, and indeed \(9/12=0.75\).</p>
+<p>For standardized items, with the variance 1, let \(\bar r\) be the mean correlation of two different items. The bar means "the average". Then \(\sum_j\operatorname{Var}(X_j)=k\), and \(\operatorname{Var}(S)=k+k(k-1)\bar r\). Insert both into Definition <a class="xr" href="#L21-7">21.7</a>:</p>
+\[ \begin{aligned} \alpha&=\frac{k}{k-1}\cdot\frac{k(k-1)\bar r}{k+k(k-1)\bar r}\\ &=\frac{k\bar r}{1+(k-1)\bar r} \end{aligned} \]
+<p>This is the <span id="fm-spearman-brown-formula"></span>Spearman–Brown formula of Theorem <a class="xr" href="#L21-5">21.5</a>, with \(\bar r\) in place of \(\rho\).</p>
+<p>But real items rarely measure the true score with equal strength. What does alpha estimate then?</p>
+<div class="key"><p><span class="lab" id="L21-8">Definition 21.8.</span> <span id="fm-congeneric-items"></span>(Congeneric items.) Items with the scores \(X_1,\dots,X_k\) are <b>congeneric</b> if \(X_j=\mu_j+\ell_jT+E_j\) for constants \(\mu_j\), \(\ell_j\) and one true score \(T\) with \(\operatorname{Var}(T)=1\). The errors \(E_j\) have the mean 0, are uncorrelated with \(T\) and with each other, and have the variances \(\sigma_j^2\). The number \(\ell_j\) is the <b>loading</b> of item \(j\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>Read \(\ell_j\) as "ell j". The true part of \(S\) is \((\sum_j\ell_j)T\). So the reliability of \(S\) is</p>
+\[ \omega=\frac{\big(\sum_j\ell_j\big)^2}{\operatorname{Var}(S)},\qquad \operatorname{Var}(S)=\Big(\sum_j\ell_j\Big)^2+\sum_j\sigma_j^2 \]
+<ul class="vars"><li>\(\ell_j\): the loading of item \(j\), the change of \(X_j\) per unit change of \(T\). \(\omega\): the reliability of the sum under the congeneric model, often called <span id="fm-mcdonald-s-omega"></span>McDonald's omega.</li></ul>
+<div class="key"><p><span class="lab" id="L21-9">Theorem 21.9</span> (alpha is a lower bound of the reliability). Let \(k\ge2\) items be congeneric with the loadings \(\ell_1,\dots,\ell_k\), let \(S\) be their sum, and \(\operatorname{Var}(S)\gt0\). Let \(\omega=\big(\sum_j\ell_j\big)^2/\operatorname{Var}(S)\) be the reliability of \(S\), and \(\alpha\) Cronbach's alpha. Then:</p>
+<ol><li>\(\alpha\le\omega\).</li><li>\(\alpha=\omega\) if and only if all loadings are equal.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 21.9 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must compare the two numbers. Both have the denominator \(\operatorname{Var}(S)\).</p>
+<p>Item \(j\) has the variance \(\ell_j^2+\sigma_j^2\). The errors are uncorrelated, so \(\operatorname{Var}(S)=\big(\sum_j\ell_j\big)^2+\sum_j\sigma_j^2\). The error variances cancel in the difference:</p>
+\[ \begin{aligned} \operatorname{Var}(S)-\sum_j\operatorname{Var}(X_j)&=\Big(\sum_j\ell_j\Big)^2+\sum_j\sigma_j^2-\sum_j\ell_j^2-\sum_j\sigma_j^2\\ &=\Big(\sum_j\ell_j\Big)^2-\sum_j\ell_j^2 \end{aligned} \]
+<p>Put the bracket of Definition <a class="xr" href="#L21-7">21.7</a> over the common denominator \(\operatorname{Var}(S)\), and insert the difference above:</p>
+\[ \begin{aligned} \alpha&=\frac{k}{k-1}\cdot\frac{\operatorname{Var}(S)-\sum_j\operatorname{Var}(X_j)}{\operatorname{Var}(S)}\\ &=\frac{k}{k-1}\cdot\frac{\big(\sum_j\ell_j\big)^2-\sum_j\ell_j^2}{\operatorname{Var}(S)} \end{aligned} \]
+<p><b>1.</b> Compare the numerators:</p>
+\[ \begin{aligned} \alpha\le\omega&\iff \frac{k}{k-1}\Big[\Big(\sum_j\ell_j\Big)^2-\sum_j\ell_j^2\Big]\le\Big(\sum_j\ell_j\Big)^2 &&\text{multiply by }\operatorname{Var}(S)\gt0\\ &\iff k\Big(\sum_j\ell_j\Big)^2-k\sum_j\ell_j^2\le(k-1)\Big(\sum_j\ell_j\Big)^2 &&\text{multiply by }k-1\gt0\\ &\iff \Big(\sum_j\ell_j\Big)^2\le k\sum_j\ell_j^2 &&\text{subtract }(k-1)\Big(\sum_j\ell_j\Big)^2\text{, add }k\sum_j\ell_j^2 \end{aligned} \]
+<p>The last line is the Cauchy–Schwarz inequality, \((\ell\cdot\mathbf 1)^2\le|\ell|^2|\mathbf 1|^2\), for the vectors \(\ell\) and \(\mathbf 1=(1,\dots,1)\), with \(|\mathbf 1|^2=k\). Here \(|\ell|^2\) is the squared length of \(\ell\), the sum of the squares of its entries. So the last line is true. This proves part 1.</p>
+<p><b>2.</b> Equality holds if and only if \(\ell\) is a multiple of \(\mathbf 1\), that is, if all loadings are equal.</p>
+<p class="src"></p>
+<p>This proves part 2. ∎</p>
+</details>
+<p><b>Remark.</b> Items with equal loadings are tau-equivalent, after a change of the unit of \(T\).</p>
+
+<p>How large is the gap? Take three items with the loadings \((1,0.6,0.2)\) and \(\sigma_j^2=0.5\). Then \(\operatorname{Var}(S)=1.8^2+1.5=4.74\), and \(\sum_j\operatorname{Var}(X_j)=1.40+1.5=2.90\):</p>
+\[ \begin{aligned} \alpha&=\tfrac32\Big(1-\frac{2.90}{4.74}\Big)=0.582\\ \omega&=\frac{3.24}{4.74}=0.684 \end{aligned} \]
+<p>So alpha understates this reliability by about 0.1. MATLAB has no function for alpha, so the snippet computes it from <code>cov</code>. The snippet measures \(\omega\) as the squared correlation of \(S\) with \(T\).</p>
+<details><summary>MATLAB: Compute Cronbach's alpha by hand, and compare it with the true reliability</summary>
+<pre>rng(2); n = 1e4; k = 3;
+l = [1 0.6 0.2];                     % unequal loadings: congeneric items
+F = randn(n, 1);                     % the common true score, variance 1
+X = F*l + sqrt(0.5)*randn(n, k);     % items with error variance 0.5 each
+C = cov(X);                          % sample covariance matrix of the items
+alpha = k/(k-1)*(1 - trace(C)/sum(C(:)))   % Cronbach&#x27;s alpha: near 0.582
+omega = sum(l)^2/(sum(l)^2 + 1.5)    % true reliability of the sum: 0.684
+corr(sum(X, 2), F)^2                 % squared correlation of sum and F: near 0.684
+Xt = F*[0.6 0.6 0.6] + sqrt(0.5)*randn(n, k);   % equal loadings: tau-equivalent
+Ct = cov(Xt); k/(k-1)*(1 - trace(Ct)/sum(Ct(:)))  % alpha: near corr(sum,F)^2
+corr(sum(Xt, 2), F)^2                % the two agree when the loadings are equal</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/corr.html"><code>corr</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/cov.html"><code>cov</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.trace.html"><code>trace</code></a></p>
+<pre class="out">alpha =
+    0.5780
+omega =
+    0.6835
+ans =
+    0.6866
+ans =
+    0.6845
+ans =
+    0.6870</pre>
+</details>
+<p>The snippet gives \(\alpha=0.578\), and the squared correlation of \(S\) with \(T\) is 0.687, near \(\omega=0.684\). With equal loadings, alpha is 0.685 and the squared correlation is 0.687. So the gap closes for tau-equivalent items, as Theorem <a class="xr" href="#L21-9">21.9</a> states.</p>
+<p>The lower bound needs uncorrelated errors. It fails for two items with almost the same wording, for example. The shared error then looks like true score, and alpha can exceed the reliability (Source: <a href="https://en.wikipedia.org/wiki/Cronbach%27s_alpha">Wikipedia</a>).</p>
+<p>A high alpha also does not show that the items measure one trait. Take 10 items in two groups of 5. Items in the same group have the correlation 0.5, and items in different groups have the correlation 0. So \(\bar r=10/45=0.222\), and \(\alpha=2.22/3=0.741\). This value looks good, but the test measures two unrelated traits.</p>
+<p>So alpha estimates the reliability from one test. To count the traits, 21.3 turns to the covariance matrix.</p>
+
+<div class="mis"><p class="box-t">Common misconception</p><p>"Cronbach's alpha equals the reliability of the sum." It equals it only for tau-equivalent items. With the unequal loadings \((1,0.6,0.2)\), \(\alpha=0.582\) and \(\omega=0.684\), by <a class="xr" href="#s21-2">21.2</a>.</p><p>"Cronbach's alpha is always a lower bound of the reliability." Correlated errors, for example of two items with almost the same wording, look like true score. Then alpha can exceed the reliability.</p></div>
+<div class="selftest"><h4>Self-test 21.2</h4>
+<div class="quiz" id="ex-21-2-1"><p><a class="qn" href="#ex-21-2-1">Exercise 21.2.1</a> <span class="r b">■ medium</span> <p>Three items have the sample covariance matrix \(\begin{pmatrix}3&1.2&0.8\\1.2&2&1\\0.8&1&2.5\end{pmatrix}\). Compute Cronbach's alpha.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The variance of the sum is the sum of all entries of the matrix. The sum of the item variances is the trace.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_1,X_2,X_3\) be the item scores, and \(S=X_1+X_2+X_3\). The matrix holds estimates of the covariances, so the result is an estimate \(\hat\alpha\) of alpha.</p><p>The trace is \(3+2+2.5=7.5\). The off-diagonal entries add to \(2(1.2+0.8+1)=6\). So the estimated variance of the sum is \(\widehat{\operatorname{Var}}(S)=13.5\). Insert into Definition <a class="xr" href="#L21-7">21.7</a>:</p>\[ \begin{aligned} \hat\alpha&=\frac32\Big(1-\frac{7.5}{13.5}\Big)\\ &=\frac32\cdot\frac{6}{13.5}\\ &=0.667 \end{aligned} \]</div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-21-2-2"><p><a class="qn" href="#ex-21-2-2">Exercise 21.2.2</a> <span class="r b">■ medium</span> <p>Three congeneric items have the loadings 0.9, 0.9, and 0.3 on a common true score with the variance 1. Their error variances are 0.3, 0.3, and 0.6. Compute \(\alpha\) and \(\omega\). Which is larger, and why?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Item \(j\) has the variance \(\ell_j^2+\sigma_j^2\). The sum has the variance \((\sum_j\ell_j)^2+\sum_j\sigma_j^2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write item \(j=1,2,3\) as \(X_j=\ell_jT+E_j\), with \(\operatorname{Var}(T)=1\) and uncorrelated errors with \(\operatorname{Var}(E_j)=\sigma_j^2\). The loadings \(\ell_j\) are fixed numbers. Let \(S=X_1+X_2+X_3\).</p><p>The sums are \(\sum_j\ell_j=2.1\), \(\sum_j\ell_j^2=1.71\), and \(\sum_j\sigma_j^2=1.2\):</p>\[ \begin{aligned} \operatorname{Var}(S)&=2.1^2+1.2=5.61\\ \sum_j\operatorname{Var}(X_j)&=1.71+1.2=2.91\\ \alpha&=\frac32\Big(1-\frac{2.91}{5.61}\Big)=0.722\\ \omega&=\frac{(\sum_j\ell_j)^2}{\operatorname{Var}(S)}=\frac{4.41}{5.61}=0.786 \end{aligned} \]<p>By Theorem <a class="xr" href="#L21-9">21.9</a>, \(\omega\) is larger, because the loadings are unequal. The weak third item makes alpha too pessimistic.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-21-2-3"><p><a class="qn" href="#ex-21-2-3">Exercise 21.2.3</a> <span class="r k">◆ hard</span> <span class="tag">True or false</span> <p>True or false: a Cronbach's alpha of 0.74 shows that the 10 items of a test measure one trait.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Take two groups of 5 items. Items in the same group have the correlation 0.5, and items in different groups have the correlation 0.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False.</p><p>For standardized items, \(\alpha=k\bar r/(1+(k-1)\bar r)\) depends only on the mean correlation \(\bar r\) (by <a class="xr" href="#s21-2">21.2</a>). Two unrelated groups of 5 items, with the correlation 0.5 inside each group, give \(\bar r=10/45=0.222\). Then \(\alpha=2.22/3=0.741\). This value looks good, but the test measures two unrelated traits.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s21-3">21.3 Covariance matrices and the variance of a weighted sum <a class="hl" href="#s21-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>15–20 min</span></p>
+<p class="secq">How does the spread of a total depend on its parts?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://personality-project.org/r/book/chapter4.pdf">Revelle, An Introduction to Psychometric Theory, chapter 4</a>: the variance of a sum of items.</li><li><a href="https://en.wikipedia.org/wiki/Covariance_matrix">Wikipedia: Covariance matrix</a>: its properties in one place.</li></ul></aside>
+<p>Section <a class="xr" href="#s21-2">21.2</a> used the plain sum of the items. Can other weights carry more information? To compare weights, the variance of a weighted sum is needed. Section <a class="xr" href="01-prob.html#s1-2">1.2</a> gives it for two variables:</p>
+\[ \operatorname{Var}(aX+bY)=a^2\operatorname{Var}(X)+2ab\operatorname{Cov}(X,Y)+b^2\operatorname{Var}(Y) \]
+<p>This expression is a quadratic form, a sum of products of two weights and one variance or covariance (Source: <a href="https://en.wikipedia.org/wiki/Definite_matrix">Wikipedia</a>). From here on, a prime means the transpose, so \(w'\) is a row vector. This prime is not the prime of the parallel form \(X'\) of <a class="xr" href="#s21-1">21.1</a>. With \(w=(a,b)'\), the form is \(w'\Sigma w\) for a symmetric matrix \(\Sigma\):</p>
+\[ \begin{aligned} w'\Sigma w&=\begin{pmatrix}a&b\end{pmatrix}\begin{pmatrix}\operatorname{Var}(X)&\operatorname{Cov}(X,Y)\\ \operatorname{Cov}(X,Y)&\operatorname{Var}(Y)\end{pmatrix}\begin{pmatrix}a\\ b\end{pmatrix}\\ &=a^2\operatorname{Var}(X)+2ab\operatorname{Cov}(X,Y)+b^2\operatorname{Var}(Y) \end{aligned} \]
+<p>The general case has \(p\) variables in a random vector \(X=(X_1,\dots,X_p)'\) with the mean vector \(\mu\).</p>
+<div class="key"><p><span class="lab" id="L21-10">Definition 21.10</span> (covariance matrix). Let \(X=(X_1,\dots,X_p)'\) be a random vector with finite variances and the mean vector \(\mu=E[X]\). Its <b>covariance matrix</b> is the \(p\times p\) matrix \(\Sigma=\operatorname{Cov}(X)=E\big[(X-\mu)(X-\mu)'\big]\), with the entries \(\Sigma_{ij}=\operatorname{Cov}(X_i,X_j)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>This \(\Sigma\) is a matrix, not a sum. It is symmetric, and its diagonal has the variances.</li></ul>
+<div class="key"><p><span class="lab" id="L21-11">Theorem 21.11</span> (covariance matrix of a linear map). Let the random vector \(X\) in \(\mathbb R^p\) have the covariance matrix \(\Sigma\). Then:</p>
+<ol><li>For every constant \(q\times p\) matrix \(A\), \(\operatorname{Cov}(AX)=A\Sigma A'\).</li><li>For every constant vector \(w\in\mathbb R^p\), \(\operatorname{Var}(w'X)=w'\Sigma w\ge0\). So \(\Sigma\) is positive semidefinite.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 21.11 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must move constants out of the expectation. Let \(\mu=E[X]\).</p>
+<p><b>1.</b> By linearity, \(E[AX]=A\mu\). So the deviation of \(AX\) from its mean is \(A(X-\mu)\):</p>
+\[ \begin{aligned} \operatorname{Cov}(AX)&=E\big[A(X-\mu)\,(A(X-\mu))'\big]\\ &=E\big[A(X-\mu)(X-\mu)'A'\big] &&(AB)'=B'A'\\ &=A\,E\big[(X-\mu)(X-\mu)'\big]\,A' &&\text{linearity}\\ &=A\Sigma A' \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> Use part 1 with the \(1\times p\) matrix \(A=w'\). The covariance matrix of the single number \(w'X\) is its variance, and a variance is at least 0. This proves part 2. ∎</p>
+</details>
+
+<p>For a unit vector \(w\), the inner product \(w'x\) is the coordinate of the point \(x\) along the direction \(w\). So \(w'\Sigma w\) is the spread of the data along \(w\). Take the running example \(\Sigma=\begin{pmatrix}2&1\\1&2\end{pmatrix}\). Three unit directions give three spreads:</p>
+\[ \begin{aligned} w=(1,0)'&:\quad w'\Sigma w=2\\ w=(1,1)'/\sqrt2&:\quad w'\Sigma w=\tfrac12(2+1+1+2)=3\\ w=(1,-1)'/\sqrt2&:\quad w'\Sigma w=\tfrac12(2-1-1+2)=1 \end{aligned} \]
+<p>The two special directions are eigenvectors of \(\Sigma\) (Definition <a class="xr" href="00-linalg.html#L0-9">A.9</a>). Here \(\det(\Sigma-\lambda I)=(2-\lambda)^2-1=0\) gives \(\lambda=3\) and \(\lambda=1\), with the eigenvectors \((1,1)'/\sqrt2\) and \((1,-1)'/\sqrt2\).</p>
+<p>The spectral theorem, Theorem <a class="xr" href="00-linalg.html#L0-22">A.22</a>, writes \(\Sigma\) with an orthonormal basis of eigenvectors (Source: Hogg, Mathematical Statistics, 3.5.2):</p>
+\[ \Sigma=VDV'=\sum_{j=1}^p\lambda_jv_jv_j',\qquad V'V=I \]
+<ul class="vars"><li>\(V\): the orthogonal matrix with the unit eigenvectors \(v_1,\dots,v_p\) as columns. \(D\): the diagonal matrix of the eigenvalues, sorted so that \(\lambda_1\ge\lambda_2\ge\dots\ge\lambda_p\).</li></ul>
+<p>Two facts follow for a covariance matrix. First, each eigenvalue is a variance, \(\lambda_j=v_j'\Sigma v_j=\operatorname{Var}(v_j'X)\ge0\), by Theorem <a class="xr" href="#L21-11">21.11</a>. Second, the trace \(\operatorname{tr}\Sigma\) equals the sum of the eigenvalues, by Theorem <a class="xr" href="00-linalg.html#L0-14">A.14</a>. The trace is the total variance \(\sum_i\operatorname{Var}(X_i)\). In the example, \(2+2=3+1=4\).</p>
+<p>Is the top eigenvalue the largest spread over all directions? The snippet rebuilds \(\Sigma\) from \(VDV'\), checks \(V'V=I\), and searches 1801 unit directions in the plane.</p>
+<details><summary>MATLAB: Eigenvalues, the spectral theorem, and the spread along each direction</summary>
+<pre>S = [2 1; 1 2];                      % a covariance matrix
+[V, D] = eig(S)                      % eigenvalues 1 and 3, unit eigenvectors
+V*D*V&#x27;                               % spectral theorem: rebuilds S
+V&#x27;*V                                 % identity: the eigenvectors are orthonormal
+w = [1; 0]; w&#x27;*S*w                   % variance along the first axis: 2
+v1 = V(:, 2); v1&#x27;*S*v1               % variance along the top eigenvector: 3
+th = linspace(0, pi, 1801);          % all unit directions in the plane
+Q = [cos(th); sin(th)];              % one unit vector per column
+max(sum(Q.*(S*Q)))                   % largest w&#x27;Sw over all unit w: 3
+[trace(S), sum(diag(D))]             % trace equals the sum of eigenvalues: 4</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/cos.html"><code>cos</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/diag.html"><code>diag</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/eig.html"><code>eig</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.linspace.html"><code>linspace</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/pi.html"><code>pi</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sin.html"><code>sin</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.trace.html"><code>trace</code></a></p>
+<pre class="out">V =
+   -0.7071    0.7071
+    0.7071    0.7071
+D =
+     1     0
+     0     3
+ans =
+    2.0000    1.0000
+    1.0000    2.0000
+ans =
+    1.0000         0
+         0    1.0000
+ans =
+     2
+ans =
+    3.0000
+ans =
+     3
+ans =
+     4     4</pre>
+</details>
+<p>The largest spread that it finds is 3, the top eigenvalue.</p>
+<p>Not every symmetric matrix is a covariance matrix. The symmetric matrix \(\begin{pmatrix}1&2\\2&1\end{pmatrix}\) has the eigenvalues 3 and \(-1\). The direction \((1,-1)'/\sqrt2\) gives \(w'\Sigma w=-1\), a negative variance.</p>
+<p>The eigenvectors themselves are not always unique. Each one is unique only up to its sign, and only if its eigenvalue is distinct. For \(\Sigma=I\), every orthonormal basis is a basis of eigenvectors.</p>
+<p>So \(w'\Sigma w\) gives the variance of every weighted sum, and the eigenvalues split the total variance.</p>
+
+<p class="tie">Section <a class="xr" href="#s21-4">21.4</a> looks for the weights that give the largest variance.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"Any symmetric matrix with a positive diagonal is a covariance matrix." A covariance matrix needs \(w'\Sigma w\ge0\) for every \(w\). The matrix with 1 on the diagonal and 2 off it has the eigenvalue \(-1\), by <a class="xr" href="#s21-3">21.3</a>.</p></div>
+<div class="selftest"><h4>Self-test 21.3</h4>
+<div class="quiz" id="ex-21-3-1"><p><a class="qn" href="#ex-21-3-1">Exercise 21.3.1</a> <span class="r b">■ medium</span> <p>Let \(\Sigma=\begin{pmatrix}3&1\\1&3\end{pmatrix}\). Compute \(w'\Sigma w\) for \(w=(1,0)'\) and for \(w=(1,1)'/\sqrt2\). Find the eigenvalues of \(\Sigma\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use \(w'\Sigma w=a^2\Sigma_{11}+2ab\Sigma_{12}+b^2\Sigma_{22}\) from 21.3.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let a random vector \(X\) have the covariance matrix \(\Sigma\). Then \(w'\Sigma w=\operatorname{Var}(w'X)\), the variance of \(X\) along the unit direction \(w\). The two directions give:</p>\[ \begin{aligned} w=(1,0)'&:\quad w'\Sigma w=3\\ w=(1,1)'/\sqrt2&:\quad w'\Sigma w=\tfrac12(3+2+3)=4 \end{aligned} \]<p>The eigenvalues solve the characteristic equation:</p>\[ \begin{aligned} (3-\lambda)^2-1&=0\\ 3-\lambda&=\pm1\\ \lambda&=4\text{ or }2 \end{aligned} \]<p>Check: the trace is \(3+3=6=4+2\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-21-3-2"><p><a class="qn" href="#ex-21-3-2">Exercise 21.3.2</a> <span class="r b">■ medium</span> <p>A random vector \(X=(X_1,X_2)'\) has the covariance matrix \(\Sigma=\begin{pmatrix}4&2\\2&1\end{pmatrix}\). Compute \(\operatorname{Var}(X_1-2X_2)\). Find the eigenvalues. What does the smaller eigenvalue say about the data?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L21-11">21.11</a> with \(w=(1,-2)'\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By Theorem <a class="xr" href="#L21-11">21.11</a>, \(\operatorname{Var}(w'X)=w'\Sigma w\), with \(w=(1,-2)'\):</p>\[ \begin{aligned} \operatorname{Var}(X_1-2X_2)&=1^2\cdot4+2\cdot1\cdot(-2)\cdot2+(-2)^2\cdot1\\ &=4-8+4\\ &=0 \end{aligned} \]<p>The eigenvalues solve \((4-\lambda)(1-\lambda)-4=0\):</p>\[ \begin{aligned} \lambda^2-5\lambda&=0\\ \lambda&=5\text{ or }0 \end{aligned} \]<p>The eigenvalue 0 belongs to the direction \((1,-2)'/\sqrt5\). The data have no spread along it. So \(X_1-2X_2\) equals its mean with probability 1, and all points lie on one line.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-21-3-3"><p><a class="qn" href="#ex-21-3-3">Exercise 21.3.3</a> <span class="r b">■ medium</span> <span class="tag">Multiple choice</span> <p>Which symmetric matrix is not a valid covariance matrix?</p><ol type="A"><li>\(\begin{pmatrix}2&1\\1&2\end{pmatrix}\)</li><li>\(\begin{pmatrix}1&2\\2&1\end{pmatrix}\)</li><li>\(\begin{pmatrix}1&0\\0&1\end{pmatrix}\)</li><li>\(\begin{pmatrix}4&1\\1&1\end{pmatrix}\)</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>A covariance matrix gives \(w'\Sigma w=\operatorname{Var}(w'X)\ge0\) for every \(w\). Try \(w=(1,-1)'/\sqrt2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>B.</p><p>By Theorem <a class="xr" href="#L21-11">21.11</a>, \(w'\Sigma w\) is a variance, so it is never negative (by <a class="xr" href="#s21-3">21.3</a>). For B, the direction \(w=(1,-1)'/\sqrt2\) gives \(\tfrac12(1-2-2+1)=-1\), a negative variance. Its eigenvalues are 3 and \(-1\). A has the eigenvalues 3 and 1, both positive. C is the identity, with both eigenvalues 1. D has the trace 5 and the determinant 3, so both of its eigenvalues are positive.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s21-4">21.4 Principal components <a class="hl" href="#s21-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>20–30 min</span></p>
+<p class="secq">Which directions carry most of the variation?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-19-video/">Video: MIT 18.650, lecture 19, Principal component analysis</a>: the components with full mathematics.</li><li><a href="https://youtu.be/FgakZw6K1QQ">Video: StatQuest, Principal component analysis, step by step</a>: the same idea with genes.</li><li><a href="https://www.statlearning.com">James and others, An Introduction to Statistical Learning</a>, section 12.2: principal components in practice.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="#s21-3">21.3</a> gave the variance of every weighted sum.</p>
+<p>A cloud of points in the plane often looks like a tilted ellipse. Its long axis is the direction of the largest spread. Pearson asked for the line that fits such a cloud best (Source: <a href="https://doi.org/10.1080/14786440109462720">Pearson 1901</a>). Hotelling <span class="ipa" title="pronunciation">(/ˈhoʊtəlɪŋ/)</span> asked for the weighted sum of the variables with the largest variance (Source: <a href="https://doi.org/10.1037/h0071325">Hotelling 1933</a>). Both questions have the same answer, the top eigenvector of \(\Sigma\).</p>
+<p>Start with Hotelling's question: maximize \(w'\Sigma w\) over unit vectors \(w\). The constraint \(|w|=1\) is necessary, because \(2w\) has four times the variance of \(w\). Write \(w\) in the eigenvector basis of <a class="xr" href="#s21-3">21.3</a> as \(w=\sum_ja_jv_j\). The basis is orthonormal, so \(\sum_ja_j^2=|w|^2=1\), and \(v_j'w=a_j\). Insert the spectral form of \(\Sigma\):</p>
+\[ \begin{aligned} w'\Sigma w&=\sum_j\lambda_j\,(v_j'w)^2\\ &=\sum_j\lambda_ja_j^2\\ &\le\lambda_1\sum_ja_j^2\\ &=\lambda_1 \end{aligned} \]
+<p>So \(w'\Sigma w\le\lambda_1\), as in Corollary <a class="xr" href="00-linalg.html#L0-24">A.24</a> (Source: Hogg, Mathematical Statistics, 3.5.3). The bound is reached at \(w=v_1\), where \(a_1=1\) and all other \(a_j=0\). A Lagrange multiplier gives the same answer (Source: <a href="https://en.wikipedia.org/wiki/Lagrange_multiplier">Wikipedia</a>).</p>
+<p>The gradient of \(w'\Sigma w-\lambda(w'w-1)\) is \(2\Sigma w-2\lambda w\). The gradient is 0 exactly when \(\Sigma w=\lambda w\). At such a point, \(w'\Sigma w=\lambda w'w=\lambda\). So the best stationary point is the eigenvector with the largest eigenvalue.</p>
+<div class="key"><p><span class="lab" id="L21-12">Theorem 21.12</span> (principal components). Let the random vector \(X\) in \(\mathbb R^p\) have the mean \(\mu\) and the covariance matrix \(\Sigma=VDV'\). Here \(V\) is orthogonal with the columns \(v_1,\dots,v_p\), and \(D\) is diagonal with the eigenvalues \(\lambda_1\ge\dots\ge\lambda_p\ge0\). The <b>principal components</b> of \(X\) are the entries \(Y_j=v_j'(X-\mu)\) of \(Y=V'(X-\mu)\). Then:</p>
+<ol><li>\(\operatorname{Cov}(Y)=D\). So \(Y_j\) has the variance \(\lambda_j\), and the components are uncorrelated.</li><li>For every \(j\), \(\lambda_j\) is the largest variance of \(w'(X-\mu)\) over all unit vectors \(w\) that are orthogonal to \(v_1,\dots,v_{j-1}\). The vector \(w=v_j\) reaches it.</li><li>\(\sum_j\lambda_j=\sum_i\operatorname{Var}(X_i)\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 21.12 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find the covariance matrix of \(Y\), the largest variances, and the total variance.</p>
+<p><b>1.</b> Use \(\operatorname{Cov}(AX)=A\Sigma A'\) of Theorem <a class="xr" href="#L21-11">21.11</a> with \(A=V'\). Then insert \(\Sigma=VDV'\) and use \(V'V=I\):</p>
+\[ \begin{aligned} \operatorname{Cov}(Y)&=V'\Sigma V\\ &=V'VDV'V\\ &=IDI\\ &=D \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> Let \(w\) be a unit vector orthogonal to \(v_1,\dots,v_{j-1}\). Write \(a_i=v_i'w\) for the coordinates of \(w\) along the eigenvectors. Then \(w'\Sigma w=\sum_i\lambda_ia_i^2\) and \(\sum_ia_i^2=|w|^2=1\). Here \(a_i=0\) for \(i\lt j\), so only the later terms are left. Replace each eigenvalue by the largest one among them:</p>
+\[ \begin{aligned} w'\Sigma w&=\sum_{i\ge j}\lambda_ia_i^2\\ &\le\lambda_j\sum_{i\ge j}a_i^2 &&\lambda_i\le\lambda_j\text{ for }i\ge j\\ &=\lambda_j &&\sum_{i\ge j}a_i^2=|w|^2=1 \end{aligned} \]
+<p>The bound is reached at \(w=v_j\), and \(\operatorname{Var}(Y_j)=\lambda_j\) by part 1. This proves part 2.</p>
+<p><b>3.</b> The trace, the sum of the diagonal entries, obeys \(\operatorname{tr}(AB)=\operatorname{tr}(BA)\). So \(\sum_i\operatorname{Var}(X_i)=\operatorname{tr}(VDV')=\operatorname{tr}(DV'V)=\operatorname{tr}D=\sum_j\lambda_j\). ∎</p>
+</details>
+<p><b>Remark.</b> Component \(j\) explains the share \(\lambda_j/\sum_i\lambda_i\) of the total variance.</p>
+
+<p>In the running example, the first component \((X_1+X_2)/\sqrt2\) explains \(3/4=75\%\) of the variance.</p>
+<p>Pearson's question has the same answer. For centered data \(x\) and a unit \(w\), the point \((w'x)w\) is the projection of \(x\) on the line. Its squared distance from \(x\) is</p>
+\[ \begin{aligned} |x-(w'x)w|^2&=x'x-2(w'x)^2+(w'x)^2\,w'w\\ &=x'x-(w'x)^2 \end{aligned} \]
+<p>Take the expectation. The mean squared distance is \(\operatorname{tr}\Sigma-w'\Sigma w\). So the line of the smallest squared distance is the direction of the largest variance.</p>
+<p>With data, \(\Sigma\) is unknown. Sample PCA uses the eigenvectors of the sample covariance matrix. The MATLAB function <code>pca</code> returns the eigenvectors (<code>coeff</code>), the eigenvalues (<code>latent</code>), and the percent shares (<code>explained</code>). Does a sample of \(10^4\) points recover the 75%?</p>
+<details><summary>MATLAB: Principal components of a sample, the effect of units, and the Karhunen–Loève <span class="ipa" title="pronunciation inferred from the spelling">(Loève, inferred: French [lɔɛv])</span> <span class="ipa" title="pronunciation">(Karhunen: Finnish [ˈkɑrhunen])</span> expansion</summary>
+<pre>rng(3); X = mvnrnd([0 0], [2 1; 1 2], 1e4);   % data with the covariance of 21.3
+[coeff, ~, latent, ~, explained] = pca(X);
+coeff                                % columns near (1,1)/sqrt(2) and (-1,1)/sqrt(2), up to sign
+latent&#x27;                              % variances of the components: near [3 1]
+explained&#x27;                           % percent of variance: near [75 25]
+Xs = X.*[10 1];                      % change the unit of the first variable
+[~, ~, ~, ~, e2] = pca(Xs); e2&#x27;      % near [99.3 0.7]: the first variable dominates
+[~, ~, ~, ~, e3] = pca(Xs, &#x27;VariableWeights&#x27;, &#x27;variance&#x27;); e3&#x27;  % correlation PCA: near [75 25]
+t = (1:200)&#x27;/200; C = min(t, t&#x27;);    % covariance min(s,t) of Brownian motion on a grid of [0,1]
+lam = sort(eig(C), &#x27;descend&#x27;);       % variances of the discrete KL terms
+lam(1:3)&#x27;/sum(lam)                   % shares: near 8/pi^2 = 0.811, then 0.090 and 0.032</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/eig.html"><code>eig</code></a>, <a href="https://www.mathworks.com/help/stats/mvnrnd.html"><code>mvnrnd</code></a>, <a href="https://www.mathworks.com/help/stats/pca.html"><code>pca</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sort.html"><code>sort</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p>
+<pre class="out">coeff =
+    0.7089   -0.7054
+    0.7054    0.7089
+ans =
+    3.0331    0.9983
+ans =
+   75.2364   24.7636
+ans =
+   99.2676    0.7324
+ans =
+   75.2362   24.7638
+ans =
+    0.8106    0.0901    0.0324</pre>
+</details>
+<p>The snippet finds the shares 75.2% and 24.8%.</p>
+<p>The shares depend on the units. Multiply \(X_1\) by 10, for example a change from cm to mm.</p>
+<p>The covariance matrix becomes \(\begin{pmatrix}200&10\\10&2\end{pmatrix}\). Its first component explains 99.3% of the variance and points almost along \(X_1\). So PCA follows the variable with the largest numbers. A common fix is to standardize each variable first, that is, to use the correlation matrix. In the snippet, this correction gives 75.2% and 24.8%.</p>
+<p>PCA also needs unequal eigenvalues. For \(\Sigma=\sigma^2I\), every unit direction has the same variance \(\sigma^2\). So no direction is special, and the components are arbitrary.</p>
+<p>The <span id="fm-karhunen-lo-ve-expansion"></span>Karhunen–Loève expansion is PCA for a random signal in continuous time (Source: <a href="https://en.wikipedia.org/wiki/Karhunen%E2%80%93Lo%C3%A8ve_theorem">Wikipedia</a>). The covariance matrix becomes the covariance function \(K(s,t)=\operatorname{Cov}(X(s),X(t))\). The eigenvectors become eigenfunctions \(\varphi_k\) of \(K\), and the signal is a sum of uncorrelated terms:</p>
+\[ X(t)=\sum_{k=1}^\infty Z_k\,\varphi_k(t),\qquad \operatorname{Var}(Z_k)=\lambda_k,\qquad \int_0^1K(s,t)\,\varphi_k(s)\,ds=\lambda_k\varphi_k(t) \]
+<ul class="vars"><li>\(K(s,t)\): the covariance function of the zero-mean signal \(X\) on the interval \([0,1]\). \(\varphi_k\): the orthonormal eigenfunctions. \(Z_k\): the uncorrelated coefficients, the principal component scores. \(\lambda_k\): their variances.</li></ul>
+<p>Brownian motion, the integral of white noise, has \(K(s,t)=\min(s,t)\). Its eigenfunctions are \(\sqrt2\sin\big((k-\tfrac12)\pi t\big)\), with \(\lambda_k=1/\big((k-\tfrac12)^2\pi^2\big)\). The total variance is the integral of the diagonal, the continuous trace:</p>
+\[ \begin{aligned} \sum_k\lambda_k&=\int_0^1K(t,t)\,dt=\int_0^1t\,dt=\tfrac12\\ \frac{\lambda_1}{\sum_k\lambda_k}&=\frac{4/\pi^2}{1/2}=\frac{8}{\pi^2}=0.811 \end{aligned} \]
+<p>So one slow sine wave carries 81.1% of the energy of the path. The snippet samples \(K\) on 200 points of \([0,1]\) and finds the shares 0.811, 0.090, and 0.032.</p>
+<p>So the best weights are the eigenvectors of \(\Sigma\). Section <a class="xr" href="#s21-5">21.5</a> asks which hidden variables cause the covariances.</p>
+
+<div class="selftest"><h4>Self-test 21.4</h4>
+<div class="quiz" id="ex-21-4-1"><p><a class="qn" href="#ex-21-4-1">Exercise 21.4.1</a> <span class="r b">■ medium</span> <span class="tag">MATLAB</span> <p>Draw 5000 values from \(N(0,\Sigma)\) with \(\Sigma=\begin{pmatrix}4&2&0\\2&3&1\\0&1&2\end{pmatrix}\). Use <code>rng(5)</code> and <code>mvnrnd</code>. Run <code>pca</code>. Check that <code>latent</code> equals the eigenvalues of the sample covariance matrix, and that the scores are uncorrelated.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compare <code>latent</code> with <code>eig(cov(X))</code>, and look at <code>cov(score)</code>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><pre><code>rng(5); Sigma = [4 2 0; 2 3 1; 0 1 2];
+X = mvnrnd([0 0 0], Sigma, 5000);
+[coeff, score, latent, ~, explained] = pca(X);
+latent'
+sort(eig(cov(X)), 'descend')'
+explained'
+cov(score)
+sort(eig(Sigma), 'descend')'</code></pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/cov.html"><code>cov</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/eig.html"><code>eig</code></a>, <a href="https://www.mathworks.com/help/stats/mvnrnd.html"><code>mvnrnd</code></a>, <a href="https://www.mathworks.com/help/stats/pca.html"><code>pca</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sort.html"><code>sort</code></a></p><p>Output:</p><pre><code>ans =
+    5.7286    2.4296    0.8685
+ans =
+    5.7286    2.4296    0.8685
+ans =
+   63.4635   26.9155    9.6210
+ans =
+    5.7286   -0.0000   -0.0000
+   -0.0000    2.4296   -0.0000
+   -0.0000   -0.0000    0.8685
+ans =
+    5.6691    2.4760    0.8549</code></pre><p>The values of <code>latent</code> are the eigenvalues of the sample covariance matrix. The matrix <code>cov(score)</code> is diagonal, with <code>latent</code> on the diagonal, as Theorem <a class="xr" href="#L21-12">21.12</a> says. The trace of \(\Sigma\) is 9, so the true first share is \(5.669/9=63.0\%\), near the sample 63.5%.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-21-4-2"><p><a class="qn" href="#ex-21-4-2">Exercise 21.4.2</a> <span class="r b">■ medium</span> <span class="tag">Matching</span> <p>Match each case of PCA to its result.</p><ol><li>\(\Sigma=\sigma^2I\)</li><li>\(\Sigma=\begin{pmatrix}2&1\\1&2\end{pmatrix}\), after \(X_1\) changes from cm to mm</li><li>The same change, then a standardization of each variable</li><li>Brownian motion on \([0,1]\), with \(K(s,t)=\min(s,t)\)</li></ol><ol type="A"><li>The first component explains 99.3% and points almost along \(X_1\).</li><li>The first eigenfunction carries 81.1% of the variance.</li><li>No direction is special, so the components are arbitrary.</li><li>The shares return to 75% and 25%.</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>PCA follows the variable with the largest numbers. The correlation matrix does not depend on the units.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>1-C, 2-A, 3-D, 4-B.</p><p>1-C: every unit direction has the same variance \(\sigma^2\) (by <a class="xr" href="#s21-4">21.4</a>).</p><p>2-A: the covariance matrix becomes \(\begin{pmatrix}200&10\\10&2\end{pmatrix}\), and \(X_1\) dominates the spread (by <a class="xr" href="#s21-4">21.4</a>).</p><p>3-D: standardization uses the correlation matrix \(\begin{pmatrix}1&0.5\\0.5&1\end{pmatrix}\), which the change of unit leaves unchanged. Its eigenvalues 1.5 and 0.5 give the shares 75% and 25%, as before the change (by <a class="xr" href="#s21-4">21.4</a>).</p><p>4-B: \(\lambda_1/\sum_k\lambda_k=(4/\pi^2)/(1/2)=8/\pi^2=0.811\) (by <a class="xr" href="#s21-4">21.4</a>).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s21-5">21.5 Factor analysis <a class="hl" href="#s21-5" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>? optional</span><span>20–30 min</span></p>
+<p class="secq">Which hidden variables explain the correlations?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://personality-project.org/r/book">Revelle, An Introduction to Psychometric Theory with Applications in R</a>, chapter 6: components and factors compared.</li></ul></aside>
+<p>Which hidden variables explain the covariances of the items? The congeneric model of <a class="xr" href="#s21-2">21.2</a> is already such a model, with one factor. Write it with standardized variables, a common factor \(F\), and unique errors \(e_j\):</p>
+\[ X_j=\ell_jF+e_j,\qquad \operatorname{Var}(F)=1,\qquad \operatorname{Var}(e_j)=\psi_j \]
+<ul class="vars"><li>\(F\): the common factor, a hidden variable. \(\ell_j\): the loading of variable \(j\). \(e_j\): the unique part of variable \(j\), uncorrelated with \(F\) and with the other \(e_i\). \(\psi_j\), read "psi j": the <span id="fm-unique-variance"></span>unique variance.</li></ul>
+<p>Section <a class="xr" href="01-prob.html#s1-2">1.2</a> gives the covariances. Two different variables share only \(F\), and one variable adds its own error:</p>
+\[ \begin{aligned} \operatorname{Cov}(X_i,X_j)&=\ell_i\ell_j\operatorname{Var}(F)=\ell_i\ell_j\qquad(i\ne j)\\ \operatorname{Var}(X_j)&=\ell_j^2+\psi_j \end{aligned} \]
+<p>Spearman used this model for school grades (Source: <a href="https://doi.org/10.2307/1412107">Spearman 1904</a>). All grades correlated positively, and he explained them by one general factor \(g\). The model makes a testable prediction, the tetrad equality. The loadings \((0.8,0.7,0.6,0.5)\) give \(\rho_{12}\rho_{34}=0.56\cdot0.30=0.168\) and \(\rho_{13}\rho_{24}=0.48\cdot0.35=0.168\). Both products are \(\ell_1\ell_2\ell_3\ell_4\).</p>
+<p>Several hidden variables give the general model.</p>
+<div class="key"><p><span class="lab" id="L21-13">Definition 21.13.</span> <span id="fm-communality"></span>(Factor model.) Let \(X\) be a random vector in \(\mathbb R^p\), and \(1\le m\lt p\). In the <b>factor model</b> with \(m\) factors, \(X=\mu+LF+e\) with these parts:</p>
+<ul><li>\(\mu\in\mathbb R^p\) is the mean vector, and \(L\) is a constant \(p\times m\) matrix of <b>loadings</b> \(\ell_{jk}\).</li><li>The random vector \(F\) of the \(m\) <b>factors</b> has the mean 0 and \(\operatorname{Cov}(F)=I_m\).</li><li>The random vector \(e\) of the unique errors has the mean 0, a diagonal covariance matrix \(\Psi\), and is uncorrelated with \(F\).</li></ul>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(h_j^2=\sum_k\ell_{jk}^2\) is the <b>communality</b>, the part of \(\operatorname{Var}(X_j)\) that the factors explain. Many texts call the matrix \(L\) lambda, as MATLAB's <code>factoran</code> does.</li></ul>
+<div class="key"><p><span class="lab" id="L21-14">Theorem 21.14</span> (covariance and rotation in the factor model). Let \(X=\mu+LF+e\) be a factor model with \(m\) factors, and \(\Sigma=\operatorname{Cov}(X)\). Then:</p>
+<ol><li>\(\Sigma=LL'+\Psi\).</li><li>For every orthogonal \(m\times m\) matrix \(Q\), \((LQ)(LQ)'+\Psi=\Sigma\). So the data cannot tell \(L\) from \(LQ\) by the covariances.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 21.14 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must compute \(\Sigma\), and show that a rotation does not change it.</p>
+<p><b>1.</b> Stack the factors and the errors into one vector \(Z=(F',e')'\). Then \(X-\mu=AZ\) with \(A=\begin{pmatrix}L&I\end{pmatrix}\), and \(\operatorname{Cov}(Z)\) is block diagonal. Apply Theorem <a class="xr" href="#L21-11">21.11</a>:</p>
+\[ \begin{aligned} \Sigma&=A\operatorname{Cov}(Z)A'\\ &=\begin{pmatrix}L&I\end{pmatrix}\begin{pmatrix}I_m&0\\0&\Psi\end{pmatrix}\begin{pmatrix}L'\\ I\end{pmatrix}\\ &=LL'+\Psi \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> An orthogonal matrix has \(QQ'=I\). So the rotated loadings give the same product:</p>
+\[ \begin{aligned} (LQ)(LQ)'&=LQQ'L'\\ &=LL' \end{aligned} \]
+<p class="src"></p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>How many factors do the data need? The fit uses maximum likelihood (<a class="xr" href="02-est.html#s2-4">2.4</a>), with normal data. The likelihood ratio test of <a class="xr" href="04-tests.html#s4-4">4.4</a> compares the model with an unrestricted \(\Sigma\). Its df is the number of free entries of \(\Sigma\) minus the number of free parameters. The model has \(pm\) loadings and \(p\) unique variances. The rotation freedom removes \(m(m-1)/2\) parameters:</p>
+\[ \begin{aligned} \mathrm{df}&=\frac{p(p+1)}{2}-\Big[pm+p-\frac{m(m-1)}{2}\Big]\\ &=\frac{p^2+p-2pm-2p+m^2-m}{2}\\ &=\frac{(p-m)^2-(p+m)}{2} \end{aligned} \]
+<ul class="vars"><li>\(p\): the number of variables. \(m\): the number of factors. \(p(p+1)/2\): the number of distinct entries of a symmetric \(p\times p\) matrix.</li></ul>
+<p>For \(p=6\) and \(m=2\), the df is \((16-8)/2=4\). One factor gives \((25-7)/2=9\) df. With three variables and one factor, \(\mathrm{df}=(4-4)/2=0\). Then the model fits a typical \(3\times3\) correlation matrix exactly, so the fit proves nothing.</p>
+<p>The snippet fits one and two factors to 2000 simulated persons with two true factors.</p>
+<details><summary>MATLAB: Fit a factor model, test the number of factors, and compare with PCA</summary>
+<pre>rng(4); n = 2000;
+L = [0.8 0; 0.7 0; 0.6 0; 0 0.8; 0 0.7; 0 0.6];   % true loadings: 2 factors, 6 variables
+psi = 1 - sum(L.^2, 2)&#x27;;             % unique variances: each variable has variance 1
+X = randn(n, 2)*L&#x27; + randn(n, 6).*sqrt(psi);   % X = L*F + e for each row
+[Lhat, Psihat, ~, stats] = factoran(X, 2, &#x27;Rotate&#x27;, &#x27;none&#x27;);   % ML fit, no rotation
+Lhat                                 % near L, up to the sign and order of columns
+Psihat&#x27;                              % near 0.36 0.51 0.64 0.36 0.51 0.64
+[stats.dfe, stats.p]                 % 4 df, large p: two factors fit
+[~, ~, ~, s1] = factoran(X, 1, &#x27;Rotate&#x27;, &#x27;none&#x27;); [s1.dfe, s1.chisq, s1.p]   % 9 df, huge chi-square: one factor does not fit
+Q = [cos(pi/6) -sin(pi/6); sin(pi/6) cos(pi/6)]; % a rotation by 30 degrees
+norm(Lhat*Lhat&#x27; - (Lhat*Q)*(Lhat*Q)&#x27;)   % about 0: rotated loadings fit equally well
+[c, ~, lat] = pca(X(:, 1:3), &#x27;VariableWeights&#x27;, &#x27;variance&#x27;);   % PCA of the 3 variables of factor 2
+abs(c(:, 1))&#x27;*sqrt(lat(1))           % PCA loadings: larger than 0.8 0.7 0.6</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/cos.html"><code>cos</code></a>, <a href="https://www.mathworks.com/help/stats/factoran.html"><code>factoran</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/norm.html"><code>norm</code></a>, <a href="https://www.mathworks.com/help/stats/pca.html"><code>pca</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/pi.html"><code>pi</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sin.html"><code>sin</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p>
+<pre class="out">Lhat =
+    0.0169    0.8061
+   -0.0056    0.6954
+   -0.0046    0.5674
+    0.8400   -0.0054
+    0.7115   -0.0169
+    0.6088    0.0127
+ans =
+    0.3499    0.5164    0.6781    0.2944    0.4935    0.6292
+ans =
+    4.0000    0.8623
+ans =
+   1.0e+03 *
+    0.0090    1.2954    0.0000
+ans =
+   2.2057e-16
+ans =
+    0.8610    0.8078    0.7650</pre>
+</details>
+<p>Read \(\chi^2_4\) as "a chi-square statistic on 4 degrees of freedom". For two factors, the test gives \(\chi^2_4\) with \(p=0.862\), so the model fits. For one factor, it gives \(\chi^2_9=1295\), so one factor is far too few. The estimated unique variances lie between 0.29 and 0.68, near the true values 0.36, 0.51, and 0.64.</p>
+<p>The rotation freedom of Theorem <a class="xr" href="#L21-14">21.14</a> means that the data fix \(LL'\), not \(L\). In the snippet, a rotation by 30 degrees changes \(LL'\) by only \(2.2\times10^{-16}\). Analysts therefore pick a rotation that is easy to read. <span id="fm-varimax"></span>Varimax picks the \(Q\) that makes each variable load on few factors (Sources: <a href="https://doi.org/10.1007/BF02289233">Kaiser 1958</a>, <a href="https://en.wikipedia.org/wiki/Varimax_rotation">Wikipedia</a>). With one factor, \(Q\) is \(1\times1\), so \(Q=\pm1\). Then only the sign of the loadings is free.</p>
+<p>So the factors are not real causes that the data reveal. The data fix only \(LL'+\Psi\). The rotation and the names of the factors come from the analyst.</p>
+<p>The one attribute that separates PCA and factor analysis is the unique error. Factor analysis is a model with an error \(e_j\) for each variable, and it explains only the covariances.</p>
+<p>PCA is no model. It rotates the data and spreads all the variance, unique variance included, over the components. So the PCA loadings \(\sqrt{\lambda_1}\,v_1\) are too large. For the true loadings \((0.8,0.7,0.6)\), they are \((0.847,0.817,0.768)\). The snippet finds \((0.861,0.808,0.765)\) from PCA, but \((0.806,0.695,0.567)\) from <code>factoran</code>.</p>
+<p>Confirmatory factor analysis fixes chosen loadings at 0, and the test of <a class="xr" href="04-tests.html#s4-4">4.4</a> checks this pattern (Source: <a href="https://en.wikipedia.org/wiki/Confirmatory_factor_analysis">Wikipedia</a>). Structural equation models add regressions between the factors (Source: <a href="https://en.wikipedia.org/wiki/Structural_equation_modeling">Wikipedia</a>). A one-factor confirmatory model of a test gives the loadings for the \(\omega\) of <a class="xr" href="#s21-2">21.2</a>.</p>
+<p>So a factor model explains the covariances by \(LL'+\Psi\), and the likelihood ratio test counts the factors.</p>
+<p class="tie">Section <a class="xr" href="22-multi.html">22</a> returns to groups of units, and gives each group its own hidden value.</p>
+<div class="selftest"><h4>Self-test 21.5</h4>
+<div class="quiz" id="ex-21-5-1"><p><a class="qn" href="#ex-21-5-1">Exercise 21.5.1</a> <span class="r g">● easy</span> <p>Three standardized variables follow a one-factor model with the loadings \((0.9,0.8,0.7)\). Give the correlation matrix, the unique variances, and the communalities.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>For \(i\ne j\), \(\operatorname{Cov}(X_i,X_j)=\ell_i\ell_j\). Each variable has the variance 1.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write \(X_j=\ell_jF+U_j\) for \(j=1,2,3\), with the common factor \(F\) of variance 1. The unique parts \(U_j\) are uncorrelated with \(F\) and with each other, with \(\psi_j=\operatorname{Var}(U_j)\). Each \(X_j\) has the variance \(\ell_j^2+\psi_j=1\).</p><p>For \(i\ne j\), \(\operatorname{Cov}(X_i,X_j)=\ell_i\ell_j\operatorname{Var}(F)=\ell_i\ell_j\). So the off-diagonal correlations are the products of the loadings:</p>\[ \begin{aligned} \rho_{12}&=0.9\cdot0.8=0.72\\ \rho_{13}&=0.9\cdot0.7=0.63\\ \rho_{23}&=0.8\cdot0.7=0.56 \end{aligned} \]<p>The communalities are \(h_j^2=\ell_j^2\): 0.81, 0.64, and 0.49. The unique variances are \(\psi_j=1-\ell_j^2\): 0.19, 0.36, and 0.51.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-21-5-2"><p><a class="qn" href="#ex-21-5-2">Exercise 21.5.2</a> <span class="r g">● easy</span> <p>Compute the df of the likelihood ratio test for (a) \(p=10\) variables and \(m=3\) factors, and (b) \(p=4\) and \(m=2\). What does case (b) mean?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use \(\mathrm{df}=[(p-m)^2-(p+m)]/2\) from 21.5.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Insert the values:</p>\[ \begin{aligned} \text{(a)}\quad\mathrm{df}&=\frac{(10-3)^2-13}{2}=\frac{49-13}{2}=18\\ \text{(b)}\quad\mathrm{df}&=\frac{(4-2)^2-6}{2}=\frac{4-6}{2}=-1 \end{aligned} \]<p>In case (b), the model has more free parameters than \(\Sigma\) has distinct entries. So the data cannot fix the parameters, and the test does not exist.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-21-5-3"><p><a class="qn" href="#ex-21-5-3">Exercise 21.5.3</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span> <p>The true loadings of three variables on one factor are \((0.8,0.7,0.6)\). Explain why the PCA loadings \(\sqrt{\lambda_1}\,v_1\) come out larger than these.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Ask which part of the variance each method tries to explain.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write the factor model as \(X_j=\ell_jF+e_j\) for \(j=1,2,3\). The common factor \(F\) is random with \(\operatorname{Var}(F)=1\), and the unique errors \(e_j\) are random with \(\operatorname{Var}(e_j)=\psi_j\). The loadings \(\ell=(0.8,0.7,0.6)'\) are fixed. For standardized variables, \(\psi_j=1-\ell_j^2\) (by <a class="xr" href="#s21-5">21.5</a>).</p><p>The correlation matrix splits into a shared part and a unique part:</p>\[ \Sigma=\ell\ell'+\Psi,\qquad\Psi=\operatorname{diag}(0.36,\,0.51,\,0.64) \]<p>Factor analysis explains only the shared part \(\ell\ell'\), that is, the covariances. PCA is no model. It spreads all of \(\Sigma\) over the components, unique variance included. So the first component also absorbs part of the unique variances \(\psi_j\). Its loadings \(\sqrt{\lambda_1}\,v_1\) are therefore too large, about \((0.847,0.817,0.768)\) in place of \((0.8,0.7,0.6)\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>An observed score is a true value plus an error. Reliability limits every correlation. Alpha measures how the items hang together, and not whether they measure one thing.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Tau-equivalent items</b></td><td><b>congeneric items</b></td><td>The loadings, equal or free. Items with the loadings \((1,0.6,0.2)\) are congeneric but not tau-equivalent (<a class="xr" href="#s21-2">21.2</a>).</td></tr><tr><td><b>Cronbach's alpha</b></td><td><b>McDonald's omega</b></td><td>The input. Alpha needs only the item variances and the variance of the sum, and omega needs the loadings. For the loadings \((0.9,0.9,0.3)\), \(\alpha=0.722\) and \(\omega=0.786\), by <a class="xr" href="#s21-2">21.2</a>.</td></tr><tr><td><b>Eigenvector</b></td><td><b>eigenvalue</b> of a covariance matrix</td><td>The kind of object. The eigenvector is a direction, and the eigenvalue is the variance along it. For 2 on the diagonal and 1 off it, the direction \((1,1)'/\sqrt2\) has the variance 3 (<a class="xr" href="#s21-3">21.3</a>).</td></tr><tr><td><b>Communality</b></td><td><b>unique variance</b></td><td>The source of the variance, the common factors or the own error of the variable. A loading of 0.9 on one factor gives the communality 0.81 and the unique variance 0.19 (<a class="xr" href="#s21-5">21.5</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a href="20-meta.html">Previous: Section 20. Meta-analysis</a><a class="up" href="index.html">Contents</a><a href="22-multi.html">Next: Section 22. Multilevel models</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

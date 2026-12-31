@@ -1,0 +1,95 @@
+/* Dark mode for every page. theme.js sets data-theme on the root element. */
+:root{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+.theme-toggle{position:absolute;top:.6rem;right:.8rem;z-index:10;font:600 14px/1 "Source Serif 4",Georgia,serif;min-height:36px;padding:0 .8rem;border:1px solid #4d7a5e;border-radius:18px;background:#fbfcfa;color:#2f5e43;cursor:pointer}
+.theme-toggle:hover{background:#e3ece6}.theme-toggle:focus-visible{outline:2px solid #2f5e43;outline-offset:2px}
+@media (min-width:75rem){.theme-toggle{position:fixed}}
+@media (max-width:52rem){p.crumb{padding-right:8.5rem}}
+@media print{.theme-toggle{display:none}}
+:root[data-theme=dark] body{color:#dfe7e1;background:#141916}
+:root[data-theme=dark] h2{border-bottom-color:#5f9675}
+:root[data-theme=dark] pre{background:#1d2520}
+:root[data-theme=dark] th, :root[data-theme=dark] td{border-color:#3c4a42}
+:root[data-theme=dark] th{background:#26322b}
+:root[data-theme=dark] details{border-left-color:#5f9675;background:#1a211d}
+:root[data-theme=dark] summary, :root[data-theme=dark] a, :root[data-theme=dark] .lab, :root[data-theme=dark] details.hint>summary, :root[data-theme=dark] details.sol>summary{color:#8fcaa6}
+:root[data-theme=dark] summary:focus-visible, :root[data-theme=dark] a:focus-visible, :root[data-theme=dark] .veil:focus-visible{outline-color:#8fcaa6}
+:root[data-theme=dark] .proven{background:#1f3d2a;color:#a9dcb9}
+:root[data-theme=dark] .traced{background:#243148;color:#b4c8ee}
+:root[data-theme=dark] .guess{background:#453618;color:#ecd09a}
+:root[data-theme=dark] pre.out{background:#262217;border-left-color:#b89b4a}
+:root[data-theme=dark] .key{background:#1d2822;border-color:#3f5247}
+:root[data-theme=dark] figcaption, :root[data-theme=dark] .subtitle, :root[data-theme=dark] .legend, :root[data-theme=dark] .src, :root[data-theme=dark] .level, :root[data-theme=dark] p.secq, :root[data-theme=dark] small.time, :root[data-theme=dark] p.level small.time, :root[data-theme=dark] #hits small{color:#a8b5ad}
+:root[data-theme=dark] a.ipa{color:inherit}
+:root[data-theme=dark] a.hl{color:#8a968f}
+:root[data-theme=dark] .qn{color:inherit}
+:root[data-theme=dark] .mis, :root[data-theme=dark] div.miscon{background:#2e1f1b;border-color:#d0755f}
+:root[data-theme=dark] .pairs{background:#1a2823;border-left-color:#58a895}
+:root[data-theme=dark] .selftest{border-left-color:#3f5a50}
+:root[data-theme=dark] .diff{color:#e0b160}
+:root[data-theme=dark] .tag{border-color:#6fbba9;color:#6fbba9}
+:root[data-theme=dark] .veil-cue{background:#141916;border-color:#6fbba9;color:#8fd3c2}
+:root[data-theme=dark] .cue{background:#1b2430;border-left-color:#7a9ccc}
+:root[data-theme=dark] .sumtab tr.grp th{background:#1f2823}
+:root[data-theme=dark] h4.gl{border-bottom-color:#3c4a42}
+:root[data-theme=dark] span.imp{color:#ff8a80}
+:root[data-theme=dark] div.nonex{border-color:#8d9892;background:#1f2321}
+:root[data-theme=dark] div.pair{border-color:#a78bd8;background:#241f30}
+:root[data-theme=dark] div.nonex span.pat-t{color:#b3beb7}
+:root[data-theme=dark] div.miscon span.pat-t{color:#ff9d8f}
+:root[data-theme=dark] div.pair span.pat-t, :root[data-theme=dark] span.pat-s{color:#c3aeea}
+:root[data-theme=dark] form.search input{background:#1d2520;color:#dfe7e1;border-color:#5b6a61}
+:root[data-theme=dark] #hits{background:#1d2520;border-color:#3c4a42;box-shadow:0 2px 8px rgba(0,0,0,.6)}
+:root[data-theme=dark] #hits mark{background:#6a5a12;color:#fff}
+:root[data-theme=dark] svg text{fill:#dfe7e1}
+:root[data-theme=dark] svg text.m{fill:#a8b5ad}
+:root[data-theme=dark] svg .b{fill:#26322b;stroke:#7fb594}
+:root[data-theme=dark] svg .l, :root[data-theme=dark] svg .g{stroke:#7fb594}
+:root[data-theme=dark] svg .ax{stroke:#a8b5ad}
+:root[data-theme=dark] svg .r{stroke:#e58a72}
+:root[data-theme=dark] .theme-toggle{background:#1d2520;color:#a9dcb9;border-color:#5f9675}
+:root[data-theme=dark] .theme-toggle:hover{background:#2a362f}
+:root[data-theme=dark] [style*="color:#1f5fbf"]{color:#86b4ff!important}
+:root[data-theme=dark] [style*="color:#000"]{color:#e8eeea!important}
+:root[data-theme=dark] [style*="color:#1a8f3a"]{color:#63cf82!important}
+:root[data-theme=dark] svg [fill="#dcebe1"]{fill:#24382d}
+:root[data-theme=dark] svg [fill="#eef3ef"]{fill:#1d2822}
+:root[data-theme=dark] svg [fill="#e3ece6"]{fill:#26322b}
+:root[data-theme=dark] svg [fill="#f7f3e8"]{fill:#332c1b}
+:root[data-theme=dark] svg [fill="#3d4f45"]{fill:#a9b8af}
+:root[data-theme=dark] svg [stroke="#3d4f45"]{stroke:#a9b8af}
+:root[data-theme=dark] svg [fill="#4d7a5e"]{fill:#7fb594}
+:root[data-theme=dark] svg [stroke="#4d7a5e"]{stroke:#7fb594}
+:root[data-theme=dark] svg [fill="#fff"]{fill:#141916}
+:root[data-theme=dark] svg [stroke="#fff"]{stroke:#141916}
+:root[data-theme=dark] svg [fill="#555"]{fill:#a8b5ad}
+:root[data-theme=dark] svg [stroke="#555"]{stroke:#a8b5ad}
+:root[data-theme=dark] svg [fill="#444"]{fill:#b3beb7}
+:root[data-theme=dark] svg [stroke="#444"]{stroke:#b3beb7}
+:root[data-theme=dark] svg [fill="#333"]{fill:#c4cec8}
+:root[data-theme=dark] svg [stroke="#333"]{stroke:#c4cec8}
+:root[data-theme=dark] svg [fill="#999"]{fill:#8d9892}
+:root[data-theme=dark] svg [stroke="#999"]{stroke:#8d9892}
+:root[data-theme=dark] svg [fill="#2a6f5f"]{fill:#6fbba9}
+:root[data-theme=dark] svg [stroke="#2a6f5f"]{stroke:#6fbba9}
+:root[data-theme=dark] svg [fill="#1f2a26"]{fill:#dfe7e1}
+:root[data-theme=dark] svg [stroke="#1f2a26"]{stroke:#dfe7e1}
+:root[data-theme=dark] svg [fill="#4a5a51"]{fill:#a8b5ad}
+:root[data-theme=dark] svg [stroke="#4a5a51"]{stroke:#a8b5ad}
+:root[data-theme=dark] svg [fill="#b03a2e"]{fill:#f08a7c}
+:root[data-theme=dark] svg [stroke="#b03a2e"]{stroke:#f08a7c}
+:root[data-theme=dark] svg [fill="#c62828"]{fill:#ff8a80}
+:root[data-theme=dark] svg [stroke="#c62828"]{stroke:#ff8a80}
+:root[data-theme=dark] svg [fill="#1f5fbf"]{fill:#86b4ff}
+:root[data-theme=dark] svg [stroke="#1f5fbf"]{stroke:#86b4ff}
+:root[data-theme=dark] svg [fill="#1f4e9c"]{fill:#86b4ff}
+:root[data-theme=dark] svg [stroke="#1f4e9c"]{stroke:#86b4ff}
+:root[data-theme=dark] svg [fill="#2f5e43"]{fill:#8fcaa6}
+:root[data-theme=dark] svg [stroke="#2f5e43"]{stroke:#8fcaa6}
+:root[data-theme=dark] svg [fill="#8a5a00"]{fill:#e0b160}
+:root[data-theme=dark] svg [stroke="#8a5a00"]{stroke:#e0b160}
+:root[data-theme=dark] svg [fill="#2a4475"]{fill:#9db8ea}
+:root[data-theme=dark] svg [stroke="#2a4475"]{stroke:#9db8ea}
+:root[data-theme=dark] svg [fill="#b89b4a"]{fill:#c9ae62}
+:root[data-theme=dark] svg [stroke="#b89b4a"]{stroke:#c9ae62}
+:root[data-theme=dark] svg [style*="fill:#4a5a51"]{fill:#a8b5ad!important}

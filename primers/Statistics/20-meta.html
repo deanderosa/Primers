@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20. Meta-analysis | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a href="19-trials.html">Previous: Section 19. Clinical trials</a><a class="up" href="index.html">Contents</a><a href="21-meas.html">Next: Section 21. Measurement</a></nav>
+
+<h2 id="meta">Section 20. Meta-analysis <a class="hl" href="#meta" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">Combining many studies</p>
+<p class="meta"><span class="r b">■ medium</span><span>1.5–2.5 h</span></p>
+<nav class="subs"><ul><li><a href="#s20-1">20.1 Combining estimates</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">30–40 min</small></li><li><a href="#s20-2">20.2 Heterogeneity and random effects</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">40–60 min</small></li><li><a href="#s20-3">20.3 The forest plot and the prediction interval</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="optional">?</span> <small class="time">10–15 min</small></li><li><a href="#s20-4">20.4 Publication bias</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <small class="time">20–25 min</small></li></ul></nav>
+<p>The goal of this section is to combine the estimates of several studies of one question into one estimate with an honest standard error. The section derives <span id="fm-inverse-variance-weights"></span>inverse-variance weights, tests and measures <span id="fm-heterogeneity"></span>heterogeneity, builds the <span id="fm-random-effects-model"></span>random-effects model with its <span id="fm-prediction-interval"></span>prediction interval, and checks for publication bias.</p>
+<h3 id="s20-1">20.1 Combining estimates <a class="hl" href="#s20-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>30–40 min</span></p>
+<p class="secq">How to merge the results of several studies?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://doing-meta.guide/pooling-es">Harrer and others, Doing Meta-Analysis in R, chapter 4</a>: pooled effects, with code.</li><li><a href="https://www.cochrane.org/handbook/current/chapter-10">Cochrane Handbook, chapter 10</a>: inverse-variance meta-analysis, for practice.</li><li><a href="https://sites.stat.columbia.edu/gelman/book">Gelman and coauthors, Bayesian Data Analysis, 3rd ed.</a>, section 5.6: a meta-analysis as a hierarchical model.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="19-trials.html">19</a> planned one trial. This subsection combines the results of several.</p>
+<p>Several studies of one question rarely give the same answer. A <span id="fm-meta-analysis"></span>meta-analysis combines their results into one estimate (Source: <a href="https://en.wikipedia.org/wiki/Meta-analysis">Wikipedia</a>). Each study reports an estimate and its standard error. Which average of the estimates is best? Two voltmeters show the problem in its simplest form.</p>
+<p>Two meters read the same voltage \(\mu\). Their readings \(X_A\) and \(X_B\) are independent and unbiased. Meter A has the noise variance 1, and meter B has the noise variance 4, both in mV². The plain average has the variance below, by the rules of <a class="xr" href="01-prob.html#s1-2">1.2</a>:</p>
+\[ \begin{aligned} \operatorname{Var}\Big(\tfrac12X_A+\tfrac12X_B\Big)&=\tfrac14\operatorname{Var}(X_A)+\tfrac14\operatorname{Var}(X_B)\\ &=\tfrac14\cdot1+\tfrac14\cdot4\\ &=1.25 \end{aligned} \]
+<p>This variance is worse than meter A alone, with the variance 1. The noisy meter spoils the average. A weighted average with the weights 0.8 and 0.2 does better:</p>
+\[ \begin{aligned} \operatorname{Var}(0.8X_A+0.2X_B)&=0.8^2\cdot1+0.2^2\cdot4\\ &=0.64+0.16\\ &=0.8 \end{aligned} \]
+<p>A simulation with \(10^5\) pairs of readings of 5 V confirms the two variances. The plain average has the variance 1.2559, against 1.25 in theory. The weighted average has the variance 0.8037, against 0.8.</p>
+<details><summary>MATLAB: Combine two noisy meters with equal and with inverse-variance weights</summary>
+<pre>rng(1); R = 1e5; v = [1 4];                 % variances of sensors A and B, in V^2
+x = 5 + randn(R, 2).*sqrt(v);               % R pairs of readings of a true 5 V
+w = (1./v)/sum(1./v)                        % inverse-variance weights 0.8 and 0.2
+eq = mean(x, 2); iv = x*w&#x27;;                 % equal average and weighted average
+[mean(eq), mean(iv)]                        % both are unbiased, near 5
+[var(eq), (v(1) + v(2))/4]                  % equal weights: 1.25, worse than sensor A alone
+[var(iv), 1/sum(1./v)]                      % weighted: 0.8, the &quot;parallel&quot; combination of 1 and 4</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.var.html"><code>var</code></a></p>
+<pre class="out">w =
+    0.8000    0.2000
+ans =
+    5.0042    5.0024
+ans =
+    1.2559    1.2500
+ans =
+    0.8037    0.8000</pre>
+</details>
+<p>Why do the weights 0.8 and 0.2 work? They are proportional to \(1/1\) and \(1/4\), the inverses of the variances. They add to 1, so the average stays unbiased. Do other weights do even better?</p>
+<p>The general problem has \(k\) independent unbiased estimates of one quantity. Read \(\hat\theta\) as "the estimate of \(\theta\) from the data". And \(\sum_{i=1}^k\) means "add up over \(i=1\) to \(k\)":</p>
+\[ \hat\theta=\sum_{i=1}^k w_iy_i,\qquad E[y_i]=\theta,\qquad \operatorname{Var}(y_i)=v_i,\qquad \sum_{i=1}^k w_i=1 \]
+<ul class="vars"><li>\(k\): the number of studies. \(y_i\): the estimate of study \(i\). The subscript \(i\) is read "of study \(i\)". \(v_i\): its variance, the square of its standard error \(s_i\). It is treated as known. \(\theta\): the common true value. \(w_i\): the weight of study \(i\).</li></ul>
+<p>The condition \(\sum w_i=1\) makes \(\hat\theta\) unbiased, because \(E[\hat\theta]=\sum w_i\theta=\theta\). The estimates are independent, so 1.2 gives \(\operatorname{Var}(\hat\theta)=\sum w_i^2v_i\). The best weights make this sum as small as possible.</p>
+<div class="key"><p><span class="lab" id="L20-1">Theorem 20.1</span> (inverse-variance weights). Let \(y_1,\dots,y_k\) be independent estimates of one number \(\theta\), with \(E[y_i]=\theta\) and known variances \(v_i\gt0\). Consider all \(\hat\theta=\sum_iw_iy_i\) with fixed weights and \(\sum_iw_i=1\). Then:</p>
+<ol><li>\(\operatorname{Var}(\hat\theta)\ge\dfrac1{\sum_j1/v_j}\) for all such weights.</li><li>Equality holds if and only if \(w_i=\dfrac{1/v_i}{\sum_j1/v_j}\) for every \(i\).</li></ol>
+<p class="src">(Source: Harrer and others, <a href="https://doing-meta.guide/pooling-es">Doing Meta-Analysis in R</a>, 4.1.1, the weights only.)</p>
+</div>
+<details><summary>Proof: Theorem 20.1 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find the smallest variance of a weighted mean, and all weights that reach it. The estimates are independent, so \(\operatorname{Var}(\hat\theta)=\sum_iw_i^2v_i\). Let \(P=\sum_j1/v_j\) and \(w_i^*=\dfrac{1/v_i}P\), so \(\sum_iw_i^*=1\). Let \(w_i\) be any weights with \(\sum_iw_i=1\), and let \(\delta_i=w_i-w_i^*\). Then \(\sum_i\delta_i=0\), and</p>
+\[ \begin{aligned} \sum_iw_i^2v_i&=\sum_iw_i^{*2}v_i+2\sum_iw_i^*v_i\delta_i+\sum_i\delta_i^2v_i\\ &=\frac1{P^2}\sum_i\frac1{v_i}+\frac2P\sum_i\delta_i+\sum_i\delta_i^2v_i &&w_i^*v_i=\frac1P\\ &=\frac1P+\sum_i\delta_i^2v_i \end{aligned} \]
+<p><b>1.</b> The last sum is at least 0. This proves part 1.</p>
+<p><b>2.</b> The last sum is 0 if and only if every \(\delta_i=0\), because every \(v_i\gt0\). This proves part 2. ∎</p>
+</details>
+<p><b>Remark.</b> A Lagrange multiplier finds these weights without a guess: the condition \(2w_iv_i=\lambda\) makes each weight proportional to \(1/v_i\).</p>
+
+<p>The inverse \(1/v_i\) is the precision of study \(i\). Theorem <a class="xr" href="#L20-1">20.1</a> says that precisions add: the combined estimate has the precision \(\sum1/v_i\). Section <a class="xr" href="02-est.html#s2-7">2.7</a> gives the same sum from another side. A normal \(y_i\) carries the Fisher information \(1/v_i\) about its mean, and independent informations add.</p>
+<p>The proof of Theorem <a class="xr" href="02-est.html#L2-25">2.25</a> needs independence, not equal distributions. So the Cramér–Rao bound is \(1/\sum(1/v_i)\). The weighted mean reaches it. So no unbiased estimator beats it for normal estimates.</p>
+<p>A circuit gives the same rule. Read each variance \(v_i\) as a resistance \(R_i\). Resistors in parallel obey \(1/R=\sum1/R_i\) (Source: <a href="https://en.wikipedia.org/wiki/Series_and_parallel_circuits">Wikipedia</a>). So the variance of the combined estimate is the parallel combination of the study variances. For the two meters, \(1\parallel4=4/5=0.8\).</p>
+<p>The weights are the current divider: branch \(i\) carries the share \((1/R_i)/\sum(1/R_j)\) of the total current (Source: <a href="https://en.wikipedia.org/wiki/Current_divider">Wikipedia</a>). A parallel resistor always lowers \(R\), below the smallest branch resistance. A very large resistor, that is, a very noisy study, changes almost nothing. Radio receivers use the same rule. Maximal-ratio combining weights each antenna branch by its signal-to-noise ratio (Source: <a href="https://en.wikipedia.org/wiki/Maximal-ratio_combining">Wikipedia</a>).</p>
+<p>Weighted least squares gives each observation the weight \(1/v_i\), the inverse of its error variance (Source: Wooldridge, Introductory Econometrics, 8.4). The weighted mean is weighted least squares with only an intercept.</p>
+<p>Real studies must first supply \(y_i\) and \(v_i\). Thirteen trials tested the BCG vaccine against tuberculosis (Colditz et al. 1994, <a href="https://doi.org/10.1001/jama.1994.03510330076038">doi:10.1001/jama.1994.03510330076038</a>, data from the <a href="https://wviechtb.github.io/metadat/reference/dat.bcg.html">metadat package</a>). Each trial gives a two-by-two table of <a class="xr" href="11-tab2.html#s11-1">11.1</a>. The counts are \(a\) cases of tuberculosis among \(n_1\) vaccinated people, and \(c\) cases among \(n_2\) controls. The effect of a trial is its log relative risk:</p>
+\[ y_i=\ln\widehat{\mathrm{RR}}_i=\ln\frac{a}{n_1}-\ln\frac{c}{n_2} \]
+<ul class="vars"><li>The hat in \(\widehat{\mathrm{RR}}_i\) means "the estimate from the data of trial \(i\)". \(a,n_1\): the cases and the size of the vaccinated group. \(c,n_2\): the same for the control group. \(y_i\lt0\) means fewer cases with the vaccine.</li></ul>
+<p>Its variance follows from the delta method of <a class="xr" href="11-tab2.html#s11-2">11.2</a>. With \(g(p)=\ln p\), the derivative is \(g'(p)=1/p\). The binomial share \(\hat p=a/n_1\) has the variance \(p(1-p)/n_1\), by <a class="xr" href="01-prob.html#s1-6">1.6</a>. Insert the estimate \(\hat p=a/n_1\) at the end:</p>
+\[ \begin{aligned} \operatorname{Var}(\ln\hat p)&\approx g'(p)^2\,\frac{p(1-p)}{n_1}\\ &=\frac1{p^2}\cdot\frac{p(1-p)}{n_1}\\ &=\frac{1-p}{n_1p}\\ &\approx\frac{1-a/n_1}{a}\\ &=\frac1a-\frac1{n_1} \end{aligned} \]
+<p>The two groups are independent, so their variances add, by <a class="xr" href="01-prob.html#s1-2">1.2</a>:</p>
+\[ v_i=\frac1a-\frac1{n_1}+\frac1c-\frac1{n_2} \]
+<p>The first trial (Aronson 1948) shows the arithmetic. It has \(a=4\) of \(n_1=123\), and \(c=11\) of \(n_2=139\):</p>
+\[ \begin{aligned} y_1&=\ln\frac4{123}-\ln\frac{11}{139}=-0.8893\\ v_1&=\frac14-\frac1{123}+\frac1{11}-\frac1{139}\\ &=0.2500-0.0081+0.0909-0.0072\\ &=0.3256 \end{aligned} \]
+<p>Theorem <a class="xr" href="#L20-1">20.1</a> now combines the 13 trials.</p>
+<div class="key"><p><span class="lab" id="L20-2">Definition 20.2.</span> <span id="fm-common-effect-model"></span>(Common-effect estimate.) Let \(k\) studies give the estimates \(y_i\) with the variances \(v_i\gt0\), and suppose that all of them estimate one number \(\theta\). The <b>common-effect estimate</b> (fixed-effect estimate) is \(\bar y_w=\sum_i(y_i/v_i)\big/\sum_i(1/v_i)\).</p>
+<p class="src">(Source: Harrer and others, <a href="https://doing-meta.guide/pooling-es">Doing Meta-Analysis in R</a>, 4.1.1.)</p>
+</div>
+<p>For the BCG trials:</p>
+\[ \begin{aligned} \hat\theta_{\mathrm{CE}}&=-0.4303,\qquad \mathrm{SE}=0.0405\\ e^{\hat\theta_{\mathrm{CE}}\pm1.96\,\mathrm{SE}}&=[0.601,\ 0.704] \end{aligned} \]
+<ul class="vars"><li>\(\hat\theta_{\mathrm{CE}}\): the common-effect estimate of the log relative risk. The common relative risk is \(e^{-0.4303}=0.650\). The interval uses the normal limit, as in <a class="xr" href="04-tests.html#s4-3">4.3</a>.</li></ul>
+<p>The weights are very unequal. The Madras trial (TPT Madras 1980) gets 41.4% of the weight, and the trial of Stein and Aronson gets 23.8%. The three smallest weights are 0.3%, 0.4%, and 0.5%.</p>
+<details><summary>MATLAB: Compute the log relative risks of the BCG trials and the common-effect estimate</summary>
+<pre>tp = [4 6 3 62 33 180 8 505 29 17 186 5 27]&#x27;;           % TB cases, vaccinated
+tn = [119 300 228 13536 5036 1361 2537 87886 7470 1699 50448 2493 16886]&#x27;;
+cp = [11 29 11 248 47 372 10 499 45 65 141 3 29]&#x27;;       % TB cases, control
+cn = [128 274 209 12619 5761 1079 619 87892 7232 1600 27197 2338 17825]&#x27;;
+y = log(tp./(tp + tn)) - log(cp./(cp + cn));             % log relative risk of each trial
+v = 1./tp - 1./(tp + tn) + 1./cp - 1./(cp + cn);         % delta-method variance, as in 11.2
+w = 1./v; W = sum(w);
+fe = sum(w.*y)/W, se = 1/sqrt(W)                         % common-effect estimate and its SE
+exp(fe + [-1 1]*1.96*se)                                 % 95% interval for the common RR
+round(100*w&#x27;/W, 1)                                       % trial 8 (Madras) gets 41% of the weight</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.exp.html"><code>exp</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.log.html"><code>log</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.round.html"><code>round</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p>
+<pre class="out">fe =
+   -0.4303
+se =
+    0.0405
+ans =
+    0.6007    0.7040
+ans =
+  Columns 1 through 7
+    0.5000    0.8000    0.4000    8.2000    3.2000   23.8000    0.7000
+  Columns 8 through 13
+   41.4000    2.9000    2.2000   13.2000    0.3000    2.3000</pre>
+</details>
+<p>Theorem <a class="xr" href="#L20-1">20.1</a> needs independent and unbiased estimates. Two non-examples break these conditions. First, two papers can report the same patients. Their errors are then equal, not independent. The formula of Theorem <a class="xr" href="#L20-1">20.1</a> gives \(v/2\). The covariance term of <a class="xr" href="01-prob.html#s1-2">1.2</a> gives the true value \(\operatorname{Var}\big(\tfrac12y+\tfrac12y\big)=v\).</p>
+<p>Second, the estimates can be biased. The weights reduce the noise, but they do not remove a bias. If every study has the bias \(\delta\), the weighted mean is biased by \(\delta\) too, because the weights add to 1. Section <a class="xr" href="#s20-4">20.4</a> meets this problem.</p>
+<p>So inverse-variance weights give the unbiased mean with the smallest variance, and for BCG they give the relative risk 0.650. But the 13 trials disagree widely, and 20.2 asks if one common effect fits them.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"The weight of a study is its share of the patients." For rare events, the variance \(v_i\) depends mostly on the case counts \(a\) and \(c\). The Madras trial had 505 and 499 cases, so \(v_i\approx1/505+1/499=0.0040\). The weight follows the number of events more than the number of people.</p><p>"A plain average of the study estimates is a safe default." A study more than 3 times as noisy as the better one makes the plain average worse than the better study alone.</p><p>"Inverse-variance weights also remove a common bias of the studies." The weights add to 1, so a bias \(\delta\) of every study stays in the weighted mean.</p><p>"Two papers that report the same patients count as two independent studies." Their errors are equal, so the true variance of their mean is \(v\), not \(v/2\), by <a class="xr" href="#s20-1">20.1</a>.</p></div>
+<div class="selftest"><h4>Self-test 20.1</h4>
+<div class="quiz" id="ex-20-1-1"><p><a class="qn" href="#ex-20-1-1">Exercise 20.1.1</a> <span class="r g">● easy</span> <p>Three labs measure one constant. They report 10, 13, and 7, with the standard errors 1, 2, and 2. Find the inverse-variance weights, the combined estimate, and its standard error.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The variances are the squares of the standard errors. Use Theorem <a class="xr" href="#L20-1">20.1</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write the result of lab \(i=1,2,3\) as \(Y_i=\theta+e_i\). The constant \(\theta\) is a fixed number. The errors \(e_i\) are independent, with the mean 0 and the variances \(s_i^2\). The combined estimator is \(\hat\theta=\sum_iw_iY_i\).</p><p>The variances are 1, 4, and 4, so the precisions are 1, 0.25, and 0.25. Their sum is \(P=1.5\):</p>\[ \begin{aligned} w&=\Big(\frac1{1.5},\ \frac{0.25}{1.5},\ \frac{0.25}{1.5}\Big)=\Big(\tfrac23,\ \tfrac16,\ \tfrac16\Big)\\ \hat\theta&=\tfrac23\cdot10+\tfrac16\cdot13+\tfrac16\cdot7\\ &=6.667+2.167+1.167\\ &=10\\ \operatorname{Var}(\hat\theta)&=\frac1{1.5}=0.667\\ \mathrm{SE}&=\sqrt{0.667}=0.816 \end{aligned} \]<p>In circuit terms, 1 in parallel with 4 and 4 gives 0.667.</p><p>Answer: the weights are 2/3, 1/6, and 1/6. The estimate is 10, with the SE 0.816.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-20-1-2"><p><a class="qn" href="#ex-20-1-2">Exercise 20.1.2</a> <span class="r k">◆ hard</span> <p>Two unbiased independent studies have the variances \(v\) and \(rv\), with \(r\ge1\). (a) Find the variance of the inverse-variance mean and of the plain average. (b) For which \(r\) is the plain average worse than study 1 alone? (c) Evaluate both variances for \(r=9\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use 1.2 for the plain average and Theorem <a class="xr" href="#L20-1">20.1</a> for the weighted mean. Compare the plain average with \(v\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(Y_1\) and \(Y_2\) be the two estimates, with \(E[Y_1]=E[Y_2]=\theta\), \(\operatorname{Var}(Y_1)=v\), and \(\operatorname{Var}(Y_2)=rv\). The plain average is \((Y_1+Y_2)/2\). The inverse-variance mean is \(w_1Y_1+w_2Y_2\), with \(w_i\) proportional to \(1/\operatorname{Var}(Y_i)\).</p><p>(a) The weighted mean has the parallel form. The plain average follows from 1.2:</p>\[ \begin{aligned} \operatorname{Var}_{\mathrm{IV}}&=\frac1{1/v+1/(rv)}\\ &=\frac{rv}{r+1}\\ \operatorname{Var}_{\mathrm{plain}}&=\tfrac14(v+rv)\\ &=\frac{(1+r)\,v}{4} \end{aligned} \]<p>(b) The plain average is worse than \(v\) when its variance is larger:</p>\[ \begin{aligned} \frac{(1+r)\,v}{4}&\gt v\\ 1+r&\gt4\\ r&\gt3 \end{aligned} \]<p>(c) For \(r=9\), the weighted mean has the variance \(9v/10=0.9v\). The plain average has \(10v/4=2.5v\).</p><p>Answer: a study more than 3 times as noisy spoils the plain average. The weighted mean is never worse than the better study alone.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-20-1-3"><p><a class="qn" href="#ex-20-1-3">Exercise 20.1.3</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span> <p>In the BCG meta-analysis, the weight of a trial follows its number of cases more than its number of people. Explain why.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Look at the variance \(v_i\) of a log relative risk, and at its size for rare events.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>In study \(i\), let \(a\) be the number of cases among the \(n_1\) treated people. Let \(c\) be the number of cases among the \(n_2\) controls. The counts \(a\) and \(c\) are random, and the sizes \(n_1\) and \(n_2\) are fixed. The estimate is the log relative risk \(y_i=\ln\big((a/n_1)/(c/n_2)\big)\), with the estimated variance \(v_i\).</p><p>The weight of a study is proportional to its precision \(1/v_i\) (by <a class="xr" href="#s20-1">20.1</a>). The delta method gives:</p>\[ v_i=\frac1a-\frac1{n_1}+\frac1c-\frac1{n_2} \]<p>For rare events, \(a\) and \(c\) are much smaller than \(n_1\) and \(n_2\). So the terms \(1/a\) and \(1/c\) dominate \(v_i\). The case counts therefore set the weight, and the group sizes matter little.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s20-2">20.2 Heterogeneity and random effects <a class="hl" href="#s20-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>40–60 min</span></p>
+<p class="secq">What if the true effects differ between studies?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://doing-meta.guide/heterogeneity">Harrer and others, Doing Meta-Analysis in R, chapter 5</a>: Q, I², and the variance between studies.</li><li><a href="https://www.cochrane.org/handbook/current/chapter-10">Cochrane Handbook, chapter 10</a>: section 10.10: heterogeneity and random effects.</li><li><a href="https://doi.org/10.1016/0197-2456(86)90046-2">DerSimonian and Laird, 1986</a>: the original random-effects method.</li></ul></aside>
+<p class="tie">The estimate of <a class="xr" href="#s20-1">20.1</a> assumes one common effect.</p>
+<p>The common-effect estimate assumes that all 13 trials share one true relative risk. But the estimates range from \(e^{-1.5854}=0.205\) (Ferguson and Simes 1949) to \(e^{0.4459}=1.562\) (Comstock and Webster 1969). Is this spread larger than the noise \(v_i\) explains? If so, the true effects differ.</p>
+<div class="key"><p><span class="lab" id="L20-3">Definition 20.3</span> (heterogeneity). Let study \(i\) have the true effect \(\theta_i\), for \(i=1,\dots,k\). The studies are <b>heterogeneous</b> if the \(\theta_i\) are not all equal.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>Section <a class="xr" href="06-anova.html#s6-2">6.2</a> asked the same question for group means. There, the noise variance was estimated from the data. Here, each study brings its own known variance \(v_i\). So a sum of squared standardized deviations is enough.</p>
+<div class="key"><p><span class="lab" id="L20-4">Definition 20.4.</span> <span id="fm-cochran-s-q"></span>(Cochran's Q.) Let \(k\ge2\) studies give the estimates \(y_i\) with the known variances \(v_i\gt0\). Let \(w_i=1/v_i\), \(W=\sum_iw_i\) and \(\bar y_w=\sum_iw_iy_i/W\). <b>Cochran's Q</b> is the number \(Q=\sum_{i=1}^kw_i\,(y_i-\bar y_w)^2\).</p>
+<p class="src">(Source: Harrer and others, <a href="https://doing-meta.guide/heterogeneity">Doing Meta-Analysis in R</a>, 5.1.1.)</p>
+</div>
+<ul class="vars"><li>Here \(w_i\) is the precision \(1/v_i\), and the \(w_i\) do not sum to 1.</li></ul>
+<p>Each term \(w_i(y_i-\bar y_w)^2=\big((y_i-\bar y_w)/s_i\big)^2\) is a squared deviation in units of its own standard error. So a common effect gives terms near 1 on average. For normal estimates, the theorem below gives the exact distribution of \(Q\).</p>
+<p>Read \(y_i\sim N(\theta,v_i)\) as "\(y_i\) is distributed as normal with the mean \(\theta\) and the variance \(v_i\)". Read \(\chi^2_{k-1}\) as "chi-squared with \(k-1\) degrees of freedom", the distribution of a sum of \(k-1\) squared independent \(N(0,1)\) variables, by <a class="xr" href="03-normal.html#s3-1">3.1</a>.</p>
+<div class="key"><p><span class="lab" id="L20-5">Theorem 20.5</span> (null distribution of Cochran's Q). Let \(k\ge2\), and let \(y_1,\dots,y_k\) be independent with \(y_i\sim N(\theta,v_i)\) and known \(v_i\gt0\). Let \(Q\) and \(\bar y_w\) be as in Definition <a class="xr" href="#L20-4">20.4</a>. Then:</p>
+<ol><li>\(Q\sim\chi^2_{k-1}\).</li><li>\(Q\) and \(\bar y_w\) are independent.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 20.5 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<p>We must show that \(Q\) is a sum of \(k-1\) squares of standard normals that are independent of \(\bar y_w\).</p>
+<p>Standardize each estimate: \(z_i=\sqrt{w_i}\,(y_i-\theta)\). The \(z_i\) are iid \(N(0,1)\), that is, independent and identically distributed. Let \(u=(\sqrt{w_1},\dots,\sqrt{w_k})/\sqrt W\). The vector \(u\) is a unit vector, because \(|u|^2=\sum w_i/W=1\).</p>
+<p>The proof splits \(z\) into a part along \(u\) and a rest. The projection of \(z\) on the unit vector \(u\) is \((u\cdot z)\,u\). The rest \(r=z-(u\cdot z)\,u\) is perpendicular to \(u\). So \(|z|^2=(u\cdot z)^2+|r|^2\), by Pythagoras. The inner product is:</p>
+\[ \begin{aligned} u\cdot z&=\sum_i\frac{\sqrt{w_i}}{\sqrt W}\,\sqrt{w_i}\,(y_i-\theta)\\ &=\frac1{\sqrt W}\Big(\sum_iw_iy_i-W\theta\Big)\\ &=\frac{W\bar y_w-W\theta}{\sqrt W}\\ &=\sqrt W\,(\bar y_w-\theta) \end{aligned} \]
+<p>Component \(i\) of the rest \(r\) follows. Insert \(u\cdot z\), and the factor \(\sqrt W\) cancels:</p>
+\[ \begin{aligned} r_i&=z_i-(u\cdot z)\,u_i\\ &=\sqrt{w_i}\,(y_i-\theta)-\sqrt W\,(\bar y_w-\theta)\frac{\sqrt{w_i}}{\sqrt W}\\ &=\sqrt{w_i}\,(y_i-\theta-\bar y_w+\theta)\\ &=\sqrt{w_i}\,(y_i-\bar y_w) \end{aligned} \]
+<p>So \(|r|^2=\sum_iw_i(y_i-\bar y_w)^2=Q\). Now repeat the rotation of the proof of Theorem <a class="xr" href="03-normal.html#L3-2">3.2</a>. Select an orthogonal matrix whose first row is \(u\) in place of \((1,\dots,1)/\sqrt n\).</p>
+<p>The rotated vector has iid \(N(0,1)\) components. Its first component is \(u\cdot z\), and the squares of the other \(k-1\) components add to \(|r|^2=Q\). So \(Q\) is \(\chi^2_{k-1}\). The sum \(Q\) does not contain \(u\cdot z\), so it is independent of \(\bar y_w\).</p>
+
+<p class="src"></p>
+<p>Both parts are proved. ∎</p>
+</details>
+<p><b>Remark.</b> With equal variances \(v_i=\sigma^2\), \(Q=(k-1)S^2/\sigma^2\), and the theorem is Theorem <a class="xr" href="03-normal.html#L3-2">3.2</a>.</p>
+
+<p>By <a class="xr" href="03-normal.html#s3-1">3.1</a>, the mean of \(\chi^2_{k-1}\) is \(k-1\). So a common effect gives \(Q\) near \(k-1\). For the BCG trials, \(k-1=12\), and the 95% point of \(\chi^2_{12}\) is 21.03. The data give a far larger value:</p>
+\[ Q=152.23,\qquad P(\chi^2_{12}\gt152.23)=2.0\times10^{-26} \]
+<p>So the true relative risks differ between the trials. A simulation checks Theorem <a class="xr" href="#L20-5">20.5</a> with the 13 BCG variances and a common effect. Over \(10^5\) runs, the mean of \(Q\) is 12.02. \(Q\) exceeds the 95% point in 5.0% of the runs.</p>
+<p>\(Q\) tests for heterogeneity, but it does not measure its size. With many precise studies, a small spread already gives a large \(Q\). Higgins and Thompson defined a share instead (Source: Higgins and Thompson 2002, <a href="https://doi.org/10.1002/sim.1186">doi:10.1002/sim.1186</a>):</p>
+<div class="key"><p><span class="lab" id="L20-6">Definition 20.6</span> (heterogeneity share). Let \(Q\gt0\) be Cochran's Q of \(k\ge2\) studies. The <b>heterogeneity share</b> is the number \(I^2=\max\Big(0,\ \dfrac{Q-(k-1)}{Q}\Big)\in[0,1)\).</p>
+<p class="src">(Source: Harrer and others, <a href="https://doing-meta.guide/heterogeneity">Doing Meta-Analysis in R</a>, 5.1.2.)</p>
+</div>
+<ul class="vars"><li>It estimates the share of the variation of the estimates that comes from true differences between studies.</li></ul>
+<p>For the BCG trials:</p>
+\[ \begin{aligned} I^2&=\frac{152.23-12}{152.23}\\ &=\frac{140.23}{152.23}\\ &=0.921 \end{aligned} \]
+<p>So about 92% of the spread of the 13 estimates comes from true differences between the trials. A model makes "true differences" precise.</p>
+<div class="key"><p><span class="lab" id="L20-7">Definition 20.7.</span> <span id="fm-between-study-variance"></span>(Random-effects model.) In the <b>random-effects model</b>, the estimates of \(k\) studies are \(y_i=\mu+b_i+e_i\) with \(b_i\sim N(0,\tau^2)\) and \(e_i\sim N(0,v_i)\). All \(b_i\) and \(e_i\) are independent. The mean effect \(\mu\) and the between-study variance \(\tau^2\ge0\) are unknown, and the variances \(v_i\gt0\) are known.</p>
+<p class="src">(Source: Harrer and others, <a href="https://doing-meta.guide/pooling-es">Doing Meta-Analysis in R</a>, 4.1.2.)</p>
+</div>
+<ul class="vars"><li>The true effect of study \(i\) is \(\theta_i=\mu+b_i\).</li></ul>
+<p>This is the two-level model of <a class="xr" href="07-mice.html#s7-1">7.1</a>. The study plays the role of the mouse, \(b_i\) is its random effect, and \(\tau^2\) is \(\sigma_b^2\). One difference remains. Each study gives one value, with its own known noise variance \(v_i\) in place of a common \(\sigma_w^2/m\). By <a class="xr" href="01-prob.html#s1-2">1.2</a>, \(\operatorname{Var}(y_i)=\tau^2+v_i\).</p>
+<p>The model explains \(I^2\). Take the simple case of equal variances \(v_i=v\). Then \(w_i=1/v\), \(\bar y_w=\bar y\), and \(Q=\sum(y_i-\bar y)^2/v\). The \(y_i\) are iid with the variance \(\tau^2+v\), so 2.3 gives \(E\big[\sum(y_i-\bar y)^2\big]=(k-1)(\tau^2+v)\). Insert \(E[Q]=(k-1)(\tau^2+v)/v\) in place of \(Q\) in the definition of \(I^2\), and cancel \(k-1\):</p>
+\[ \begin{aligned} \frac{E[Q]-(k-1)}{E[Q]}&=\frac{(k-1)(\tau^2+v)/v-(k-1)}{(k-1)(\tau^2+v)/v}\\ &=\frac{(\tau^2+v)/v-1}{(\tau^2+v)/v}\\ &=\frac{\tau^2/v}{(\tau^2+v)/v}\\ &=\frac{\tau^2}{\tau^2+v} \end{aligned} \]
+<p>This is the intraclass correlation of Definition <a class="xr" href="07-mice.html#L7-3">7.3</a>, with \(\sigma_b^2=\tau^2\) and \(\sigma_w^2=v\). So \(I^2\) is the share of the variance of one study estimate that comes from the true differences.</p>
+<p>How large is \(\tau^2\) for the BCG trials? The estimate comes from the mean of \(Q\) under the random-effects model, for any variances \(v_i\).</p>
+<div class="key"><p><span class="lab" id="L20-8">Theorem 20.8</span> (expectation of Cochran's Q). In the random-effects model, let \(Q\), \(w_i=1/v_i\) and \(W=\sum_iw_i\) be as in Definition <a class="xr" href="#L20-4">20.4</a>. Then \(E[Q]=(k-1)+\tau^2\Big(W-\dfrac{\sum_iw_i^2}{W}\Big)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 20.8 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find the average of \(Q\) when the true effects vary.</p>
+<p>First split the sum of squares about \(\mu\), as in <a class="xr" href="06-anova.html#s6-2">6.2</a>. Add and subtract \(\bar y_w\), and expand the square:</p>
+\[ \begin{aligned} \sum_iw_i(y_i-\mu)^2&=\sum_iw_i\big((y_i-\bar y_w)+(\bar y_w-\mu)\big)^2\\ &=Q+2(\bar y_w-\mu)\sum_iw_i(y_i-\bar y_w)+W(\bar y_w-\mu)^2 \end{aligned} \]
+<p>The middle sum is zero, by the definition of \(\bar y_w\):</p>
+\[ \begin{aligned} \sum_iw_i(y_i-\bar y_w)&=\sum_iw_iy_i-W\bar y_w\\ &=W\bar y_w-W\bar y_w\\ &=0 \end{aligned} \]
+<p>So \(Q=\sum_iw_i(y_i-\mu)^2-W(\bar y_w-\mu)^2\). Now take expectations of the two parts. Each \(y_i\) has the mean \(\mu\) and the variance \(\tau^2+v_i\), and \(w_iv_i=1\):</p>
+\[ \begin{aligned} E\Big[\sum_iw_i(y_i-\mu)^2\Big]&=\sum_iw_i(\tau^2+v_i)\\ &=\sum_i(w_i\tau^2+1)\\ &=\tau^2W+k \end{aligned} \]
+<p>The mean \(\bar y_w\) is unbiased for \(\mu\), because its weights \(w_i/W\) add to 1. Its variance follows from 1.2:</p>
+\[ \begin{aligned} \operatorname{Var}(\bar y_w)&=\sum_i\frac{w_i^2}{W^2}(\tau^2+v_i)\\ &=\frac{\tau^2\sum_iw_i^2+\sum_iw_i}{W^2}\\ &=\frac{\tau^2\sum_iw_i^2+W}{W^2}\\ E\big[W(\bar y_w-\mu)^2\big]&=W\operatorname{Var}(\bar y_w)\\ &=\frac{\tau^2\sum_iw_i^2}{W}+1 \end{aligned} \]
+<p>Subtract the second part from the first:</p>
+\[ \begin{aligned} E[Q]&=\tau^2W+k-\frac{\tau^2\sum_iw_i^2}{W}-1\\ &=(k-1)+\tau^2\Big(W-\frac{\sum_iw_i^2}{W}\Big) \end{aligned} \]
+<p></p>
+<p>This proves Theorem 20.8. ∎</p>
+</details>
+
+<p>DerSimonian and Laird set \(Q\) equal to its expectation and solved for \(\tau^2\) (Source: DerSimonian and Laird 1986, <a href="https://doi.org/10.1016/0197-2456(86)90046-2">doi:10.1016/0197-2456(86)90046-2</a>). This is the method of moments of <a class="xr" href="02-est.html#s2-4">2.4</a>. A variance cannot be negative, so the estimate is cut at 0:</p>
+\[ \hat\tau^2_{\mathrm{DL}}=\max\Big(0,\ \frac{Q-(k-1)}{c}\Big),\qquad c=W-\frac{\sum_iw_i^2}{W} \]
+<ul class="vars"><li>\(\hat\tau^2_{\mathrm{DL}}\), read "tau squared hat, DL": the <span id="fm-dersimonian-laird-estimator"></span>DerSimonian–Laird estimate of the between-study variance. \(c\): the factor of \(\tau^2\) in Theorem <a class="xr" href="#L20-8">20.8</a>.</li></ul>
+<p>For the BCG trials, \(c=454.18\):</p>
+\[ \begin{aligned} \hat\tau^2_{\mathrm{DL}}&=\frac{152.23-12}{454.18}\\ &=0.3088\\ \hat\tau&=0.556 \end{aligned} \]
+<p>A simulation checks Theorem <a class="xr" href="#L20-8">20.8</a> with \(\tau^2=0.3\) and the 13 BCG variances, rounded to four digits. Over \(10^5\) runs, the mean of \(Q\) is 147.82, against 148.01 in theory. The mean of \(\hat\tau^2_{\mathrm{DL}}\) is 0.300. With \(\tau^2=0\), the cut at 0 gives the small upward bias 0.004.</p>
+<p>The heterogeneity also changes the pooled estimate. Now \(\operatorname{Var}(y_i)=v_i+\tau^2\), so Theorem <a class="xr" href="#L20-1">20.1</a> gives new weights \(w_i^*=1/(v_i+\hat\tau^2)\):</p>
+<details><summary>MATLAB: Check the mean of Q and the DerSimonian–Laird estimate by simulation</summary>
+<pre>rng(2); R = 1e5;                                         % R simulated meta-analyses, mu = 0
+v = [0.3256 0.1946 0.4154 0.0200 0.0512 0.0069 0.2230 0.0040 0.0564 0.0730 0.0124 0.5325 0.0714];
+k = numel(v); w = 1./v; W = sum(w);
+c = W - sum(w.^2)/W                                      % the constant of the DL formula
+for tau2 = [0 0.3]
+    y = sqrt(v + tau2).*randn(R, k);                     % study effects plus sampling noise
+    m = y*w&#x27;/W; Q = sum(w.*(y - m).^2, 2);               % weighted mean and Cochran&#x27;s Q
+    t2 = max(0, (Q - (k - 1))/c);                        % DL estimate, cut at 0
+    fprintf(&#x27;tau2 = %.1f: mean Q %.2f (theory %.2f), P(Q &gt; chi2 95%%) %.3f, mean DL %.3f\n&#x27;, ...
+        tau2, mean(Q), k - 1 + tau2*c, mean(Q &gt; chi2inv(0.95, k - 1)), mean(t2))
+end</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/chi2inv.html"><code>chi2inv</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.numel.html"><code>numel</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p>
+<pre class="out">c =
+  453.3623
+tau2 = 0.0: mean Q 12.02 (theory 12.00), P(Q &gt; chi2 95%) 0.050, mean DL 0.004
+tau2 = 0.3: mean Q 147.82 (theory 148.01), P(Q &gt; chi2 95%) 0.996, mean DL 0.300</pre>
+</details>
+\[ \hat\mu=\frac{\sum_iw_i^*y_i}{\sum_iw_i^*},\qquad \mathrm{SE}(\hat\mu)=\frac1{\sqrt{\sum_iw_i^*}},\qquad w_i^*=\frac1{v_i+\hat\tau^2} \]
+<ul class="vars"><li>\(w_i^*\), read "w star": the random-effects weight. The star marks a second kind of weight, not a conjugate. \(\hat\mu\): the estimate of the mean effect. The SE treats \(\hat\tau^2\) as known, so it is a little too small for few studies.</li></ul>
+<p>For the BCG trials:</p>
+\[ \begin{aligned} \hat\mu&=-0.7141,\qquad \mathrm{SE}=0.1787\\ e^{\hat\mu}&=0.490\\ e^{\hat\mu\pm1.96\,\mathrm{SE}}&=[0.345,\ 0.695] \end{aligned} \]
+<p>The random-effects relative risk 0.490 is far from the common-effect value 0.650. The weights explain the gap. The Madras trial, with the relative risk \(e^{0.0120}=1.01\), drops from 41.4% to 10.2% of the weight. The smallest weight grows from 0.3% to 3.8%. The interval is also wider, because it includes the spread \(\tau^2\).</p>
+<p>The circuit twin of <a class="xr" href="#s20-1">20.1</a> shows why the weights become more equal. The term \(\hat\tau^2\) adds the same series resistor to every branch. A large common series resistance makes all branch resistances similar. So the currents, that is, the weights, become similar too.</p>
+<details><summary>MATLAB: Compute Q, I², the DerSimonian–Laird estimate, and the random-effects mean for the BCG trials</summary>
+<pre>tp = [4 6 3 62 33 180 8 505 29 17 186 5 27]&#x27;; tn = [119 300 228 13536 5036 1361 2537 87886 7470 1699 50448 2493 16886]&#x27;;
+cp = [11 29 11 248 47 372 10 499 45 65 141 3 29]&#x27;; cn = [128 274 209 12619 5761 1079 619 87892 7232 1600 27197 2338 17825]&#x27;;
+y = log(tp./(tp + tn)) - log(cp./(cp + cn)); v = 1./tp - 1./(tp + tn) + 1./cp - 1./(cp + cn);
+k = numel(y); w = 1./v; W = sum(w); fe = sum(w.*y)/W;
+Q = sum(w.*(y - fe).^2), p = chi2cdf(Q, k - 1, &#x27;upper&#x27;) % Cochran&#x27;s Q, chi-square with 12 df
+I2 = max(0, (Q - (k - 1))/Q)                             % share of variation from heterogeneity
+tau2 = max(0, (Q - (k - 1))/(W - sum(w.^2)/W))           % DerSimonian-Laird moment estimate
+ws = 1./(v + tau2); re = sum(ws.*y)/sum(ws), se = 1/sqrt(sum(ws))   % random-effects mean and SE
+exp(re + [-1 1]*1.96*se)                                 % 95% interval for the mean RR
+h = tinv(0.975, k - 2)*sqrt(tau2 + se^2);                % half-width of the prediction interval
+exp(re + [-1 1]*h)                                       % range for the RR of a new trial</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/chi2cdf.html"><code>chi2cdf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.exp.html"><code>exp</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.log.html"><code>log</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.numel.html"><code>numel</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/stats/tinv.html"><code>tinv</code></a></p>
+<pre class="out">Q =
+  152.2330
+p =
+   1.9968e-26
+I2 =
+    0.9212
+tau2 =
+    0.3088
+re =
+   -0.7141
+se =
+    0.1787
+ans =
+    0.3449    0.6950
+ans =
+    0.1355    1.7693</pre>
+</details>
+<p>Two non-examples show its limits. First, the model fits poorly when a known factor drives the differences. Trials far from the equator showed a larger benefit of BCG. Then the offsets \(b_i\) are not random noise. A meta-regression puts the factor into the model as a covariate (Source: <a href="https://en.wikipedia.org/wiki/Meta-regression">Wikipedia</a>). The metadat page fits such a model with the latitude.</p>
+<p>Second, a \(Q\) below the 95% point does not prove a common effect. With five small studies, the test has little power. A large \(\tau^2\) can hide in the noise of large \(v_i\).</p>
+<p>So the BCG trials differ far beyond their noise, with \(Q=152.23\), \(I^2=0.921\), and \(\hat\tau^2=0.3088\). The random-effects model turns this spread into more equal weights and a wider interval, and the pooled relative risk becomes 0.490.</p>
+<details class="steps" id="m-meta"><summary>Steps: a meta-analysis</summary>
+<p><b>Use it when</b> several independent studies estimated the same quantity.</p>
+<ol><li>Put every study on one scale where the estimate is about normal: a difference, or the <i>logarithm</i> of a ratio.</li><li>Write the estimate \(y_i\) and its variance \(v_i\).</li><li>Weights \(w_i=1/v_i\). Common estimate \(\sum w_iy_i/\sum w_i\), with \(\mathrm{se}=1/\sqrt{\sum w_i}\).</li><li>Compute \(Q\), and compare it with \(k-1\).</li><li>If the studies plausibly differ, use random effects, and report the prediction interval (<a class="xr" href="20-meta.html#s20-3">20.3</a>).</li><li>Transform back at the very end. Then think about publication bias (<a class="xr" href="20-meta.html#s20-4">20.4</a>).</li></ol>
+<p><b>Example.</b> \(y=0.3,\,0.1,\,0.5\) with \(v=0.04,\,0.01,\,0.09\): the estimate is 0.169, \(\mathrm{se}=0.086\), \(Q=2.12\) on 2 df.</p>
+<p><b>The usual slip:</b> averaging ratios without taking logarithms.</p>
+</details>
+
+<p class="tie">Section <a class="xr" href="#s20-3">20.3</a> shows these results in one picture.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"\(I^2\) measures how much the true effects differ." It also depends on the study variances. Take \(\tau^2=0.3\). Studies as precise as the Madras trial, \(v=0.0040\), give \(0.3/0.304=0.987\). Studies with \(v=0.5\) give \(0.3/0.8=0.375\). The absolute measure is \(\tau^2\), in the squared units of \(y\).</p><p>"A \(Q\) below the 95% point proves a common effect." With few small studies, the test has little power, and a large \(\tau^2\) can hide in the noise of large \(v_i\), by <a class="xr" href="#s20-2">20.2</a>.</p><p>"The random-effects model only widens the interval around the common-effect estimate." It also makes the weights more equal, and so it moves the center. For BCG, the relative risk moves from 0.650 to 0.490.</p></div>
+<div class="selftest"><h4>Self-test 20.2</h4>
+<div class="quiz" id="ex-20-2-1"><p><a class="qn" href="#ex-20-2-1">Exercise 20.2.1</a> <span class="r b">■ medium</span> <p>A meta-analysis of \(k=5\) studies gives \(Q=10\), with \(W=\sum w_i=100\) and \(\sum w_i^2=2800\). Find the p-value of the heterogeneity test, \(I^2\), and the DerSimonian–Laird estimate \(\hat\tau^2\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Under a common effect, \(Q\sim\chi^2_{k-1}\). The factor \(c\) is \(W-\sum w_i^2/W\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Study \(i=1,\dots,5\) gives the estimate \(Y_i\) with the known weight \(w_i=1/v_i\). The statistic \(Q\) is a function of the \(Y_i\), and its observed value is 10. A common effect means \(H_0:\tau^2=0\).</p><p>The df is \(k-1=4\). The tail of \(\chi^2_4\) above 10 is 0.040. Then apply Definition <a class="xr" href="#L20-6">20.6</a> and the DL formula:</p>\[ \begin{aligned} I^2&=\frac{10-4}{10}=0.6\\ c&=100-\frac{2800}{100}\\ &=72\\ \hat\tau^2&=\frac{10-4}{72}\\ &=0.0833 \end{aligned} \]<p>Answer: \(p=0.040\), \(I^2=0.6\), and \(\hat\tau^2=0.0833\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-20-2-2"><p><a class="qn" href="#ex-20-2-2">Exercise 20.2.2</a> <span class="r b">■ medium</span> <p>Ten studies all have the sampling variance \(v=0.04\). The true effects have the variance \(\tau^2=0.12\). Find \(E[Q]\), and the value of \(I^2\) at \(Q=E[Q]\). Then repeat with \(v=0.0004\), with the same \(\tau^2\). What does the comparison show?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>With equal variances, \(E[Q]=(k-1)(\tau^2+v)/v\), and \(I^2\) at \(E[Q]\) is \(\tau^2/(\tau^2+v)\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write \(Y_i=\theta_i+e_i\) for study \(i=1,\dots,10\). The true effects \(\theta_i\) are random, with the mean \(\mu\) and the variance \(\tau^2\). The errors \(e_i\) are independent of them, with the variance \(v\). So \(Q\) is a random variable, and \(E[Q]\) is its mean.</p><p>For \(v=0.04\):</p>\[ \begin{aligned} E[Q]&=9\cdot\frac{0.12+0.04}{0.04}\\ &=9\cdot4=36\\ I^2&=\frac{36-9}{36}=0.75\\ \frac{\tau^2}{\tau^2+v}&=\frac{0.12}{0.16}=0.75 \end{aligned} \]<p>For \(v=0.0004\):</p>\[ \begin{aligned} E[Q]&=9\cdot\frac{0.1204}{0.0004}\\ &=2709\\ I^2&=\frac{0.12}{0.1204}=0.997 \end{aligned} \]<p>The spread \(\tau^2\) of the true effects is the same in both cases. Only the precision of the studies changed. So \(I^2\) is a share, not an absolute measure of heterogeneity.</p><p>Answer: \(E[Q]=36\) and \(I^2=0.75\), then \(E[Q]=2709\) and \(I^2=0.997\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-20-2-3"><p><a class="qn" href="#ex-20-2-3">Exercise 20.2.3</a> <span class="r b">■ medium</span> <span class="tag">True or false</span> <p>True or false: a large \(I^2\) shows that the true effects of the studies differ by a large amount.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>With equal variances \(v\), \(I^2\) is close to \(\tau^2/(\tau^2+v)\). Keep \(\tau^2\) and change \(v\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False.</p><p>For equal study variances, \(I^2\) is close to \(\tau^2/(\tau^2+v)\), so it depends on \(v\) too (by <a class="xr" href="#s20-2">20.2</a>). With \(\tau^2=0.3\), precise studies with \(v=0.004\) give 0.987. Studies with \(v=0.5\) give 0.375. The same spread of true effects gives a large or a small \(I^2\). The absolute measure of the spread is \(\tau^2\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s20-3">20.3 The forest plot and the prediction interval <a class="hl" href="#s20-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>? optional</span><span>10–15 min</span></p>
+<p class="secq">Where will the effect of the next study fall?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://doing-meta.guide/forest">Harrer and others, Doing Meta-Analysis in R, chapter 6</a>: how to draw and read a forest plot.</li><li><a href="https://www.cochrane.org/handbook/current/chapter-10">Cochrane Handbook, chapter 10</a>: forest plots and prediction intervals.</li><li><a href="https://doi.org/10.1111/j.1467-985X.2008.00552.x">Higgins, Thompson and Spiegelhalter, 2009</a>: why the prediction interval matters.</li></ul></aside>
+<p class="tie">Sections <a class="xr" href="#s20-1">20.1</a> and <a class="xr" href="#s20-2">20.2</a> gave two pooled estimates of the same trials.</p>
+<p>How can a reader see all 13 trials and both pooled estimates at once? A <span id="fm-forest-plot"></span>forest plot shows a meta-analysis in one picture (Source: <a href="https://en.wikipedia.org/wiki/Forest_plot">Wikipedia</a>). Each row is one study. The square marks the estimate, and its area grows with the weight.</p>
+<p>The line is the 95% interval \(y_i\pm1.96\,s_i\) of <a class="xr" href="04-tests.html#s4-3">4.3</a>. The diamonds show the pooled estimates, and their width is the 95% interval. The dashed vertical line marks no effect, \(\mathrm{RR}=1\). The axis is logarithmic, so the intervals of \(\ln\mathrm{RR}\) look symmetric. Hover over a row for its numbers.</p>
+<figure>
+<svg viewBox="0 0 640 394" width="640" role="img" aria-label="Forest plot of 13 BCG trials: relative risk and 95% interval of each trial, and the pooled estimates">
+<style>text{font:12px Georgia,serif;fill:#1f2a26}.m{fill:#4a5a51}.g{stroke:#4d7a5e;stroke-width:2}.ax{stroke:#4a5a51;stroke-width:1}</style>
+<text x="10" y="18" style="font-weight:bold">Trial</text><text x="360.0" y="18" text-anchor="middle" style="font-weight:bold">Relative risk (log scale)</text><text x="630" y="18" text-anchor="end" style="font-weight:bold">RR [95% CI]</text>
+<line class="ax" x1="379.9" y1="24" x2="379.9" y2="350" stroke-dasharray="3 3"/>
+<g><title>Aronson 1948: RR 0.41, 95% CI 0.13 to 1.26, random-effects weight 5.0%</title><text x="10" y="40">Aronson 1948</text><line class="g" x1="292.8" y1="36" x2="389.8" y2="36"/><rect x="334.4" y="29.1" width="13.8" height="13.8" fill="#4d7a5e"/><text x="630" y="40" text-anchor="end">0.41 [0.13, 1.26]</text></g>
+<g><title>Ferguson &amp; Simes 1949: RR 0.20, 95% CI 0.09 to 0.49, random-effects weight 6.3%</title><text x="10" y="60">Ferguson &amp; Simes 1949</text><line class="g" x1="273.7" y1="56" x2="348.6" y2="56"/><rect x="303.6" y="48.5" width="15.0" height="15.0" fill="#4d7a5e"/><text x="630" y="60" text-anchor="end">0.20 [0.09, 0.49]</text></g>
+<g><title>Rosenthal 1960: RR 0.26, 95% CI 0.07 to 0.92, random-effects weight 4.4%</title><text x="10" y="80">Rosenthal 1960</text><line class="g" x1="266.7" y1="76" x2="376.2" y2="76"/><rect x="314.8" y="69.4" width="13.2" height="13.2" fill="#4d7a5e"/><text x="630" y="80" text-anchor="end">0.26 [0.07, 0.92]</text></g>
+<g><title>Hart &amp; Sutherland 1977: RR 0.24, 95% CI 0.18 to 0.31, random-effects weight 9.7%</title><text x="10" y="100">Hart &amp; Sutherland 1977</text><line class="g" x1="305.4" y1="96" x2="329.4" y2="96"/><rect x="308.5" y="87.2" width="17.7" height="17.7" fill="#4d7a5e"/><text x="630" y="100" text-anchor="end">0.24 [0.18, 0.31]</text></g>
+<g><title>Frimodt-Moller 1973: RR 0.80, 95% CI 0.52 to 1.25, random-effects weight 8.9%</title><text x="10" y="120">Frimodt-Moller 1973</text><line class="g" x1="351.2" y1="116" x2="389.7" y2="116"/><rect x="361.9" y="107.5" width="17.0" height="17.0" fill="#4d7a5e"/><text x="630" y="120" text-anchor="end">0.80 [0.52, 1.25]</text></g>
+<g><title>Stein &amp; Aronson 1953: RR 0.46, 95% CI 0.39 to 0.54, random-effects weight 10.1%</title><text x="10" y="140">Stein &amp; Aronson 1953</text><line class="g" x1="338.7" y1="136" x2="352.8" y2="136"/><rect x="336.8" y="127.0" width="17.9" height="17.9" fill="#4d7a5e"/><text x="630" y="140" text-anchor="end">0.46 [0.39, 0.54]</text></g>
+<g><title>Vandiviere 1973: RR 0.20, 95% CI 0.08 to 0.50, random-effects weight 6.0%</title><text x="10" y="160">Vandiviere 1973</text><line class="g" x1="269.5" y1="156" x2="349.7" y2="156"/><rect x="302.2" y="148.6" width="14.7" height="14.7" fill="#4d7a5e"/><text x="630" y="160" text-anchor="end">0.20 [0.08, 0.50]</text></g>
+<g><title>TPT Madras 1980: RR 1.01, 95% CI 0.89 to 1.14, random-effects weight 10.2%</title><text x="10" y="180">TPT Madras 1980</text><line class="g" x1="375.0" y1="176" x2="385.7" y2="176"/><rect x="371.4" y="167.0" width="18.0" height="18.0" fill="#4d7a5e"/><text x="630" y="180" text-anchor="end">1.01 [0.89, 1.14]</text></g>
+<g><title>Coetzee &amp; Berjak 1968: RR 0.63, 95% CI 0.39 to 1.00, random-effects weight 8.7%</title><text x="10" y="200">Coetzee &amp; Berjak 1968</text><line class="g" x1="339.3" y1="196" x2="379.7" y2="196"/><rect x="351.0" y="187.5" width="17.0" height="17.0" fill="#4d7a5e"/><text x="630" y="200" text-anchor="end">0.63 [0.39, 1.00]</text></g>
+<g><title>Rosenthal 1961: RR 0.25, 95% CI 0.15 to 0.43, random-effects weight 8.4%</title><text x="10" y="220">Rosenthal 1961</text><line class="g" x1="297.5" y1="216" x2="343.4" y2="216"/><rect x="312.1" y="207.7" width="16.7" height="16.7" fill="#4d7a5e"/><text x="630" y="220" text-anchor="end">0.25 [0.15, 0.43]</text></g>
+<g><title>Comstock 1974: RR 0.71, 95% CI 0.57 to 0.89, random-effects weight 9.9%</title><text x="10" y="240">Comstock 1974</text><line class="g" x1="355.7" y1="236" x2="374.6" y2="236"/><rect x="356.2" y="227.1" width="17.8" height="17.8" fill="#4d7a5e"/><text x="630" y="240" text-anchor="end">0.71 [0.57, 0.89]</text></g>
+<g><title>Comstock &amp; Webster 1969: RR 1.56, 95% CI 0.37 to 6.53, random-effects weight 3.8%</title><text x="10" y="260">Comstock &amp; Webster 1969</text><line class="g" x1="337.2" y1="256" x2="461.2" y2="256"/><rect x="392.9" y="249.7" width="12.5" height="12.5" fill="#4d7a5e"/><text x="630" y="260" text-anchor="end">1.56 [0.37, 6.53]</text></g>
+<g><title>Comstock 1976: RR 0.98, 95% CI 0.58 to 1.66, random-effects weight 8.4%</title><text x="10" y="280">Comstock 1976</text><line class="g" x1="356.4" y1="276" x2="401.8" y2="276"/><rect x="370.8" y="267.7" width="16.7" height="16.7" fill="#4d7a5e"/><text x="630" y="280" text-anchor="end">0.98 [0.58, 1.66]</text></g>
+<g><title>Common-effect estimate RR 0.65</title><text x="10" y="304">Common effect</text><polygon points="357.8,300 361.2,294 364.6,300 361.2,306" fill="#1f2a26"/><text x="630" y="304" text-anchor="end">0.65 [0.60, 0.70]</text></g>
+<g><title>Random-effects estimate RR 0.49</title><text x="10" y="324">Random effects (DL)</text><polygon points="333.7,320 348.9,314 364.1,320 348.9,326" fill="#1f2a26"/><text x="630" y="324" text-anchor="end">0.49 [0.34, 0.70]</text></g>
+<g><title>95% prediction interval 0.14 to 1.77</title><text x="10" y="344" class="m">Prediction interval</text><line x1="293.2" y1="340" x2="404.6" y2="340" stroke="#1f2a26" stroke-width="2"/><line x1="293.2" y1="336" x2="293.2" y2="344" stroke="#1f2a26"/><line x1="404.6" y1="336" x2="404.6" y2="344" stroke="#1f2a26"/><text x="630" y="344" text-anchor="end" class="m">[0.14, 1.77]</text></g>
+<line class="ax" x1="250" y1="354" x2="470" y2="354"/>
+<line class="ax" x1="250.0" y1="354" x2="250.0" y2="358"/><text x="250.0" y="370" text-anchor="middle" class="m">0.05</text>
+<line class="ax" x1="280.0" y1="354" x2="280.0" y2="358"/><text x="280.0" y="370" text-anchor="middle" class="m">0.1</text>
+<line class="ax" x1="319.8" y1="354" x2="319.8" y2="358"/><text x="319.8" y="370" text-anchor="middle" class="m">0.25</text>
+<line class="ax" x1="349.8" y1="354" x2="349.8" y2="358"/><text x="349.8" y="370" text-anchor="middle" class="m">0.5</text>
+<line class="ax" x1="379.9" y1="354" x2="379.9" y2="358"/><text x="379.9" y="370" text-anchor="middle" class="m">1</text>
+<line class="ax" x1="409.9" y1="354" x2="409.9" y2="358"/><text x="409.9" y="370" text-anchor="middle" class="m">2</text>
+<line class="ax" x1="440.0" y1="354" x2="440.0" y2="358"/><text x="440.0" y="370" text-anchor="middle" class="m">4</text>
+<line class="ax" x1="470.0" y1="354" x2="470.0" y2="358"/><text x="470.0" y="370" text-anchor="middle" class="m">8</text>
+<text x="327.7" y="386" text-anchor="middle" class="m">favors vaccine</text><text x="427.5" y="386" text-anchor="middle" class="m">favors control</text>
+</svg>
+</figure>
+<p>The squares use the random-effects weights. The plot shows the heterogeneity at a glance. Six of the 13 intervals do not contain the common-effect value \(-0.430\). One common effect gives on average 0.65 misses, 5% of 13.</p>
+<p>The last row of the plot answers a new question. The interval of \(\hat\mu\) says where the mean \(\mu\) of the true effects lies. A doctor in a new region asks something else: what is the true effect \(\theta_{\mathrm{new}}\) of the vaccine there?</p>
+<div class="key"><p><span class="lab" id="L20-9">Definition 20.9</span> (prediction interval). Let \(Y\) be a random variable that is not yet observed, and let \(0\lt\alpha\lt1\). A <b>prediction interval</b> with the level \(1-\alpha\) is an interval \([T_1,T_2]\), computed from the data, with \(P(T_1\le Y\le T_2)\ge1-\alpha\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> A confidence interval covers a fixed parameter. A prediction interval covers a new random value.</p>
+<p>Under the random-effects model, \(\theta_{\mathrm{new}}=\mu+b_{\mathrm{new}}\). The estimate \(\hat\mu\) comes from the old trials, so it is independent of \(b_{\mathrm{new}}\). By <a class="xr" href="01-prob.html#s1-2">1.2</a>, the variances add:</p>
+\[ \begin{aligned} \operatorname{Var}(\theta_{\mathrm{new}}-\hat\mu)&=\operatorname{Var}\big(b_{\mathrm{new}}-(\hat\mu-\mu)\big)\\ &=\operatorname{Var}(b_{\mathrm{new}})+\operatorname{Var}(\hat\mu)\\ &=\tau^2+\mathrm{SE}(\hat\mu)^2 \end{aligned} \]
+<p>Both parts of this variance are estimates, so the interval uses a t quantile. Higgins, Thompson, and Spiegelhalter use the t distribution of <a class="xr" href="03-normal.html#s3-3">3.3</a> with \(k-2\) df (Source: Higgins, Thompson, and Spiegelhalter 2009, <a href="https://doi.org/10.1111/j.1467-985X.2008.00552.x">doi:10.1111/j.1467-985X.2008.00552.x</a>). The two lost df are for \(\hat\mu\) and \(\hat\tau^2\). This df count is an approximation:</p>
+\[ \hat\mu\pm t_{k-2,\,0.975}\sqrt{\hat\tau^2+\mathrm{SE}(\hat\mu)^2} \]
+<ul class="vars"><li>\(t_{k-2,\,0.975}\), read "t with \(k-2\) df, at 0.975": the 97.5% point of the t distribution with \(k-2\) df.</li></ul>
+<p>For the BCG trials, \(t_{11,\,0.975}=2.201\):</p>
+\[ \begin{aligned} \sqrt{0.3088+0.1787^2}&=\sqrt{0.3088+0.0319}\\ &=0.5837\\ -0.7141\pm2.201\cdot0.5837&=-0.7141\pm1.2848\\ &=[-1.999,\ 0.571]\\ e^{[-1.999,\ 0.571]}&=[0.135,\ 1.769] \end{aligned} \]
+<p>The mean relative risk 0.490 is well below 1. But in a new setting, the true relative risk can lie anywhere from 0.135 to 1.769, which includes no benefit.</p>
+<p>A common-effect meta-analysis is the non-example. There, \(\tau^2=0\). Then the prediction interval is almost the interval of \(\hat\mu\). The prediction interval is only a little wider, because \(t_{k-2}\) has wider tails than the normal.</p>
+<p>So the forest plot shows each study and the pooled estimates in one picture. With heterogeneity, the prediction interval, not the interval of \(\hat\mu\), gives the range of the true effect in a new setting.</p>
+<p class="tie">Section <a class="xr" href="#s20-4">20.4</a> asks if the list of trials is complete.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"The interval of \(\hat\mu\) is the range of effects to expect in new studies." It is only the uncertainty of the mean. Its width shrinks to 0 as \(k\) grows. The prediction interval keeps the width of about \(\pm1.96\,\tau\), because the spread of the true effects does not shrink.</p></div>
+<div class="selftest"><h4>Self-test 20.3</h4>
+<div class="quiz" id="ex-20-3-1"><p><a class="qn" href="#ex-20-3-1">Exercise 20.3.1</a> <span class="r b">■ medium</span> <p>A random-effects meta-analysis of \(k=12\) trials gives \(\hat\mu=-0.30\) for a log relative risk, with \(\mathrm{SE}=0.10\) and \(\hat\tau^2=0.04\). Find the 95% interval for \(\mu\) and the 95% prediction interval, both on the relative-risk scale. Use \(t_{10,\,0.975}=2.228\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The prediction interval uses \(\sqrt{\hat\tau^2+\mathrm{SE}^2}\) and the t distribution with \(k-2\) df. Take \(\exp\) of both ends at the end.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(\theta_i\) be the true log relative risk of trial \(i\), random with the mean \(\mu\) and the variance \(\tau^2\). The parameter \(\mu\) is a fixed number. The estimator \(\hat\mu\) is about normal, with the SE 0.10, and its value is \(-0.30\). A new trial has its own true effect \(\theta_{\mathrm{new}}\) from the same distribution.</p><p>The interval for \(\mu\) is the normal interval of <a class="xr" href="04-tests.html#s4-3">4.3</a>:</p>\[ \begin{aligned} -0.30\pm1.96\cdot0.10&=[-0.496,\ -0.104]\\ e^{[-0.496,\ -0.104]}&=[0.609,\ 0.901] \end{aligned} \]<p>The prediction interval is for \(\theta_{\mathrm{new}}\). The difference \(\theta_{\mathrm{new}}-\hat\mu\) has the variance \(\tau^2+\mathrm{SE}^2\), estimated with \(\hat\tau^2\):</p>\[ \begin{aligned} \sqrt{0.04+0.10^2}&=\sqrt{0.05}=0.2236\\ -0.30\pm2.228\cdot0.2236&=-0.30\pm0.498\\ &=[-0.798,\ 0.198]\\ e^{[-0.798,\ 0.198]}&=[0.450,\ 1.219] \end{aligned} \]<p>Answer: the mean relative risk lies in \([0.609,\ 0.901]\). The true relative risk \(e^{\theta_{\mathrm{new}}}\) of a new trial lies in \([0.450,\ 1.219]\) with about 95% probability. This interval includes 1.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-20-3-2"><p><a class="qn" href="#ex-20-3-2">Exercise 20.3.2</a> <span class="r b">■ medium</span> <span class="tag">MATLAB</span> <p>Write a MATLAB script for a random-effects meta-analysis of five studies with the estimates \(y=(0.10,0.30,0.35,0.65,0.45)\) and the standard errors \(s=(0.10,0.15,0.20,0.25,0.12)\). Print \(Q\), its p-value, \(I^2\), \(\hat\tau^2_{\mathrm{DL}}\), \(\hat\mu\), its SE, the 95% interval, and the 95% prediction interval. Is the heterogeneity test significant at 5%?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the weights \(1/s_i^2\) for \(Q\), then \(1/(s_i^2+\hat\tau^2)\) for \(\hat\mu\). Use chi2cdf with 'upper' and tinv with \(k-2\) df.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><pre><code>y = [0.10 0.30 0.35 0.65 0.45]; s = [0.10 0.15 0.20 0.25 0.12];
+k = numel(y); w = 1./s.^2; W = sum(w);
+fe = sum(w.*y)/W;
+Q = sum(w.*(y - fe).^2); p = chi2cdf(Q, k - 1, 'upper');
+I2 = max(0, (Q - (k - 1))/Q);
+tau2 = max(0, (Q - (k - 1))/(W - sum(w.^2)/W));
+ws = 1./(s.^2 + tau2); mu = sum(ws.*y)/sum(ws); se = 1/sqrt(sum(ws));
+h = tinv(0.975, k - 2)*sqrt(tau2 + se^2);
+fprintf('Q = %.3f, p = %.4f, I2 = %.3f, tau2 = %.4f\n', Q, p, I2, tau2)
+fprintf('mu = %.4f, SE = %.4f, CI = [%.3f, %.3f], PI = [%.3f, %.3f]\n', mu, se, mu - 1.96*se, mu + 1.96*se, mu - h, mu + h)</code></pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/chi2cdf.html"><code>chi2cdf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.numel.html"><code>numel</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/stats/tinv.html"><code>tinv</code></a></p><p>Output:</p><pre><code>Q = 7.556, p = 0.1093, I2 = 0.471, tau2 = 0.0192
+mu = 0.3234, SE = 0.0924, CI = [0.142, 0.504], PI = [-0.206, 0.853]</code></pre><p>The test does not reject at 5%, because \(p=0.109\). Still, \(I^2=0.471\) and \(\hat\tau^2=0.0192\) are not 0. With five studies, the test has little power. The prediction interval \([-0.206,\ 0.853]\) is much wider than the interval of \(\hat\mu\).</p><p class="src">(Source: MATLAB <a href="https://www.mathworks.com/help/stats/chi2cdf.html">chi2cdf</a>, <a href="https://www.mathworks.com/help/stats/tinv.html">tinv</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-20-3-3"><p><a class="qn" href="#ex-20-3-3">Exercise 20.3.3</a> <span class="r b">■ medium</span> <span class="tag">Multiple choice</span> <p>A doctor in a new region asks for the range of the true effect of BCG there. Which interval answers this question?</p><ol type="A"><li>The 95% interval of the random-effects mean \(\hat\mu\)</li><li>The 95% interval of the common-effect estimate</li><li>\(\hat\mu\pm t_{k-2,\,0.975}\sqrt{\hat\tau^2+\mathrm{SE}(\hat\mu)^2}\)</li><li>The range from the smallest to the largest study estimate</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>The new true effect is \(\theta_{\mathrm{new}}=\mu+b_{\mathrm{new}}\). Ask which interval includes the spread of \(b_{\mathrm{new}}\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>C.</p><p>The new effect has its own offset \(b_{\mathrm{new}}\), independent of \(\hat\mu\). So \(\operatorname{Var}(\theta_{\mathrm{new}}-\hat\mu)=\tau^2+\mathrm{SE}(\hat\mu)^2\), and C is the prediction interval (by <a class="xr" href="#s20-3">20.3</a>). A fails, because it covers only the uncertainty of the mean, and its width shrinks to 0 as \(k\) grows. B fails, because it assumes one common effect, which \(Q=152.23\) rejects. D fails, because each study estimate also holds sampling noise, and the range has no stated coverage.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s20-4">20.4 Publication bias <a class="hl" href="#s20-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>20–25 min</span></p>
+<p class="secq">What if only positive studies get printed?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://doing-meta.guide/pub-bias">Harrer and others, Doing Meta-Analysis in R, chapter 9</a>: tests and repairs for publication bias.</li><li><a href="https://www.cochrane.org/handbook/current/chapter-13">Cochrane Handbook, chapter 13</a>: bias from missing studies and results.</li><li><a href="https://doi.org/10.1136/bmj.d4002">Sterne and coauthors, 2011</a>: how to read a funnel plot.</li></ul></aside>
+<p class="tie">The methods of <a class="xr" href="#s20-1">20.1</a> to <a class="xr" href="#s20-3">20.3</a> trust the list of studies.</p>
+<p>A meta-analysis averages the studies that it finds. Are these a fair sample of all the studies done? Journals publish significant results more often than null results. So the published studies are a biased sample.</p>
+<div class="key"><p><span class="lab" id="L20-10">Definition 20.10</span> (publication bias). <b>Publication bias</b> is the bias of a pooled estimate that arises when the probability that a study is published depends on its result.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>A detector that records only pulses above a threshold shows the same bias. It overestimates the mean pulse height.</p>
+<p>How can a meta-analysis detect the selection? The <span id="fm-funnel-plot"></span>funnel plot looks for it (Source: <a href="https://en.wikipedia.org/wiki/Funnel_plot">Wikipedia</a>). It plots each estimate \(y_i\) against its standard error \(s_i\), with large studies at the top.</p>
+<p>With one common effect and no bias, \(y_i\sim N(\theta,s_i^2)\). So 95% of the points lie inside the lines \(\theta\pm1.96\,s_i\). These lines form a funnel that opens downward. Small studies scatter widely, but symmetrically around \(\theta\). Publication bias removes small null studies from one side, so the funnel becomes asymmetric.</p>
+<figure>
+<svg viewBox="0 0 640 315" width="640" role="img" aria-label="Funnel plot of 13 BCG trials: log relative risk against standard error, with the 95% funnel around the common-effect estimate">
+<style>text{font:12px Georgia,serif;fill:#1f2a26}.m{fill:#4a5a51}.ax{stroke:#4a5a51;stroke-width:1}</style>
+<polygon points="358.4,30.0 170.2,270.0 546.5,270.0" fill="#e3ece6" stroke="#4d7a5e"/>
+<line x1="358.4" y1="30.0" x2="358.4" y2="270.0" stroke="#4d7a5e" stroke-dasharray="4 3"/>
+<line class="ax" x1="110" y1="270" x2="530" y2="270"/><line class="ax" x1="110" y1="30" x2="110" y2="270"/>
+<line class="ax" x1="110.0" y1="270" x2="110.0" y2="274"/><text x="110.0" y="287" text-anchor="middle" class="m">-2.5</text>
+<line class="ax" x1="170.0" y1="270" x2="170.0" y2="274"/><text x="170.0" y="287" text-anchor="middle" class="m">-2</text>
+<line class="ax" x1="230.0" y1="270" x2="230.0" y2="274"/><text x="230.0" y="287" text-anchor="middle" class="m">-1.5</text>
+<line class="ax" x1="290.0" y1="270" x2="290.0" y2="274"/><text x="290.0" y="287" text-anchor="middle" class="m">-1</text>
+<line class="ax" x1="350.0" y1="270" x2="350.0" y2="274"/><text x="350.0" y="287" text-anchor="middle" class="m">-0.5</text>
+<line class="ax" x1="410.0" y1="270" x2="410.0" y2="274"/><text x="410.0" y="287" text-anchor="middle" class="m">0</text>
+<line class="ax" x1="470.0" y1="270" x2="470.0" y2="274"/><text x="470.0" y="287" text-anchor="middle" class="m">0.5</text>
+<line class="ax" x1="530.0" y1="270" x2="530.0" y2="274"/><text x="530.0" y="287" text-anchor="middle" class="m">1</text>
+<line class="ax" x1="106" y1="30.0" x2="110" y2="30.0"/><text x="102" y="34.0" text-anchor="end" class="m">0</text>
+<line class="ax" x1="106" y1="90.0" x2="110" y2="90.0"/><text x="102" y="94.0" text-anchor="end" class="m">0.2</text>
+<line class="ax" x1="106" y1="150.0" x2="110" y2="150.0"/><text x="102" y="154.0" text-anchor="end" class="m">0.4</text>
+<line class="ax" x1="106" y1="210.0" x2="110" y2="210.0"/><text x="102" y="214.0" text-anchor="end" class="m">0.6</text>
+<line class="ax" x1="106" y1="270.0" x2="110" y2="270.0"/><text x="102" y="274.0" text-anchor="end" class="m">0.8</text>
+<text x="320.0" y="304" text-anchor="middle">log relative risk y<tspan baseline-shift="sub" style="font-size:9px">i</tspan></text>
+<text x="40" y="150.0" text-anchor="middle" transform="rotate(-90 40 150.0)">standard error s<tspan baseline-shift="sub" style="font-size:9px">i</tspan> (top: large trials)</text>
+<circle cx="303.3" cy="201.2" r="5" fill="#4d7a5e" stroke="#fff" stroke-width="2"><title>Aronson 1948: log RR -0.89, SE 0.571</title></circle>
+<circle cx="219.8" cy="162.3" r="5" fill="#4d7a5e" stroke="#fff" stroke-width="2"><title>Ferguson &amp; Simes 1949: log RR -1.59, SE 0.441</title></circle>
+<circle cx="248.2" cy="223.3" r="5" fill="#4d7a5e" stroke="#fff" stroke-width="2"><title>Rosenthal 1960: log RR -1.35, SE 0.644</title></circle>
+<circle cx="237.0" cy="72.4" r="5" fill="#4d7a5e" stroke="#fff" stroke-width="2"><title>Hart &amp; Sutherland 1977: log RR -1.44, SE 0.141</title></circle>
+<circle cx="383.9" cy="97.9" r="5" fill="#4d7a5e" stroke="#fff" stroke-width="2"><title>Frimodt-Moller 1973: log RR -0.22, SE 0.226</title></circle>
+<circle cx="315.7" cy="54.9" r="5" fill="#4d7a5e" stroke="#fff" stroke-width="2"><title>Stein &amp; Aronson 1953: log RR -0.79, SE 0.083</title></circle>
+<circle cx="215.5" cy="171.7" r="5" fill="#4d7a5e" stroke="#fff" stroke-width="2"><title>Vandiviere 1973: log RR -1.62, SE 0.472</title></circle>
+<circle cx="411.4" cy="48.9" r="5" fill="#4d7a5e" stroke="#fff" stroke-width="2"><title>TPT Madras 1980: log RR 0.01, SE 0.063</title></circle>
+<circle cx="353.7" cy="101.3" r="5" fill="#4d7a5e" stroke="#fff" stroke-width="2"><title>Coetzee &amp; Berjak 1968: log RR -0.47, SE 0.238</title></circle>
+<circle cx="245.4" cy="111.1" r="5" fill="#4d7a5e" stroke="#fff" stroke-width="2"><title>Rosenthal 1961: log RR -1.37, SE 0.270</title></circle>
+<circle cx="369.3" cy="63.4" r="5" fill="#4d7a5e" stroke="#fff" stroke-width="2"><title>Comstock 1974: log RR -0.34, SE 0.111</title></circle>
+<circle cx="463.5" cy="248.9" r="5" fill="#4d7a5e" stroke="#fff" stroke-width="2"><title>Comstock &amp; Webster 1969: log RR 0.45, SE 0.730</title></circle>
+<circle cx="407.9" cy="110.2" r="5" fill="#4d7a5e" stroke="#fff" stroke-width="2"><title>Comstock 1976: log RR -0.02, SE 0.267</title></circle>
+<text x="364.4" y="40" class="m">common effect -0.43</text>
+</svg>
+</figure>
+<p>Six of the 13 BCG points lie outside the funnel. The cause is the heterogeneity of <a class="xr" href="#s20-2">20.2</a>, not the selection, because the funnel assumes a common effect.</p>
+<p><span id="fm-egger-s-test"></span>Egger's test turns the asymmetry into a regression (Source: Egger et al. 1997, <a href="https://doi.org/10.1136/bmj.315.7109.629">doi:10.1136/bmj.315.7109.629</a>). Without bias, \(y_i=\theta+e_i\) with \(e_i\sim N(0,s_i^2)\). Divide both sides by \(s_i\):</p>
+\[ \begin{aligned} y_i&=\theta+e_i\\ \frac{y_i}{s_i}&=\theta\cdot\frac1{s_i}+\frac{e_i}{s_i} \end{aligned} \]
+<p>The new error \(e_i/s_i\) is \(N(0,1)\) for every study. So the points \((1/s_i,\ y_i/s_i)\) scatter around a line through the origin with the slope \(\theta\). Egger's test fits a line with an intercept by least squares:</p>
+\[ \frac{y_i}{s_i}=\beta_0+\beta_1\frac1{s_i}+\varepsilon_i \]
+<ul class="vars"><li>\(y_i/s_i\): the standard normal deviate of study \(i\). \(1/s_i\): its precision, the square root of the weight of <a class="xr" href="#s20-1">20.1</a>. \(\beta_0\), read "beta zero": the intercept, which measures the asymmetry. \(\beta_1\): the slope, an estimate of \(\theta\). \(\varepsilon_i\), read "epsilon i": the error of the fit.</li></ul>
+<p>The test asks whether \(\beta_0=0\), with the t-test of a regression coefficient and \(k-2\) df (Section <a class="xr" href="14-reg.html">14</a>). Small studies have a small precision \(1/s_i\), so they sit near the left end. If only their significant results appear, their \(y_i/s_i\) values are pushed above 1.96. That lifts the left end of the line, and the intercept becomes positive.</p>
+<p>The division by \(s_i\) is the transformation of weighted least squares (Source: Wooldridge, Introductory Econometrics, 8.4). The division turns the model \(y_i=\beta_1+\beta_0s_i+e_i\) with the weights \(1/s_i^2\) into Egger's line. So Egger's test is a weighted regression of the estimate on its standard error.</p>
+<p>For the BCG trials, the intercept is \(\hat\beta_0=-2.11\) with the SE 1.51. So \(t=-1.40\) with 11 df, and \(p=0.189\). The test finds no clear asymmetry.</p>
+<p>How large can the bias become, and does Egger's test find it? A simulation answers. The true effect is \(\theta=0\).</p>
+<p>The standard errors are uniform between 0.05 and 0.5. A study is published if \(y_i/s_i\gt1.96\), and otherwise with the probability 0.2. The meta-analysis pools the first \(k\) published studies with the common-effect weights. There are 200 runs for each \(k\):</p>
+<table>
+<tr><th>Published studies \(k\)</th><th>Mean estimate</th><th>Coverage of the 95% interval</th><th>Egger rejects at 5%</th></tr>
+<tr><td class="n">10</td><td class="n">0.021</td><td class="n">0.85</td><td class="n">0.03</td></tr>
+<tr><td class="n">100</td><td class="n">0.027</td><td class="n">0.61</td><td class="n">0.15</td></tr>
+<tr><td class="n">1000</td><td class="n">0.027</td><td class="n">0.00</td><td class="n">0.90</td></tr>
+</table>
+<details><summary>MATLAB: Simulate publication bias, the pooled estimate, and Egger's test</summary>
+<pre>rng(4); R = 200;                                         % R repeats for each number of studies
+for k = [10 100 1000]
+    est = zeros(R, 1); cov = est; egg = est;
+    for r = 1:R
+        s = 0.05 + 0.45*rand(20*k, 1); y = s.*randn(20*k, 1);   % true effect 0
+        pub = find(y./s &gt; 1.96 | rand(20*k, 1) &lt; 0.2, k);      % significant, or 1 in 5 of the rest
+        s = s(pub); y = y(pub); w = 1./s.^2;
+        est(r) = sum(w.*y)/sum(w); cov(r) = abs(est(r)) &lt; 1.96/sqrt(sum(w));
+        egg(r) = fitlm(1./s, y./s).Coefficients.pValue(1) &lt; 0.05;   % Egger: intercept test
+    end
+    fprintf(&#x27;k = %4d: mean estimate %.3f, coverage %.2f, Egger rejects %.2f\n&#x27;, ...
+        k, mean(est), mean(cov), mean(egg))              % bias stays, coverage falls
+end</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/find.html"><code>find</code></a>, <a href="https://www.mathworks.com/help/stats/fitlm.html"><code>fitlm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">k =   10: mean estimate 0.021, coverage 0.85, Egger rejects 0.03
+k =  100: mean estimate 0.027, coverage 0.61, Egger rejects 0.15
+k = 1000: mean estimate 0.027, coverage 0.00, Egger rejects 0.90</pre>
+</details>
+<p>The bias stays near 0.027 for every \(k\). By the law of large numbers of <a class="xr" href="02-est.html#s2-5">2.5</a>, the pooled estimate converges to the mean of the published studies, not to \(\theta\). The interval shrinks around the wrong value. So the coverage falls from 0.85 to 0.</p>
+<p>The table also shows the weak power of Egger's test with few studies. With 10 studies, it rejects in only 3% of the runs. So a non-significant Egger test is weak evidence of no bias.</p>
+<p>An asymmetric funnel is not always publication bias, as a last non-example shows. Small studies can differ in their patients or their quality, and so in their true effects. Heterogeneity that is linked to the study size also tilts the funnel (Source: Sterne et al. 2011, <a href="https://doi.org/10.1136/bmj.d4002">doi:10.1136/bmj.d4002</a>).</p>
+<p>So publication bias shifts the pooled estimate, and more studies do not remove the shift. The funnel plot and Egger's test can detect it, but only with many studies, and heterogeneity can mimic it.</p>
+<p class="tie">Section <a class="xr" href="21-meas.html">21</a> turns from the studies to the quality of each measurement.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"More studies always remove the bias." More studies of the same biased kind make a wrong result look more certain.</p><p>"An asymmetric funnel plot proves publication bias." Small studies can differ in their patients or their quality. Heterogeneity that is linked to the study size also tilts the funnel.</p></div>
+<div class="selftest"><h4>Self-test 20.4</h4>
+<div class="quiz" id="ex-20-4-1"><p><a class="qn" href="#ex-20-4-1">Exercise 20.4.1</a> <span class="r b">■ medium</span> <p>Four studies have the standard errors \(s=(0.1,\ 0.2,\ 0.4,\ 0.5)\) and the estimates \(y=(0.05,\ 0.20,\ 0.90,\ 1.10)\). Compute the points of Egger's regression and the least-squares intercept. What does its sign suggest?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The x value is the precision \(1/s_i\), and the y value is \(y_i/s_i\). The least-squares slope is \(\sum(x-\bar x)(z-\bar z)/\sum(x-\bar x)^2\), and the line passes through the point of means.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Study \(i=1,\dots,4\) has the estimate \(y_i\) and the standard error \(s_i\). Egger's regression fits \(z_i=\beta_0+\beta_1x_i+\text{error}\), with \(x_i=1/s_i\) and \(z_i=y_i/s_i\). The least-squares values \(\hat\beta_0\) and \(\hat\beta_1\) estimate \(\beta_0\) and \(\beta_1\).</p><p>The points are \(x=1/s=(10,\ 5,\ 2.5,\ 2)\) and \(z=y/s=(0.5,\ 1,\ 2.25,\ 2.2)\). Their means are \(\bar x=4.875\) and \(\bar z=1.4875\):</p>\[ \begin{aligned} \sum(x-\bar x)(z-\bar z)&=-8.981\\ \sum(x-\bar x)^2&=40.19\\ \hat\beta_1&=\frac{-8.981}{40.19}=-0.2235\\ \hat\beta_0&=\bar z-\hat\beta_1\bar x\\ &=1.4875+0.2235\cdot4.875\\ &=2.577 \end{aligned} \]<p>The intercept is far above 0. The small studies, on the left, report large effects. The large study reports almost none. This is the asymmetry of a funnel with missing small null studies. With four studies, the t-test of \(\beta_0\) has only 2 df and little power.</p><p>Answer: \(\hat\beta_0=2.58\). The positive sign suggests publication bias or another small-study effect.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-20-4-2"><p><a class="qn" href="#ex-20-4-2">Exercise 20.4.2</a> <span class="r b">■ medium</span> <p>A meta-analysis pools 400 published trials, and its 95% interval is very narrow. A reader argues: "With 400 trials, any publication bias cancels." Is the argument an example or a non-example of a valid reason? Explain with the law of large numbers.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Ask which population the 400 trials are a sample of.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>It is a non-example. The 400 trials are a sample of the published trials, not of all trials. By the law of large numbers of <a class="xr" href="02-est.html#s2-5">2.5</a>, the pooled mean converges to the mean of the published trials. That mean differs from \(\theta\) by the bias, and the bias does not shrink with \(k\). So the narrow interval sits around the wrong value. In the simulation of <a class="xr" href="#s20-4">20.4</a>, the bias stays near 0.027, and the coverage falls to 0 at \(k=1000\).</p><p>Answer: the argument is wrong. More studies of a biased sample make the wrong answer look more precise.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-20-4-3"><p><a class="qn" href="#ex-20-4-3">Exercise 20.4.3</a> <span class="r b">■ medium</span> <span class="tag">Matching</span> <p>Match each observation to its explanation.</p><ol><li>Six of the 13 BCG points lie outside the funnel.</li><li>Under publication bias, the coverage of the pooled interval falls to 0 as \(k\) grows.</li><li>Under publication bias, the intercept of Egger's line is positive.</li><li>Egger's test rejects in only 3% of the runs with 10 studies.</li></ol><ol type="A"><li>Small studies appear mostly when \(y_i/s_i\gt1.96\).</li><li>The test has low power with few studies.</li><li>The true effects differ between the trials.</li><li>The estimate converges to the mean of the published studies.</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>The funnel assumes one common effect. Small studies sit at the left end of Egger's line.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>1-C, 2-D, 3-A, 4-B.</p><p>1-C: the funnel assumes a common effect, and the BCG trials have the heterogeneity of <a class="xr" href="#s20-2">20.2</a>, not a selection (by <a class="xr" href="#s20-4">20.4</a>).</p><p>2-D: by the law of large numbers, the pooled estimate approaches the mean of the published studies, not \(\theta\). The interval shrinks around it (by <a class="xr" href="#s20-4">20.4</a>).</p><p>3-A: small studies have a small precision \(1/s_i\), and their pushed-up values lift the left end of the line (by <a class="xr" href="#s20-4">20.4</a>).</p><p>4-B: with few studies, the test rarely detects the asymmetry, so a non-significant result is weak evidence (by <a class="xr" href="#s20-4">20.4</a>).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>Weight each study by its precision. If the studies differ more than chance allows, report the spread as well as the average. Missing small studies can create an effect.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>The heterogeneity \(Q\)</b></td><td><b><a href="https://en.wikipedia.org/wiki/Cochran%27s_Q_test">Cochran's Q test</a></b></td><td>The data: \(k\) estimates with standard errors, or matched binary data. Both are by the same author. (<a class="xr" href="#s20-2">20.2</a>)</td></tr><tr><td><b>Precision</b></td><td><b>weight</b></td><td>The normalization. The precision \(1/v_i\) is a raw inverse variance, and the weight divides it by the total precision. Meters with the variances 1 and 4 have the precisions 1 and 0.25 and the weights 0.8 and 0.2 (<a class="xr" href="#s20-1">20.1</a>).</td></tr><tr><td><b>Common-effect model</b></td><td><b>random-effects model</b></td><td>The number of true effects. The common-effect model has one \(\theta\), and the random-effects model draws each \(\theta_i\) around \(\mu\) with the variance \(\tau^2\). For BCG, \(\hat\tau^2=0.3088\), by <a class="xr" href="#s20-2">20.2</a>.</td></tr><tr><td><b>Cochran's Q</b></td><td><b>\(I^2\)</b></td><td>The question that each one answers. \(Q\) tests whether heterogeneity exists, and \(I^2\) gives the share of the variation that it causes. For BCG, \(Q=152.23\) and \(I^2=0.921\), by <a class="xr" href="#s20-2">20.2</a>.</td></tr><tr><td><b>Heterogeneity</b></td><td><b>publication bias</b></td><td>The cause, true differences between the studies or a selection of the published results. Six BCG points lie outside the funnel because of heterogeneity, and Egger's test gives \(p=0.189\), by <a class="xr" href="#s20-4">20.4</a>.</td></tr><tr><td><b>Egger intercept</b></td><td><b>Egger slope</b></td><td>The estimated quantity. The intercept \(\beta_0\) measures the asymmetry of the funnel, and the slope \(\beta_1\) estimates the effect \(\theta\). For BCG, \(\hat\beta_0=-2.11\) with the SE 1.51 (<a class="xr" href="#s20-4">20.4</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a href="19-trials.html">Previous: Section 19. Clinical trials</a><a class="up" href="index.html">Contents</a><a href="21-meas.html">Next: Section 21. Measurement</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

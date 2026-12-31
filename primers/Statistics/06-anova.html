@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. One-way ANOVA | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a href="05-ttests.html">Previous: Section 5. Two-sample t-tests</a><a class="up" href="index.html">Contents</a><a href="07-mice.html">Next: Section 7. Nested data</a></nav>
+
+<h2 id="anova">Section 6. One-way ANOVA <a class="hl" href="#anova" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">Do several groups differ? The F test</p>
+<p class="meta"><span class="r g">● easy</span><span>40–50 min</span></p>
+<nav class="subs"><ul><li><a href="#s6-1">6.1 The F distribution</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <small class="time">5–10 min</small></li><li><a href="#s6-2">6.2 Splitting the variation into between and within groups</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li><li><a href="#s6-3">6.3 The F test and expected mean squares</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">10–15 min</small></li><li><a href="#s6-4">6.4 Two groups: F equals t squared</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="optional">?</span> <small class="time">10–15 min</small></li><li><a href="#s6-5">6.5 A general rule for degrees of freedom</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <small class="time">5–10 min</small></li></ul></nav>
+<p>With more than two groups, one t statistic is not enough. This section splits the variation into parts and compares them with an F ratio. It ends with the general rule for df.</p>
+<h3 id="s6-1">6.1 The F distribution <a class="hl" href="#s6-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>5–10 min</span></p>
+<p class="secq">How is a ratio of two variance estimates distributed?</p>
+<aside class="cue"><p><span class="lab">Companion reading.</span> Read 23.3 of <a href="https://online.stat.psu.edu/stat414/Lesson23.html">STAT 414 Lesson 23</a> now. It derives the density of the F distribution from two independent chi-square variables with the change-of-variables technique of 23.1. This subsection uses only the definition of F. The ANOVA of <a class="xr" href="#s6-3">6.3</a> and the nested ANOVA of <a class="xr" href="07-mice.html#s7-2">7.2</a> both use F as a ratio of two noise estimates.</p>
+<p>Also:</p><ul><li><a href="https://en.wikipedia.org/wiki/F-distribution">Wikipedia: F-distribution</a>: the density and its relatives.</li><li><a href="https://users.stat.umn.edu/~gary/book/fcdae.pdf">Oehlert, Design and Analysis of Experiments</a>, chapter 3: the F test in its first use.</li><li><a href="https://egarpor.github.io/SI-UC3M/intro.html">García-Portugués and Molina, Statistical Inference</a>, Definition 2.5: the same results at the same level.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="05-ttests.html">5</a> compared one difference of means with its noise. With several groups, the test needs a ratio of variances.</p>
+<p>The <span id="fm-f-distribution"></span>F distribution describes the ratio of two independent variance estimates.</p>
+<div class="key"><p><span class="lab" id="L6-1">Definition 6.1</span> (f distribution). Let \(d_1,d_2\ge1\). Let \(V_1\sim\chi^2_{d_1}\) and \(V_2\sim\chi^2_{d_2}\) be independent. The distribution of \(F=\dfrac{V_1/d_1}{V_2/d_2}\) is the <b>F distribution</b> with \(d_1\) and \(d_2\) df, written \(F_{d_1,d_2}\).</p>
+<p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/intro.html">Statistical Inference</a>, Definition 2.5.)</p>
+</div>
+<ul class="vars"><li>\(d_1\) is the numerator df, and \(d_2\) the denominator df.</li></ul>
+<p>So an F statistic is a ratio of two variance estimates, and it has two df, one for the trust in each estimate. A \(t_k\) variable is \(Z/\sqrt{V/k}\) with \(V\sim\chi^2_k\). Square it, and write the numerator as a \(\chi^2_1\) variable divided by its df 1:</p>
+\[ \begin{aligned} \Big(\frac{Z}{\sqrt{V/k}}\Big)^2&=\frac{Z^2}{V/k}\\ &=\frac{Z^2/1}{V/k} \end{aligned} \]
+<p>Here \(Z^2\sim\chi^2_1\), independent of \(V\), so the square is \(F_{1,k}\).</p>
+
+<p class="tie">Section <a class="xr" href="#s6-2">6.2</a> finds the two variance estimates for this ratio.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"Any ratio of two independent chi-square variables has an F distribution." First divide each variable by its own df. The ratio \(V_1/V_2\) with 3 and 8 df centers near \(3/8\), not near 1.</p></div>
+<div class="selftest"><h4>Self-test 6.1</h4>
+<div class="quiz" id="ex-6-1-1"><p><a class="qn" href="#ex-6-1-1">Exercise 6.1.1</a> <span class="r b">■ medium</span> <p>Let \(T\sim t_9\). What distribution does \(T^2\) have? Check your answer with the quantiles \(t_{0.975,9}\) and \(F_{0.95;1,9}\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Write \(T=Z/\sqrt{V/9}\) and square it. Then compare the square with the definition of \(F_{d_1,d_2}\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By <a class="xr" href="#s6-1">6.1</a>, \(T=Z/\sqrt{V/9}\), with \(Z\sim N(0,1)\) and \(V\sim\chi^2_9\) independent of \(Z\).</p><p>Square it: \(T^2=(Z^2/1)/(V/9)\). Here \(Z^2\sim\chi^2_1\), so \(T^2\) is a ratio of two independent \(\chi^2\) variables, each divided by its df.</p><p>By the definition in <a class="xr" href="#s6-1">6.1</a>, \(T^2\sim F_{1,9}\).</p><p>Check: \(t_{0.975,9}=2.2622\), and \(2.2622^2=5.1174\). The quantile \(F_{0.95;1,9}\) is also \(5.1174\). The event \(|T|&gt;2.2622\) is the event \(T^2&gt;5.1174\), so the two quantiles must agree.</p><p>Answer: \(T^2\sim F_{1,9}\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s6-2">6.2 Splitting the variation into between and within groups <a class="hl" href="#s6-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>10–15 min</span></p>
+<p class="secq">How much of the spread comes from the groups?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://users.stat.umn.edu/~gary/book/fcdae.pdf">Oehlert, Design and Analysis of Experiments</a>, chapter 3: completely randomized designs, with worked data.</li><li><a href="https://youtu.be/NF5_btOaCig">Video: StatQuest, t-tests and ANOVA</a>: the same split, drawn on a plot.</li></ul></aside>
+<p class="tie">The ratio of <a class="xr" href="#s6-1">6.1</a> needs two independent sums of squares. The data of several groups supply them.</p>
+<p>You have \(k\) groups. Group \(g\) has \(n_g\) values \(X_{gj}\) and mean \(\bar X_g\). Two subscripts give two addresses: \(X_{gj}\) is "value \(j\) of group \(g\)". The grand mean of all \(N=\sum n_g\) values is \(\bar X\). The total variation splits into a part between the groups and a part within the groups (Source: <a href="https://en.wikipedia.org/wiki/One-way_analysis_of_variance">Wikipedia</a>):</p>
+\[ \underbrace{\sum_{g,j}(X_{gj}-\bar X)^2}_{SS_{\mathrm{total}},\ N-1}=\underbrace{\sum_g n_g(\bar X_g-\bar X)^2}_{SS_B,\ k-1}+\underbrace{\sum_{g,j}(X_{gj}-\bar X_g)^2}_{SS_W,\ N-k} \]
+<ul class="vars"><li>SS: a sum of squares. B: between groups. W: within groups. The df of each part is under its name. \(\sum_{g,j}\): "add up over every group \(g\) and every value \(j\) in it". \(\underbrace{\cdots}_{\text{label}}\): the brace names the term above it.</li></ul>
+<p>The df add up in the same way: \(N-1=(k-1)+(N-k)\). Count them as in <a class="xr" href="02-est.html#s2-3">2.3</a>. \(SS_B\) uses \(k\) group means, and the one grand mean takes away 1 df. \(SS_W\) uses \(N\) values, and the \(k\) group means take away \(k\) df.</p>
+<div class="key"><p><span class="lab" id="L6-1a">Lemma 6.1a</span> (split of the sum of squares). Let \(k\) groups of numbers be given. Group \(g\) has the \(n_g\ge1\) values \(X_{g1},\dots,X_{gn_g}\) with the mean \(\bar X_g\). Let \(\bar X\) be the mean of all values. Then</p>
+\[ \sum_{g=1}^k\sum_{j=1}^{n_g}(X_{gj}-\bar X)^2=\sum_{g=1}^kn_g(\bar X_g-\bar X)^2+\sum_{g=1}^k\sum_{j=1}^{n_g}(X_{gj}-\bar X_g)^2 \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 6.1a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must show \(SS_{\mathrm{total}}=SS_B+SS_W\): the total sum of squares is the part between the groups plus the part within the groups.</p>
+<p>Write \(X_{gj}-\bar X=(X_{gj}-\bar X_g)+(\bar X_g-\bar X)\) and square:</p>
+\[ (X_{gj}-\bar X)^2=(X_{gj}-\bar X_g)^2+2(X_{gj}-\bar X_g)(\bar X_g-\bar X)+(\bar X_g-\bar X)^2 \]
+<p>Sum over \(g\) and \(j\). The first terms give \(SS_W\). The last term does not depend on \(j\), so its sum over group \(g\) is \(n_g(\bar X_g-\bar X)^2\). The sum over \(g\) then gives \(SS_B\). In the cross term, the factor \(\bar X_g-\bar X\) does not depend on \(j\), so it comes out of the sum over \(j\):</p>
+\[ 2\sum_g(\bar X_g-\bar X)\sum_j(X_{gj}-\bar X_g)=2\sum_g(\bar X_g-\bar X)\cdot0=0 \]
+<p>because inside each group, the deviations from the group mean add to zero.</p>
+<p>This proves Lemma 6.1a. ∎</p>
+</details>
+
+
+<p class="tie">Section <a class="xr" href="#s6-3">6.3</a> divides each sum by its df and compares the results.</p>
+<div class="selftest"><h4>Self-test 6.2</h4>
+<div class="quiz" id="ex-6-2-1"><p><a class="qn" href="#ex-6-2-1">Exercise 6.2.1</a> <span class="r g">● easy</span> <p>Group A has the values 2, 4, 6. Group B has the values 8, 10. Compute \(SS_{\mathrm{total}}\), \(SS_B\), \(SS_W\), and the df of each.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>First compute the two group means and the grand mean of all five values. Then use the three sums of <a class="xr" href="#s6-2">6.2</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The group means are \(\bar X_A=4\) and \(\bar X_B=9\). The grand mean is \(\bar X=30/5=6\). Here \(N=5\) and \(k=2\).</p><p>\(SS_{\mathrm{total}}=(2-6)^2+(4-6)^2+(6-6)^2+(8-6)^2+(10-6)^2=16+4+0+4+16=40\).</p><p>\(SS_B=3(4-6)^2+2(9-6)^2=12+18=30\), by <a class="xr" href="#s6-2">6.2</a>.</p><p>\(SS_W=\big[(2-4)^2+0+(6-4)^2\big]+\big[(8-9)^2+(10-9)^2\big]=8+2=10\).</p><p>Check: \(30+10=40\). The df are \(N-1=4\), \(k-1=1\), and \(N-k=3\), and \(1+3=4\).</p><p>Answer: \(SS_{\mathrm{total}}=40\) (4 df), \(SS_B=30\) (1 df), \(SS_W=10\) (3 df).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-6-2-2"><p><a class="qn" href="#ex-6-2-2">Exercise 6.2.2</a> <span class="r b">■ medium</span> <p>Why is the cross term zero in the split \(SS_{\mathrm{total}}=SS_B+SS_W\)? Show it for group A of the previous question, with the values 2, 4, 6.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The cross term contains the sum of the deviations from the group mean, one group at a time.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The cross term is \(2\sum_g(\bar X_g-\bar X)\sum_j(X_{gj}-\bar X_g)\), by <a class="xr" href="#s6-2">6.2</a>.</p><p>Inside each group, the deviations from the group mean add to zero. For group A: \((2-4)+(4-4)+(6-4)=-2+0+2=0\).</p><p>So each inner sum is zero, and the factor \((\bar X_g-\bar X)\) multiplies zero.</p><p>Answer: the cross term is zero because the deviations from each group mean add to zero.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-6-2-3"><p><a class="qn" href="#ex-6-2-3">Exercise 6.2.3</a> <span class="r g">● easy</span> <span class="tag">Multiple choice</span> <p>In the split \(SS_{\mathrm{total}}=SS_B+SS_W\) of \(k\) groups with \(N\) values, \(SS_B\) has \(k-1\) df. Which reason gives \(k-1\)?</p><ol type="A"><li>\(SS_B\) uses \(k\) group means, and the one grand mean takes away 1 df.</li><li>\(SS_B\) uses \(N\) values, and the \(k\) group means take away \(k\) df.</li><li>Each group loses one value, so the \(k\) groups lose \(k\) df.</li><li>The df of \(SS_B\) are \(N-1\) minus 1.</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>Count free choices as in <a class="xr" href="02-est.html#s2-3">2.3</a>. Ask which numbers \(SS_B\) is built from.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>A (by <a class="xr" href="#s6-2">6.2</a>).</p><p>A is right. The \(k\) deviations \(\bar X_g-\bar X\), weighted by \(n_g\), add to zero, so only \(k-1\) are free.</p><p>B fails, because it is the count for \(SS_W\), which gives \(N-k\).</p><p>C fails, because it describes the loss inside the groups, which belongs to \(SS_W\).</p><p>D fails, because \(N-1\) splits into \((k-1)+(N-k)\), and \(N-2\) is not \(k-1\) in general.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s6-3">6.3 The F test and expected mean squares <a class="hl" href="#s6-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>10–15 min</span></p>
+<p class="secq">When is the between-group spread too large for chance?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://users.stat.umn.edu/~gary/book/fcdae.pdf">Oehlert, Design and Analysis of Experiments</a>, chapter 3: the ANOVA table and expected mean squares.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="#s6-2">6.2</a> split the total variation into two parts. This subsection turns the split into a test.</p>
+<div class="key"><p><span class="lab" id="L6-2">Definition 6.2</span> (mean square). A <b>mean square</b> (MS) is a sum of squares divided by its df. Its expectation is the <b>expected mean square</b> (EMS).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>The F test compares the two mean squares:</p>
+\[ F=\frac{MS_B}{MS_W}=\frac{SS_B/(k-1)}{SS_W/(N-k)}\sim F_{k-1,\,N-k}\ \text{under }H_0 \]
+<p>Why this ratio? Look at the expected mean squares. Each group has variance \(\sigma^2\), and \(\mu_g\) is the true mean of group \(g\):</p>
+\[ E[MS_W]=\sigma^2,\qquad E[MS_B]=\sigma^2+\frac{\sum_g n_g(\mu_g-\bar\mu)^2}{k-1} \]
+<ul class="vars"><li>\(\bar\mu=\sum n_g\mu_g/N\): the weighted mean of the group means.</li></ul>
+<p>Under \(H_0\) (all \(\mu_g\) equal), both have the expectation \(\sigma^2\), so \(F\) is near 1. An effect adds only to the numerator. This gives a rule for the denominator in every ANOVA. The denominator must have the same expectation as the numerator when the effect is zero. Section <a class="xr" href="07-mice.html">7</a> uses this rule.</p>
+<div class="key"><p><span class="lab" id="L6-2a">Theorem 6.2a</span> (expected mean squares and the F test). Let \(k\ge2\) groups have the sizes \(n_g\ge1\), and let \(N=\sum_gn_g\gt k\). Let \(X_{gj}=\mu_g+e_{gj}\) with iid errors \(e_{gj}\) that have the mean 0 and the variance \(\sigma^2\gt0\). Let \(SS_B\) and \(SS_W\) be the two parts of Lemma <a class="xr" href="#L6-1a">6.1a</a>, \(MS_B=SS_B/(k-1)\), \(MS_W=SS_W/(N-k)\), and \(\bar\mu=\frac1N\sum_gn_g\mu_g\). Then:</p>
+<ol><li>\(E[MS_W]=\sigma^2\).</li><li>\(E[MS_B]=\sigma^2+\dfrac{\sum_gn_g(\mu_g-\bar\mu)^2}{k-1}\).</li><li>If the errors are normal and all \(\mu_g\) are equal, then \(MS_B/MS_W\sim F_{k-1,\,N-k}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 6.2a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find the two expectations, and the distribution of the ratio.</p>
+<p><b>1.</b> By the proof of Lemma <a class="xr" href="02-est.html#L2-6a">2.6a</a>, a sample of the size \(n_g\) has \(E[\sum_j(X_{gj}-\bar X_g)^2]=(n_g-1)\sigma^2\). This also holds for \(n_g=1\), when both sides are 0. Add over the groups: \(E[SS_W]=(N-k)\sigma^2\). Divide by \(N-k\). This proves part 1.</p>
+<p><b>2.</b> Let \(\bar e\) be the mean of all \(N\) errors. Then \(\bar X=\bar\mu+\bar e\), and \(X_{gj}-\bar X=(\mu_g-\bar\mu)+(e_{gj}-\bar e)\). Square, sum, and take the expectation. The cross term has the expectation 0, because \(E[e_{gj}-\bar e]=0\). The last term is the sum of squares of \(N\) iid errors, with the expectation \((N-1)\sigma^2\):</p>
+\[ E[SS_{\mathrm{total}}]=\sum_gn_g(\mu_g-\bar\mu)^2+(N-1)\sigma^2 \]
+<p>By Lemma <a class="xr" href="#L6-1a">6.1a</a>, \(SS_B=SS_{\mathrm{total}}-SS_W\). So \(E[SS_B]=\sum_gn_g(\mu_g-\bar\mu)^2+(k-1)\sigma^2\). Divide by \(k-1\). This proves part 2.</p>
+<p><b>3.</b> Put all \(N\) values into one vector \(X=\mu\mathbf 1+e\), where \(\mu\) is the common mean and \(\mathbf 1\) the vector of ones. Let \(P_0\) be the orthogonal projection onto the multiples of \(\mathbf 1\). Let \(P_1\) be the orthogonal projection onto the vectors that are constant inside each group. The space of \(P_1\) has the dimension \(k\) and contains \(\mathbf 1\), so \(P_1P_0=P_0P_1=P_0\).</p>
+<p>Entry \((g,j)\) of \(P_0X\) is \(\bar X\), and that of \(P_1X\) is \(\bar X_g\). Both projections keep \(\mu\mathbf 1\). So</p>
+\[ SS_B=\|(P_1-P_0)X\|^2=\|(P_1-P_0)e\|^2,\qquad SS_W=\|(I-P_1)X\|^2=\|(I-P_1)e\|^2 \]
+<p>The matrices \(P_1-P_0\) and \(I-P_1\) are symmetric and idempotent, with the traces \(k-1\) and \(N-k\). By Lemma <a class="xr" href="02-est.html#L2-41">2.41</a> (a projection with the trace \(r\) turns independent standard normals into \(\chi^2_r\)), \(SS_B/\sigma^2\sim\chi^2_{k-1}\) and \(SS_W/\sigma^2\sim\chi^2_{N-k}\).</p>
+<p>The two vectors \((P_1-P_0)e\) and \((I-P_1)e\) are jointly normal. Their covariance matrix is \(\sigma^2(P_1-P_0)(I-P_1)=\sigma^2(P_1-P_1-P_0+P_0)=0\). So they are independent by Theorem <a class="xr" href="01-prob.html#L1-22b">1.22b</a>. By Definition <a class="xr" href="#L6-1">6.1</a>, the ratio of the mean squares has the distribution \(F_{k-1,N-k}\). This proves part 3. ∎</p>
+</details>
+
+<p>Example: the snippet at the end of <a class="xr" href="#s6-4">6.4</a> uses three groups of three values. \(SS_B=26\) with 2 df, and \(SS_W=6\) with 6 df. So \(F=(26/2)/(6/6)=13/1=13\).</p>
+
+<p>The F test is also the likelihood ratio test of \(H_0\), by <a class="xr" href="04-tests.html#s4-4">4.4</a>. The steps of Example 2 in <a class="xr" href="04-tests.html#s4-4">4.4</a> give \(-2\ln\Lambda=N\ln\big(1+\frac{k-1}{N-k}F\big)\), which grows with \(F\). The angle picture in <a class="xr" href="03-normal.html#s3-4">3.4</a> shows the same ratio as \(\cot^2\psi\).</p>
+
+<p class="tie">Section <a class="xr" href="#s6-4">6.4</a> checks the result against a test that you already know.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A significant F test shows which groups differ." It only rejects "all \(\mu_g\) are equal", so at least one mean differs from another. To find which pairs differ, run pairwise tests with a correction for many tests, for example the methods of section 9.</p><p>"Without a group effect, the between-group mean square is near zero." Its expectation is \(\sigma^2\) under \(H_0\), the same as for \(MS_W\). So F is near 1, not near 0.</p><p>"The denominator of an F test is always the within-group mean square." The denominator must have the same expectation as the numerator when the effect is zero. Section <a class="xr" href="07-mice.html">7</a> needs the mouse row for this reason.</p></div>
+<div class="selftest"><h4>Self-test 6.3</h4>
+<div class="quiz" id="ex-6-3-1"><p><a class="qn" href="#ex-6-3-1">Exercise 6.3.1</a> <span class="r g">● easy</span> <p>An experiment has \(k=4\) groups and \(N=16\) values. You find \(SS_B=18\) and \(SS_W=36\). Compute \(F\), its df, and the p-value. Do you reject \(H_0\) at \(\alpha=0.05\)?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Divide each sum of squares by its df to get the mean squares. Then compare \(F\) with the upper 5% point of \(F_{k-1,N-k}\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(\mu_1,\dots,\mu_4\) be the true group means, fixed unknown numbers. Test \(H_0:\mu_1=\mu_2=\mu_3=\mu_4\). The F statistic is random, and 2 below is its observed value. Under \(H_0\), it has the distribution \(F_{k-1,N-k}\).</p><p>The df are \(k-1=3\) and \(N-k=12\), by <a class="xr" href="#s6-2">6.2</a>.</p><p>\(MS_B=18/3=6\) and \(MS_W=36/12=3\), by <a class="xr" href="#s6-3">6.3</a>.</p><p>\(F=MS_B/MS_W=6/3=2\), with df \((3,12)\).</p><p>The critical value is \(F_{0.95;3,12}=3.4903\). The p-value is \(P(F_{3,12}&gt;2)=0.1678\).</p><p>Answer: \(F=2\) with df \((3,12)\) and \(p=0.1678\). Since \(2&lt;3.4903\), you do not reject \(H_0\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-6-3-2"><p><a class="qn" href="#ex-6-3-2">Exercise 6.3.2</a> <span class="r b">■ medium</span> <p>Three groups have \(n_g=4\) values each and \(\sigma^2=2\). The true means are \(\mu_1=1\), \(\mu_2=2\), \(\mu_3=6\). Compute \(E[MS_W]\) and \(E[MS_B]\). Why does the F test put \(MS_W\) in the denominator?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the two EMS formulas of <a class="xr" href="#s6-3">6.3</a>. Start with the weighted mean \(\bar\mu\) of the group means.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(Y_{gj}\), with \(g=1,2,3\) and \(j=1,\dots,4\), be independent \(N(\mu_g,\sigma^2)\). The means \(\mu_g\) and \(\sigma^2=2\) are fixed numbers. So \(MS_W\) and \(MS_B\) are random variables, and their expectations are numbers.</p><p>\(\bar\mu=4(1+2+6)/12=3\), by <a class="xr" href="#s6-3">6.3</a>.</p><p>\(\sum_g n_g(\mu_g-\bar\mu)^2=4\big[(1-3)^2+(2-3)^2+(6-3)^2\big]=4\cdot14=56\).</p><p>\(E[MS_W]=\sigma^2=2\). \(E[MS_B]=2+56/(3-1)=2+28=30\), by <a class="xr" href="#s6-3">6.3</a>.</p><p>Under \(H_0\), every \(\mu_g=\bar\mu\). Then \(\sum_g n_g(\mu_g-\bar\mu)^2=0\), and both expectations equal \(\sigma^2\). So the ratio is near 1 when there is no effect. An effect adds only to the numerator.</p><p>Answer: \(E[MS_W]=2\) and \(E[MS_B]=30\). \(MS_W\) is the denominator because it has the same expectation as \(MS_B\) when the effect is zero.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-6-3-3"><p><a class="qn" href="#ex-6-3-3">Exercise 6.3.3</a> <span class="r g">● easy</span> <span class="tag">Multiple choice</span> <p>A one-way ANOVA with 4 groups gives \(p=0.001\). Which conclusion follows from the F test alone?</p><ol type="A"><li>All four group means differ from each other.</li><li>At least one group mean differs from another.</li><li>The group with the largest sample mean differs from all others.</li><li>The effect is large.</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>Ask which null hypothesis the F test of <a class="xr" href="#s6-3">6.3</a> rejects.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>B (by <a class="xr" href="#s6-3">6.3</a>).</p><p>B is right. The F test rejects only the claim that all \(\mu_g\) are equal.</p><p>A fails, because one differing mean is enough to reject.</p><p>C fails, because the F test does not test pairs. Pairwise tests with a correction for many tests find the pairs.</p><p>D fails, because a small effect with a large \(N\) also gives a small \(p\) (by <a class="xr" href="04-tests.html#s4-2">4.2</a>).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s6-4">6.4 Two groups: F equals t squared <a class="hl" href="#s6-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>? optional</span><span>10–15 min</span></p>
+<p class="secq">How does ANOVA relate to the t-test?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://youtu.be/NF5_btOaCig">Video: StatQuest, t-tests and ANOVA</a>: both tests as one method.</li></ul></aside>
+<p class="tie">For two groups, you now have two tests: the t-test of <a class="xr" href="05-ttests.html#s5-2">5.2</a> and the F test of <a class="xr" href="#s6-3">6.3</a>.</p>
+<p>With \(k=2\), the ANOVA F test and Student's pooled t-test are the same test: \(F=T^2\), with df \((1,N-2)\).</p>
+<div class="key"><p><span class="lab" id="L6-2b">Theorem 6.2b</span> (with two groups, F is the square of t). Let \(k=2\) in Theorem <a class="xr" href="#L6-2a">6.2a</a>, with \(n_1,n_2\ge2\) and \(MS_W\gt0\). Let \(T\) be Student's statistic of Theorem <a class="xr" href="05-ttests.html#L5-1a">5.1a</a> for the two groups. Then \(MS_B/MS_W=T^2\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 6.2b <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must show that the two statistics agree for every data set.</p>
+<p>Let \(d=\bar X_1-\bar X_2\). The grand mean is \(\bar X=(n_1\bar X_1+n_2\bar X_2)/N\). Use \(N=n_1+n_2\):</p>
+\[ \begin{aligned} \bar X_1-\bar X&=\frac{(n_1+n_2)\bar X_1-n_1\bar X_1-n_2\bar X_2}{N}\\ &=\frac{n_2(\bar X_1-\bar X_2)}{N}\\ &=\frac{n_2}{N}d \end{aligned} \]
+<p>In the same way, \(\bar X_2-\bar X=-\frac{n_1}{N}d\). Put both into \(SS_B\), and factor out \(n_1n_2d^2/N^2\). The last line uses \(1/n_1+1/n_2=N/(n_1n_2)\):</p>
+\[ \begin{aligned} SS_B&=n_1\frac{n_2^2}{N^2}d^2+n_2\frac{n_1^2}{N^2}d^2\\ &=\frac{n_1n_2(n_2+n_1)}{N^2}d^2\\ &=\frac{n_1n_2}{N}d^2\\ &=\frac{d^2}{1/n_1+1/n_2} \end{aligned} \]
+<p>Also \(MS_W=s_p^2\) from 5.2. With \(k-1=1\) df, \(MS_B=SS_B\). Compare with \(T\) of <a class="xr" href="05-ttests.html#s5-2">5.2</a>:</p>
+\[ \begin{aligned} F=\frac{SS_B}{MS_W}&=\frac{d^2}{s_p^2(1/n_1+1/n_2)}\\ &=\Big(\frac{d}{s_p\sqrt{1/n_1+1/n_2}}\Big)^2\\ &=T^2 \end{aligned} \]
+
+<p>This proves Theorem 6.2b. ∎</p>
+</details>
+
+<p>This also shows that ANOVA has the weakness of Student's test from 5.6: it assumes equal variances. Welch's ANOVA is the analog of Welch's t-test for \(k\) groups.</p>
+<details><summary>MATLAB: See the ANOVA table and F = t²</summary>
+<pre>y = [5 7 6 9 8 10 4 6 5]&#x27;;
+g = [1 1 1 2 2 2 3 3 3]&#x27;;
+[p, tbl] = anova1(y, g, &#x27;off&#x27;);
+tbl(:, 1:5)
+[~, ~, ~, st] = ttest2(y(g == 1), y(g == 2));
+[~, tbl2] = anova1(y(g &lt;= 2), g(g &lt;= 2), &#x27;off&#x27;);
+[st.tstat^2, tbl2{2, 5}]                % with two groups, F = t^2</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/anova1.html"><code>anova1</code></a>, <a href="https://www.mathworks.com/help/stats/ttest2.html"><code>ttest2</code></a></p>
+<pre class="out">ans =
+  4×5 cell array
+    {&#x27;Source&#x27;}    {&#x27;SS&#x27;     }    {&#x27;df&#x27;}    {&#x27;MS&#x27;      }    {&#x27;F&#x27;       }
+    {&#x27;Groups&#x27;}    {[26.0000]}    {[ 2]}    {[ 13.0000]}    {[ 13.0000]}
+    {&#x27;Error&#x27; }    {[ 6.0000]}    {[ 6]}    {[  1.0000]}    {0×0 double}
+    {&#x27;Total&#x27; }    {[     32]}    {[ 8]}    {0×0 double}    {0×0 double}
+ans =
+   13.5000   13.5000</pre>
+</details>
+
+<p class="tie">Section <a class="xr" href="#s6-5">6.5</a> states the one rule that produced every df so far.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A one-way ANOVA protects against unequal variances better than Student's pooled t-test." With two groups, \(MS_W=s_p^2\) and \(F=T^2\), so both tests share one pooled variance. Welch's ANOVA is the remedy.</p><p>"With two groups, the ANOVA F test and Student's t-test can reach different decisions." \(F=T^2\) with df \((1,N-2)\), so \(|T|\) passes its two-sided threshold exactly when F passes its threshold.</p></div>
+<div class="selftest"><h4>Self-test 6.4</h4>
+<div class="quiz" id="ex-6-4-1"><p><a class="qn" href="#ex-6-4-1">Exercise 6.4.1</a> <span class="r b">■ medium</span> <p>Group 1 has the values 1, 3, 5. Group 2 has the values 6, 8. Compute Student's pooled \(T\) and the ANOVA \(F\). Show that \(F=T^2\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use \(d=\bar X_1-\bar X_2\), the pooled variance \(s_p^2\) of <a class="xr" href="05-ttests.html#s5-2">5.2</a>, and \(SS_B=d^2/(1/n_1+1/n_2)\) from 6.4.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(\bar X_1=3\), \(\bar X_2=7\), so \(d=-4\). Here \(n_1=3\), \(n_2=2\), \(N=5\).</p><p>The within sums are \(4+0+4=8\) and \(1+1=2\). So \(s_p^2=(8+2)/(5-2)=10/3\approx3.3333\), by <a class="xr" href="05-ttests.html#s5-2">5.2</a>. This is also \(MS_W\).</p><p>Student's statistic of <a class="xr" href="05-ttests.html#s5-2">5.2</a>, with \(1/3+1/2=5/6\):</p>\[ \begin{aligned} T&=\frac{d}{\sqrt{s_p^2(1/3+1/2)}}\\ &=\frac{-4}{\sqrt{(10/3)(5/6)}}\\ &=\frac{-4}{\sqrt{2.7778}}\\ &=\frac{-4}{1.6667}\\ &=-2.4 \end{aligned} \]<p>By <a class="xr" href="#s6-4">6.4</a>, with \(n_1n_2=6\) and \(d^2=16\):</p>\[ \begin{aligned} SS_B&=\frac{n_1n_2}{N}d^2\\ &=\frac{6}{5}\cdot16\\ &=19.2 \end{aligned} \]<p>With \(k-1=1\) df, \(MS_B=19.2\).</p><p>\(F=19.2/3.3333=5.76\). Also \(T^2=(-2.4)^2=5.76\).</p><p>Answer: \(T=-2.4\) with 3 df, and \(F=5.76=T^2\) with df \((1,3)\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-6-4-2"><p><a class="qn" href="#ex-6-4-2">Exercise 6.4.2</a> <span class="r b">■ medium</span> <p>Two groups have very different variances. Does a one-way ANOVA protect you better than Student's pooled t-test? Why?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Look at what \(MS_W\) is when \(k=2\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>With \(k=2\), \(MS_W=s_p^2\) and \(F=T^2\), by <a class="xr" href="#s6-4">6.4</a>. So the ANOVA F test and Student's test are the same test.</p><p>Both use one pooled variance, so both assume equal variances. The false positives of <a class="xr" href="05-ttests.html#s5-6">5.6</a> apply to both.</p><p>Answer: no. The ANOVA has the same weakness. Welch's test, or Welch's ANOVA for \(k\) groups, is the remedy.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-6-4-3"><p><a class="qn" href="#ex-6-4-3">Exercise 6.4.3</a> <span class="r g">● easy</span> <span class="tag">MATLAB</span> Write a MATLAB script that draws two groups of sizes 7 and 9. Run a pooled two-sample t-test and a one-way ANOVA on the same data, and compare \(t^2\) with \(F\), the two p-values, and the df.</p>
+<details class="hint"><summary>Hint</summary><div>Use ttest2 with the default equal variances, anova1 with 'off', and the table cells tbl{2,5}, tbl{2,3}, tbl{3,3}.</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><pre><code>rng(0)
+x = randn(7, 1); y = randn(9, 1) + 0.8;
+[~, pt, ~, st] = ttest2(x, y);
+g = [ones(7, 1); 2*ones(9, 1)];
+[pF, tbl] = anova1([x; y], g, 'off');
+fprintf('t^2 = %.4f, F = %.4f\n', st.tstat^2, tbl{2,5})
+fprintf('p(t) = %.6f, p(F) = %.6f\n', pt, pF)
+fprintf('df: t %d, F (%d, %d)\n', st.df, tbl{2,3}, tbl{3,3})</code></pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/anova1.html"><code>anova1</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/stats/ttest2.html"><code>ttest2</code></a></p><p>Output:</p><pre><code>t^2 = 5.9982, F = 5.9982
+p(t) = 0.028092, p(F) = 0.028092
+df: t 14, F (1, 14)</code></pre><p>The script shows \(t^2 = F\) and two equal p-values. The t-test has 14 df, and the F test has df \((1, 14)\), so \(t_{14}^2 \sim F_{1,14}\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s6-5">6.5 A general rule for degrees of freedom <a class="hl" href="#s6-5" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>5–10 min</span></p>
+<p class="secq">How many degrees of freedom does each part of a model get?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://users.stat.umn.edu/~gary/book/fcdae.pdf">Oehlert, Design and Analysis of Experiments</a>, chapter 12: nested and crossed factors, and their degrees of freedom.</li></ul></aside>
+<p>The df counts of <a class="xr" href="02-est.html#s2-3">2.3</a>, <a class="xr" href="05-ttests.html#s5-2">5.2</a>, and <a class="xr" href="#s6-2">6.2</a> follow one rule.</p>
+<div class="key"><p><span class="lab" id="L6-3">Rule 6.3.</span> (Count of the degrees of freedom.) The df of a noise estimate is the number of independent units of that noise, minus the number of parameters that were estimated from these units.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> This is a rule for counting, not a theorem. Theorems <a class="xr" href="03-normal.html#L3-2">3.2</a> and <a class="xr" href="#L6-2a">6.2a</a> prove it in their cases.</p>
+<table>
+<tr><th>Estimate</th><th>Units</th><th>Estimated parameters</th><th>df</th></tr>
+<tr><td>\(s^2\) of one sample</td><td>\(n\)</td><td>1 mean</td><td>\(n-1\)</td></tr>
+<tr><td>\(s_p^2\) of two samples</td><td>\(n_1+n_2\)</td><td>2 means</td><td>\(n_1+n_2-2\)</td></tr>
+<tr><td>\(MS_W\) of \(k\) groups</td><td>\(N\)</td><td>\(k\) means</td><td>\(N-k\)</td></tr>
+<tr><td>residuals of a regression</td><td>\(n\)</td><td>\(p\) coefficients</td><td>\(n-p\)</td></tr>
+<tr><td>Welch's \(D\)</td><td colspan="2">no exact count, fitted by moments (<a class="xr" href="05-ttests.html#s5-4">5.4</a>)</td><td>\(\hat\nu\)</td></tr>
+</table>
+<p>The important word is "independent". Section <a class="xr" href="07-mice.html">7</a> shows what happens when the units are not independent.</p>
+
+<div class="mis"><p class="box-t">Common misconception</p><p>"A variance estimate around a known true mean has \(n-1\) df." No parameter is estimated from the data, so the df rule gives \(n\) df. For 8 values, the df is 8.</p></div>
+<div class="selftest"><h4>Self-test 6.5</h4>
+<div class="quiz" id="ex-6-5-1"><p><a class="qn" href="#ex-6-5-1">Exercise 6.5.1</a> <span class="r g">● easy</span> <p>Use Rule <a class="xr" href="#L6-3">6.3</a> to find two df. (a) The residuals of a regression with \(n=25\) points and \(p=3\) coefficients. (b) \(MS_W\) of \(k=5\) groups with 6 values each.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Count the independent units, then subtract the number of estimated parameters.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>(a) There are 25 units and 3 estimated coefficients. So the df is \(25-3=22\), by Rule <a class="xr" href="#L6-3">6.3</a>.</p><p>(b) There are \(N=5\cdot6=30\) units and 5 estimated group means. So the df is \(30-5=25\) (Rule <a class="xr" href="#L6-3">6.3</a>, <a class="xr" href="#L6-2">6.2</a>).</p><p>Answer: (a) 22, (b) 25.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-6-5-2"><p><a class="qn" href="#ex-6-5-2">Exercise 6.5.2</a> <span class="r b">■ medium</span> <p>You measure 8 independent normal values with a known true mean \(\mu_0\). You estimate the variance with \(\frac18\sum_j(X_j-\mu_0)^2\). What df does this estimate have, and why is it not 7?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Rule <a class="xr" href="#L6-3">6.3</a> subtracts only the parameters that you estimated from the data.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_1,\dots,X_8\) be iid \(N(\mu_0,\sigma^2)\), with \(\mu_0\) a known number and \(\sigma^2\) an unknown fixed parameter.</p><p>There are 8 independent units (Rule <a class="xr" href="#L6-3">6.3</a>).</p><p>The mean is known, so you estimate no parameter from the data. The deviations \(X_j-\mu_0\) do not have to add to zero.</p><p>So the df is \(8-0=8\). The sum \(\sum_j(X_j-\mu_0)^2/\sigma^2\) is \(\chi^2_8\), with expectation 8. A simulation with 200,000 samples gives 7.98 for this mean, and 6.98 for the sum around \(\bar X\).</p><p>Answer: 8 df. The count 7 applies only when you estimate the mean with \(\bar X\), by <a class="xr" href="02-est.html#s2-3">2.3</a>.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>Compare the variation between groups with the variation within them. The ratio has an F distribution if all means are equal. For two groups, F is the square of t.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Sum of squares</b></td><td><b>mean square</b></td><td>The division by the df. \(SS_B=26\) with 2 df gives \(MS_B=13\), by <a class="xr" href="#s6-3">6.3</a>.</td></tr><tr><td><b>\(SS_B\)</b></td><td><b>\(SS_W\)</b></td><td>The reference point of each deviation. \(SS_B\) measures group means around the grand mean, and \(SS_W\) measures values around their group mean (<a class="xr" href="#s6-2">6.2</a>).</td></tr><tr><td><b>Numerator df</b></td><td><b>denominator df</b></td><td>The mean square that each df belongs to. With \(k=4\) groups and \(N=16\) values, the df are 3 for \(MS_B\) and 12 for \(MS_W\), by <a class="xr" href="#s6-3">6.3</a>.</td></tr><tr><td><b>The t distribution</b></td><td><b>the F distribution</b></td><td>The number of df parameters. \(t_9\) has one, and its square is \(F_{1,9}\), with \(2.2622^2=5.1174\), by <a class="xr" href="#s6-1">6.1</a>.</td></tr><tr><td><b>One-way ANOVA</b></td><td><b>Welch's ANOVA</b></td><td>The assumption of equal group variances. One-way ANOVA pools the variances in \(MS_W\), and Welch's ANOVA does not (<a class="xr" href="#s6-4">6.4</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a href="05-ttests.html">Previous: Section 5. Two-sample t-tests</a><a class="up" href="index.html">Contents</a><a href="07-mice.html">Next: Section 7. Nested data</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

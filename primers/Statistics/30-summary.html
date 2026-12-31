@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>36. Reference: summary of all methods | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a href="36-hard.html">Previous: Section 35. Exam 4: hard problems</a><a class="up" href="index.html">Contents</a><a href="31-glossary.html">Next: Section 37. Reference: notation and glossary</a></nav>
+
+<h2 id="summary">Section 36. Reference: summary of all methods <a class="hl" href="#summary" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">What each method does, what it assumes, and what it rests on</p>
+<p class="meta"><span class="r g">● easy</span><span>!! very important</span><span>for reference</span></p>
+<h3 id="methods">36.1 The methods on one page <a class="hl" href="#methods" aria-label="Link to this section">#</a> <span class="r g">● easy</span></h3>
+<p>The table lists each method of the book with what it does, what it assumes, and the distribution or result that it rests on.</p>
+<p><b>Not sure which row you need?</b> <a href="35-map.html">The decision map</a> leads from a question to a method.</p>
+<table class="sumtab">
+<tr class="head"><th>Method</th><th>What it does</th><th>Assumes</th><th>Reference distribution or result</th></tr>
+<tr class="grp"><th colspan="4"><a href="02-est.html">2. Estimators</a></th></tr>
+<tr><td>Wald, score, and likelihood ratio tests</td><td>Test whether \(r\) parameters of a likelihood model have given values, for example coefficients of a GLM</td><td>Iid data from a regular model (Definition <a class="xr" href="02-est.html#L2-37">2.37</a>), a true value inside the parameter set, and a large n</td><td>\(\chi^2_r\), approximate, with \(\sqrt n(\hat\theta-\theta_0)\to N(0,I^{-1})\)</td></tr>
+<tr class="grp"><th colspan="4"><a href="04-tests.html">4. Tests and Intervals</a></th></tr>
+<tr><td>Likelihood ratio test</td><td>Test a restriction on the parameters of a model</td><td>A model, large \(n\)</td><td>\(\chi^2_r\), \(r\) fixed parameters, approximate</td></tr>
+<tr><td>Power of the z-test (Theorem <a class="xr" href="04-tests.html#L4-10">4.10</a>)</td><td>Find the probability to detect a given standardized effect</td><td>Normal data or large \(n\), \(\sigma\) known</td><td>\(N(\lambda,1)\), \(\lambda=d\sqrt n\), exact for known \(\sigma\)</td></tr>
+<tr><td>Sample size \(n=2(z_{1-\alpha/2}+z_{1-\beta})^2/d^2\)</td><td>Find \(n\) per group for a target power</td><td>Independent units, a planned effect fixed in advance</td><td>\(N(\lambda,1)\), approximate, about one short per group for a t-test</td></tr>
+<tr><td>Noncentral t, sampsizepwr</td><td>Find the exact power and \(n\) of a t-test</td><td>Normal data, equal variances for the pooled test</td><td>Noncentral \(t_k\), \(k=2n-2\) for two groups, exact</td></tr>
+<tr class="grp"><th colspan="4"><a href="05-ttests.html">5. Two-Sample t-Tests</a></th></tr>
+<tr><td>Student t</td><td>Test whether two means differ</td><td>Normal, equal variances</td><td>\(t_{n_1+n_2-2}\), exact</td></tr>
+<tr><td>Welch t</td><td>Test whether two means differ when the variances differ</td><td>Normal, or large \(n\)</td><td>\(t_{\hat\nu}\), approximate</td></tr>
+<tr class="grp"><th colspan="4"><a href="06-anova.html">6. One-Way ANOVA</a></th></tr>
+<tr><td>One-way ANOVA</td><td>Test whether \(k\) means are all equal</td><td>Normal, equal variances</td><td>\(F_{k-1,N-k}\)</td></tr>
+<tr class="grp"><th colspan="4"><a href="07-mice.html">7. Nested Data</a></th></tr>
+<tr><td>Nested ANOVA</td><td>Test a treatment when the data come in clusters</td><td>Normal random offsets</td><td>\(F_{G-1,\,G(n-1)}\)</td></tr>
+<tr class="grp"><th colspan="4"><a href="10-cp.html">10. Clopper–Pearson</a></th></tr>
+<tr><td>Clopper–Pearson</td><td>Give an exact interval for a proportion</td><td>Binomial</td><td>Beta quantiles, coverage \(\ge1-\alpha\)</td></tr>
+<tr class="grp"><th colspan="4"><a href="09-bh.html">9. Benjamini–Hochberg</a></th></tr>
+<tr><td>BH</td><td>Choose the discoveries among many tests</td><td>Independent p-values</td><td>FDR \(\le\alpha\)</td></tr>
+<tr><td>Adaptive BH</td><td>Choose the discoveries when many effects are real</td><td>Independent p-values</td><td>FDR near \(\alpha\), with \(\hat\pi_0\)</td></tr>
+<tr class="grp"><th colspan="4"><a href="08-mw.html">8. Mann–Whitney</a></th></tr>
+<tr><td>Mann–Whitney</td><td>Test whether \(P(A&gt;B)=1/2\)</td><td>Continuous, independent</td><td>Exact count of rank assignments</td></tr>
+<tr><td>Median interval, sign test</td><td>Give an interval for a median, or test it</td><td>Continuous, independent</td><td>\(\mathrm{Bin}(n,\frac12)\), coverage exact</td></tr>
+<tr><td>Kolmogorov–Smirnov test (one and two samples)</td><td>Test whether a sample comes from a given continuous distribution, or two samples from the same one</td><td>Iid values, continuous \(F\), and \(F\) fully specified with no estimated parameters</td><td>The KS distribution of \(D_n\), exact and the same for every continuous \(F\), with the Kolmogorov limit of \(\sqrt n\,D_n\) as an approximation</td></tr>
+<tr><td>Lilliefors test</td><td>Test normality with the mean and variance estimated from the data</td><td>Iid values</td><td>The null distribution of \(D_n\) with estimated parameters, from simulation tables, approximate</td></tr>
+<tr><td>Shapiro–Wilk test</td><td>Test normality with high power against skewed and heavy-tailed data</td><td>Iid values</td><td>No closed form, Royston's normal approximation of \(\ln(1-W)\), approximate</td></tr>
+<tr><td>Paired t-test</td><td>Test whether the mean within-unit difference of a paired design is zero</td><td>Independent units and approximately normal differences \(D_i\), or a large number of pairs</td><td>\(t_{n-1}\) for \(\bar D/(S_D/\sqrt n)\), exact for normal differences</td></tr>
+<tr><td>Wilcoxon signed-rank test</td><td>Test whether the within-unit differences of a paired design are symmetric about zero</td><td>Independent units and a continuous distribution of \(D\), symmetric about its center for a test of the median</td><td>The \(2^n\) equally likely sign patterns of the ranks, exact, with a normal approximation of mean \(n(n+1)/4\) and variance \(n(n+1)(2n+1)/24\)</td></tr>
+<tr><td>Kernel density estimate</td><td>Show the shape of a distribution, such as skewness or several peaks, without a model</td><td>Iid values, a smooth density, and a bandwidth that matches its detail</td><td>Bias \(h^2\sigma_K^2f''/2\) and variance \(f R(K)/(nh)\), approximate, with the AMISE rate \(n^{-4/5}\)</td></tr>
+<tr class="grp"><th colspan="4"><a href="11-tab2.html">11. Two-by-Two Tables</a></th></tr>
+<tr><td>Wald interval for the odds ratio</td><td>Give an interval for the odds ratio of a two-by-two table</td><td>Independent units, all four cells large enough for the delta method</td><td>\(N(0,1)\) for \(\ln\widehat{\mathrm{OR}}\), approximate</td></tr>
+<tr><td>Pearson chi-square test, two-by-two</td><td>Test independence, or equal risks, in a two-by-two table</td><td>Independent units, all expected counts at least about 5</td><td>\(\chi^2_1\), approximate</td></tr>
+<tr><td>Fisher's exact test</td><td>Test independence in a two-by-two table with small counts</td><td>Independent units, analysis conditional on the margins, conservative</td><td>Hypergeometric, exact null distribution, conservative</td></tr>
+<tr><td>McNemar's test</td><td>Compare two yes-or-no results on the same people</td><td>Independent pairs, chi-square form needs enough discordant pairs</td><td>\(\chi^2_1\), approximate, or exact \(\mathrm{Bin}(k,\tfrac12)\)</td></tr>
+<tr><td>PPV by Bayes' rule</td><td>Find the probability of disease after a positive test</td><td>Sensitivity, specificity, and the prevalence of the target population are known</td><td>Exact, by Bayes' rule</td></tr>
+<tr class="grp"><th colspan="4"><a href="17-surv.html">17. Survival Analysis</a></th></tr>
+<tr><td>Kaplan–Meier estimator</td><td>Estimate a survival curve and its median from censored times</td><td>Noninformative censoring</td><td>An estimate, normal approximation by Greenwood</td></tr>
+<tr><td>Greenwood's formula</td><td>Give a standard error and an interval for a Kaplan–Meier value</td><td>Noninformative censoring, a large risk set</td><td>A variance estimate, normal interval, approximate</td></tr>
+<tr><td>Log-rank test</td><td>Test whether two groups have the same hazard at all times</td><td>Noninformative censoring. Low power when the hazards cross</td><td>\(\chi^2_1\), approximate</td></tr>
+<tr class="grp"><th colspan="4"><a href="14-reg.html">14. Linear Regression</a></th></tr>
+<tr><td>OLS t-test</td><td>Test one coefficient of a linear model</td><td>Independent errors with one common variance, normal for small \(n\)</td><td>\(t_{n-p}\), exact for normal errors</td></tr>
+<tr><td>HC2 robust SE</td><td>Test a coefficient when the error variance differs between observations</td><td>Independent errors</td><td>\(t_{n-p}\) or a Welch-type df, approximate</td></tr>
+<tr><td>Cluster-robust SE (CR2)</td><td>Test a coefficient when observations come in correlated clusters</td><td>Independent clusters, enough clusters</td><td>\(t_{C-1}\), or \(t_{C-2}\) for two groups of clusters, approximate</td></tr>
+<tr class="grp"><th colspan="4"><a href="13-corr.html">13. Correlation</a></th></tr>
+<tr><td>Pearson \(r\) and its t test (Theorem <a class="xr" href="13-corr.html#L13-3">13.3</a>)</td><td>Measure and test the straight-line association of two variables</td><td>Independent pairs, normal \(y\) for the test</td><td>\(t_{n-2}\), exact for normal data</td></tr>
+<tr><td>Fisher z interval (Theorem <a class="xr" href="13-corr.html#L13-5">13.5</a>)</td><td>Give a confidence interval for \(\rho\)</td><td>Bivariate normal pairs, moderate \(n\)</td><td>\(N\big(\operatorname{artanh}\rho,\,1/(n-3)\big)\), approximate</td></tr>
+<tr><td>Spearman \(r_s\) and Kendall \(\tau\)</td><td>Measure a monotone association, robust to outliers</td><td>Independent pairs</td><td>Exact permutation distribution, or \(N\big(0,1/(n-1)\big)\) for \(r_s\), approximate</td></tr>
+<tr><td>Chi-square goodness of fit (Theorems <a class="xr" href="13-corr.html#L13-15">13.15</a> and <a class="xr" href="13-corr.html#L13-18">13.18</a>)</td><td>Compare the counts in \(k\) cells with a model</td><td>Independent draws, \(E_i\ge5\), MLE from the counts if parameters are fitted</td><td>\(\chi^2_{k-1}\), or \(\chi^2_{k-1-m}\) with \(m\) fitted parameters, approximate</td></tr>
+<tr><td>Chi-square and G tests of independence (Corollary <a class="xr" href="13-corr.html#L13-19">13.19</a>)</td><td>Test association in an \(r\times c\) table</td><td>Independent units, \(E_{ij}\ge5\)</td><td>\(\chi^2_{(r-1)(c-1)}\), approximate</td></tr>
+<tr><td>Cramér's V</td><td>Measure the size of an association in a table</td><td>None beyond the table</td><td>A descriptive index between 0 and 1</td></tr>
+<tr><td>Hedges' g</td><td>Measure the size of a two-group difference</td><td>Normal data, equal variances</td><td>An estimate, \(d\) corrected for its bias</td></tr>
+<tr><td>\(\eta^2\) and \(\omega^2\)</td><td>Measure the size of a \(k\)-group effect</td><td>The one-way ANOVA model of <a class="xr" href="06-anova.html#s6-3">6.3</a></td><td>Estimates, \(\eta^2\sim\mathrm{Beta}\big(\tfrac{k-1}2,\tfrac{N-k}2\big)\) under \(H_0\)</td></tr>
+<tr class="grp"><th colspan="4"><a href="12-diag.html">12. Diagnostic Tests</a></th></tr>
+<tr><td>Likelihood ratios, odds form of Bayes (Theorem <a class="xr" href="12-diag.html#L12-2">12.2</a>)</td><td>Find the probability of disease after a test result</td><td>Known sens and spec, a pretest probability</td><td>Exact, by Bayes' rule</td></tr>
+<tr><td>ROC curve, Neyman–Pearson lemma (Theorem <a class="xr" href="12-diag.html#L12-5">12.5</a>)</td><td>Show all thresholds of a score at once, and find the best score</td><td>Cases and controls with a reference standard</td><td>A curve, the optimal test</td></tr>
+<tr><td>AUC \(=U/(mn)\) (Theorem <a class="xr" href="12-diag.html#L12-7">12.7</a>)</td><td>Summarize a score by the probability that a case outranks a control</td><td>Independent cases and controls</td><td>\(N(0,1)\) for \(U\), approximate</td></tr>
+<tr><td>Cohen's kappa</td><td>Measure the agreement of two raters beyond chance</td><td>Independent items, the same categories for both raters</td><td>A descriptive index, SE approximate</td></tr>
+<tr><td>Bland–Altman limits of agreement</td><td>Decide whether one instrument can replace another</td><td>Differences about normal, no trend with the level</td><td>An interval for 95% of differences</td></tr>
+<tr class="grp"><th colspan="4"><a href="16-glm.html">16. Generalized Linear Models</a></th></tr>
+<tr><td>Logistic regression (fitglm, Distribution binomial)</td><td>Estimate odds ratios for a 0 or 1 outcome with several predictors</td><td>Independent units, logit linear in the predictors, no separation</td><td>Wald \(N(0,1)\) per coefficient, approximate (<a class="xr" href="16-glm.html#s16-1">16.1</a>)</td></tr>
+<tr><td>Wald, score, and likelihood ratio tests</td><td>Test that some coefficients are 0</td><td>Large sample, the conditions of <a class="xr" href="02-est.html#s2-7">2.7</a></td><td>\(\chi^2_r\), \(r\) restrictions, approximate (Theorem <a class="xr" href="16-glm.html#L16-8">16.8</a>)</td></tr>
+<tr><td>Poisson regression with an offset</td><td>Estimate rate ratios of counts with different exposures</td><td>Variance equal to the mean, log rate linear in the predictors</td><td>Wald \(N(0,1)\) or LR \(\chi^2\), approximate (<a class="xr" href="16-glm.html#s16-4">16.4</a>)</td></tr>
+<tr><td>Probit regression</td><td>Model a 0 or 1 outcome by a normal latent threshold</td><td>Normal latent noise</td><td>Wald \(N(0,1)\) or LR \(\chi^2\), approximate (<a class="xr" href="16-glm.html#s16-4">16.4</a>)</td></tr>
+<tr><td>Ordinal logistic regression (mnrfit, ordinal)</td><td>Model an ordered answer, such as a Likert item</td><td>Proportional odds</td><td>Wald \(N(0,1)\) or LR \(\chi^2\), approximate (<a class="xr" href="16-glm.html#s16-4">16.4</a>)</td></tr>
+<tr class="grp"><th colspan="4"><a href="18-cox.html">18. Cox Model</a></th></tr>
+<tr><td>Cox proportional hazards model (fitcox)</td><td>Estimate hazard ratios for several covariates from censored times</td><td>Proportional hazards, log-linear covariate effects, noninformative censoring</td><td>Wald \(\chi^2_1\) per coefficient, SE \(1/\sqrt{I(\hat\beta)}\), approximate</td></tr>
+<tr><td>Score test of the Cox model</td><td>Test \(\beta=0\), also when \(\hat\beta\) is infinite. It is the log-rank test for one 0/1 covariate</td><td>Proportional hazards under the alternative, a large number of events</td><td>\(\chi^2_p\), \(p\) covariates, approximate</td></tr>
+<tr><td>Scaled Schoenfeld residuals (Grambsch–Therneau test)</td><td>Check whether a hazard ratio changes with time</td><td>A large number of events</td><td>\(\chi^2_1\), approximate</td></tr>
+<tr class="grp"><th colspan="4"><a href="19-trials.html">19. Clinical Trials</a></th></tr>
+<tr><td>Complete randomization and ITT (Theorem <a class="xr" href="19-trials.html#L19-3">19.3</a>)</td><td>Compare groups without confounding</td><td>Analysis of all patients as randomized</td><td>A design, no test, balance exact in expectation</td></tr>
+<tr><td>TOST (Theorems <a class="xr" href="19-trials.html#L19-6">19.6</a> and <a class="xr" href="19-trials.html#L19-7">19.7</a>)</td><td>Show equivalence within a margin \(\pm\Delta\)</td><td>Margin fixed in advance, approximately normal estimate</td><td>Two one-sided z or t tests, level at most \(\alpha\)</td></tr>
+<tr><td>Non-inferiority test</td><td>Show that a new treatment is not worse by more than \(\Delta\)</td><td>Margin from the known effect of the standard, ITT and per-protocol both reported</td><td>One-sided \(N(0,1)\) test, level \(\alpha\), often 0.025</td></tr>
+<tr><td>Pocock and O'Brien–Fleming boundaries</td><td>Look at the data during a trial with a total level \(\alpha\)</td><td>Number and times of the looks fixed in advance</td><td>Joint normal of the \(K\) looks, total level \(\alpha\)</td></tr>
+<tr><td>Lan–DeMets alpha spending (Theorem <a class="xr" href="19-trials.html#L19-11">19.11</a>)</td><td>Look at the data during a trial at flexible times</td><td>Look times that do not depend on the observed trend</td><td>Joint normal of the looks, total level \(\alpha(t_K)\)</td></tr>
+<tr class="grp"><th colspan="4"><a href="20-meta.html">20. Meta-Analysis</a></th></tr>
+<tr><td>Inverse-variance (common-effect) mean</td><td>Pool study estimates that share one true effect</td><td>Independent unbiased estimates with known variances, one common effect</td><td>\(N\big(\theta,1/\sum w_i\big)\), approximate</td></tr>
+<tr><td>Cochran's Q and I²</td><td>Test for heterogeneity, and measure its share</td><td>Independent normal estimates with known variances</td><td>\(\chi^2_{k-1}\) under a common effect</td></tr>
+<tr><td>DerSimonian–Laird random effects</td><td>Pool studies whose true effects differ, and estimate \(\tau^2\)</td><td>Independent study effects around one mean, known within-study variances</td><td>\(N(\mu,\mathrm{SE}^2)\), approximate</td></tr>
+<tr><td>Prediction interval</td><td>Give a range for the true effect of a new study</td><td>Random-effects model with normal study effects</td><td>\(t_{k-2}\), approximate</td></tr>
+<tr><td>Egger's test</td><td>Detect funnel asymmetry, a sign of publication bias</td><td>No heterogeneity linked to study size, enough studies for power</td><td>\(t_{k-2}\) for the intercept</td></tr>
+<tr class="grp"><th colspan="4"><a href="21-meas.html">21. Measurement</a></th></tr>
+<tr><td>Reliability from parallel forms</td><td>Estimate the share of true-score variance in a test score</td><td>Same true score, uncorrelated errors of equal variance</td><td>An estimate, the correlation of two parallel forms</td></tr>
+<tr><td>Spearman–Brown formula</td><td>Predict the reliability of a longer or shorter test</td><td>Parallel items</td><td>A formula, exact for parallel items</td></tr>
+<tr><td>Cronbach's alpha</td><td>Estimate the reliability of a sum score from one test</td><td>Uncorrelated errors. Exact for tau-equivalent items, a lower bound for congeneric items</td><td>An estimate, a lower bound for congeneric items</td></tr>
+<tr><td>Principal components (pca)</td><td>Find uncorrelated weighted sums with the largest variance, and reduce many variables to few</td><td>No model. The result depends on the units, so standardize when the units differ</td><td>A descriptive decomposition, no test</td></tr>
+<tr><td>Factor analysis (factoran)</td><td>Explain the covariances of many variables by a few hidden factors</td><td>Linear model with uncorrelated unique errors. Normal data for the ML fit and its test</td><td>LR \(\chi^2_{((p-m)^2-(p+m))/2}\), normal data, approximate</td></tr>
+<tr class="grp"><th colspan="4"><a href="22-multi.html">22. Multilevel Models</a></th></tr>
+<tr><td>Random intercept and slope models (fitlme)</td><td>Estimate effects and group means in nested data, with shrinkage</td><td>Normal random effects independent of the covariates, REML for the variances</td><td>LR \(\chi^2\) for added variances, approximate at the boundary</td></tr>
+<tr><td>Horvitz–Thompson and Hájek estimators</td><td>Estimate a population total or mean from a sample with unequal chances</td><td>Known inclusion probabilities, all greater than 0</td><td>Estimates, HT unbiased with an exact design variance</td></tr>
+<tr><td>Kish effective sample size</td><td>Measure the precision lost to unequal weights</td><td>Equal variances, weights unrelated to the values</td><td>A design index, exact for fixed weights</td></tr>
+<tr><td>Inverse probability weighting</td><td>Correct a complete-case mean for missing values</td><td>MAR, a correct model for the response probability</td><td>An estimate, unbiased under MAR with \(\pi(X)\gt0\)</td></tr>
+<tr><td>Multiple imputation with Rubin's rules</td><td>Estimate and get honest standard errors with missing values</td><td>MAR, a correct imputation model that contains the outcome</td><td>\(t_\nu\), \(\nu=(m-1)(1+1/r)^2\), approximate</td></tr>
+<tr class="grp"><th colspan="4"><a href="23-causal.html">23. Causal Inference</a></th></tr>
+<tr><td>Omitted variable bias formula</td><td>Find the size and sign of the bias when a confounder is left out</td><td>The long model is linear and correct</td><td>An exact identity in every sample, no test</td></tr>
+<tr><td>Instrumental variables, 2SLS</td><td>Estimate the effect of an endogenous regressor</td><td>The instrument is relevant and uncorrelated with the error, first-stage F above 10</td><td>Normal, approximate, needs a strong first stage (standard result)</td></tr>
+<tr><td>Fixed effects (within estimator)</td><td>Estimate an effect in panel data with constant unseen confounders</td><td>Errors uncorrelated with the regressors in all periods, no confounders that change over time</td><td>\(t_{NT-N-k}\) for iid normal errors (standard result)</td></tr>
+<tr><td>Difference-in-differences</td><td>Estimate the effect of a policy that starts at a date</td><td>Parallel trends without the treatment</td><td>Normal with cluster-robust SE, approximate (standard result)</td></tr>
+<tr><td>Regression discontinuity</td><td>Estimate the effect at the cutoff of a score that assigns the treatment</td><td>Mean potential outcomes continuous at the cutoff, no control of the score by the units</td><td>Normal, approximate, bias of order \(h^2\) (standard result)</td></tr>
+<tr><td>Synthetic control</td><td>Estimate the effect of a policy on one treated unit</td><td>The treated unit lies in the convex hull of the controls, no other shock at the policy date</td><td>Placebo distribution over the \(J\) control units</td></tr>
+<tr class="grp"><th colspan="4"><a href="24-ts.html">24. Time Series</a></th></tr>
+<tr><td>Sample ACF and long-run variance</td><td>Describe serial correlation and find the variance of a mean</td><td>Weak stationarity, correlations that die out</td><td>\(N\big(0,S(0)/n\big)\) for \(\bar x-\mu\), approximate</td></tr>
+<tr><td>Newey–West (HAC) standard error</td><td>Give the standard error of a mean or slope under serial correlation</td><td>Stationary errors, a bandwidth that grows with \(n\)</td><td>Normal with the HAC SE, approximate</td></tr>
+<tr><td>AR, MA, ARIMA models</td><td>Model and forecast one series as filtered white noise</td><td>Poles inside the unit circle (the sampled left half-plane) after differencing</td><td>An MLE, normal approximation for the coefficients (standard result)</td></tr>
+<tr><td>Augmented Dickey–Fuller test</td><td>Test whether a series has a unit root</td><td>AR model with enough lagged differences</td><td>Dickey–Fuller law, 5% point \(-2.86\), approximate</td></tr>
+<tr><td>Engle–Granger test</td><td>Test whether two I(1) series are cointegrated</td><td>Both series I(1), one cointegration relation</td><td>Engle–Granger table, 5% point \(-3.34\), approximate</td></tr>
+<tr><td>VAR and Granger test</td><td>Model several series together and test forecast links</td><td>Stationary series, enough lags</td><td>\(\chi^2_r\), \(r\) zero coefficients, approximate</td></tr>
+<tr><td>GARCH(1,1)</td><td>Model a variance that changes over time</td><td>\(\alpha+\beta\lt1\), uncorrelated returns</td><td>An MLE, normal approximation for the parameters (standard result)</td></tr>
+<tr class="grp"><th colspan="4"><a href="25-gmm.html">25. GMM and the Bootstrap</a></th></tr>
+<tr><td>Two-step GMM</td><td>Estimate k parameters from m moment conditions</td><td>Iid units, the moment conditions hold at the true value</td><td>Normal, approximate</td></tr>
+<tr><td>Hansen J test</td><td>Test overidentifying restrictions</td><td>m greater than k, efficient weight</td><td>\(\chi^2_{m-k}\), approximate</td></tr>
+<tr><td>Quantile regression</td><td>Estimate a conditional quantile</td><td>Independent units, linear conditional quantile</td><td>Normal, approximate</td></tr>
+<tr><td>Nonparametric bootstrap</td><td>Give the SE and an interval of a smooth statistic</td><td>Iid units, smooth functional</td><td>Bootstrap distribution, approximate</td></tr>
+<tr><td>Permutation test</td><td>Test equal distributions of two groups</td><td>Exchangeable labels under H0</td><td>Exact permutation distribution</td></tr>
+<tr><td>Jackknife</td><td>Give the SE of a smooth statistic</td><td>Iid units, smooth statistic</td><td>Variance estimate, approximate</td></tr>
+<tr><td>Mixture of normals by the EM algorithm (fitgmdist)</td><td>Estimate the weights, means, and variances of hidden groups in unlabeled data, and assign each value to a group by its responsibility</td><td>Iid values from \(K\) normal components, \(K\) chosen by AIC or BIC, several starts, and a floor on the variances</td><td>No closed form, a local maximum of an unbounded likelihood, found by iteration</td></tr>
+<tr class="grp"><th colspan="4"><a href="26-bayes.html">26. Bayesian Inference</a></th></tr>
+<tr><td>Beta-binomial update (betapdf, betacdf)</td><td>Find the posterior of a rate from a count and a Beta prior</td><td>Independent trials with one rate, a Beta prior</td><td>Beta posterior \(\mathrm{Beta}(a+x,\,b+n-x)\), exact (Theorem <a class="xr" href="26-bayes.html#L26-3">26.3</a>)</td></tr>
+<tr><td>Jeffreys credible interval (betainv with x + 1/2, n − x + 1/2)</td><td>Give an interval for a rate with about 95% coverage</td><td>Binomial count</td><td>Beta posterior quantiles, coverage near 95% (<a class="xr" href="26-bayes.html#s26-2">26.2</a>)</td></tr>
+<tr><td>Normal-normal update</td><td>Combine a prior estimate with noisy readings by precision weights</td><td>Normal noise with known variance, a normal prior</td><td>Normal posterior, exact (Theorem <a class="xr" href="26-bayes.html#L26-9">26.9</a>)</td></tr>
+<tr><td>James–Stein estimator</td><td>Estimate many normal means with a small total squared error</td><td>At least 4 units, equal known noise variance</td><td>An estimate, smaller total squared error than the MLE (Theorem <a class="xr" href="26-bayes.html#L26-12">26.12</a>)</td></tr>
+<tr><td>Empirical Bayes rates (beta-binomial fit)</td><td>Estimate the rates of many small units, such as hospitals</td><td>Exchangeable units, binomial counts</td><td>Beta posterior with a fitted prior, approximate (<a class="xr" href="26-bayes.html#s26-4">26.4</a>)</td></tr>
+<tr><td>Kalman filter (linear Gaussian state-space model)</td><td>Track a hidden quantity that moves, from noisy readings, one reading at a time</td><td>Linear state and measurement equations, independent white noise with known covariances \(Q\) and \(R\), normal noise for the exact posterior</td><td>The normal posterior \(N(m_t,P_t)\) of the state, exact with normal noise, the best linear estimate otherwise, with whiteness of the innovations as a check</td></tr>
+<tr><td>Bayes factor</td><td>Compare two models, also a point null with a free alternative, by the probability of the data under each</td><td>A proper prior for the free parameters of each model</td><td></td></tr>
+<tr><td>Bayes decision</td><td>Turn a posterior into one estimate or one test decision by the costs of the errors</td><td>A stated loss function and a posterior</td><td></td></tr>
+<tr class="grp"><th colspan="4"><a href="15-regp.html">15. Regression in Practice</a></th></tr>
+<tr><td>Dummy coding and partial effects</td><td>Put a factor into a regression and read each coefficient with the other predictors held fixed</td><td>A full rank design with one reference level per factor</td><td></td></tr>
+<tr><td>Interaction and the extra sum of squares F test</td><td>Let the effect of one predictor depend on another, and test several coefficients at once</td><td>The classical assumptions with normal errors, and nested models</td><td></td></tr>
+<tr><td>Variance inflation factor and condition number</td><td>Detect predictors that move together and find which coefficient combinations the data measure</td><td>Full column rank, classical assumptions</td><td></td></tr>
+<tr><td>Leverage, studentized residuals, and Cook's distance</td><td>Find outliers and the points that decide the fit, from one fit</td><td>Classical assumptions, normal errors for the t test of an outlier</td><td></td></tr>
+<tr><td>Two-way ANOVA</td><td>Test two crossed factors and their interaction</td><td>Normal iid errors, fixed factors, and balance for an order-free table</td><td></td></tr>
+<tr><td>Block and factorial designs</td><td>Remove known noise by blocks, and estimate several effects from every run</td><td>Additive blocks, two-level factors, and small aliased interactions in a fraction</td><td></td></tr>
+</table>
+<p>How they connect:</p>
+<ol>
+<li>A df has three faces. It is a dimension (a count of free directions), and the parameter of \(\chi^2\), t, and F. It is also a measure of the precision of a noise estimate. Section <a class="xr" href="03-normal.html#s3-4">3.4</a> shows that these are one idea for normal data.</li>
+<li>The rotation theorem (<a class="xr" href="03-normal.html#s3-2">3.2</a>) gives every \(\chi^2\) in sections 3, 5, 6, and 7. Each integer df is one free axis of the noise.</li>
+<li>The t, F, and nested tests all divide a signal by a noise estimate, and the df measure the trust in that estimate.</li>
+<li>Test inversion (<a class="xr" href="04-tests.html#s4-3">4.3</a>) turns any test into a CI, for example the t interval and Clopper–Pearson.</li>
+<li>Uniform null p-values (<a class="xr" href="04-tests.html#s4-2">4.2</a>) make \(\alpha\) exact for one test, and they are the base of the BH proof and of \(\hat\pi_0\), by <a class="xr" href="09-bh.html#s9-4">9.4</a>.</li>
+<li>The likelihood (<a class="xr" href="02-est.html#s2-4">2.4</a>) gives the MLE, the Cramér–Rao bound (<a class="xr" href="02-est.html#s2-7">2.7</a>), and the likelihood ratio test (<a class="xr" href="04-tests.html#s4-4">4.4</a>). The z-test, the t-test, and the F test are all likelihood ratio tests.</li>
+<li>Wilks' theorem (<a class="xr" href="04-tests.html#s4-4">4.4</a>) counts the parameters that \(H_0\) fixes. This is the counting face of df of <a class="xr" href="03-normal.html#s3-4">3.4</a> in parameter space.</li>
+<li>Moment matching (<a class="xr" href="02-est.html#s2-4">2.4</a>) gives both MoM estimators and the Welch df, and the Satterthwaite df of a mixed model (<a class="xr" href="07-mice.html#s7-5">7.5</a>).</li>
+<li>The CLT (<a class="xr" href="02-est.html#s2-5">2.5</a>) makes the t-tests valid for large \(n\) without normal data. Rank and permutation methods (<a class="xr" href="08-mw.html#s8-4">8.4</a>) are valid at every \(n\), but they test \(P(A&gt;B)\).</li>
+<li>Independence of the units underlies every method on the page, parametric or not. Pseudoreplication (7) breaks all of them.</li>
+<li>The power function shifts the null distribution of the z-test of <a class="xr" href="04-tests.html#s4-4">4.4</a> by the noncentrality. At the null, its value is the level of <a class="xr" href="04-tests.html#s4-1">4.1</a>. The sample size counts independent units, so a nested design of section 7 divides it by the design effect.</li>
+<li>Each row of a two-by-two table is a binomial count of <a class="xr" href="01-prob.html#s1-6">1.6</a>. The delta method carries the CLT of <a class="xr" href="02-est.html#s2-5">2.5</a> to the log odds ratio. The chi-square test is the square of a z-test, with the df count of Rule <a class="xr" href="06-anova.html#L6-3">6.3</a>. Fisher's test is an exact test like Clopper–Pearson in section 10. The diagnostic table is the error table of <a class="xr" href="09-bh.html#s9-1">9.1</a>, so one minus the PPV is a false discovery proportion.</li>
+<li>The Kaplan–Meier factors are binomial shares of <a class="xr" href="01-prob.html#s1-6">1.6</a> and MLEs of <a class="xr" href="02-est.html#s2-4">2.4</a>, and Greenwood's formula is the delta method of <a class="xr" href="11-tab2.html#s11-2">11.2</a>. The log-rank test adds the hypergeometric tables of <a class="xr" href="11-tab2.html#s11-4">11.4</a> over time and uses the chi-square limit of <a class="xr" href="03-normal.html#s3-1">3.1</a>.</li>
+<li>A 0/1 regressor turns the regression t-test into Student's test of <a class="xr" href="05-ttests.html#s5-2">5.2</a>, and the HC2 robust SE turns it into Welch's test of <a class="xr" href="05-ttests.html#s5-3">5.3</a>. For a treatment that is constant within clusters, the CR2 clustered SE equals the mouse-means analysis of section 7. The classical SE is then too small by about \(\sqrt{\mathrm{deff}}\).</li>
+<li>Regression in practice extends the projection of Section <a class="xr" href="14-reg.html#s14-1">14.1</a> to factors, products, and diagnostics. Its two-way ANOVA is the regression of Section <a class="xr" href="15-regp.html#s15-2">15.2</a> with dummy and product columns, and the F tests generalize Section <a class="xr" href="06-anova.html#s6-3">6.3</a>.</li>
+<li>The correlation is the angle of <a class="xr" href="03-normal.html#s3-4">3.4</a>, and its t test is the F test of <a class="xr" href="06-anova.html#s6-4">6.4</a>. The chi-square limit uses the CLT of <a class="xr" href="02-est.html#s2-5">2.5</a> and the rotation of <a class="xr" href="03-normal.html#s3-2">3.2</a>, and Wilks' theorem of <a class="xr" href="04-tests.html#s4-4">4.4</a> gives the same df. The effect sizes feed the power formulas of <a class="xr" href="04-tests.html#s4-5">4.5</a>.</li>
+<li>The ROC curve plots the power of <a class="xr" href="04-tests.html#s4-5">4.5</a> against the level of <a class="xr" href="04-tests.html#s4-1">4.1</a> for every threshold. The Neyman–Pearson lemma makes the likelihood ratio of <a class="xr" href="04-tests.html#s4-4">4.4</a> the best score. The AUC is the Mann–Whitney \(U/(mn)\) of section 8, and kappa uses the expected counts of <a class="xr" href="11-tab2.html#s11-3">11.3</a>.</li>
+<li>Logistic regression is the MLE of <a class="xr" href="02-est.html#s2-4">2.4</a> with the information of <a class="xr" href="02-est.html#s2-7">2.7</a>, fitted by a sequence of the least squares problems of 14. Its likelihood ratio test is Wilks' theorem of <a class="xr" href="04-tests.html#s4-4">4.4</a>, and its score test of a 2×2 table is the Pearson \(X^2\) of <a class="xr" href="11-tab2.html#s11-3">11.3</a>. Its odds ratios generalize 11.1, and Section <a class="xr" href="18-cox.html">18</a> applies the same score and Hessian to the partial likelihood.</li>
+<li>The partial likelihood is maximized like the MLE of <a class="xr" href="02-est.html#s2-4">2.4</a>, and its score and information behave as in <a class="xr" href="02-est.html#s2-7">2.7</a>. Its score test at 0 is the log-rank test of <a class="xr" href="17-surv.html#s17-3">17.3</a>. Theorem <a class="xr" href="18-cox.html#L18-2">18.2</a> turns the hazard ratio into survival curves, and so into the risks of Section 11.</li>
+<li>TOST is the one-sided z-test of <a class="xr" href="04-tests.html#s4-5">4.5</a> applied twice, and its interval is the test inversion of <a class="xr" href="04-tests.html#s4-3">4.3</a>. The sum of trial data is a random walk. So the covariance rules of <a class="xr" href="01-prob.html#s1-2">1.2</a> give the correlations of the looks, and the noncentrality of <a class="xr" href="04-tests.html#s4-5">4.5</a> becomes the drift.</li>
+<li>The inverse-variance mean is weighted least squares with an intercept only, and it reaches the Cramér–Rao bound of <a class="xr" href="02-est.html#s2-7">2.7</a>. Cochran's Q is the rotation argument of <a class="xr" href="03-normal.html#s3-2">3.2</a> with a weighted direction. The random-effects model is the two-level model of <a class="xr" href="07-mice.html#s7-1">7.1</a>, and \(I^2\) is its intraclass correlation.</li>
+<li>Reliability is the intraclass correlation of <a class="xr" href="07-mice.html#s7-4">7.4</a>, and the Spearman–Brown denominator is its design effect. The covariance rules of <a class="xr" href="01-prob.html#s1-2">1.2</a> become the quadratic form \(w'\Sigma w\), and the likelihood ratio test checks the factor model of <a class="xr" href="04-tests.html#s4-4">4.4</a>.</li>
+<li>The shrinkage weight uses the intraclass correlation and the design effect of <a class="xr" href="07-mice.html#s7-4">7.4</a>. It is also the weight of two noisy sensors combined by their inverse variances. Survey weights and inverse probability weighting are one idea, the indicator expectations of <a class="xr" href="01-prob.html#s1-5">1.5</a>. Rubin's rules add variances as in <a class="xr" href="01-prob.html#s1-2">1.2</a> and use the sample variance of <a class="xr" href="02-est.html#s2-3">2.3</a>.</li>
+<li>The omitted variable bias formula follows from the normal equations of <a class="xr" href="14-reg.html#s14-1">14.1</a>. Two-stage least squares and the within estimator are OLS after a projection like the hat matrix of <a class="xr" href="14-reg.html#s14-1">14.1</a>. Randomization of <a class="xr" href="19-trials.html#s19-1">19.1</a> makes all these designs unnecessary, because it removes the selection bias at the source.</li>
+<li>The variance of a mean under serial correlation adds covariances by <a class="xr" href="01-prob.html#s1-2">1.2</a>, as the design effect of <a class="xr" href="07-mice.html#s7-4">7.4</a> does. Its long-run variance feeds the HAC standard errors of Section 14. The Granger test uses the chi-square limit of Theorem <a class="xr" href="04-tests.html#L4-8">4.8</a>.</li>
+<li>GMM extends the method of moments of <a class="xr" href="02-est.html#s2-4">2.4</a> and contains OLS and 2SLS as special cases. The bootstrap replaces the CLT formulas of <a class="xr" href="02-est.html#s2-5">2.5</a> by simulation from the EDF. It must respect the clusters of Section <a class="xr" href="07-mice.html">7</a> and the dependence of Section 24.</li>
+<li>Bayes' rule for a parameter extends the rule for events of <a class="xr" href="11-tab2.html#s11-5">11.5</a>, with the likelihood of <a class="xr" href="02-est.html#s2-4">2.4</a> and the Beta distribution of <a class="xr" href="01-prob.html#s1-7">1.7</a> and <a class="xr" href="01-prob.html#s1-8">1.8</a>. The ends of the Clopper–Pearson interval of <a class="xr" href="10-cp.html#s10-2">10.2</a> are posterior quantiles of two extreme priors, and the Jeffreys prior uses the information of <a class="xr" href="02-est.html#s2-7">2.7</a>. The normal update is the inverse-variance average of <a class="xr" href="20-meta.html#s20-1">20.1</a>, and the posterior approaches the normal approximation of the MLE of <a class="xr" href="02-est.html#s2-7">2.7</a>. Empirical Bayes unifies the shrinkage of <a class="xr" href="22-multi.html#s22-1">22.1</a>, the random effects of <a class="xr" href="20-meta.html#s20-2">20.2</a>, and the estimate of the share of true nulls of <a class="xr" href="09-bh.html#s9-4">9.4</a>.</li>
+</ol>
+<h3 id="ledger">36.2 What is proved here, and what is borrowed <a class="hl" href="#ledger" aria-label="Link to this section">#</a> <span class="r g">● easy</span></h3>
+<p>Most theorems, lemmas and corollaries of the book have a proof in a fold below them, or in the text beside them. The statements in this table do not. The book uses them, and names a source that proves them where it states them.</p>
+<table><thead><tr><th>Statement</th><th>What it says</th></tr></thead><tbody><tr><td><a class="xr" href="00-linalg.html#L0-29">Theorem A.29</a></td><td>Eckart–Young: the best approximation of low rank</td></tr><tr><td><a class="xr" href="01-prob.html#L1-34">Theorem 1.34</a></td><td>Part 2: the moment generating function fixes the distribution</td></tr><tr><td><a class="xr" href="02-est.html#L2-17">Lemma 2.17</a></td><td>Limits of characteristic functions</td></tr><tr><td><a class="xr" href="02-est.html#L2-19">Lemma 2.19</a></td><td>Limits of moments</td></tr><tr><td><a class="xr" href="02-est.html#L2-46">Theorem 2.46</a></td><td>The strong law when only the mean is finite. The version with a finite variance is proved</td></tr><tr><td><a class="xr" href="08-mw.html#L8-10">Theorem 8.10</a></td><td>The Kolmogorov limit</td></tr><tr><td><a class="xr" href="13-corr.html#L13-5">Theorem 13.5</a></td><td>The Fisher z transform. The text derives the variance 1/n, and gives a heuristic reason for n − 3</td></tr><tr><td><a class="xr" href="13-corr.html#L13-13">Lemma 13.13</a></td><td>Continuous functions keep a limit in distribution</td></tr><tr><td><a class="xr" href="24-ts.html#L24-14">Theorem 24.14</a></td><td>When an ARMA model is stationary</td></tr><tr><td><a class="xr" href="24-ts.html#L24-18">Theorem 24.18</a></td><td>The Dickey–Fuller limit</td></tr><tr><td><a class="xr" href="26-bayes.html#L26-19">Theorem 26.19</a></td><td>Convergence of finite Markov chains</td></tr><tr><td><a class="xr" href="26-bayes.html#L26-21">Theorem 26.21</a></td><td>The ergodic theorem for Markov chains</td></tr><tr><td><a class="xr" href="27-tails.html#L27-15">Theorem 27.15</a></td><td>The generalized central limit theorem</td></tr><tr><td><a class="xr" href="28-tailstat.html#L28-4">Theorem 28.4</a></td><td>Kendall's tau of elliptical laws</td></tr><tr><td><a class="xr" href="28-tailstat.html#L28-11">Theorem 28.11</a></td><td>Slow convergence from below</td></tr></tbody></table>
+<p>Some proofs also rest on facts from calculus and measure theory that the text names on the spot.</p>
+<nav class="pager" aria-label="Sections"><a href="36-hard.html">Previous: Section 35. Exam 4: hard problems</a><a class="up" href="index.html">Contents</a><a href="31-glossary.html">Next: Section 37. Reference: notation and glossary</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

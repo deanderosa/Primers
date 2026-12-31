@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. Diagnostic tests | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a href="11-tab2.html">Previous: Section 11. Two-by-two tables</a><a class="up" href="index.html">Contents</a><a href="13-corr.html">Next: Section 13. Correlation</a></nav>
+
+<h2 id="diag">Section 12. Diagnostic tests <a class="hl" href="#diag" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">How good is a test or a rater? ROC curves and agreement</p>
+<p class="meta"><span class="r b">■ medium</span><span>1.5–2 h</span></p>
+<nav class="subs"><ul><li><a href="#s12-1">12.1 Sensitivity, specificity, and likelihood ratios</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <small class="time">10–15 min</small></li><li><a href="#s12-2">12.2 The ROC curve and the Neyman–Pearson lemma</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">30–40 min</small></li><li><a href="#s12-3">12.3 The area under the curve is a Mann–Whitney statistic</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="optional">?</span> <small class="time">25–30 min</small></li><li><a href="#s12-4">12.4 Agreement: Cohen's kappa and Bland–Altman limits</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">25–35 min</small></li></ul></nav>
+<p>The goal of this section is to judge a diagnostic test or a detector by its two error rates. The section then turns these rates into the probability of disease for one patient. The section builds likelihood ratios, the ROC curve, and the optimal score by the <span id="fm-neyman-pearson-lemma"></span>Neyman–Pearson <span class="ipa" title="pronunciation">(Neyman: Polish [ˈnɛjman])</span> lemma. It then gives the <span id="fm-auc"></span>AUC as a Mann–Whitney statistic, and measures of agreement.</p>
+<h3 id="s12-1">12.1 Sensitivity, specificity, and likelihood ratios <a class="hl" href="#s12-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>10–15 min</span></p>
+<p class="secq">How good is a diagnostic test?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://hbiostat.org/bbr/dx">Harrell, Biostatistics for Biomedical Research, chapter 19</a>: diagnosis, and why a cutoff wastes information.</li><li><a href="https://youtu.be/vP06aMoz4v8">Video: StatQuest, Sensitivity and specificity</a>: the two rates from a table.</li><li><a href="https://online.stat.psu.edu/stat414/Lesson06.html">Penn State STAT 414, Lesson 6: Bayes’ Theorem</a>: Bayes' theorem, which joins sensitivity and prevalence.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="11-tab2.html#s11-5">11.5</a> computed the chance of disease after a positive result. This subsection separates the test from the prevalence.</p>
+<p>A positive test result raises the chance of disease. How much of that change comes from the test, and how much from the patient? Section <a class="xr" href="11-tab2.html#s11-5">11.5</a> defined the sensitivity \(\mathrm{sens}=P(+\mid D)\), the specificity \(\mathrm{spec}=P(-\mid\bar D)\), and the prevalence \(\mathrm{prev}=P(D)\). That section then derived the positive predictive value \(\mathrm{PPV}=P(D\mid+)\) by Bayes' rule. That derivation rests on the definition of a conditional probability, \(P(A\mid B)=P(A\cap B)/P(B)\) (Source: <a href="https://en.wikipedia.org/wiki/Conditional_probability">Wikipedia</a>).</p>
+<p>Read \(\mid\) as "given". So \(P(+\mid D)\) is "the chance of a positive result, given disease". The bar in \(\bar D\) means "not", so \(\bar D\) is "no disease". This subsection writes Bayes' rule in a second form. In this form, one number describes the test, and one number describes the patient before the test.</p>
+<p>Start with the natural counts of <a class="xr" href="11-tab2.html#s11-5">11.5</a>: 10000 people, the prevalence 0.01, the sensitivity 0.9, and the specificity 0.95. Before the test, the odds of disease are 100 sick to 9900 healthy. After a positive result, they are 90 sick to 495 healthy. The odds of <a class="xr" href="11-tab2.html#s11-1">11.1</a> are \(p/(1-p)\), the ratio of the two counts:</p>
+\[ \begin{aligned} \text{odds before}&=\frac{100}{9900}=0.0101\\ \text{odds after}&=\frac{90}{495}=0.1818\\ \frac{\text{odds after}}{\text{odds before}}&=\frac{0.1818}{0.0101}=18 \end{aligned} \]
+<p>The factor 18 equals \(0.9/0.05\). A sick person tests positive with the probability 0.9, and a healthy person with the probability 0.05. So a positive result is 18 times as likely for a sick person. This ratio is the factor that multiplies the odds.</p>
+<div class="key"><p><span class="lab" id="L12-1">Definition 12.1</span> (likelihood ratios of a test). Let \(D\), \(\bar D\), \(+\) and \(-\) be the events of Definition <a class="xr" href="11-tab2.html#L11-8">11.8</a>, with \(0\lt\mathrm{spec}\lt1\).</p>
+<ol><li>The <b>positive likelihood ratio</b> is \(\mathrm{LR}^+=\dfrac{P(+\mid D)}{P(+\mid\bar D)}=\dfrac{\mathrm{sens}}{1-\mathrm{spec}}\).</li><li>The <b>negative likelihood ratio</b> is \(\mathrm{LR}^-=\dfrac{P(-\mid D)}{P(-\mid\bar D)}=\dfrac{1-\mathrm{sens}}{\mathrm{spec}}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(\mathrm{LR}^+\) says how many times more likely a positive result is for a sick person than for a healthy person. A useful test has \(\mathrm{LR}^+\gt1\) and \(\mathrm{LR}^-\lt1\).</li></ul>
+<div class="key"><p><span class="lab" id="L12-2">Theorem 12.2.</span> <span id="fm-odds-form-of-bayes-rule"></span>(Odds form of Bayes' rule.) Let \(D\), \(+\) and \(-\) be as in Definition <a class="xr" href="#L12-1">12.1</a>, with \(0\lt P(D)\lt1\). Let \(O(D)=P(D)/P(\bar D)\) be the odds before the test. Let \(O(D\mid+)=P(D\mid+)/P(\bar D\mid+)\) and \(O(D\mid-)=P(D\mid-)/P(\bar D\mid-)\) be the odds after the result. Then:</p>
+<ol><li>\(O(D\mid+)=\mathrm{LR}^+\cdot O(D)\).</li><li>\(O(D\mid-)=\mathrm{LR}^-\cdot O(D)\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 12.2 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must show how the test result changes the odds.</p>
+<p><b>1.</b> By the definition of the conditional probability, \(P(D\mid+)=P(+\mid D)P(D)/P(+)\), and the same holds for \(\bar D\). The common denominator \(P(+)\gt0\) cancels:</p>
+\[ O(D\mid+)=\frac{P(+\mid D)\,P(D)/P(+)}{P(+\mid\bar D)\,P(\bar D)/P(+)}=\frac{P(+\mid D)}{P(+\mid\bar D)}\cdot\frac{P(D)}{P(\bar D)}=\mathrm{LR}^+\cdot O(D) \]
+<p>This proves part 1.</p>
+<p><b>2.</b> The same steps with \(-\) in the place of \(+\) prove part 2. ∎</p>
+</details>
+<p><b>Remark.</b> To return from odds \(O\) to a probability \(p\), solve \(O=p/(1-p)\). The result is \(p=O/(1+O)\).</p>
+
+<p>Now apply the theorem to the test of <a class="xr" href="11-tab2.html#s11-5">11.5</a>. Its likelihood ratios are \(\mathrm{LR}^+=0.9/0.05=18\) and \(\mathrm{LR}^-=0.1/0.95=0.105\). Theorem <a class="xr" href="#L12-2">12.2</a> gives the PPV of <a class="xr" href="11-tab2.html#s11-5">11.5</a>:</p>
+\[ \begin{aligned} O(D)&=\frac{0.01}{0.99}=0.0101\\ O(D\mid+)&=18\cdot0.0101=0.1818\\ \mathrm{PPV}&=\frac{0.1818}{1+0.1818}=0.154 \end{aligned} \]
+<p>After a negative result, the odds are \(0.105\cdot0.0101=0.00106\). So \(P(D\mid-)=0.00106\), and the NPV is 0.9989, as in <a class="xr" href="11-tab2.html#s11-5">11.5</a>.</p>
+<p>A rare disease shows the limit of a positive result (Source: DeGroot, Probability and Statistics, 2.3, Example 2.3.3). The prevalence is 0.0001. The test has the sensitivity 0.9, and it is positive for 10% of healthy people. So \(\mathrm{LR}^+=0.9/0.1=9\):</p>
+\[ \begin{aligned} O(D)&=\frac{0.0001}{0.9999}=0.00010001\\ O(D\mid+)&=9\cdot0.00010001=0.00090009\\ \mathrm{PPV}&=\frac{0.00090009}{1.00090009}=0.00090 \end{aligned} \]
+<p>The positive result multiplies the odds by 9. But 9 times a tiny number is still tiny. Fewer than 1 in 1000 positive people have the disease.</p>
+<p>The odds form separates the two sources of information. The likelihood ratio belongs to the test, and the pretest odds belong to the patient or the population. A physician estimates the pretest odds from symptoms and history, and the test multiplies them.</p>
+<p>The likelihood ratio here is the likelihood ratio of <a class="xr" href="04-tests.html#s4-4">4.4</a> for two simple hypotheses, \(D\) and \(\bar D\), and one binary observation. A simple hypothesis fixes the whole distribution of the data. Section <a class="xr" href="04-tests.html#s4-4">4.4</a> put the null hypothesis on top. Here the alternative \(D\) is on top, so large values favor disease. Section <a class="xr" href="#s12-2">12.2</a> uses the same ratio for a score with many values.</p>
+<p>The log of Theorem <a class="xr" href="#L12-2">12.2</a> turns the product into a sum, \(\ln O(D\mid+)=\ln O(D)+\ln\mathrm{LR}^+\). So evidence adds on the log-odds scale. Two tests whose results are independent given the disease status multiply their likelihood ratios. With two positive results of the test of <a class="xr" href="11-tab2.html#s11-5">11.5</a>:</p>
+\[ \begin{aligned} O(D\mid{+}{+})&=18\cdot18\cdot0.0101=3.27\\ P(D\mid{+}{+})&=\frac{3.27}{4.27}=0.766 \end{aligned} \]
+<p>But the product needs this independence. Repeat the same test on the same blood sample. A false positive often has a cause in the person, such as a substance that cross-reacts with the test. Then the second result repeats the first, and the two results are not independent given \(\bar D\). The product \(18\cdot18\) then overstates the evidence.</p>
+<p>At the other extreme, take a test with \(\mathrm{sens}=0.3\) and \(\mathrm{spec}=0.7\). Then \(\mathrm{LR}^+=0.3/0.3=1\) and \(\mathrm{LR}^-=0.7/0.7=1\). Its result never changes the odds, so it carries no information about the disease.</p>
+<p>In practice, the two rates are estimates. A study estimates the sensitivity from sick people and the specificity from healthy people. The disease status comes from a reference standard, the best available method (Source: <a href="https://en.wikipedia.org/wiki/Gold_standard_(test)">Wikipedia</a>). Each estimate is a binomial share, so Clopper–Pearson of section 10 gives its interval. For 90 positives among 100 sick people, the 95% interval for the sensitivity is 0.824 to 0.951.</p>
+<details><summary>MATLAB: Compute likelihood ratios, the odds form, and the accuracy of a test</summary>
+<pre>sens = 0.90; spec = 0.95; prev = 0.01;         % the test of 11.5
+LRpos = sens/(1 - spec)                        % positive likelihood ratio, 18
+LRneg = (1 - sens)/spec                        % negative likelihood ratio
+preOdds = prev/(1 - prev)                      % pretest odds
+postOdds = preOdds*LRpos                       % odds form of Bayes&#x27; rule
+PPV = postOdds/(1 + postOdds)                  % the same PPV as in 11.5
+o = 1e-4/(1 - 1e-4)*(0.9/0.1); rarePPV = o/(1 + o)  % rare disease: the PPV stays tiny
+o2 = postOdds*LRpos; twoPos = o2/(1 + o2)      % two positive results, independent given the status
+accTest = sens*prev + spec*(1 - prev)          % accuracy of the test
+accNeg = 1 - prev                              % accuracy of &quot;always negative&quot; is higher</pre>
+<pre class="out">LRpos =
+   18.0000
+LRneg =
+    0.1053
+preOdds =
+    0.0101
+postOdds =
+    0.1818
+PPV =
+    0.1538
+rarePPV =
+   8.9928e-04
+twoPos =
+    0.7660
+accTest =
+    0.9495
+accNeg =
+    0.9900</pre>
+</details>
+<p>So the likelihood ratio describes the test, and the pretest odds describe the patient. Section <a class="xr" href="#s12-2">12.2</a> extends the ratio from one result to a score with many values.</p>
+
+<div class="mis"><p class="box-t">Common misconception</p><p>"The accuracy \(P(\text{correct})\) summarizes a test." The accuracy is \(\mathrm{sens}\cdot\mathrm{prev}+\mathrm{spec}\,(1-\mathrm{prev})\), so it mixes the two error rates with weights set by the prevalence. The test of <a class="xr" href="11-tab2.html#s11-5">11.5</a>, with the prevalence 0.01, has the accuracy 0.9495. A "test" that calls every person negative has the accuracy 0.99 and finds no sick person. The separating attribute: the accuracy depends on the population, and the pair \((\mathrm{sens},\mathrm{spec})\) does not.</p><p>"A test with a large \(\mathrm{LR}^+\) makes a positive patient probably sick." The ratio only multiplies the pretest odds. With \(\mathrm{LR}^+=9\) and the prevalence 0.0001, the PPV is 0.0009.</p></div>
+<div class="selftest"><h4>Self-test 12.1</h4>
+<div class="quiz" id="ex-12-1-1"><p><a class="qn" href="#ex-12-1-1">Exercise 12.1.1</a> <span class="r b">■ medium</span> <p>A test has the sensitivity 0.8 and the specificity 0.9. (a) Compute \(\mathrm{LR}^+\) and \(\mathrm{LR}^-\). (b) A patient has the pretest probability 0.2. Find the probability of disease after a positive result and after a negative result.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Definition <a class="xr" href="#L12-1">12.1</a>. Then turn the probability into odds, multiply by the likelihood ratio (Theorem <a class="xr" href="#L12-2">12.2</a>), and turn the odds back with \(p=O/(1+O)\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>(a) By Definition <a class="xr" href="#L12-1">12.1</a>:</p>\[ \begin{aligned} \mathrm{LR}^+&=\frac{0.8}{1-0.9}=8\\ \mathrm{LR}^-&=\frac{1-0.8}{0.9}=0.222 \end{aligned} \]<p>(b) The pretest odds are \(0.2/0.8=0.25\). Theorem <a class="xr" href="#L12-2">12.2</a> multiplies them by the likelihood ratio:</p>\[ \begin{aligned} O(D\mid+)&=8\cdot0.25=2\\ P(D\mid+)&=\frac{2}{1+2}=0.667\\ O(D\mid-)&=0.222\cdot0.25=0.0556\\ P(D\mid-)&=\frac{0.0556}{1.0556}=0.0526 \end{aligned} \]<p>Answer: \(\mathrm{LR}^+=8\) and \(\mathrm{LR}^-=0.222\). A positive result raises the probability from 0.2 to 0.667. A negative result lowers it to 0.053.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-12-1-2"><p><a class="qn" href="#ex-12-1-2">Exercise 12.1.2</a> <span class="r b">■ medium</span> <p>(a) Show that the PPV equals 0.5 exactly when \(\mathrm{LR}^+=(1-\mathrm{prev})/\mathrm{prev}\). (b) A disease has the prevalence 0.001. A test has the sensitivity 0.99. Which specificity does the test need for a PPV of at least 0.5?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>A probability of 0.5 means the odds 1. Use Theorem <a class="xr" href="#L12-2">12.2</a>, and solve for the likelihood ratio.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>(a) The PPV is 0.5 when the posttest odds are 1. By Theorem <a class="xr" href="#L12-2">12.2</a>:</p>\[ \begin{aligned} 1&=\mathrm{LR}^+\cdot\frac{\mathrm{prev}}{1-\mathrm{prev}}\\ \mathrm{LR}^+&=\frac{1-\mathrm{prev}}{\mathrm{prev}} \end{aligned} \]<p>(b) With \(\mathrm{prev}=0.001\), the test needs \(\mathrm{LR}^+\ge0.999/0.001=999\). Insert Definition <a class="xr" href="#L12-1">12.1</a> and solve for the specificity:</p>\[ \begin{aligned} \frac{0.99}{1-\mathrm{spec}}&\ge999\\ 1-\mathrm{spec}&\le\frac{0.99}{999}=0.000991\\ \mathrm{spec}&\ge0.99901 \end{aligned} \]<p>Answer: the likelihood ratio must equal the inverse of the pretest odds. For a rare disease with the prevalence 0.001, the test must be negative for more than 999 of 1000 healthy people.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s12-2">12.2 The ROC curve and the Neyman–Pearson lemma <a class="hl" href="#s12-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>30–40 min</span></p>
+<p class="secq">Which threshold to use, and which test is best?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://youtu.be/4jRBRDbJemM">Video: StatQuest, ROC and AUC</a>: a curve built point by point.</li><li><a href="https://www.statlearning.com">James and others, An Introduction to Statistical Learning</a>, section 4.4: ROC curves for classifiers.</li><li><a href="https://egarpor.github.io/SI-UC3M/hyptest.html">García-Portugués and Molina, Statistical Inference</a>, Theorem 6.1: the same results at the same level.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="#s12-1">12.1</a> judged a test with two possible results.</p>
+<p>Many tests measure a number, the score, and call a result positive above a threshold. Examples are the level of a protein in the blood, or the output of a radar receiver. Let \(X\) be the score and \(c\) the threshold. Which threshold is best, and how good is the score over all thresholds? First, the sensitivity and the specificity depend on \(c\):</p>
+\[ \mathrm{TPR}(c)=P(X\gt c\mid D),\qquad \mathrm{FPR}(c)=P(X\gt c\mid\bar D)=1-\mathrm{spec}(c) \]
+<ul class="vars"><li>\(\mathrm{TPR}\): the true positive rate, the sensitivity at the threshold \(c\). \(\mathrm{FPR}\): the false positive rate, the share of healthy people above \(c\).</li></ul>
+<p>A higher threshold lowers both rates. A plot of the two rates against each other shows all thresholds at once.</p>
+<div class="key"><p><span class="lab" id="L12-3">Definition 12.3</span> (ROC curve). Let a test give each person a real score, and call a score above \(c\) positive. Let \(\mathrm{TPR}(c)\) be the probability that a case has a score above \(c\), and \(\mathrm{FPR}(c)\) the probability that a control has one. The <b>receiver operating characteristic</b> (ROC) curve is the set of the points \((\mathrm{FPR}(c),\mathrm{TPR}(c))\) for all real \(c\), together with \((0,0)\) and \((1,1)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>It runs from \((1,1)\) at a very low \(c\) to \((0,0)\) at a very high \(c\). A perfect score passes through \((0,1)\). A score that is independent of the disease gives \(\mathrm{TPR}=\mathrm{FPR}\), the diagonal.</p>
+<p>Take a tiny example with 5 healthy controls and 5 sick cases. The control scores are 1.2, 2.0, 2.9, 3.5, 5.1. The case scores are 2.5, 4.0, 4.8, 6.2, 7.0. Call a score positive if it is at least \(c\):</p>
+<table>
+<tr><th>\(c\)</th><th>7.0</th><th>6.2</th><th>5.1</th><th>4.8</th><th>4.0</th><th>3.5</th><th>2.9</th><th>2.5</th><th>2.0</th><th>1.2</th></tr>
+<tr><td>TPR</td><td class="n">0.2</td><td class="n">0.4</td><td class="n">0.4</td><td class="n">0.6</td><td class="n">0.8</td><td class="n">0.8</td><td class="n">0.8</td><td class="n">1.0</td><td class="n">1.0</td><td class="n">1.0</td></tr>
+<tr><td>FPR</td><td class="n">0</td><td class="n">0</td><td class="n">0.2</td><td class="n">0.2</td><td class="n">0.2</td><td class="n">0.4</td><td class="n">0.6</td><td class="n">0.6</td><td class="n">0.8</td><td class="n">1.0</td></tr>
+</table>
+<p>Each case score moves the curve up by \(1/5\), and each control score moves it right by \(1/5\). So the empirical ROC curve is a staircase.</p>
+<p>The ROC curve is a picture of the two errors of <a class="xr" href="04-tests.html#s4-1">4.1</a>. Take "healthy" as \(H_0\) and "positive" as a rejection. Then the FPR is the Type I error rate \(\alpha\), and the TPR is the power \(1-\beta\). Section <a class="xr" href="11-tab2.html#s11-5">11.5</a> made this translation for one threshold. The ROC curve shows it for every threshold at once.</p>
+<h4>The binormal model <span class="r b">■ medium</span></h4>
+<p>Read \(N(\mu,\sigma^2)\) as "normal, with the mean \(\mu\) and the variance \(\sigma^2\)". The simplest model of a score shifts one bell curve against another.</p>
+<div class="key"><p><span class="lab" id="L12-4">Definition 12.4</span> (binormal model). Let \(d'\) be a real number. In the <b>binormal model</b>, the scores of controls are \(N(0,1)\), and the scores of cases are \(N(d',1)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> The number \(d'\) is the sensitivity index of signal detection theory.</p>
+<p>Read \(d'\) as "d prime", one number, not a derivative. It is the shift of the means in units of the common standard deviation, like the effect \(d\) of <a class="xr" href="04-tests.html#s4-5">4.5</a>. Recall from 4.5 that \(\Phi(x)\) is "the chance that a standard normal variable is below \(x\)". And \(z_q\) is "the point with the chance \(q\) below it". Solve the FPR for \(c\). Then insert \(c\) into the TPR:</p>
+\[ \begin{aligned} \mathrm{FPR}&=1-\Phi(c)\\ c&=z_{1-\mathrm{FPR}}=-z_{\mathrm{FPR}}\\ \mathrm{TPR}&=P(Z_0+d'\gt c)\\ &=1-\Phi(c-d')\\ &=\Phi(d'-c)\\ &=\Phi(d'+z_{\mathrm{FPR}}) \end{aligned} \]
+<ul class="vars"><li>\(d'\): the sensitivity index, \((\mu_D-\mu_{\bar D})/\sigma\). \(Z_0\): a standard normal variable, as in <a class="xr" href="04-tests.html#s4-5">4.5</a>. \(z_{\mathrm{FPR}}\): the FPR quantile of \(N(0,1)\), negative for an FPR below 0.5.</li></ul>
+<p>This is the one-sided power \(\pi_1(\lambda)=\Phi(\lambda-z_{1-\alpha})\) of Theorem <a class="xr" href="04-tests.html#L4-10">4.10</a>, with \(\lambda=d'\) and \(\alpha=\mathrm{FPR}\). So the binormal ROC curve is the power of the one-sided z-test at every level. For instance, \(d'=1.5\) gives the TPR 0.442 at the FPR 0.05, 0.745 at 0.2, and 0.933 at 0.5.</p>
+<h4>Radar, and the best possible detector <span class="r b">■ medium</span></h4>
+<p>The ROC curve comes from radar. Engineers developed it in World War II to rate how well a receiver detects aircraft (Source: <a href="https://en.wikipedia.org/wiki/Receiver_operating_characteristic">Wikipedia</a>). The receiver decides "target" or "noise only". Its FPR is the false alarm probability \(P_{FA}\), and its TPR is the detection probability \(P_D\) (Source: <a href="https://en.wikipedia.org/wiki/Detection_theory">Wikipedia</a>).</p>
+<p>Which score gives the best ROC curve? Neyman and Pearson answered this for two simple hypotheses (Sources: <a href="https://doi.org/10.1098/rsta.1933.0009">Neyman and Pearson 1933</a>, <a href="https://en.wikipedia.org/wiki/Neyman%E2%80%93Pearson_lemma">Wikipedia</a>). Let the data \(x\) have the density \(f_0\) under \(H_0\) and \(f_1\) under \(H_1\). A test is a decision function \(\phi(x)\), read "phi of x", with 1 for "reject \(H_0\)" and 0 for "do not reject". Its size and power are expectations of an indicator, by <a class="xr" href="01-prob.html#s1-5">1.5</a>:</p>
+\[ \alpha(\phi)=E_0[\phi(X)]=\int\phi f_0\,dx,\qquad \text{power}(\phi)=E_1[\phi(X)]=\int\phi f_1\,dx,\qquad \ell(x)=\frac{f_1(x)}{f_0(x)} \]
+<ul class="vars"><li>\(\phi\): the decision function of a test. \(E_0\), \(E_1\): expectations under \(H_0\) and \(H_1\), read "the average if \(H_0\) is true" and "the average if \(H_1\) is true". \(\ell(x)\), read "ell of x": the likelihood ratio, with the alternative on top as in <a class="xr" href="#s12-1">12.1</a>. The likelihood ratio test \(\phi_k\) rejects when \(\ell(x)\gt k\), and does not reject when \(\ell(x)\lt k\).</li></ul>
+<p>The intuition is a budget. Each small region \(dx\) adds \(f_0(x)\,dx\) to the false alarm probability and \(f_1(x)\,dx\) to the detection probability. With a fixed budget \(\alpha\), the best purchase takes the regions with the highest value per cost, \(f_1/f_0\). That is the likelihood ratio test.</p>
+<div class="key"><p><span class="lab" id="L12-5">Theorem 12.5</span> (Neyman–Pearson lemma). Let \(X\) be data with the density or the probability function \(f_0\) under \(H_0\) and \(f_1\) under \(H_1\), and let \(E_0\) and \(E_1\) be the expectations under each. A test is a function \(\phi\) with values in \([0,1]\): it rejects \(H_0\) with the probability \(\phi(x)\) when \(X=x\). Let \(k\ge0\), and let \(\phi_k\) be a test with \(\phi_k(x)=1\) if \(f_1(x)\gt kf_0(x)\), and \(\phi_k(x)=0\) if \(f_1(x)\lt kf_0(x)\). Let \(\alpha=E_0[\phi_k(X)]\). Then every test \(\phi\) with \(E_0[\phi(X)]\le\alpha\) has \(E_1[\phi(X)]\le E_1[\phi_k(X)]\).</p>
+<p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/hyptest.html">Statistical Inference</a>, Theorem 6.1.)</p>
+</div>
+<details><summary>Proof: Theorem 12.5 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must show that no test with a size of at most \(\alpha\) has more power than \(\phi_k\).</p>
+<p>First show a pointwise inequality, for every \(x\):</p>
+\[ \big(\phi_k(x)-\phi(x)\big)\big(f_1(x)-kf_0(x)\big)\ge0 \]
+<p>If \(f_1(x)\gt kf_0(x)\), then \(\phi_k(x)=1\). The first factor is \(1-\phi(x)\ge0\), and the second factor is positive. If \(f_1(x)\lt kf_0(x)\), then \(\phi_k(x)=0\). The first factor is \(-\phi(x)\le0\), and the second factor is negative. If \(f_1(x)=kf_0(x)\), the product is 0. So the product is never negative.</p>
+<p>Integrate the inequality over \(x\). Expand the product, and use the size \(\alpha\) of \(\phi_k\):</p>
+\[ \begin{aligned} 0&\le\int(\phi_k-\phi)(f_1-kf_0)\,dx\\ &=\int\phi_kf_1\,dx-\int\phi f_1\,dx-k\Big(\int\phi_kf_0\,dx-\int\phi f_0\,dx\Big)\\ &=E_1[\phi_k]-E_1[\phi]-k\big(\alpha-E_0[\phi]\big) \end{aligned} \]
+<p>Move the last term to the left side. It is at least 0, because \(k\ge0\) and \(E_0[\phi]\le\alpha\):</p>
+\[ \begin{aligned} E_1[\phi_k]-E_1[\phi]&\ge k\big(\alpha-E_0[\phi]\big)\\ &\ge0 \end{aligned} \]
+
+<p class="src"></p>
+<p>This proves Theorem 12.5. ∎</p>
+</details>
+<p><b>Remark.</b> For discrete data, sums replace the integrals. In words: among all tests of a given size, a likelihood ratio test has the largest power.</p>
+
+<p>Each threshold \(k\) gives one point of the ROC curve of \(\ell(X)\). So Theorem <a class="xr" href="#L12-5">12.5</a> says this: at each FPR, no other score computed from \(X\) has a higher TPR. The ROC curve of the likelihood ratio lies on or above every other ROC curve from the same data. An increasing function of \(\ell\), such as \(\ln\ell\), orders the data in the same way, so it has the same ROC curve.</p>
+<p>In the binormal model, the likelihood ratio is the ratio of two normal densities. The terms in \(x^2\) cancel:</p>
+\[ \begin{aligned} \ell(x)&=\frac{e^{-(x-d')^2/2}}{e^{-x^2/2}}\\ &=e^{\big(x^2-(x-d')^2\big)/2}\\ &=e^{d'x-d'^2/2} \end{aligned} \]
+<p>For \(d'\gt0\), \(\ell\) increases with \(x\). So a threshold on the score itself is the likelihood ratio test, and the binormal ROC curve is the best possible one.</p>
+<p>The slope of an ROC curve is a likelihood ratio. Let \(g_0\) and \(g_1\) be the densities of the score for controls and cases. Then \(\mathrm{FPR}(c)=\int_c^\infty g_0\) and \(\mathrm{TPR}(c)=\int_c^\infty g_1\). Differentiate both with respect to \(c\), and divide:</p>
+\[ \begin{aligned} \frac{d\,\mathrm{TPR}}{d\,\mathrm{FPR}}&=\frac{-g_1(c)}{-g_0(c)}\\ &=\frac{g_1(c)}{g_0(c)} \end{aligned} \]
+<p>For the likelihood ratio score, the slope falls as the curve moves right, because the threshold falls. So the best ROC curve is concave. Also, the straight line from \((0,0)\) to one point has the slope \(\mathrm{TPR}/\mathrm{FPR}=\mathrm{sens}/(1-\mathrm{spec})\). That is the \(\mathrm{LR}^+\) of <a class="xr" href="#s12-1">12.1</a>.</p>
+<h4>The matched filter <span class="r b">■ medium</span></h4>
+<p>A radar receiver samples \(n\) values of the received signal. Under \(H_0\), \(x=w\), pure noise with independent \(N(0,\sigma^2)\) samples. Under \(H_1\), \(x=s+w\) with a known pulse \(s\). Recall the inner product \(s\cdot x=\sum_ks_kx_k\) and the norm \(\|s\|=\sqrt{s\cdot s}\) (Source: <a href="https://en.wikipedia.org/wiki/Dot_product">Wikipedia</a>). Take the log of the ratio of the two normal densities. Expand \(\|x-s\|^2=\|x\|^2-2s\cdot x+\|s\|^2\):</p>
+\[ \begin{aligned} \ln\ell(x)&=\frac{\|x\|^2-\|x-s\|^2}{2\sigma^2}\\ &=\frac{2s\cdot x-\|s\|^2}{2\sigma^2} \end{aligned} \]
+<p>This is an increasing function of \(T=s\cdot x\). So by Theorem <a class="xr" href="#L12-5">12.5</a>, the best detector correlates the input with the known pulse and compares the result with a threshold. That detector is the matched filter (Source: <a href="https://en.wikipedia.org/wiki/Matched_filter">Wikipedia</a>). The Neyman–Pearson lemma is the reason why the matched filter is optimal for a known pulse in white Gaussian noise.</p>
+<p>A sum of independent normals is normal, with the variances added (<a class="xr" href="01-prob.html#s1-2">1.2</a>). So \(T\) is \(N(0,\sigma^2\|s\|^2)\) under \(H_0\), and \(N(\|s\|^2,\sigma^2\|s\|^2)\) under \(H_1\). Divide the shift by the standard deviation:</p>
+\[ \begin{aligned} d'&=\frac{\|s\|^2}{\sigma\|s\|}\\ &=\frac{\|s\|}{\sigma}\\ P_D&=\Phi\big(\|s\|/\sigma+z_{P_{FA}}\big) \end{aligned} \]
+<ul class="vars"><li>\(\|s\|^2\): the energy of the pulse. \(\sigma^2\): the noise variance per sample. \(P_D\), \(P_{FA}\): the detection and the false alarm probabilities. Only the energy-to-noise ratio enters, not the shape of the pulse.</li></ul>
+<p>Take a half-sine pulse of 16 samples with \(\|s\|=2\), and \(\sigma=1\). So \(d'=2\), and at \(P_{FA}=0.01\) the matched filter detects with \(P_D=\Phi(2-2.326)=0.372\). A simpler boxcar detector sums the 16 samples. Its \(d'\) is \(\sum_ks_k/(\sigma\sqrt{16})=1.804\), and its \(P_D\) is 0.301. A simulation of \(10^5\) pulses gives 0.372 and 0.306.</p>
+<details><summary>MATLAB: Compare the ROC of a matched filter with the ROC of a boxcar detector</summary>
+<pre>rng(51); n = 16; R = 1e5; k = (1:n)&#x27;;
+s = 2*sqrt(2/n)*sin(pi*(k - 0.5)/n);           % half-sine pulse with norm(s) = 2, noise sigma = 1
+X0 = randn(n, R); X1 = s + randn(n, R);        % noise only, and pulse plus noise
+T0 = s&#x27;*X0; T1 = s&#x27;*X1;                        % matched filter: inner product with the pulse
+B0 = sum(X0); B1 = sum(X1);                    % boxcar detector: plain sum of the samples
+c = quantile(T0, 0.99); cb = quantile(B0, 0.99);  % thresholds for the false alarm rate 0.01
+pdSim = [mean(T1 &gt; c), mean(B1 &gt; cb)]          % detection rates: matched filter, boxcar
+dprime = [norm(s), sum(s)/sqrt(n)]             % d&#x27; of the two detectors
+pdTheory = normcdf(dprime + norminv(0.01))     % binormal ROC: TPR = Phi(d&#x27; + z_FPR)
+lab = [zeros(1, R) ones(1, R)];
+[~, ~, ~, aucMF] = perfcurve(lab, [T0 T1], 1); [~, ~, ~, aucBox] = perfcurve(lab, [B0 B1], 1);
+auc = [aucMF, aucBox]                          % the matched filter has the larger area
+aucTheory = normcdf(dprime/sqrt(2))            % binormal area Phi(d&#x27;/sqrt(2)), by 12.3</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/norm.html"><code>norm</code></a>, <a href="https://www.mathworks.com/help/stats/normcdf.html"><code>normcdf</code></a>, <a href="https://www.mathworks.com/help/stats/norminv.html"><code>norminv</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/stats/perfcurve.html"><code>perfcurve</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/pi.html"><code>pi</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/quantile.html"><code>quantile</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sin.html"><code>sin</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">pdSim =
+    0.3716    0.3063
+dprime =
+    2.0000    1.8035
+pdTheory =
+    0.3721    0.3005
+auc =
+    0.9207    0.8984
+aucTheory =
+    0.9214    0.8989</pre>
+</details>
+<p>The ROC curve shows every threshold, but a test must use one. The prevalence and the costs of the two errors choose the point on the curve. A miss costs \(C_{FN}\), and a false alarm costs \(C_{FP}\). The expected cost per person is \(C_{FN}\,\mathrm{prev}\,(1-\mathrm{TPR})+C_{FP}\,(1-\mathrm{prev})\,\mathrm{FPR}\). Set its derivative along the curve to zero:</p>
+\[ \begin{aligned} -C_{FN}\,\mathrm{prev}\,\frac{d\,\mathrm{TPR}}{d\,\mathrm{FPR}}+C_{FP}\,(1-\mathrm{prev})&=0\\ \frac{d\,\mathrm{TPR}}{d\,\mathrm{FPR}}&=\frac{C_{FP}\,(1-\mathrm{prev})}{C_{FN}\,\mathrm{prev}} \end{aligned} \]
+<p>Take the prevalence 0.01, and a miss that costs 10 false alarms. The best slope is \(0.99/(10\cdot0.01)=9.9\). In the binormal model with \(d'=1.5\), the slope is \(\ell(c)\), so \(c=(\ln9.9+1.5^2/2)/1.5=2.28\). There the FPR is 0.011 and the TPR is 0.218.</p>
+<p>But a threshold on the score is not always the likelihood ratio test. Let cases have scores \(N(0,4)\) and controls \(N(0,1)\). Then \(\ln\ell(x)=3x^2/8-\ln2\), which grows with \(|x|\). So the best test is a threshold on \(|X|\), and a threshold on \(X\) wastes the information. Section <a class="xr" href="#s12-3">12.3</a> measures the loss.</p>
+<p>So the likelihood ratio gives the best ROC curve, and the costs and the prevalence choose its operating point. Section <a class="xr" href="#s12-3">12.3</a> reduces the whole curve to one number.</p>
+
+<div class="mis"><p class="box-t">Common misconception</p><p>"The ROC curve changes with the prevalence." The TPR and the FPR are probabilities given the disease status, so the curve is a property of the score. The prevalence changes only the best operating point, as the cost formula shows. The PPV at a point depends on the prevalence, by <a class="xr" href="#s12-1">12.1</a>.</p><p>"The matched filter detects some pulse shapes better than others of the same energy." Its \(d'\) is \(\|s\|/\sigma\), so only the energy-to-noise ratio enters, not the shape.</p><p>"Every score reaches the best ROC curve with a good threshold." A threshold only moves along the curve of one score. The likelihood ratio score lies on or above every other curve.</p><p>"The best operating point depends only on the ROC curve." The best slope is \(C_{FP}(1-\mathrm{prev})/(C_{FN}\,\mathrm{prev})\). For the prevalence 0.01 and a miss that costs 10 false alarms, the slope is 9.9.</p></div>
+<div class="selftest"><h4>Self-test 12.2</h4>
+<div class="quiz" id="ex-12-2-1"><p><a class="qn" href="#ex-12-2-1">Exercise 12.2.1</a> <span class="r b">■ medium</span> <p>In the binormal model with \(d'=1\), find the TPR at the FPR 0.05 and at the FPR 0.2. Which \(d'\) gives the TPR 0.8 at the FPR 0.05?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use \(\mathrm{TPR}=\Phi(d'+z_{\mathrm{FPR}})\) of <a class="xr" href="#s12-2">12.2</a>, with \(z_{0.05}=-1.645\) and \(z_{0.2}=-0.842\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>By <a class="xr" href="#s12-2">12.2</a>, \(\mathrm{TPR}=\Phi(d'+z_{\mathrm{FPR}})\):</p>\[ \begin{aligned} \mathrm{TPR}(0.05)&=\Phi(1-1.645)=\Phi(-0.645)=0.259\\ \mathrm{TPR}(0.2)&=\Phi(1-0.842)=\Phi(0.158)=0.563 \end{aligned} \]<p>For the TPR 0.8, apply \(\Phi^{-1}\) to both sides, and use \(z_{0.8}=0.842\):</p>\[ \begin{aligned} \Phi(d'+z_{0.05})&=0.8\\ d'-1.645&=0.842\\ d'&=2.486 \end{aligned} \]<p>Answer: 0.259 and 0.563. The score needs \(d'=2.49\), so the means must be about 2.5 standard deviations apart.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-12-2-2"><p><a class="qn" href="#ex-12-2-2">Exercise 12.2.2</a> <span class="r k">◆ hard</span> <p>One observation \(X\gt0\) has the density \(f_0(x)=e^{-x}\) under \(H_0\) and \(f_1(x)=\tfrac12e^{-x/2}\) under \(H_1\). (a) Find the most powerful test of size 0.05 and its power. (b) Find the whole ROC curve, and its area.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compute \(\ell(x)=f_1(x)/f_0(x)\), and check that it increases in \(x\). Then Theorem <a class="xr" href="#L12-5">12.5</a> says: reject for a large \(x\). The tail of \(e^{-x}\) is \(P_0(X\gt c)=e^{-c}\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>(a) The likelihood ratio increases in \(x\):</p>\[ \begin{aligned} \ell(x)&=\frac{\tfrac12e^{-x/2}}{e^{-x}}\\ &=\tfrac12e^{x/2} \end{aligned} \]<p>So by Theorem <a class="xr" href="#L12-5">12.5</a>, the most powerful test rejects when \(X\gt c\). Set the size to 0.05, and compute the power:</p>\[ \begin{aligned} P_0(X\gt c)&=e^{-c}=0.05\\ c&=\ln20=2.996\\ P_1(X\gt c)&=e^{-c/2}=\sqrt{0.05}=0.224 \end{aligned} \]<p>(b) For any \(c\), \(\mathrm{FPR}=e^{-c}\) and \(\mathrm{TPR}=e^{-c/2}\). So \(\mathrm{TPR}=\sqrt{\mathrm{FPR}}\). Integrate:</p>\[ \begin{aligned} \mathrm{AUC}&=\int_0^1\sqrt u\,du\\ &=\Big[\tfrac23u^{3/2}\Big]_0^1=\tfrac23 \end{aligned} \]<p>Check with Theorem <a class="xr" href="#L12-7">12.7</a>. Exponential variables with the rates 1 and \(\tfrac12\) give \(P(X_1\gt X_0)=1/(1+\tfrac12)=\tfrac23\).</p><p>Answer: reject when \(X\gt2.996\), with the power 0.224. The ROC curve is \(\mathrm{TPR}=\sqrt{\mathrm{FPR}}\), with the area \(2/3\).</p><p class="src">(Sources: Rice, Mathematical Statistics, 9.2, and <a href="https://en.wikipedia.org/wiki/Neyman%E2%80%93Pearson_lemma">Wikipedia</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s12-3">12.3 The area under the curve is a Mann–Whitney statistic <a class="hl" href="#s12-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>? optional</span><span>25–30 min</span></p>
+<p class="secq">What does the AUC count?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://en.wikipedia.org/wiki/Receiver_operating_characteristic">Wikipedia: Receiver operating characteristic</a>: the AUC as a probability.</li><li><a href="https://doi.org/10.1214/aoms/1177730491">Mann and Whitney, 1947</a>: the statistic behind the AUC. ◆&nbsp;hard</li></ul></aside>
+<p class="tie">The curve of <a class="xr" href="#s12-2">12.2</a> shows every threshold.</p>
+<p>A comparison of two scores often needs one number per ROC curve. The usual number is the area under the curve.</p>
+<div class="key"><p><span class="lab" id="L12-6">Definition 12.6</span> (AUC). The <b>area under the curve</b> (AUC) is the area under the ROC curve. It is the integral of the TPR as a function of the FPR from 0 to 1.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>A score without information has the AUC 0.5, the area under the diagonal. A perfect score has the AUC 1.</p>
+<p>In the tiny example of <a class="xr" href="#s12-2">12.2</a>, split the staircase into five columns of width 0.2, one for each control. The height of a column is the TPR at that control score, that is, the share of cases above it:</p>
+\[ \begin{aligned} \mathrm{AUC}&=0.2\,(0.4+0.8+0.8+1.0+1.0)\\ &=0.2\cdot4.0\\ &=0.8 \end{aligned} \]
+<p>The heights count wins. The control 5.1 is beaten by 2 cases, 3.5 and 2.9 by 4 cases each, and 2.0 and 1.2 by 5 cases each. The total \(2+4+4+5+5=20\) is the Mann–Whitney \(U\) of <a class="xr" href="08-mw.html#s8-1">8.1</a>, with the cases as group A. And \(20/(5\cdot5)=0.8\).</p>
+<div class="key"><p><span class="lab" id="L12-7">Theorem 12.7</span> (the AUC is a probability of the correct order).</p>
+<ol><li>Let \(m\ge1\) cases have the scores \(x_1,\dots,x_m\), and \(n\ge1\) controls the scores \(y_1,\dots,y_n\). The area under their empirical ROC curve, with neighboring points joined by line segments, is \[ \widehat{\mathrm{AUC}}=\frac U{mn},\qquad U=\sum_{i=1}^m\sum_{j=1}^n\Big(\mathbf 1\{x_i\gt y_j\}+\tfrac12\,\mathbf 1\{x_i=y_j\}\Big) \]</li><li>Let the score \(X_1\) of a random case and the score \(X_0\) of a random control be independent, each with a density. Then \(\mathrm{AUC}=P(X_1\gt X_0)\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(U\) is the Mann–Whitney statistic of 8.1, with a tie counted as one half.</li></ul>
+<details><summary>Proof: Theorem 12.7 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find the two areas.</p>
+<p><b>1.</b> Take the empirical curve. Lower the threshold from above the largest score to below the smallest. Each case score that the threshold passes moves the curve up by \(1/m\). Each control score moves it right by \(1/n\).</p>
+<p>The step to the right at \(y_j\) happens at the height \(\#\{i:x_i\gt y_j\}/m\). Read \(\#\{i:x_i\gt y_j\}\) as "the number of cases \(i\) with a score above \(y_j\)". So the column of \(y_j\) has this area:</p>
+\[ \frac1n\cdot\frac{\#\{i:x_i\gt y_j\}}{m}=\frac1{mn}\sum_{i=1}^m\mathbf 1[x_i\gt y_j] \]
+<p>Add the columns over \(j\). The double sum of indicators is \(U\). A tie of a case and a control moves the curve up and right at once. The diagonal step adds a triangle, which is half of the rectangle, so the tie counts \(\tfrac12\).</p>
+<p>This proves part 1.</p>
+<p><b>2.</b> Write \(G_0\) for the CDF of \(X_0\) and \(g_0\) for its density. Then \(\mathrm{FPR}(c)=1-G_0(c)\), so \(d\,\mathrm{FPR}=-g_0(c)\,dc\). As the FPR runs from 0 to 1, the threshold \(c\) runs from \(+\infty\) to \(-\infty\). The last step conditions on \(X_0=c\), and uses the law of total probability with the independence of \(X_1\) and \(X_0\):</p>
+\[ \begin{aligned} \mathrm{AUC}&=\int_0^1\mathrm{TPR}\;d\,\mathrm{FPR}\\ &=\int_{+\infty}^{-\infty}\mathrm{TPR}(c)\,\big(-g_0(c)\big)\,dc\\ &=\int_{-\infty}^{\infty}P(X_1\gt c)\,g_0(c)\,dc\\ &=P(X_1\gt X_0) \end{aligned} \]
+
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>So the AUC is the \(P(A\gt B)\) of <a class="xr" href="08-mw.html#s8-3">8.3</a>, with the cases as A and the controls as B. In words: pick one sick and one healthy person at random. The AUC is the probability that the sick person has the higher score.</p>
+<p>In the binormal model, \(X_1-X_0\) is a difference of independent normals. Its mean is \(d'\), and its variance is \(1+1=2\), by <a class="xr" href="01-prob.html#s1-2">1.2</a>. So the AUC has a closed form:</p>
+\[ \begin{aligned} \mathrm{AUC}&=P(X_1-X_0\gt0)\\ &=P\big(d'+\sqrt2\,Z_0\gt0\big)\\ &=\Phi\big(d'/\sqrt2\big) \end{aligned} \]
+<p>For instance, \(d'=1.5\) gives \(\Phi(1.061)=0.856\). The matched filter of <a class="xr" href="#s12-2">12.2</a> has \(d'=2\) and the AUC 0.921. The boxcar has \(d'=1.804\) and the AUC 0.899. The simulation of <a class="xr" href="#s12-2">12.2</a> gives 0.921 and 0.898.</p>
+<p>The test of "the score has no information" is the Mann–Whitney test of <a class="xr" href="08-mw.html#s8-2">8.2</a>. Its null hypothesis says that cases and controls have the same score distribution, so the AUC is \(\tfrac12\). For the tiny example, \(U=20\), and the exact one-sided p-value is 0.0754.</p>
+<h4>A confidence interval <span class="r b">■ medium</span></h4>
+<p>The \(mn\) indicators in \(U\) share members, so they are dependent. Two pairs with the same control are positively correlated, and so are two pairs with the same case. The variance of a sum is the sum of all variances and covariances (<a class="xr" href="01-prob.html#s1-2">1.2</a>). Let \(A=P(X_1\gt X_0)\), and define two more probabilities:</p>
+\[ Q_1=P(X_1\gt X_0,\ X_1'\gt X_0),\qquad Q_2=P(X_1\gt X_0,\ X_1\gt X_0') \]
+<ul class="vars"><li>\(X_1,X_1'\): the scores of two different random cases. \(X_0,X_0'\): the scores of two different random controls. \(Q_1\): two cases both beat one control. \(Q_2\): one case beats two controls.</li></ul>
+<p>Each indicator has the variance \(A(1-A)\), by <a class="xr" href="01-prob.html#s1-5">1.5</a>. A pair of indicators that share a control has the covariance \(Q_1-A^2\). There are \(n\,m(m-1)\) such ordered pairs. A pair that shares a case has the covariance \(Q_2-A^2\), and there are \(m\,n(n-1)\) of them. Pairs without a shared member are independent. Add all terms, and divide by \((mn)^2\):</p>
+\[ \begin{aligned} \operatorname{Var}(U)&=mnA(1-A)+mn(m-1)(Q_1-A^2)+mn(n-1)(Q_2-A^2)\\ \operatorname{Var}\big(\widehat{\mathrm{AUC}}\big)&=\frac{A(1-A)+(m-1)(Q_1-A^2)+(n-1)(Q_2-A^2)}{mn} \end{aligned} \]
+<p>Read "iid" as "independent and identically distributed": separate draws from one distribution. Check under the null hypothesis. There \(A=\tfrac12\), and \(Q_1=Q_2=\tfrac13\), because each of three iid scores is the smallest with the probability \(\tfrac13\). Then \(Q_1-A^2=Q_2-A^2=\tfrac1{12}\). With \(N=m+n\):</p>
+\[ \begin{aligned} \operatorname{Var}(U)&=\frac{mn}{4}+\frac{mn(m-1)}{12}+\frac{mn(n-1)}{12}\\ &=\frac{mn\,(3+m-1+n-1)}{12}\\ &=\frac{mn(N+1)}{12} \end{aligned} \]
+<p>This is the null variance of <a class="xr" href="08-mw.html#s8-2">8.2</a>. Away from the null, \(Q_1\) and \(Q_2\) are unknown. Hanley and McNeil use \(Q_1=A/(2-A)\) and \(Q_2=2A^2/(1+A)\). These are the exact values when both scores are exponential. Then \(\widehat{\mathrm{AUC}}\pm1.96\,\mathrm{SE}\) is an approximate 95% interval, by <a class="xr" href="04-tests.html#s4-3">4.3</a>.</p>
+<p>Does the approximation work? Take 50 cases and 50 controls from the binormal model with \(d'=1.5\). The formula gives the SE 0.0384. A simulation of 20000 studies gives the mean AUC 0.855 and the standard deviation 0.0369. The exponential values of \(Q_1\) and \(Q_2\) are a little too large for normal scores.</p>
+<p>For small groups, the approximation fails. The tiny example has 5 cases and 5 controls. The SE is 0.148, and the interval \(0.8\pm1.96\cdot0.148\) is 0.509 to 1.091. An AUC above 1 is impossible, so the normal approximation fails for such small groups. A bootstrap interval avoids this, and section 25 develops the bootstrap.</p>
+<details><summary>MATLAB: Compute the AUC as U/(mn), and check the Hanley–McNeil standard error</summary>
+<pre>ctl = [1.2 2.0 2.9 3.5 5.1]; cas = [2.5 4.0 4.8 6.2 7.0];  % scores of 5 controls and 5 cases
+U = sum(cas&#x27; &gt; ctl, &#x27;all&#x27;)                     % wins of the cases over the controls
+[~, ~, st] = ranksum(cas, ctl); UfromW = st.ranksum - 5*6/2  % the same U from the rank sum of 8.1
+[~, ~, ~, auc] = perfcurve([zeros(1, 5) ones(1, 5)], [ctl cas], 1)  % area under the ROC = U/25
+pExact = ranksum(cas, ctl, &#x27;tail&#x27;, &#x27;right&#x27;, &#x27;method&#x27;, &#x27;exact&#x27;)     % exact test of AUC = 1/2
+A = 0.8; m = 5; n = 5; Q1 = A/(2 - A); Q2 = 2*A^2/(1 + A);
+seHM = sqrt((A*(1 - A) + (m - 1)*(Q1 - A^2) + (n - 1)*(Q2 - A^2))/(m*n))  % Hanley-McNeil SE
+rng(52); R = 2e4; aucs = zeros(R, 1);
+for r = 1:R, aucs(r) = mean(1.5 + randn(50, 1) &gt; randn(1, 50), &#x27;all&#x27;); end  % 50 cases, 50 controls, d&#x27; = 1.5
+simMeanSd = [mean(aucs), std(aucs)]            % compare with Phi(1.5/sqrt(2)) and the SE formula
+A = normcdf(1.5/sqrt(2)); Q1 = A/(2 - A); Q2 = 2*A^2/(1 + A);
+seHM50 = sqrt((A*(1 - A) + 49*(Q1 - A^2) + 49*(Q2 - A^2))/2500)  % Hanley-McNeil SE for 50 and 50</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/stats/normcdf.html"><code>normcdf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/stats/perfcurve.html"><code>perfcurve</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/stats/ranksum.html"><code>ranksum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">U =
+    20
+UfromW =
+    20
+auc =
+    0.8000
+pExact =
+    0.0754
+seHM =
+    0.1485
+simMeanSd =
+    0.8554    0.0369
+seHM50 =
+    0.0384</pre>
+</details>
+<p>An AUC of 0.5 also does not prove that a score is useless. In the last example of <a class="xr" href="#s12-2">12.2</a>, cases have scores \(N(0,4)\) and controls \(N(0,1)\). By symmetry, \(P(X_1\gt X_0)=\tfrac12\), so the AUC of \(X\) is 0.5.</p>
+<p>The likelihood ratio score \(|X|\) has the AUC \(P(2|Z|\gt|Z'|)\), with \(Z,Z'\) independent \(N(0,1)\). The ratio \(Z'/Z\) has the Cauchy distribution (Source: <a href="https://en.wikipedia.org/wiki/Cauchy_distribution">Wikipedia</a>). So the AUC is \(P(|Z'/Z|\lt2)=(2/\pi)\arctan2=0.705\). A simulation of \(10^6\) pairs gives 0.705.</p>
+<p>So the AUC is the probability that a random case outscores a random control. Section <a class="xr" href="#s12-4">12.4</a> turns to two measurements without a true status.</p>
+
+<div class="mis"><p class="box-t">Common misconception</p><p>"The AUC is the probability that the test classifies one patient correctly." The AUC ranks a pair of one case and one control. It uses no threshold and no prevalence. So it says nothing about the accuracy or the PPV of <a class="xr" href="#s12-1">12.1</a> at any threshold. The separating attribute: the AUC is about pairs, and the accuracy is about single people.</p><p>"The \(mn\) pairs in \(U\) are independent, so the AUC variance is \(A(1-A)/(mn)\)." Pairs that share a case or a control are correlated, and their covariances add the \(Q_1\) and \(Q_2\) terms.</p></div>
+<div class="selftest"><h4>Self-test 12.3</h4>
+<div class="quiz" id="ex-12-3-1"><p><a class="qn" href="#ex-12-3-1">Exercise 12.3.1</a> <span class="r b">■ medium</span> <p>The controls have the scores 3, 5, 6, 9. The cases have the scores 4, 7, 8, 10. Compute the AUC by counting wins. Check it with the rank sum of <a class="xr" href="08-mw.html#s8-1">8.1</a>.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>For each case, count the controls below it. Then divide \(U\) by \(mn=16\), by Theorem <a class="xr" href="#L12-7">12.7</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The wins of the cases: 4 beats 3, and 7 and 8 beat 3, 5, 6 each, and 10 beats all four. So \(U=1+3+3+4=11\). By Theorem <a class="xr" href="#L12-7">12.7</a>:</p>\[ \begin{aligned} \widehat{\mathrm{AUC}}&=\frac{U}{mn}\\ &=\frac{11}{16}=0.6875 \end{aligned} \]<p>The combined order is 3, 4, 5, 6, 7, 8, 9, 10. The ranks of the cases are 2, 5, 6, 8, so \(W=21\). By <a class="xr" href="08-mw.html#s8-1">8.1</a>:</p>\[ \begin{aligned} U&=W-\frac{m(m+1)}{2}\\ &=21-10=11 \end{aligned} \]<p>Answer: \(\mathrm{AUC}=0.6875\). Both counts give \(U=11\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-12-3-2"><p><a class="qn" href="#ex-12-3-2">Exercise 12.3.2</a> <span class="r b">■ medium</span> <span class="tag">MATLAB</span> <p>Write a MATLAB script that draws 200 case scores from \(N(1,1)\) and 200 control scores from \(N(0,1)\), with rng(1). Compute the AUC with perfcurve, and \(U/(mn)\) from ranksum. Compare both with the binormal value of <a class="xr" href="#s12-3">12.3</a>.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The fourth output of perfcurve is the AUC. The output stats of ranksum has the field ranksum, the rank sum \(W\) of the first sample. Then \(U=W-m(m+1)/2\), by <a class="xr" href="08-mw.html#s8-1">8.1</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><pre><code>rng(1); m = 200; n = 200;
+x1 = 1 + randn(m, 1); x0 = randn(n, 1);
+[~, ~, ~, auc] = perfcurve([ones(m, 1); zeros(n, 1)], [x1; x0], 1)
+[p, ~, st] = ranksum(x1, x0);
+U = st.ranksum - m*(m + 1)/2
+aucFromU = U/(m*n)
+aucTheory = normcdf(1/sqrt(2))
+p</code></pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/normcdf.html"><code>normcdf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/stats/perfcurve.html"><code>perfcurve</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/stats/ranksum.html"><code>ranksum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p><p>Output:</p><pre><code>auc =
+    0.7486
+U =
+       29945
+aucFromU =
+    0.7486
+aucTheory =
+    0.7602
+p =
+   7.8719e-18</code></pre><p>The two estimates agree to every digit, as Theorem <a class="xr" href="#L12-7">12.7</a> says. The binormal value is \(\Phi(1/\sqrt2)=0.760\), by <a class="xr" href="#s12-3">12.3</a>. The SE of the estimate is about 0.024, so the estimate 0.749 differs from it by about 0.5 SE. The Mann–Whitney test rejects \(\mathrm{AUC}=\tfrac12\) with \(p=7.9\cdot10^{-18}\).</p><p class="src">(Source: MATLAB <a href="https://www.mathworks.com/help/stats/perfcurve.html">perfcurve</a> documentation)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-12-3-3"><p><a class="qn" href="#ex-12-3-3">Exercise 12.3.3</a> <span class="r k">◆ hard</span> <span class="tag">Short answer</span> <p>Cases have scores \(N(0,4)\) and controls have scores \(N(0,1)\). Explain why the AUC of 0.5 for this score does not prove that the score is useless.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Find \(P(X_1\gt X_0)\) by symmetry. Then ask which statistic the Neyman–Pearson lemma of <a class="xr" href="#s12-2">12.2</a> favors here.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(X_1\sim N(0,4)\) be the score of a random case, and let \(X_0\sim N(0,1)\) be the score of an independent random control. The AUC of a score is \(P(X_1\gt X_0)\) (by <a class="xr" href="#s12-3">12.3</a>). The difference \(X_1-X_0\) is \(N(0,5)\), which is symmetric about 0:</p>\[ \mathrm{AUC}=P(X_1\gt X_0)=P(X_1-X_0\gt0)=\tfrac12 \]<p>The AUC measures only whether cases tend to score higher than controls. Here cases differ from controls in spread, not in location.</p><p>The likelihood ratio of a case to a control grows with \(|x|\):</p>\[ \frac{f_1(x)}{f_0(x)}=\frac{\tfrac12e^{-x^2/8}}{e^{-x^2/2}}=\tfrac12\,e^{3x^2/8} \]<p>So the best test is a threshold on \(|X|\) (by <a class="xr" href="#s12-2">12.2</a>). The score \(|X|\) has the AUC \(P(|X_1|\gt|X_0|)=(2/\pi)\arctan2=0.705\) (by <a class="xr" href="#s12-3">12.3</a>). So the score holds information that its AUC of 0.5 hides.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s12-4">12.4 Agreement: Cohen's kappa and Bland–Altman limits <a class="hl" href="#s12-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>25–35 min</span></p>
+<p class="secq">Do two raters or two instruments agree?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://hbiostat.org/bbr/obsvar">Harrell, Biostatistics for Biomedical Research, chapter 16</a>: agreement between observers.</li><li><a href="https://doi.org/10.1016/S0140-6736(86)90837-8">Bland and Altman, 1986</a>: the paper on limits of agreement, easy to read.</li></ul></aside>
+<p>Sections <a class="xr" href="#s12-1">12.1</a> to <a class="xr" href="#s12-3">12.3</a> compared a test with the true disease status. Often no true status exists, and two raters or two instruments measure the same thing. Then the question is agreement: do the two give the same answer?</p>
+<h4>Cohen's kappa for categories <span class="r b">■ medium</span></h4>
+<p>Two radiologists read the same 100 X-rays, and each says "lesion" or "no lesion":</p>
+<table>
+<tr><th></th><th>2: lesion</th><th>2: no lesion</th><th>total</th></tr>
+<tr><td>1: lesion</td><td class="n">20</td><td class="n">5</td><td class="n">25</td></tr>
+<tr><td>1: no lesion</td><td class="n">10</td><td class="n">65</td><td class="n">75</td></tr>
+<tr><td>total</td><td class="n">30</td><td class="n">70</td><td class="n">100</td></tr>
+</table>
+<p>They agree on \(20+65=85\) X-rays, so the observed agreement is \(p_o=0.85\). But some agreement happens by chance. Two raters who guess "no lesion" for 90% of the X-rays, independently, agree with the probability \(0.9^2+0.1^2=0.82\). So 0.85 is less impressive than it looks.</p>
+<p>The chance agreement assumes that the two raters are independent. Then the probability that both say category \(k\) is a product of the two margin shares. This is the expected count \(E_{kk}=R_kC_k/N\) of <a class="xr" href="11-tab2.html#s11-3">11.3</a>, divided by \(N\). Add over the categories:</p>
+\[ \begin{aligned} p_e&=\sum_kP(\text{1 says }k)\,P(\text{2 says }k)\\ &=\sum_k\frac{R_k}{N}\cdot\frac{C_k}{N} \end{aligned} \]
+<ul class="vars"><li>\(p_e\): the expected agreement by chance. \(R_k\): the number of items that rater 1 puts in category \(k\). \(C_k\): the same for rater 2. \(N\): the number of items.</li></ul>
+<div class="key"><p><span class="lab" id="L12-8">Definition 12.8.</span> <span id="fm-cohen-s-kappa"></span>(Cohen's kappa.) Let two raters put the same \(n\) items into categories. Let \(p_o\) be the share of the items on which they agree. Let \(p_e=\sum_ka_kb_k\), where \(a_k\) and \(b_k\) are the shares of the items that rater 1 and rater 2 put into category \(k\), and let \(p_e\lt1\). <b>Cohen's kappa</b> is the number \(\kappa=\dfrac{p_o-p_e}{1-p_e}\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(p_e\) is the agreement that independent raters with these shares reach by chance. \(1-p_e\) is the largest possible agreement beyond chance.</li></ul>
+<p>So \(\kappa=1\) means perfect agreement, \(\kappa=0\) means agreement at the chance level, and \(\kappa\lt0\) means less agreement than chance. For the X-rays:</p>
+\[ \begin{aligned} p_e&=0.25\cdot0.30+0.75\cdot0.70\\ &=0.075+0.525=0.60\\ \kappa&=\frac{0.85-0.60}{1-0.60}\\ &=\frac{0.25}{0.40}=0.625 \end{aligned} \]
+<p>A simulation of two independent raters with the margins 0.25 and 0.30 gives the agreement 0.600, as \(p_e\) predicts.</p>
+<p>A rough SE treats \(p_e\) as fixed. Then \(\kappa\) is a linear function of \(p_o\) with the slope \(1/(1-p_e)\). And \(p_o\) is a binomial share, with the variance \(p_o(1-p_o)/N\), by <a class="xr" href="01-prob.html#s1-6">1.6</a>:</p>
+\[ \begin{aligned} \mathrm{SE}(\hat\kappa)&\approx\frac{\sqrt{p_o(1-p_o)/N}}{1-p_e}\\ &=\frac{\sqrt{0.85\cdot0.15/100}}{0.40}\\ &=0.089 \end{aligned} \]
+<p>A bootstrap of 20000 resampled tables gives the SE 0.088 for this table. Published scales call 0.61 to 0.80 "substantial" agreement. That scale is a convention without evidence behind it (Source: <a href="https://en.wikipedia.org/wiki/Cohen%27s_kappa">Wikipedia</a>).</p>
+<details><summary>MATLAB: Compute Cohen's kappa, its chance agreement, and the kappa paradox</summary>
+<pre>T = [20 5; 10 65]; N = sum(T, &#x27;all&#x27;);          % rows: radiologist 1 yes/no, columns: radiologist 2
+po = trace(T)/N                                % observed agreement
+pe = sum(sum(T, 2).*sum(T, 1)&#x27;)/N^2            % chance agreement from the margins
+kappa = (po - pe)/(1 - pe)                     % Cohen&#x27;s kappa
+seKappa = sqrt(po*(1 - po)/N)/(1 - pe)         % rough SE that treats pe as fixed
+rng(53); R = 1e6; a = rand(R, 1) &lt; 0.25; b = rand(R, 1) &lt; 0.30;  % two raters who guess with these margins
+chanceAgree = mean(a == b)                     % close to pe
+T2 = [1 4; 5 90];                              % a rare finding
+po2 = trace(T2)/100, pe2 = sum(sum(T2, 2).*sum(T2, 1)&#x27;)/100^2  % high raw and chance agreement
+kappa2 = (po2 - pe2)/(1 - pe2)                 % low kappa</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.trace.html"><code>trace</code></a></p>
+<pre class="out">po =
+    0.8500
+pe =
+    0.6000
+kappa =
+    0.6250
+seKappa =
+    0.0893
+chanceAgree =
+    0.6004
+po2 =
+    0.9100
+pe2 =
+    0.8960
+kappa2 =
+    0.1346</pre>
+</details>
+<p>But a high raw agreement can come with a low kappa. For a rare finding, the table has 1 joint "lesion", 90 joint "no lesion", and 4 plus 5 disagreements. Then \(p_o=0.91\), but \(p_e=0.05\cdot0.06+0.95\cdot0.94=0.896\). So \(\kappa=0.014/0.104=0.135\). The raters agree mostly on the easy "no lesion" X-rays, and they almost never agree on a lesion.</p>
+<h4>Bland–Altman limits for measurements <span class="r b">■ medium</span></h4>
+<p>For two instruments that measure a number, the question is whether one can replace the other. An engineer knows this as the check of a new meter against a reference meter on the same voltages. Offset and gain errors are the usual faults of a meter.</p>
+<p>Bland and Altman look at the differences. Measure each of \(n\) items with both instruments, A and B.</p>
+<div class="key"><p><span class="lab" id="L12-9">Definition 12.9.</span> <span id="fm-limits-of-agreement"></span>(Limits of agreement.) Let \(n\ge2\) units be measured by two instruments, with the differences \(d_1,\dots,d_n\). Let \(\bar d\) be their mean and \(s_d\) their sample standard deviation. The <b>limits of agreement</b> are the two numbers \(\bar d-1.96\,s_d\) and \(\bar d+1.96\,s_d\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+\[ d_i=B_i-A_i,\qquad \bar d=\frac1n\sum_id_i \]
+<ul class="vars"><li>\(d_i\): the difference for item \(i\). The subscript \(i\) is read "for item \(i\)". \(\sum_i\) means "add up over all items \(i\)". \(\bar d\): the mean difference, read "d bar". Here the bar means "the average", not "not" as in \(\bar D\) of <a class="xr" href="#s12-1">12.1</a>. \(\bar d\) is the bias of B against A. \(s_d\): the sample standard deviation of the differences, by <a class="xr" href="02-est.html#s2-3">2.3</a>. If the differences are about normal, about 95% of future differences fall between the limits.</li></ul>
+<p>The Bland–Altman plot shows \(d_i\) against the mean \((A_i+B_i)/2\). Why the mean, and not \(A_i\)? Write \(A=v+e_A\) and \(B=v+\delta+e_B\), with the true value \(v\), the offset \(\delta\), and independent errors. The difference \(d=\delta+e_B-e_A\) contains \(-e_A\). So it is correlated with \(A\) even when nothing depends on the level:</p>
+\[ \begin{aligned} \operatorname{Cov}(d,A)&=\operatorname{Cov}(e_B-e_A,\ v+e_A)\\ &=-\sigma_A^2\\ \operatorname{Cov}\Big(d,\frac{A+B}{2}\Big)&=\operatorname{Cov}\Big(e_B-e_A,\ v+\frac{e_A+e_B}{2}\Big)\\ &=\frac{\sigma_B^2-\sigma_A^2}{2} \end{aligned} \]
+<ul class="vars"><li>\(v\): the true value. \(\delta\): the offset of B. \(e_A,e_B\): the measurement errors, with the variances \(\sigma_A^2,\sigma_B^2\).</li></ul>
+<p>With equal error variances, the second covariance is 0. So the plot against the mean shows a trend only if one is really there. Bland and Altman call the plot against one reading alone "a well-known statistical artefact".</p>
+<p>Take 40 true voltages from 1 V to 10 V. Meter A has the noise 0.05 V. Meter B has the same noise and an offset of 0.2 V. A simulation gives the bias \(\bar d=0.194\) V and the limits of agreement 0.046 V to 0.342 V. Of the 40 differences, 39 lie between the limits. The correlation of the two readings is 0.9996.</p>
+<p>The limits are estimates, so they have an SE too. For normal differences, \(\bar d\) and \(s_d\) are independent, by <a class="xr" href="03-normal.html#s3-2">3.2</a>. Section <a class="xr" href="03-normal.html#s3-2">3.2</a> also gives \(\operatorname{Var}(s_d^2)=2\sigma^4/(n-1)\). The delta method of <a class="xr" href="11-tab2.html#s11-2">11.2</a> turns this into \(\operatorname{Var}(s_d)\approx\sigma^2/(2(n-1))\). Add the two variances:</p>
+\[ \begin{aligned} \operatorname{Var}(\bar d+1.96\,s_d)&=\operatorname{Var}(\bar d)+1.96^2\operatorname{Var}(s_d)\\ &\approx\frac{\sigma^2}{n}+\frac{1.96^2\,\sigma^2}{2(n-1)}\\ &\approx\frac{\sigma^2}{n}\Big(1+\frac{1.96^2}{2}\Big)\\ &=\frac{2.92\,\sigma^2}{n} \end{aligned} \]
+<p>Bland and Altman round this to \(3s_d^2/n\). For the meters, \(s_d=0.0756\) V and \(n=40\). So each limit has the SE \(0.0756\sqrt{2.92/40}=0.020\) V.</p>
+<details><summary>MATLAB: Compare two meters with Bland–Altman limits, and see why the correlation misleads</summary>
+<pre>rng(54); n = 40; v = 1 + 9*rand(n, 1);         % 40 true voltages from 1 V to 10 V
+A = v + 0.05*randn(n, 1);                      % reference meter, noise 0.05 V
+B = v + 0.2 + 0.05*randn(n, 1);                % new meter with an offset of 0.2 V
+r = corr(A, B)                                 % correlation near 1
+d = B - A; bias = mean(d)                      % mean difference, near the offset
+loa = bias + [-1.96 1.96]*std(d)               % 95% limits of agreement
+inside = mean(d &gt; loa(1) &amp; d &lt; loa(2))         % share of differences inside the limits
+C = 1.05*v + 0.05*randn(n, 1);                 % a third meter with a gain error of 5%
+rC = corr(A, C)                                % also near 1
+pC = polyfit((A + C)/2, C - A, 1)              % slope of difference on mean: proportional bias</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/corr.html"><code>corr</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/polyfit.html"><code>polyfit</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a></p>
+<pre class="out">r =
+    0.9996
+bias =
+    0.1940
+loa =
+    0.0458    0.3423
+inside =
+    0.9750
+rC =
+    0.9996
+pC =
+    0.0458    0.0219</pre>
+</details>
+<p>The limits also assume a constant bias. A meter C with a gain error of 5% also has the correlation 0.9996 with A. Its differences grow with the level, and the slope of \(d\) on the mean is 0.046. Then one pair of constant limits misleads.</p>
+<p>The constant pair is too wide at 1 V and too narrow at 10 V. Bland and Altman then compute the limits for the differences of the logs. The antilogs of these limits are limits for the ratio \(C/A\).</p>
+<p>So kappa corrects the agreement on categories for chance, and the limits of agreement show how far two instruments can differ on a number.</p>
+<p class="tie">Agreement compares two measurements of one quantity. Section <a class="xr" href="13-corr.html">13</a> compares two different quantities.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"Kappa is a property of the raters alone." Through \(p_e\), it depends on the prevalence of the categories. For a rare finding, the raw agreement 0.91 gives only \(\kappa=0.135\). Two pairs of raters with the same skill get different kappas in populations with different prevalences.</p><p>"A high correlation means that two instruments agree." The Pearson correlation of section 13 measures how close the points are to some straight line. Meter B reads 0.2 V high on every voltage, and the correlation is still 0.9996. Even \(B=2A\) has the correlation 1. Bland and Altman give the same example with skinfold calipers. The correlation also grows with the range of the true values, because a wide range makes the noise small in comparison. The separating attribute: agreement needs the line \(B=A\), and correlation accepts any line.</p><p>"A Bland and Altman plot shows the differences against the reference reading \(A\)." The difference contains \(-e_A\), so \(\operatorname{Cov}(d,A)=-\sigma_A^2\) even without a real trend. The plot against the mean of \(A\) and \(B\) avoids it.</p></div>
+<div class="selftest"><h4>Self-test 12.4</h4>
+<div class="quiz" id="ex-12-4-1"><p><a class="qn" href="#ex-12-4-1">Exercise 12.4.1</a> <span class="r b">■ medium</span> <p>Two raters classify 100 items. Both say yes for 40 items, and both say no for 30 items. Rater 1 says yes and rater 2 says no for 10 items. The other 20 items have the reverse. Compute \(p_o\), \(p_e\), and \(\kappa\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Build the two-by-two table and its margins. Then use \(p_e=\sum_kR_kC_k/N^2\) and Definition <a class="xr" href="#L12-8">12.8</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The diagonal holds \(40+30=70\) items, so \(p_o=0.70\). Rater 1 says yes for \(40+10=50\) items. Rater 2 says yes for \(40+20=60\) items. By <a class="xr" href="#s12-4">12.4</a>:</p>\[ \begin{aligned} p_e&=0.50\cdot0.60+0.50\cdot0.40\\ &=0.30+0.20=0.50\\ \kappa&=\frac{0.70-0.50}{1-0.50}\\ &=\frac{0.20}{0.50}=0.40 \end{aligned} \]<p>Answer: \(p_o=0.70\), \(p_e=0.50\), and \(\kappa=0.40\). The raters reach 40% of the possible agreement beyond chance.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-12-4-2"><p><a class="qn" href="#ex-12-4-2">Exercise 12.4.2</a> <span class="r b">■ medium</span> <p>A new current sensor and a reference shunt measure the same 10 currents. The differences, new minus reference, in mA, are 0.3, −0.1, 0.2, 0.4, 0.0, 0.1, 0.3, 0.2, −0.2, 0.3. The readings have the correlation 0.999.</p>
+<p>(a) Compute the bias and the 95% limits of agreement. (b) The application accepts errors up to 0.5 mA. Can the sensor replace the shunt? (c) What does the correlation add?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compute \(\bar d\) and \(s_d\) with the divisor \(n-1\) of <a class="xr" href="02-est.html#s2-3">2.3</a>. Then compare \(\bar d\pm1.96\,s_d\) with the allowed error.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(D_k\) be the difference, new minus reference, for current \(k=1,\dots,10\). Assume that the \(D_k\) are independent \(N(\mu_d,\sigma_d^2)\). The bias \(\mu_d\) and the SD \(\sigma_d\) are parameters. The statistics \(\bar d\) and \(s_d\) estimate them.</p><p>(a) The sum of the differences is 1.5, so \(\bar d=0.15\) mA. The squared deviations from 0.15 add to 0.345:</p>\[ \begin{aligned} s_d&=\sqrt{\frac{0.345}{9}}=0.196\\ \bar d-1.96\,s_d&=0.15-0.384=-0.234\\ \bar d+1.96\,s_d&=0.15+0.384=0.534 \end{aligned} \]<p>(b) The upper limit 0.534 mA is above 0.5 mA. So more than 2.5% of the readings miss the requirement. With the estimates, \(P(D_k\gt0.5)\approx1-\Phi\big((0.5-0.15)/0.196\big)=0.037\). Most of the problem is the bias. A correction by \(-0.15\) mA gives the limits \(\pm0.384\) mA, inside the requirement.</p><p>(c) Nothing. A correlation of 0.999 holds for any straight line, so it ignores the bias and any gain error (<a class="xr" href="#s12-4">12.4</a>).</p><p>Answer: the bias is 0.15 mA, and the limits are −0.23 mA to 0.53 mA. The sensor fails without an offset correction, and passes with it. With only 10 items, each limit has the SE of about \(0.196\sqrt{3/10}=0.11\) mA, so a larger study is wise.</p><p class="src">(Source: Bland and Altman 1986, <a href="https://doi.org/10.1016/S0140-6736(86)90837-8">doi:10.1016/S0140-6736(86)90837-8</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-12-4-3"><p><a class="qn" href="#ex-12-4-3">Exercise 12.4.3</a> <span class="r g">● easy</span> <span class="tag">Matching</span> <p>Match each item on agreement on the left with the idea on the right.</p><ol><li>Meter B reads 0.2 V high on every voltage, yet its correlation with meter A is 0.9996.</li><li>Two raters agree on 91% of the X-rays of a rare finding, but \(\kappa=0.135\).</li><li>\(\bar d\pm1.96\,s_d\)</li><li>\((p_o-p_e)/(1-p_e)\)</li></ol><ol type="A"><li>Kappa depends on the prevalence of the categories through \(p_e\).</li><li>A high correlation does not show that two instruments agree.</li><li>Cohen's kappa.</li><li>The Bland–Altman limits of agreement.</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>The correlation measures closeness to some straight line, not to the line \(B=A\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>1-B, 2-A, 3-D, 4-C.</p><p>1-B: an offset leaves the points on a straight line, so the correlation stays near 1 (by <a class="xr" href="#s12-4">12.4</a>).</p><p>2-A: for a rare finding the chance agreement \(p_e=0.896\) is high, so little room is left beyond chance (by <a class="xr" href="#s12-4">12.4</a>).</p><p>3-D: about 95% of future differences fall between these limits, if the differences are about normal (by <a class="xr" href="#s12-4">12.4</a>).</p><p>4-C: kappa is the share of the possible agreement beyond chance that the raters reach (by <a class="xr" href="#s12-4">12.4</a>).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>Sensitivity and specificity belong to the test, and the predictive values also depend on the prevalence. The area under the ROC curve is the chance that a sick person scores higher than a healthy one.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>\(\mathrm{LR}^+\)</b></td><td><b>PPV</b></td><td>The dependence on the pretest odds: the PPV depends on them, and \(\mathrm{LR}^+\) does not. The test with \(\mathrm{LR}^+=18\) has the PPV 0.154 at the prevalence 0.01 (<a class="xr" href="#s12-1">12.1</a>).</td></tr><tr><td><b>Matched filter</b></td><td><b>boxcar detector</b></td><td>The weights: the pulse \(s\), or equal weights. For the half-sine pulse, \(d'\) is 2 and 1.804, and \(P_D\) at \(P_{FA}=0.01\) is 0.372 and 0.301 (<a class="xr" href="#s12-2">12.2</a>).</td></tr><tr><td><b>Observed agreement \(p_o\)</b></td><td><b>Cohen's kappa</b></td><td>The removal of the chance agreement \(p_e\). For the two radiologists, \(p_o=0.85\), \(p_e=0.60\), and \(\kappa=0.625\), by <a class="xr" href="#s12-4">12.4</a>.</td></tr><tr><td><b>Bias \(\bar d\)</b></td><td><b>limits of agreement</b></td><td>The target: the mean difference, or the range of single differences. For meters A and B, the bias is 0.194 V and the limits are 0.046 V to 0.342 V (<a class="xr" href="#s12-4">12.4</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a href="11-tab2.html">Previous: Section 11. Two-by-two tables</a><a class="up" href="index.html">Contents</a><a href="13-corr.html">Next: Section 13. Correlation</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

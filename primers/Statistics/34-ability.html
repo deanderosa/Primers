@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>31. Models of ability | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a href="33-scores.html">Previous: Section 30. Test scores</a><a class="up" href="index.html">Contents</a><a href="35-map.html">Next: Section 32. Which method? A decision map</a></nav>
+
+<h2 id="ability">Section 31. Models of ability <a class="hl" href="#ability" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">What lies behind the answers? Item response theory, the general factor, and fair comparisons</p>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>2.5–3.5 h</span></p>
+<nav class="subs"><ul><li><a href="#s34-1">31.1 Item response theory: regression on a hidden ability</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">45–60 min</small></li><li><a href="#s34-2">31.2 Estimating ability, and tests that adapt</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">30–40 min</small></li><li><a href="#s34-3">31.3 The general factor, and what it does not show</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="very important">!!</span> <small class="time">50–65 min</small></li><li><a href="#s34-4">31.4 Does the test measure the same thing in two groups?</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">35–45 min</small></li></ul></nav>
+<p>The goal of this section is to model the hidden ability behind the answers. It treats each answer as a logistic regression on the ability. It builds tests that adapt to the person. It also asks what a general factor and a group comparison can show. Read it after <a class="xr" href="21-meas.html#s21-5">21.5</a>, <a class="xr" href="16-glm.html#s16-1">16.1</a>, and Section <a class="xr" href="33-scores.html">30</a>.</p>
+<h3 id="s34-1">31.1 Item response theory: regression on a hidden ability <a class="hl" href="#s34-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>45–60 min</span></p>
+<p class="secq">What does one answer say about a person?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://en.wikipedia.org/wiki/Item_response_theory">Wikipedia: Item response theory</a>: the family of models.</li><li><a href="https://personality-project.org/r/book">Revelle, An Introduction to Psychometric Theory with Applications in R</a>, chapter 8: item response theory with examples in R.</li></ul></aside>
+<p class="tie">Section <a class="xr" href="33-scores.html">30</a> used only the total score.</p>
+<p>Two persons both solve 20 of 40 items. One solved the 20 easiest items. The other solved 20 items at random.</p>
+<p>The count treats both alike. Can a model use the items themselves? Section 30 works with the total score only, and gives each score the same standard error. A model of each answer does better.</p>
+<p>Logistic regression is the starting point. In <a class="xr" href="16-glm.html#s16-1">16.1</a>, the log odds of a yes-or-no outcome are linear in a known predictor. Here the outcome is "the answer is correct", and the predictor is the ability of the person. The only new problem is that nobody can see this predictor.</p>
+<div class="key"><p><span class="lab" id="L34-1">Definition 31.1</span> (two-parameter logistic model, 2PL). Let person \(i\) have the ability \(\theta_i\in\mathbb R\), and let item \(j\) have the difficulty \(b_j\in\mathbb R\) and the discrimination \(a_j\gt0\). In the <b>two-parameter logistic model</b> (2PL):</p>
+<ol><li>Person \(i\) gives a correct answer to item \(j\) with the probability \(P_j(\theta_i)=\dfrac{1}{1+e^{-a_j(\theta_i-b_j)}}\).</li><li>Given \(\theta_i\), the answers of person \(i\) to different items are independent (<b>local independence</b>).</li></ol>
+<p>If all \(a_j\) are equal, the model is the <b>Rasch model</b>.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The usual scale of \(\theta\) has the mean 0 and the SD 1 in the population, so one unit is 15 IQ points. The difficulty \(b_j\) is on the same scale. The slope \(a_j\) says how sharply the item separates persons near \(b_j\).</li></ul>
+<p>Only the distance \(\theta-b\) counts. At \(\theta=b\), the chance is \(1/(1+e^0)=0.5\). For \(a=1\) and a person one unit above the difficulty, it is \(1/(1+e^{-1})=0.73\). For \(a=1.5\), it is 0.82. So persons and items lie on one common ruler.</p>
+<figure>
+<svg viewBox="0 0 700 270" role="img" aria-label="Left: three item response curves. Right: the information of the same three items." style="width:100%;height:auto" font-family="Source Serif 4, Georgia, serif" font-size="14"><g transform="translate(0,0)"><text x="50" y="20" fill="#1f2a26" font-weight="600">Chance of a correct answer</text><line x1="50" x2="338" y1="210" y2="210" stroke="#3d4f45"/><line x1="50" x2="50" y1="40" y2="210" stroke="#3d4f45"/><text x="44" y="215" text-anchor="end" fill="#4a5a51">0</text><text x="44" y="130" text-anchor="end" fill="#4a5a51">0.5</text><text x="44" y="45" text-anchor="end" fill="#4a5a51">1</text><text x="50" y="228" text-anchor="middle" fill="#4a5a51">−4</text><text x="122" y="228" text-anchor="middle" fill="#4a5a51">−2</text><text x="194" y="228" text-anchor="middle" fill="#4a5a51">0</text><text x="266" y="228" text-anchor="middle" fill="#4a5a51">2</text><text x="338" y="228" text-anchor="middle" fill="#4a5a51">4</text><text x="194" y="248" text-anchor="middle" fill="#4a5a51">ability θ</text><line x1="50" x2="338" y1="125" y2="125" stroke="#3d4f45" stroke-dasharray="4 4" stroke-opacity=".5"/><path d="M50.0,201.9 L52.4,201.4 L54.8,200.8 L57.2,200.3 L59.6,199.6 L62.0,199.0 L64.4,198.2 L66.8,197.5 L69.2,196.7 L71.6,195.9 L74.0,195.0 L76.4,194.0 L78.8,193.0 L81.2,192.0 L83.6,190.9 L86.0,189.7 L88.4,188.5 L90.8,187.2 L93.2,185.9 L95.6,184.5 L98.0,183.0 L100.4,181.4 L102.8,179.8 L105.2,178.1 L107.6,176.4 L110.0,174.5 L112.4,172.6 L114.8,170.6 L117.2,168.6 L119.6,166.5 L122.0,164.3 L124.4,162.0 L126.8,159.7 L129.2,157.3 L131.6,154.8 L134.0,152.3 L136.4,149.8 L138.8,147.1 L141.2,144.5 L143.6,141.8 L146.0,139.0 L148.4,136.3 L150.8,133.5 L153.2,130.7 L155.6,127.8 L158.0,125.0 L160.4,122.2 L162.8,119.3 L165.2,116.5 L167.6,113.7 L170.0,111.0 L172.4,108.2 L174.8,105.5 L177.2,102.9 L179.6,100.2 L182.0,97.7 L184.4,95.2 L186.8,92.7 L189.2,90.3 L191.6,88.0 L194.0,85.7 L196.4,83.5 L198.8,81.4 L201.2,79.4 L203.6,77.4 L206.0,75.5 L208.4,73.6 L210.8,71.9 L213.2,70.2 L215.6,68.6 L218.0,67.0 L220.4,65.5 L222.8,64.1 L225.2,62.8 L227.6,61.5 L230.0,60.3 L232.4,59.1 L234.8,58.0 L237.2,57.0 L239.6,56.0 L242.0,55.0 L244.4,54.1 L246.8,53.3 L249.2,52.5 L251.6,51.8 L254.0,51.0 L256.4,50.4 L258.8,49.7 L261.2,49.2 L263.6,48.6 L266.0,48.1 L268.4,47.6 L270.8,47.1 L273.2,46.7 L275.6,46.2 L278.0,45.9 L280.4,45.5 L282.8,45.1 L285.2,44.8 L287.6,44.5 L290.0,44.2 L292.4,44.0 L294.8,43.7 L297.2,43.5 L299.6,43.3 L302.0,43.1 L304.4,42.9 L306.8,42.7 L309.2,42.5 L311.6,42.4 L314.0,42.2 L316.4,42.1 L318.8,41.9 L321.2,41.8 L323.6,41.7 L326.0,41.6 L328.4,41.5 L330.8,41.4 L333.2,41.3 L335.6,41.2 L338.0,41.1" fill="none" stroke="#2f5e43" stroke-width="2.2"/><path d="M50.0,209.9 L52.4,209.9 L54.8,209.9 L57.2,209.9 L59.6,209.9 L62.0,209.9 L64.4,209.9 L66.8,209.9 L69.2,209.8 L71.6,209.8 L74.0,209.8 L76.4,209.8 L78.8,209.7 L81.2,209.7 L83.6,209.6 L86.0,209.6 L88.4,209.5 L90.8,209.5 L93.2,209.4 L95.6,209.3 L98.0,209.2 L100.4,209.1 L102.8,208.9 L105.2,208.8 L107.6,208.6 L110.0,208.4 L112.4,208.2 L114.8,207.9 L117.2,207.6 L119.6,207.3 L122.0,206.9 L124.4,206.5 L126.8,206.0 L129.2,205.5 L131.6,204.9 L134.0,204.1 L136.4,203.3 L138.8,202.4 L141.2,201.4 L143.6,200.3 L146.0,199.0 L148.4,197.5 L150.8,195.9 L153.2,194.0 L155.6,192.0 L158.0,189.7 L160.4,187.2 L162.8,184.5 L165.2,181.4 L167.6,178.1 L170.0,174.5 L172.4,170.6 L174.8,166.5 L177.2,162.0 L179.6,157.3 L182.0,152.3 L184.4,147.1 L186.8,141.8 L189.2,136.3 L191.6,130.7 L194.0,125.0 L196.4,119.3 L198.8,113.7 L201.2,108.2 L203.6,102.9 L206.0,97.7 L208.4,92.7 L210.8,88.0 L213.2,83.5 L215.6,79.4 L218.0,75.5 L220.4,71.9 L222.8,68.6 L225.2,65.5 L227.6,62.8 L230.0,60.3 L232.4,58.0 L234.8,56.0 L237.2,54.1 L239.6,52.5 L242.0,51.0 L244.4,49.7 L246.8,48.6 L249.2,47.6 L251.6,46.7 L254.0,45.9 L256.4,45.1 L258.8,44.5 L261.2,44.0 L263.6,43.5 L266.0,43.1 L268.4,42.7 L270.8,42.4 L273.2,42.1 L275.6,41.8 L278.0,41.6 L280.4,41.4 L282.8,41.2 L285.2,41.1 L287.6,40.9 L290.0,40.8 L292.4,40.7 L294.8,40.6 L297.2,40.5 L299.6,40.5 L302.0,40.4 L304.4,40.4 L306.8,40.3 L309.2,40.3 L311.6,40.2 L314.0,40.2 L316.4,40.2 L318.8,40.2 L321.2,40.1 L323.6,40.1 L326.0,40.1 L328.4,40.1 L330.8,40.1 L333.2,40.1 L335.6,40.1 L338.0,40.1" fill="none" stroke="#8a5a00" stroke-width="2.2"/><path d="M50.0,209.3 L52.4,209.3 L54.8,209.2 L57.2,209.2 L59.6,209.1 L62.0,209.0 L64.4,209.0 L66.8,208.9 L69.2,208.8 L71.6,208.7 L74.0,208.7 L76.4,208.6 L78.8,208.5 L81.2,208.4 L83.6,208.3 L86.0,208.1 L88.4,208.0 L90.8,207.9 L93.2,207.7 L95.6,207.6 L98.0,207.4 L100.4,207.2 L102.8,207.0 L105.2,206.8 L107.6,206.6 L110.0,206.4 L112.4,206.2 L114.8,205.9 L117.2,205.6 L119.6,205.3 L122.0,205.0 L124.4,204.7 L126.8,204.3 L129.2,204.0 L131.6,203.6 L134.0,203.1 L136.4,202.7 L138.8,202.2 L141.2,201.7 L143.6,201.1 L146.0,200.6 L148.4,199.9 L150.8,199.3 L153.2,198.6 L155.6,197.9 L158.0,197.1 L160.4,196.3 L162.8,195.4 L165.2,194.5 L167.6,193.5 L170.0,192.5 L172.4,191.5 L174.8,190.3 L177.2,189.1 L179.6,187.9 L182.0,186.6 L184.4,185.2 L186.8,183.7 L189.2,182.2 L191.6,180.6 L194.0,179.0 L196.4,177.3 L198.8,175.5 L201.2,173.6 L203.6,171.6 L206.0,169.6 L208.4,167.5 L210.8,165.4 L213.2,163.2 L215.6,160.9 L218.0,158.5 L220.4,156.1 L222.8,153.6 L225.2,151.1 L227.6,148.5 L230.0,145.8 L232.4,143.1 L234.8,140.4 L237.2,137.7 L239.6,134.9 L242.0,132.1 L244.4,129.2 L246.8,126.4 L249.2,123.6 L251.6,120.8 L254.0,117.9 L256.4,115.1 L258.8,112.3 L261.2,109.6 L263.6,106.9 L266.0,104.2 L268.4,101.5 L270.8,98.9 L273.2,96.4 L275.6,93.9 L278.0,91.5 L280.4,89.1 L282.8,86.8 L285.2,84.6 L287.6,82.5 L290.0,80.4 L292.4,78.4 L294.8,76.4 L297.2,74.5 L299.6,72.7 L302.0,71.0 L304.4,69.4 L306.8,67.8 L309.2,66.3 L311.6,64.8 L314.0,63.4 L316.4,62.1 L318.8,60.9 L321.2,59.7 L323.6,58.5 L326.0,57.5 L328.4,56.5 L330.8,55.5 L333.2,54.6 L335.6,53.7 L338.0,52.9" fill="none" stroke="#2a4475" stroke-width="2.2"/></g><g transform="translate(350,0)"><text x="50" y="20" fill="#1f2a26" font-weight="600">Information</text><line x1="50" x2="338" y1="210" y2="210" stroke="#3d4f45"/><line x1="50" x2="50" y1="40" y2="210" stroke="#3d4f45"/><text x="44" y="215" text-anchor="end" fill="#4a5a51">0</text><text x="44" y="130" text-anchor="end" fill="#4a5a51">0.5</text><text x="44" y="45" text-anchor="end" fill="#4a5a51">1</text><text x="50" y="228" text-anchor="middle" fill="#4a5a51">−4</text><text x="122" y="228" text-anchor="middle" fill="#4a5a51">−2</text><text x="194" y="228" text-anchor="middle" fill="#4a5a51">0</text><text x="266" y="228" text-anchor="middle" fill="#4a5a51">2</text><text x="338" y="228" text-anchor="middle" fill="#4a5a51">4</text><text x="194" y="248" text-anchor="middle" fill="#4a5a51">ability θ</text><path d="M50.0,202.3 L52.4,201.8 L54.8,201.3 L57.2,200.8 L59.6,200.3 L62.0,199.7 L64.4,199.1 L66.8,198.4 L69.2,197.7 L71.6,197.0 L74.0,196.3 L76.4,195.5 L78.8,194.7 L81.2,193.9 L83.6,193.0 L86.0,192.2 L88.4,191.2 L90.8,190.3 L93.2,189.3 L95.6,188.3 L98.0,187.3 L100.4,186.2 L102.8,185.2 L105.2,184.1 L107.6,183.0 L110.0,181.9 L112.4,180.8 L114.8,179.8 L117.2,178.7 L119.6,177.6 L122.0,176.6 L124.4,175.6 L126.8,174.6 L129.2,173.6 L131.6,172.7 L134.0,171.9 L136.4,171.1 L138.8,170.4 L141.2,169.7 L143.6,169.2 L146.0,168.7 L148.4,168.2 L150.8,167.9 L153.2,167.7 L155.6,167.5 L158.0,167.5 L160.4,167.5 L162.8,167.7 L165.2,167.9 L167.6,168.2 L170.0,168.7 L172.4,169.2 L174.8,169.7 L177.2,170.4 L179.6,171.1 L182.0,171.9 L184.4,172.7 L186.8,173.6 L189.2,174.6 L191.6,175.6 L194.0,176.6 L196.4,177.6 L198.8,178.7 L201.2,179.8 L203.6,180.8 L206.0,181.9 L208.4,183.0 L210.8,184.1 L213.2,185.2 L215.6,186.2 L218.0,187.3 L220.4,188.3 L222.8,189.3 L225.2,190.3 L227.6,191.2 L230.0,192.2 L232.4,193.0 L234.8,193.9 L237.2,194.7 L239.6,195.5 L242.0,196.3 L244.4,197.0 L246.8,197.7 L249.2,198.4 L251.6,199.1 L254.0,199.7 L256.4,200.3 L258.8,200.8 L261.2,201.3 L263.6,201.8 L266.0,202.3 L268.4,202.8 L270.8,203.2 L273.2,203.6 L275.6,204.0 L278.0,204.3 L280.4,204.7 L282.8,205.0 L285.2,205.3 L287.6,205.6 L290.0,205.9 L292.4,206.1 L294.8,206.4 L297.2,206.6 L299.6,206.8 L302.0,207.0 L304.4,207.2 L306.8,207.4 L309.2,207.5 L311.6,207.7 L314.0,207.8 L316.4,208.0 L318.8,208.1 L321.2,208.2 L323.6,208.3 L326.0,208.4 L328.4,208.5 L330.8,208.6 L333.2,208.7 L335.6,208.8 L338.0,208.9" fill="none" stroke="#2f5e43" stroke-width="2.2"/><path d="M50.0,209.8 L52.4,209.7 L54.8,209.7 L57.2,209.7 L59.6,209.6 L62.0,209.6 L64.4,209.5 L66.8,209.4 L69.2,209.3 L71.6,209.2 L74.0,209.1 L76.4,209.0 L78.8,208.9 L81.2,208.7 L83.6,208.5 L86.0,208.3 L88.4,208.1 L90.8,207.8 L93.2,207.5 L95.6,207.2 L98.0,206.7 L100.4,206.3 L102.8,205.8 L105.2,205.2 L107.6,204.5 L110.0,203.7 L112.4,202.8 L114.8,201.9 L117.2,200.7 L119.6,199.4 L122.0,198.0 L124.4,196.3 L126.8,194.5 L129.2,192.4 L131.6,190.0 L134.0,187.4 L136.4,184.4 L138.8,181.1 L141.2,177.4 L143.6,173.3 L146.0,168.7 L148.4,163.7 L150.8,158.1 L153.2,152.1 L155.6,145.6 L158.0,138.6 L160.4,131.1 L162.8,123.2 L165.2,115.0 L167.6,106.4 L170.0,97.7 L172.4,89.0 L174.8,80.5 L177.2,72.2 L179.6,64.5 L182.0,57.6 L184.4,51.5 L186.8,46.6 L189.2,43.0 L191.6,40.8 L194.0,40.0 L196.4,40.8 L198.8,43.0 L201.2,46.6 L203.6,51.5 L206.0,57.6 L208.4,64.5 L210.8,72.2 L213.2,80.5 L215.6,89.0 L218.0,97.7 L220.4,106.4 L222.8,115.0 L225.2,123.2 L227.6,131.1 L230.0,138.6 L232.4,145.6 L234.8,152.1 L237.2,158.1 L239.6,163.7 L242.0,168.7 L244.4,173.3 L246.8,177.4 L249.2,181.1 L251.6,184.4 L254.0,187.4 L256.4,190.0 L258.8,192.4 L261.2,194.5 L263.6,196.3 L266.0,198.0 L268.4,199.4 L270.8,200.7 L273.2,201.9 L275.6,202.8 L278.0,203.7 L280.4,204.5 L282.8,205.2 L285.2,205.8 L287.6,206.3 L290.0,206.7 L292.4,207.2 L294.8,207.5 L297.2,207.8 L299.6,208.1 L302.0,208.3 L304.4,208.5 L306.8,208.7 L309.2,208.9 L311.6,209.0 L314.0,209.1 L316.4,209.2 L318.8,209.3 L321.2,209.4 L323.6,209.5 L326.0,209.6 L328.4,209.6 L330.8,209.7 L333.2,209.7 L335.6,209.7 L338.0,209.8" fill="none" stroke="#8a5a00" stroke-width="2.2"/><path d="M50.0,209.3 L52.4,209.3 L54.8,209.2 L57.2,209.2 L59.6,209.1 L62.0,209.0 L64.4,209.0 L66.8,208.9 L69.2,208.8 L71.6,208.8 L74.0,208.7 L76.4,208.6 L78.8,208.5 L81.2,208.4 L83.6,208.3 L86.0,208.2 L88.4,208.0 L90.8,207.9 L93.2,207.8 L95.6,207.6 L98.0,207.4 L100.4,207.3 L102.8,207.1 L105.2,206.9 L107.6,206.7 L110.0,206.5 L112.4,206.2 L114.8,206.0 L117.2,205.7 L119.6,205.5 L122.0,205.2 L124.4,204.9 L126.8,204.5 L129.2,204.2 L131.6,203.8 L134.0,203.4 L136.4,203.0 L138.8,202.5 L141.2,202.1 L143.6,201.6 L146.0,201.1 L148.4,200.5 L150.8,200.0 L153.2,199.4 L155.6,198.7 L158.0,198.1 L160.4,197.4 L162.8,196.7 L165.2,195.9 L167.6,195.1 L170.0,194.3 L172.4,193.5 L174.8,192.6 L177.2,191.7 L179.6,190.8 L182.0,189.8 L184.4,188.8 L186.8,187.8 L189.2,186.8 L191.6,185.7 L194.0,184.6 L196.4,183.6 L198.8,182.5 L201.2,181.4 L203.6,180.3 L206.0,179.2 L208.4,178.1 L210.8,177.1 L213.2,176.1 L215.6,175.1 L218.0,174.1 L220.4,173.2 L222.8,172.3 L225.2,171.5 L227.6,170.7 L230.0,170.0 L232.4,169.4 L234.8,168.9 L237.2,168.4 L239.6,168.1 L242.0,167.8 L244.4,167.6 L246.8,167.5 L249.2,167.5 L251.6,167.6 L254.0,167.8 L256.4,168.1 L258.8,168.4 L261.2,168.9 L263.6,169.4 L266.0,170.0 L268.4,170.7 L270.8,171.5 L273.2,172.3 L275.6,173.2 L278.0,174.1 L280.4,175.1 L282.8,176.1 L285.2,177.1 L287.6,178.1 L290.0,179.2 L292.4,180.3 L294.8,181.4 L297.2,182.5 L299.6,183.6 L302.0,184.6 L304.4,185.7 L306.8,186.8 L309.2,187.8 L311.6,188.8 L314.0,189.8 L316.4,190.8 L318.8,191.7 L321.2,192.6 L323.6,193.5 L326.0,194.3 L328.4,195.1 L330.8,195.9 L333.2,196.7 L335.6,197.4 L338.0,198.1" fill="none" stroke="#2a4475" stroke-width="2.2"/><line x1="238" x2="256" y1="48" y2="48" stroke="#2f5e43" stroke-width="3"/><text x="262" y="53" fill="#1f2a26">a=1, b=−1</text><line x1="238" x2="256" y1="68" y2="68" stroke="#8a5a00" stroke-width="3"/><text x="262" y="73" fill="#1f2a26">a=2, b=0</text><line x1="238" x2="256" y1="88" y2="88" stroke="#2a4475" stroke-width="3"/><text x="262" y="93" fill="#1f2a26">a=1, b=1.5</text></g></svg>
+<figcaption>Three items. The difficulty \(b\) sets where a curve crosses 0.5, and the slope \(a\) sets how steep it is. Each item measures best near its own difficulty.</figcaption></figure>
+<p>The model is also a factor model for yes-or-no answers. The ability is the common factor of <a class="xr" href="21-meas.html#s21-5">21.5</a>, and the discrimination plays the role of the loading. Section <a class="xr" href="16-glm.html#s16-4">16.4</a> shows the same idea with a hidden variable and a threshold, the probit model.</p>
+<div class="pat miscon"><p><span class="pat-t">Common misconception.</span> "Local independence means that the answers are uncorrelated." Over all persons, the answers to two items correlate, because able persons solve both more often. The answers are independent only among persons with the same \(\theta\).</p></div>
+<h4>When is the number of correct answers enough? <span class="r g">● easy</span></h4>
+<div class="key"><p><span class="lab" id="L34-2">Theorem 31.2</span> (sufficient score). In the 2PL model with known \(a_j\) and \(b_j\), let one person with the ability \(\theta\) answer \(k\) items. Let \(x_j=1\) for a correct answer to item \(j\), and 0 otherwise. Then:</p>
+<ol><li>\(\sum_ja_jx_j\) is a sufficient statistic for \(\theta\).</li><li>In the Rasch model, the number \(\sum_jx_j\) of correct answers is a sufficient statistic for \(\theta\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 31.2 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must write the likelihood in the form of the factorization theorem.</p>
+<p><b>1.</b> For one item, write both cases in one formula. For \(x_j=1\), it gives \(P_j\), and for \(x_j=0\), it gives \(1-P_j\):</p>
+\[ P(x_j\mid\theta)=\frac{e^{a_jx_j(\theta-b_j)}}{1+e^{a_j(\theta-b_j)}} \]
+<p>By local independence, the likelihood is the product over the items. Read \(\prod_j\) as "multiply over all items \(j\)":</p>
+\[ \begin{aligned} L(\theta)&=\prod_j\frac{e^{a_jx_j(\theta-b_j)}}{1+e^{a_j(\theta-b_j)}}\\ &=\frac{e^{\theta\sum_ja_jx_j}\;e^{-\sum_ja_jx_jb_j}}{\prod_j\big(1+e^{a_j(\theta-b_j)}\big)}\\ &=\underbrace{\frac{e^{\theta\sum_ja_jx_j}}{\prod_j\big(1+e^{a_j(\theta-b_j)}\big)}}_{\text{depends on }x\text{ only by }\sum_ja_jx_j}\cdot\underbrace{e^{-\sum_ja_jx_jb_j}}_{\text{no }\theta} \end{aligned} \]
+<p>Theorem <a class="xr" href="02-est.html#L2-28">2.28</a> gives the sufficiency. This proves part 1.</p>
+<p><b>2.</b> With \(a_j=a\) for all items, \(\sum_ja_jx_j=a\sum_jx_j\), so the number of correct answers is enough.</p>
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>So in the Rasch model, the two persons at the start of this section get the same ability estimate. The odd pattern only suggests that the model does not fit the second person, for example because of guessing. With unequal slopes, the two estimates differ.</p>
+<h4>How much one item tells <span class="r b">■ medium</span></h4>
+<p>An item that everybody solves says nothing. An item that nobody solves says nothing either. The best item is one whose answer is uncertain. The Fisher information of <a class="xr" href="02-est.html#s2-7">2.7</a> makes this exact.</p>
+<div class="key"><p><span class="lab" id="L34-3">Theorem 31.3</span> (item information). In the 2PL model with known \(a_j\) and \(b_j\), let one person with the ability \(\theta\) answer \(k\) items. Then:</p>
+<ol><li>The answer to item \(j\) has the Fisher information \(I_j(\theta)=a_j^2\,P_j(\theta)\big(1-P_j(\theta)\big)\) about \(\theta\).</li><li>\(I_j\) has its only maximum at \(\theta=b_j\), with the value \(a_j^2/4\).</li><li>All \(k\) answers together have the information \(\sum_{j=1}^kI_j(\theta)\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 31.3 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find the variance of the score of one answer, and then of all answers.</p>
+<p><b>1.</b> Take the logarithm of the formula for one answer, and then the slope in \(\theta\):</p>
+\[ \begin{aligned} \ln P(x_j\mid\theta)&=a_jx_j(\theta-b_j)-\ln\big(1+e^{a_j(\theta-b_j)}\big)\\ \frac{d}{d\theta}\ln P(x_j\mid\theta)&=a_jx_j-a_j\frac{e^{a_j(\theta-b_j)}}{1+e^{a_j(\theta-b_j)}}\\ &=a_j\big(x_j-P_j(\theta)\big) \end{aligned} \]
+<p>The information is the variance of this slope, by Definition <a class="xr" href="02-est.html#L2-24">2.24</a>. The answer \(x_j\) is a 0/1 variable with the variance \(P_j(1-P_j)\), by <a class="xr" href="01-prob.html#s1-6">1.6</a>. So the variance is \(a_j^2P_j(1-P_j)\). This proves part 1.</p>
+<p><b>2.</b> The product \(P(1-P)\) is largest at \(P=\tfrac12\), that is, at \(\theta=b_j\). This proves part 2.</p>
+<p><b>3.</b> The answers are independent given \(\theta\), so the variances of the slopes add. </p>
+<p>This proves part 3. ∎</p>
+</details>
+<p><b>Remark.</b> So for many items, the standard error of the estimated ability is about \(1/\sqrt{\sum_jI_j(\theta)}\), by the large-sample result of Theorem <a class="xr" href="02-est.html#L2-40">2.40</a>.</p>
+
+<details><summary>MATLAB: Compare two answer patterns with the same count, and compute standard errors</summary>
+<pre>P = @(t, a, b) 1./(1 + exp(-a.*(t - b)));       % item response function
+a = [1 1 1 1 1]; b = [-2 -1 0 1 2];
+t = linspace(-6, 6, 120001);
+L = @(x, a) sum(x&#x27;.*log(P(t, a&#x27;, b&#x27;)) + (1 - x&#x27;).*log(1 - P(t, a&#x27;, b&#x27;)), 1);
+x1 = [1 1 1 0 0]; x2 = [0 0 1 1 1];             % both patterns have 3 correct answers
+[~, i] = max(L(x1, a)); [~, j] = max(L(x2, a));
+fprintf(&#x27;equal slopes:   %.3f and %.3f\n&#x27;, t(i), t(j));
+a2 = [2 1.5 1 0.7 0.5];
+[~, i] = max(L(x1, a2)); [~, j] = max(L(x2, a2));
+fprintf(&#x27;unequal slopes: %.3f and %.3f\n&#x27;, t(i), t(j));
+for th = [0 2 4]
+    p = P(th, a, b); I = sum(a.^2.*p.*(1 - p));
+    fprintf(&#x27;theta %d: information %.3f, SE %.2f\n&#x27;, th, I, 1/sqrt(I));
+end</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.fprintf.html"><code>fprintf</code></a></p>
+<pre class="out">equal slopes:   0.591 and 0.591
+unequal slopes: 0.639 and -1.568
+theta 0: information 0.853, SE 1.08
+theta 2: information 0.614, SE 1.28
+theta 4: information 0.177, SE 2.38</pre>
+</details>
+<p>With equal slopes, the two patterns with 3 correct answers give the same estimate, 0.591. With unequal slopes, they give 0.639 and \(-1.568\). The second person missed the two sharpest items, which are also easy.</p>
+<p>The last lines of the output show the main gain over Section 30. The standard error grows from 1.08 at \(\theta=0\) to 2.38 at \(\theta=4\). The reason is that no item of this short test is hard enough for a very able person. The single SEM of <a class="xr" href="33-scores.html#s33-2">30.2</a> hides this. An IQ far from 100 usually has a wider band than an IQ near 100.</p>
+<div class="pat nonex"><p><span class="pat-t">Non-example.</span> A multiple-choice item with four options breaks the 2PL model. A person with a very low ability still guesses correctly in about one of four cases, so the curve does not fall to 0. The three-parameter model adds this lower limit (Source: <a href="https://en.wikipedia.org/wiki/Item_response_theory">Wikipedia</a>).</p></div>
+<p class="tie">Section <a class="xr" href="#s34-2">31.2</a> uses these curves to estimate the ability.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"Every score of a test has the same standard error." The information depends on the ability, so scores far from the average are less certain.</p></div>
+<div class="selftest"><h4>Self-test 31.1</h4>
+<div class="quiz" id="ex-34-1-1"><p><a class="qn" href="#ex-34-1-1">Exercise 31.1.1</a> <span class="r g">● easy</span></p><p>An item has \(a=1\) and \(b=0.5\). Find the probability of a correct answer for \(\theta=0.5\) and for \(\theta=1.5\).</p>
+<details class="hint"><summary>Hint</summary><div><p>Only the distance \(\theta-b\) counts.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>At \(\theta=b=0.5\), the probability is 0.5. At \(\theta=1.5\), the distance is 1, so it is \(1/(1+e^{-1})=0.73\).</p><p>Answer: 0.50 and 0.73.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-34-1-2"><p><a class="qn" href="#ex-34-1-2">Exercise 31.1.2</a> <span class="r b">■ medium</span></p><p>Item A has \(a=1\) and \(b=0\). Item B has \(a=2\) and \(b=2\). Which item tells more about a person with \(\theta=0\)?</p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L34-3">31.3</a> for both items.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Item A: \(P=0.5\), so \(I=1\cdot0.25=0.25\).</p><p>Item B: \(P=1/(1+e^{4})=0.018\), so \(I=4\cdot0.018\cdot0.982=0.071\).</p><p>Answer: item A. A sharp item that is far too hard tells little.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-34-1-3"><p><a class="qn" href="#ex-34-1-3">Exercise 31.1.3</a> <span class="r b">■ medium</span></p><p>A test has 25 items, all with \(a=2\), and all with difficulties close to \(\theta\). Find the standard error of the ability in IQ points.</p>
+<details class="hint"><summary>Hint</summary><div><p>The information of one item is at most \(a^2/4\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Each item has the information \(4/4=1\), so the test has 25. The standard error is \(1/\sqrt{25}=0.2\), or \(0.2\cdot15=3\) IQ points. Answer: 3 points.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-34-1-4"><p><a class="qn" href="#ex-34-1-4">Exercise 31.1.4</a> <span class="r k">◆ hard</span> <span class="tag">Short answer</span></p><p>Two items ask about the same short text. A person who misread the text fails both. Which assumption fails, and what does it do to the standard error?</p>
+<details class="hint"><summary>Hint</summary><div><p>Fix \(\theta\), and ask whether the two answers are still independent.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Local independence fails. At the same \(\theta\), a misreading makes both answers wrong together. The two items carry less information than the sum says. So the computed standard error is too small. It is the pseudoreplication of Section 7 in a new form.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s34-2">31.2 Estimating ability, and tests that adapt <a class="hl" href="#s34-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>30–40 min</span></p>
+<p class="secq">How does a computer choose the next question?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://personality-project.org/r/book">Revelle, An Introduction to Psychometric Theory with Applications in R</a>, chapter 8: the estimate of the ability from the answers.</li></ul></aside>
+<p class="tie">The item curves of <a class="xr" href="#s34-1">31.1</a> connect each answer with the ability.</p>
+<p>Suppose that the item parameters are known from a large earlier sample. A person answers some items. The likelihood of the last section is then a function of one number, \(\theta\), and its maximum is the MLE of <a class="xr" href="02-est.html#s2-4">2.4</a>.</p>
+<p>One case fails. A person who solves every item has a likelihood that rises forever, because a higher \(\theta\) always makes "all correct" more probable. The MLE is infinite. This is the separation of Definition <a class="xr" href="16-glm.html#L16-17">16.17</a>. A prior repairs it. With the prior \(N(0,1)\), the population itself, Bayes' rule gives a posterior with a finite mean:</p>
+\[ \pi(\theta\mid x)\;\propto\;e^{-\theta^2/2}\prod_jP_j(\theta)^{x_j}\big(1-P_j(\theta)\big)^{1-x_j} \]
+<ul class="vars"><li>\(\pi(\theta\mid x)\): the density of the ability after the answers \(x\), as in Definition <a class="xr" href="26-bayes.html#L26-1">26.1</a>. \(\propto\): "is proportional to".</li></ul>
+<p>The disadvantage is that the estimate is pulled toward 0, as for the estimated true score of Theorem <a class="xr" href="33-scores.html#L33-5">30.5</a>.</p>
+<h4>The adaptive test <span class="r g">● easy</span></h4>
+<p>An eye doctor does not show every line of the chart. After a correct line, a smaller one follows. After an error, a larger one follows. An adaptive test works in the same way:</p>
+<ol><li>Start with \(\hat\theta=0\).</li><li>Choose the unused item with the largest information at \(\hat\theta\). For equal slopes, it is the item with \(b\) closest to \(\hat\theta\).</li><li>Record the answer, and update \(\hat\theta\).</li><li>Stop when the standard error is small enough. Otherwise return to step 2.</li></ol>
+<p>(Source: <a href="https://en.wikipedia.org/wiki/Computerized_adaptive_testing">Wikipedia</a>)</p>
+<p>How long is such a test? With \(a=1.5\), the best item has the information \(1.5^2/4=0.5625\). Take the target of 3 IQ points, a standard error of 0.2. It needs the information \(1/0.2^2=25\), so at least \(25/0.5625=44.4\), that is, 45 items. No choice of items beats this limit. Only items with a higher discrimination do.</p>
+<details><summary>MATLAB: Compare a fixed test of 20 items with an adaptive test of 20 items</summary>
+<pre>rng(4); R = 2000; m = 20; a = 1.5;              % 2000 simulated persons, 20 items
+bank = linspace(-3, 3, 121);                    % item difficulties in the bank
+g = linspace(-5, 5, 401); prior = exp(-g.^2/2); % grid and N(0,1) prior
+pr = @(t, b) 1./(1 + exp(-a*(t - b)));
+for th = [0 1 2]
+    err = zeros(R, 2);
+    for v = 1:2                                 % 1: fixed test, 2: adaptive test
+        for r = 1:R
+            post = prior/sum(prior); used = false(size(bank));
+            fixed = linspace(-1, 1, m);         % a fixed test for average persons
+            for i = 1:m
+                est = sum(g.*post);             % posterior mean of the ability
+                if v == 1, b = fixed(i);
+                else
+                    d = abs(bank - est); d(used) = Inf;
+                    [~, k] = min(d); used(k) = true; b = bank(k);  % best unused item
+                end
+                x = rand &lt; pr(th, b);           % the answer
+                if x, post = post.*pr(g, b); else, post = post.*(1 - pr(g, b)); end
+                post = post/sum(post);
+            end
+            err(r, v) = sum(g.*post) - th;
+        end
+    end
+    fprintf(&#x27;theta %d: RMSE in IQ points, fixed %.1f, adaptive %.1f\n&#x27;, th, 15*sqrt(mean(err.^2)));
+end</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.min.html"><code>min</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a></p>
+<pre class="out">theta 0: RMSE in IQ points, fixed 4.8, adaptive 4.3
+theta 1: RMSE in IQ points, fixed 5.2, adaptive 4.6
+theta 2: RMSE in IQ points, fixed 7.0, adaptive 5.3</pre>
+</details>
+<p>RMSE is the root of the mean squared error, here in IQ points. The fixed test has difficulties between \(-1\) and 1. For an average person, the adaptive test gains little, 4.3 against 4.8 points. For a person with \(\theta=2\), an IQ of 130, it gains much, 5.3 against 7.0. The fixed test has no hard items for this person.</p>
+<div class="pat miscon"><p><span class="pat-t">Common misconception.</span> "An adaptive test is unfair, because each person gets other questions." On an adaptive test, nearly everybody solves about half of the items. So the count means nothing. The scale of \(\theta\) makes the results comparable, because each item has a known place on it. This argument depends on the model and on well-estimated item parameters.</p></div>
+<p class="tie">One number per person assumes one ability. Section <a class="xr" href="#s34-3">31.3</a> asks if this is true.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A person who solves half of an adaptive test has an average ability." Nearly everybody solves about half, because the items follow the person.</p></div>
+<div class="selftest"><h4>Self-test 31.2</h4>
+<div class="quiz" id="ex-34-2-1"><p><a class="qn" href="#ex-34-2-1">Exercise 31.2.1</a> <span class="r g">● easy</span></p><p>All items have \(a=1\). An adaptive test has the unused difficulties \(-1,\ 0.2,\ 0.9,\ 2\), and the current estimate is \(\hat\theta=0.7\). Which item comes next?</p>
+<details class="hint"><summary>Hint</summary><div><p>For equal slopes, compare the distances \(|b-\hat\theta|\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The distances are 1.7, 0.5, 0.2, and 1.3. Answer: the item with \(b=0.9\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-34-2-2"><p><a class="qn" href="#ex-34-2-2">Exercise 31.2.2</a> <span class="r b">■ medium</span></p><p>All items have \(a=1\). How many items does an ideal adaptive test need for a standard error of 0.3?</p>
+<details class="hint"><summary>Hint</summary><div><p>Each item has at most the information \(1/4\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The target information is \(1/0.3^2=11.1\). So the test needs \(11.1/0.25=44.4\). Answer: 45 items.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-34-2-3"><p><a class="qn" href="#ex-34-2-3">Exercise 31.2.3</a> <span class="r b">■ medium</span> <span class="tag">True or false</span></p><p>A person who fails every item gets a finite maximum likelihood estimate of the ability.</p>
+<details class="hint"><summary>Hint</summary><div><p>Ask what happens to the likelihood when \(\theta\) falls.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False. A lower \(\theta\) makes "all wrong" more probable without limit, so the MLE is \(-\infty\). A prior gives a finite estimate.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s34-3">31.3 The general factor, and what it does not show <a class="hl" href="#s34-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>!! very important</span><span>50–65 min</span></p>
+<p class="secq">Why do all mental tests correlate, and what follows from it?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://personality-project.org/r/book">Revelle, An Introduction to Psychometric Theory with Applications in R</a>, chapter 6: factor models and the general factor.</li><li><a href="https://doi.org/10.1037/0033-295X.113.4.842">van der Maas and coauthors, 2006</a>: a model without a general cause. ◆&nbsp;hard</li></ul></aside>
+<p class="tie">Sections <a class="xr" href="#s34-1">31.1</a> and <a class="xr" href="#s34-2">31.2</a> assumed a single ability.</p>
+<p>Persons who do well on a vocabulary test do somewhat better on puzzles and on number series too. Spearman saw this in 1904. The pattern is called the positive manifold: all correlations between mental tests are positive. It is one of the most stable findings of psychology. What explains it is still open (Source: <a href="https://en.wikipedia.org/wiki/G_factor_(psychometrics)">Wikipedia</a>).</p>
+<p>Spearman proposed one common factor, \(g\). In the notation of <a class="xr" href="21-meas.html#s21-5">21.5</a>, each standardized test is</p>
+\[ X_j=\ell_j\,g+e_j,\qquad \operatorname{Var}(g)=1,\qquad \operatorname{Var}(e_j)=1-\ell_j^2 \]
+<ul class="vars"><li>\(g\): the general factor, a hidden standardized variable. \(\ell_j\): the loading of test \(j\) on \(g\). \(e_j\): the rest of test \(j\), uncorrelated with \(g\) and with the other rests.</li></ul>
+<p>The model makes a sharp prediction about the correlations \(r_{jk}\).</p>
+<div class="key"><p><span class="lab" id="L34-4">Theorem 31.4</span> (vanishing tetrads). Let standardized test scores follow the one-factor model \(X_j=\ell_jg+e_j\), \(j=1,\dots,p\), with \(\operatorname{Var}(g)=1\) and \(\operatorname{Var}(X_j)=1\). Let the \(e_j\) be uncorrelated with \(g\) and with each other. Let \(r_{jk}=\operatorname{Corr}(X_j,X_k)\). Then:</p>
+<ol><li>\(r_{jk}=\ell_j\ell_k\) for all \(j\ne k\).</li><li>\(r_{12}r_{34}=r_{13}r_{24}=r_{14}r_{23}\), if \(p\ge4\).</li><li>\(\ell_1=\sqrt{r_{12}r_{13}/r_{23}}\), if \(p\ge3\) and \(\ell_1,\ell_2,\ell_3\gt0\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 31.4 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must compute the correlations from the loadings.</p>
+<p><b>1.</b> The rests are uncorrelated with everything else, so only \(g\) is shared:</p>
+\[ \begin{aligned} r_{jk}&=\operatorname{Cov}(\ell_jg+e_j,\ \ell_kg+e_k)\\ &=\ell_j\ell_k\operatorname{Var}(g)\\ &=\ell_j\ell_k \end{aligned} \]
+<p>The variances are 1, so the covariance is the correlation. This proves part 1.</p>
+<p><b>2.</b> Each of the three products contains all four loadings once, so each equals \(\ell_1\ell_2\ell_3\ell_4\). This proves part 2.</p>
+<p><b>3.</b> By part 1,</p>
+\[ \begin{aligned} \frac{r_{12}r_{13}}{r_{23}}&=\frac{\ell_1\ell_2\cdot\ell_1\ell_3}{\ell_2\ell_3}\\ &=\ell_1^2 \end{aligned} \]
+
+<p>The loading \(\ell_1\) is positive, so take the positive root. This proves part 3. ∎</p>
+</details>
+
+<p>Example: \(r_{12}=0.56\), \(r_{13}=0.48\), and \(r_{23}=0.42\) give \(\ell_1=\sqrt{0.56\cdot0.48/0.42}=\sqrt{0.64}=0.8\). In the same way, \(\ell_2=0.7\) and \(\ell_3=0.6\).</p>
+<h4>Real batteries need more than one factor <span class="r b">■ medium</span></h4>
+<p>With many tests, the tetrads do not vanish exactly. Two verbal tests correlate more than \(g\) alone explains. So modern models add group factors, for example verbal, spatial, and memory factors. In the bifactor form, a test loads on \(g\) and on one group factor \(s\):</p>
+\[ X_j=\ell_j\,g+m_j\,s+e_j \]
+<p>How much of the total score \(S=\sum_jX_j\) is then \(g\)? The answer is the omega of <a class="xr" href="21-meas.html#s21-2">21.2</a> with only the general part in the numerator. It is called hierarchical omega:</p>
+\[ \omega_h=\frac{\big(\sum_j\ell_j\big)^2}{\operatorname{Var}(S)} \]
+<p>Take six tests in two groups of three. All loadings on \(g\) are 0.6, and all loadings on the group factor are 0.5. The unique variance is \(1-0.36-0.25=0.39\). The three sources of the variance of \(S\) are independent, so they add:</p>
+\[ \begin{aligned} \operatorname{Var}(S)&=\underbrace{(6\cdot0.6)^2}_{g}+\underbrace{2\,(3\cdot0.5)^2}_{\text{two groups}}+\underbrace{6\cdot0.39}_{\text{unique}}\\ &=12.96+4.50+2.34\\ &=19.80 \end{aligned} \]
+<p>The reliable share is \((12.96+4.50)/19.80=0.88\), but the share of \(g\) is only \(\omega_h=12.96/19.80=0.65\). So a reliable total score is not a pure measure of \(g\).</p>
+<h4>Two results that cost nothing <span class="r b">■ medium</span></h4>
+<p>Two facts look like evidence for a single cause, but they follow from the positive correlations alone. The first concerns principal components.</p>
+<div class="key"><p><span class="lab" id="L34-5">Theorem 31.5</span> (Perron–Frobenius, for correlations). Let \(R\) be a \(p\times p\) correlation matrix with \(r_{jk}\gt0\) for all \(j\) and \(k\). Let \(\lambda_1\) be its largest eigenvalue, and \(v\) an eigenvector of \(\lambda_1\). Then:</p>
+<ol><li>All entries of \(v\) are positive, or all are negative.</li><li>\(\lambda_1\) is larger than every other eigenvalue of \(R\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 31.5 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must show that \(v\) has entries of one sign, and that its direction is the only one. Take \(|v|=1\), and let \(w\) be the vector with the entries \(w_j=|v_j|\). So \(w\) is a unit vector too. By Theorem <a class="xr" href="21-meas.html#L21-12">21.12</a>, \(\lambda_1\) is the largest value of \(z'Rz\) over all unit vectors \(z\). It is reached exactly by the unit eigenvectors of \(\lambda_1\).</p>
+<p><b>1.</b> Every \(r_{jk}\) is positive, and \(v_jv_k\le w_jw_k\):</p>
+\[ \lambda_1=v'Rv=\sum_{j,k}r_{jk}v_jv_k\le\sum_{j,k}r_{jk}w_jw_k=w'Rw\le\lambda_1 \]
+<p>So all these numbers are equal. This gives two facts. First, \(w\) reaches the maximum, so \(Rw=\lambda_1w\). Each entry of \(Rw\) is a sum of nonnegative terms with at least one positive term. So all entries of \(w\) are positive, and no \(v_j\) is 0.</p>
+<p>Second, \(v_jv_k=w_jw_k\gt0\) for all \(j\) and \(k\). So all \(v_j\) have the same sign. This proves part 1.</p>
+<p><b>2.</b> Suppose that \(\lambda_1\) occurs twice. Then it has two orthogonal eigenvectors \(v\) and \(z\). By part 1, each of them has entries of one sign and no entry 0. So \(v\cdot z\ne0\), a contradiction. This proves part 2. ∎</p>
+</details>
+<p><b>Remark.</b> So the first principal component of positively correlated tests has only positive weights, up to a common sign. This holds for every such matrix, with or without a general factor.</p>
+
+<p>So a first component with all-positive weights is the positive manifold in other words. It adds no evidence for a cause. The second result is stronger. Thomson showed that the one-factor pattern itself can arise without any general ability.</p>
+<div class="key"><p><span class="lab" id="L34-6">Theorem 31.6</span> (Thomson's sampling model). Let a person have \(N\) uncorrelated small abilities with the same variance \(\sigma^2\gt0\). For each test \(j\), let a random subset contain each ability independently with the probability \(p_j\), \(0\lt p_j\le1\).</p>
+<p>Let the subsets of different tests be independent of each other and of the abilities. Let the score \(X_j\) be the sum of the abilities in the subset of test \(j\). For given subsets, let \(r_{jk}\) be the correlation of \(X_j\) and \(X_k\) over the persons. Then for \(j\ne k\), \(r_{jk}\to\sqrt{p_jp_k}\) in probability as \(N\to\infty\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 31.6 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find the correlation for given subsets, and then its limit.</p>
+<p>The correlation does not change with the unit, so let \(\sigma^2=1\). Let \(n_j\) be the number of abilities in test \(j\), and let \(n_{jk}\) be the number in both tests. For given subsets, only shared abilities add covariance. So</p>
+\[ \begin{aligned} \operatorname{Corr}(X_j,X_k)&=\frac{n_{jk}}{\sqrt{n_jn_k}}\\ &=\frac{n_{jk}/N}{\sqrt{(n_j/N)(n_k/N)}} \end{aligned} \]
+<p>By the law of large numbers (Theorem <a class="xr" href="02-est.html#L2-9">2.9</a>), \(n_j/N\to p_j\), and \(n_{jk}/N\to p_jp_k\), because the subsets are independent. The continuous mapping theorem gives</p>
+\[ \begin{aligned} \operatorname{Corr}(X_j,X_k)&\to\frac{p_jp_k}{\sqrt{p_jp_k}}\\ &=\sqrt{p_jp_k} \end{aligned} \]
+
+<p>This proves Theorem 31.6. ∎</p>
+</details>
+
+<p>This is \(\ell_j\ell_k\) with \(\ell_j=\sqrt{p_j}\). So the sampling model gives exactly the correlations of a one-factor model, and all tetrads vanish. But the model contains no \(g\), only a million small independent parts in the snippet below.</p>
+<figure>
+<svg viewBox="0 0 700 230" role="img" aria-label="Left: one general factor points to four tests. Right: many small abilities, each used by some of the four tests." style="width:100%;height:auto" font-family="Source Serif 4, Georgia, serif" font-size="14"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8Z" fill="#3d4f45"/></marker></defs><text x="165" y="20" text-anchor="middle" font-weight="600" fill="#1f2a26">One general factor</text><line x1="165" y1="72" x2="60" y2="163" stroke="#3d4f45" stroke-opacity=".65" marker-end="url(#ah)"/><rect x="33" y="165" width="54" height="30" rx="4" fill="#f7f3e8" stroke="#b89b4a"/><text x="60" y="185" text-anchor="middle" fill="#1f2a26">Test 1</text><line x1="165" y1="72" x2="130" y2="163" stroke="#3d4f45" stroke-opacity=".65" marker-end="url(#ah)"/><rect x="103" y="165" width="54" height="30" rx="4" fill="#f7f3e8" stroke="#b89b4a"/><text x="130" y="185" text-anchor="middle" fill="#1f2a26">Test 2</text><line x1="165" y1="72" x2="200" y2="163" stroke="#3d4f45" stroke-opacity=".65" marker-end="url(#ah)"/><rect x="173" y="165" width="54" height="30" rx="4" fill="#f7f3e8" stroke="#b89b4a"/><text x="200" y="185" text-anchor="middle" fill="#1f2a26">Test 3</text><line x1="165" y1="72" x2="270" y2="163" stroke="#3d4f45" stroke-opacity=".65" marker-end="url(#ah)"/><rect x="243" y="165" width="54" height="30" rx="4" fill="#f7f3e8" stroke="#b89b4a"/><text x="270" y="185" text-anchor="middle" fill="#1f2a26">Test 4</text><circle cx="165" cy="60" r="20" fill="#dcebe1" stroke="#4d7a5e"/><text x="165" y="65" text-anchor="middle" fill="#1f2a26">g</text><text x="520" y="20" text-anchor="middle" font-weight="600" fill="#1f2a26">Many small independent abilities</text><line x1="385" y1="70" x2="400" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="415" y1="70" x2="400" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="445" y1="70" x2="400" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="475" y1="70" x2="400" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="505" y1="70" x2="400" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="535" y1="70" x2="400" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="595" y1="70" x2="400" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="655" y1="70" x2="400" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="385" y1="70" x2="480" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="415" y1="70" x2="480" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="445" y1="70" x2="480" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="505" y1="70" x2="480" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="565" y1="70" x2="480" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="595" y1="70" x2="480" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="625" y1="70" x2="480" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="415" y1="70" x2="560" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="475" y1="70" x2="560" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="535" y1="70" x2="560" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="565" y1="70" x2="560" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="625" y1="70" x2="560" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="655" y1="70" x2="560" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="445" y1="70" x2="640" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="505" y1="70" x2="640" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="595" y1="70" x2="640" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="625" y1="70" x2="640" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><line x1="655" y1="70" x2="640" y2="165" stroke="#3d4f45" stroke-opacity=".4"/><circle cx="385" cy="62" r="8" fill="#dcebe1" stroke="#4d7a5e"/><circle cx="415" cy="62" r="8" fill="#dcebe1" stroke="#4d7a5e"/><circle cx="445" cy="62" r="8" fill="#dcebe1" stroke="#4d7a5e"/><circle cx="475" cy="62" r="8" fill="#dcebe1" stroke="#4d7a5e"/><circle cx="505" cy="62" r="8" fill="#dcebe1" stroke="#4d7a5e"/><circle cx="535" cy="62" r="8" fill="#dcebe1" stroke="#4d7a5e"/><circle cx="565" cy="62" r="8" fill="#dcebe1" stroke="#4d7a5e"/><circle cx="595" cy="62" r="8" fill="#dcebe1" stroke="#4d7a5e"/><circle cx="625" cy="62" r="8" fill="#dcebe1" stroke="#4d7a5e"/><circle cx="655" cy="62" r="8" fill="#dcebe1" stroke="#4d7a5e"/><rect x="373" y="165" width="54" height="30" rx="4" fill="#f7f3e8" stroke="#b89b4a"/><text x="400" y="185" text-anchor="middle" fill="#1f2a26">Test 1</text><rect x="453" y="165" width="54" height="30" rx="4" fill="#f7f3e8" stroke="#b89b4a"/><text x="480" y="185" text-anchor="middle" fill="#1f2a26">Test 2</text><rect x="533" y="165" width="54" height="30" rx="4" fill="#f7f3e8" stroke="#b89b4a"/><text x="560" y="185" text-anchor="middle" fill="#1f2a26">Test 3</text><rect x="613" y="165" width="54" height="30" rx="4" fill="#f7f3e8" stroke="#b89b4a"/><text x="640" y="185" text-anchor="middle" fill="#1f2a26">Test 4</text><text x="350" y="222" text-anchor="middle" fill="#4a5a51">Both pictures can give the same correlation matrix.</text></svg>
+<figcaption>Two explanations of positive correlations. Left: one hidden cause acts on every test. Right: the tests share parts of a large pool, and no single cause exists.</figcaption></figure>
+<details><summary>MATLAB: Create a perfect general factor from independent parts</summary>
+<pre>rng(5); N = 1e6; p = [0.8 0.7 0.6 0.5];           % a million small independent abilities
+B = double(rand(N, 4) &lt; p);                     % B(i,j) = 1 if test j uses ability i
+C = B&#x27;*B;                                       % shared abilities: the covariances
+R = C./sqrt(diag(C)*diag(C)&#x27;)                   % correlations of the four tests
+sqrt(p&#x27;*p)                                      % theory: sqrt(p_j*p_k) off the diagonal
+fprintf(&#x27;tetrad differences: %.4f %.4f\n&#x27;, R(1,2)*R(3,4) - R(1,3)*R(2,4), R(1,2)*R(3,4) - R(1,4)*R(2,3));
+fprintf(&#x27;loading of test 1: %.3f, sqrt(0.8) = %.3f\n&#x27;, sqrt(R(1,2)*R(1,3)/R(2,3)), sqrt(0.8));
+[V, D] = eig(R); [~, k] = max(diag(D));
+v = V(:, k)*sign(sum(V(:, k)))                  % first principal direction: all positive</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.eig.html"><code>eig</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.max.html"><code>max</code></a></p>
+<pre class="out">R =
+   1.0000   0.7486   0.6927   0.6324
+   0.7486   1.0000   0.6491   0.5918
+   0.6927   0.6491   1.0000   0.5480
+   0.6324   0.5918   0.5480   1.0000
+ans =
+   0.8000   0.7483   0.6928   0.6325
+   0.7483   0.7000   0.6481   0.5916
+   0.6928   0.6481   0.6000   0.5477
+   0.6325   0.5916   0.5477   0.5000
+tetrad differences: 0.0003 -0.0002
+loading of test 1: 0.894, sqrt(0.8) = 0.894
+v =
+   0.5266
+   0.5115
+   0.4922
+   0.4677</pre>
+</details>
+<p>The first matrix holds the correlations of the four tests, and the second one the limits \(\sqrt{p_jp_k}\). The tetrad differences are 0 up to 0.0003, and the loading of test 1 is 0.894, as a factor analysis would report.</p>
+<p>A third explanation is mutualism. Abilities start independent and then help each other grow, for example when reading improves reasoning. This also gives a positive manifold without a common cause (Source: <a href="https://doi.org/10.1037/0033-295X.113.4.842">van der Maas and coauthors 2006</a>). Correlations of test scores at one time cannot decide between the three. It needs other evidence, for example training studies or data over time.</p>
+<p>What remains of \(g\)? As a summary, it is useful. It accounts for about 40 to 50% of the variance in typical batteries (Source: <a href="https://en.wikipedia.org/wiki/G_factor_(psychometrics)">Wikipedia</a>). A summary can predict well without being a cause. A price index predicts the cost of a shopping basket, but no shop sells "the index".</p>
+<p class="tie">Section <a class="xr" href="#s34-4">31.4</a> asks if a test measures the same thing in every group.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A strong general factor proves one general cause." The sampling model gives the same correlations with independent parts.</p></div>
+<div class="selftest"><h4>Self-test 31.3</h4>
+<div class="quiz" id="ex-34-3-1"><p><a class="qn" href="#ex-34-3-1">Exercise 31.3.1</a> <span class="r b">■ medium</span></p><p>Three tests have the correlations \(r_{12}=0.72\), \(r_{13}=0.63\), and \(r_{23}=0.56\). Find the three loadings on one factor.</p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L34-4">31.4</a> once, and then divide.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(\ell_1=\sqrt{0.72\cdot0.63/0.56}=\sqrt{0.81}=0.9\). Then \(\ell_2=0.72/0.9=0.8\), and \(\ell_3=0.63/0.9=0.7\).</p><p>Check: \(\ell_2\ell_3=0.56\). Answer: 0.9, 0.8, and 0.7.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-34-3-2"><p><a class="qn" href="#ex-34-3-2">Exercise 31.3.2</a> <span class="r b">■ medium</span></p><p>Four tests have \(r_{12}=0.6\), \(r_{34}=0.6\), and all other correlations 0.3. Can one factor explain them?</p>
+<details class="hint"><summary>Hint</summary><div><p>Compare \(r_{12}r_{34}\) with \(r_{13}r_{24}\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(r_{12}r_{34}=0.36\), but \(r_{13}r_{24}=0.09\). The tetrads do not vanish. Answer: no. Tests 1 and 2 share something extra, and so do tests 3 and 4. A model with \(g\) and two group factors fits.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-34-3-3"><p><a class="qn" href="#ex-34-3-3">Exercise 31.3.3</a> <span class="r k">◆ hard</span></p><p>Four tests each load 0.7 on \(g\) and have no group factors. Compute \(\omega_h\) of their sum.</p>
+<details class="hint"><summary>Hint</summary><div><p>The unique variance of each test is \(1-0.49\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(\operatorname{Var}(S)=(4\cdot0.7)^2+4\cdot0.51=7.84+2.04=9.88\).</p><p>\(\omega_h=7.84/9.88=0.79\). Answer: 0.79. Without group factors, \(\omega_h\) equals the ordinary \(\omega\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-34-3-4"><p><a class="qn" href="#ex-34-3-4">Exercise 31.3.4</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span></p><p>A paper reports: "The first principal component has positive weights on all 12 tests. This confirms a common cause." What is wrong?</p>
+<details class="hint"><summary>Hint</summary><div><p>Which theorem needs only positive correlations?</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Theorem <a class="xr" href="#L34-5">31.5</a> gives positive weights for every matrix of positive correlations. By Theorem <a class="xr" href="#L34-6">31.6</a>, such a matrix can arise without a common cause. So the result restates the positive manifold and confirms nothing about its cause.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s34-4">31.4 Does the test measure the same thing in two groups? <a class="hl" href="#s34-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>35–45 min</span></p>
+<p class="secq">When may the scores of two groups be compared?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://en.wikipedia.org/wiki/Measurement_invariance">Wikipedia: Measurement invariance</a>: the usual ladder of tests.</li><li><a href="https://doi.org/10.1016/j.intell.2004.07.002">Wicherts and coauthors, 2004</a>: a test of measurement invariance over time. ◆&nbsp;hard</li></ul></aside>
+<p class="tie">The models of <a class="xr" href="#s34-1">31.1</a> and <a class="xr" href="#s34-3">31.3</a> connect a score with a hidden ability. This subsection checks the connection in two groups.</p>
+<p>A thermometer that reads 2 degrees too high in the sun must not compare a sunny place with a shaded one. The reading depends on the temperature and also on the place. A test can fail in the same way. A question about baseball measures reasoning in one country and local knowledge in another. How can data show this?</p>
+<div class="key"><p><span class="lab" id="L34-7">Definition 31.7</span> (measurement invariance). A test is <b>measurement invariant</b> across groups if, for every ability \(\theta\), the distribution of the answers given \(\theta\) is the same in every group. For one item with a yes-or-no score, a violation is <b>differential item functioning</b> (DIF).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>The definition compares persons at the same ability. It does not say that the groups have the same mean. Three words need care:</p>
+<table><tr><th>Term</th><th>What it compares</th><th>Is it a fault of the test?</th></tr><tr><td>Impact</td><td>The mean scores of two groups</td><td>Not by itself. The abilities can differ.</td></tr><tr><td>DIF</td><td>The answers to one item, at the same ability</td><td>It is a signal that something besides the ability acts.</td></tr><tr><td>Bias</td><td>The use of a score with DIF that is unrelated to the purpose</td><td>Yes</td></tr></table>
+<p>For subtests with a factor model, let group \(G\) have the intercepts \(\nu_j^G\), the loadings \(\ell_j^G\), and the factor mean \(\kappa^G\):</p>
+\[ X_j=\nu_j^G+\ell_j^G\,F+e_j,\qquad E[F]=\kappa^G \]
+<ul class="vars"><li>\(\nu_j^G\): read "nu", the mean of subtest \(j\) for a person of group \(G\) with \(F=0\). \(\kappa^G\): read "kappa", the mean of the factor in group \(G\). It is not the \(\kappa\) of <a class="xr" href="12-diag.html#s12-4">12.4</a>.</li></ul>
+<p>The usual checks add one equality at a time:</p>
+<table><tr><th>Level</th><th>Equal in both groups</th><th>What it permits</th></tr><tr><td>Equal form (configural)</td><td>Which tests load on which factor</td><td>Talk about "the same factors"</td></tr><tr><td>Equal loadings (metric)</td><td>Also \(\ell_j\)</td><td>Compare how the factor relates to other variables</td></tr><tr><td>Equal intercepts (scalar)</td><td>Also \(\nu_j\)</td><td>Compare the factor means</td></tr><tr><td>Equal residual variances (strict)</td><td>Also \(\operatorname{Var}(e_j)\)</td><td>Compare persons with the same observed score</td></tr></table>
+<p>Each step is a restriction of the model before it. So the likelihood ratio test of <a class="xr" href="04-tests.html#s4-4">4.4</a> compares two levels. Why do the means need equal intercepts?</p>
+<div class="key"><p><span class="lab" id="L34-8">Theorem 31.8</span> (mean differences under invariance). Let the subtest scores in group \(G\in\{1,2\}\) follow \(X_j=\nu_j+\ell_jF+e_j\) with \(E[F\mid G]=\kappa^G\) and \(E[e_j\mid G]=0\). Let the intercepts \(\nu_j\) and the loadings \(\ell_j\) be the same in both groups. Then for every subtest \(j\),</p>
+\[ E[X_j\mid 2]-E[X_j\mid 1]=\ell_j\,(\kappa^2-\kappa^1) \]
+<p>Here 1 and 2 are group labels, not powers.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 31.8 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must find the difference of two means. By the model, \(E[X_j\mid G]=\nu_j+\ell_j\kappa^G\) for each group. Subtract. The equal intercepts cancel, and the equal loadings give a common factor:</p>
+\[ \begin{aligned} E[X_j\mid2]-E[X_j\mid1]&=(\nu_j+\ell_j\kappa^2)-(\nu_j+\ell_j\kappa^1)\\ &=\ell_j(\kappa^2-\kappa^1) \end{aligned} \]
+<p>This is the claim. ∎</p>
+</details>
+<p><b>Remark.</b> If the intercepts differ, the difference has the extra term \(\nu_j^2-\nu_j^1\). Then the means do not show the difference of the factor alone.</p>
+
+<p>So the ratio "difference divided by loading" must be the same for all subtests. One subtest far from the others is a sign of a shifted intercept.</p>
+<details><summary>MATLAB: Find a subtest that is easier for one group at the same ability</summary>
+<pre>rng(6); n = 2e5; l = [0.8 0.7 0.6 0.5];          % the same loadings in both groups
+F1 = randn(n, 1); F2 = 0.4 + randn(n, 1);       % factor means 0 and 0.4
+e = @() randn(n, 4).*sqrt(1 - l.^2);
+X1 = F1*l + e();
+X2 = F2*l + e();                                % equal intercepts
+X3 = F2*l + e() + [0 0 0 0.3];                  % test 4 is easier for group 2
+d2 = mean(X2) - mean(X1); d3 = mean(X3) - mean(X1);
+fprintf(&#x27;difference / loading, invariant:  %.2f %.2f %.2f %.2f\n&#x27;, d2./l);
+fprintf(&#x27;difference / loading, one shift:  %.2f %.2f %.2f %.2f\n&#x27;, d3./l);
+k1 = abs(F1 - 0.4) &lt; 0.1; k3 = abs(F2 - 0.4) &lt; 0.1;  % persons with the same factor score
+fprintf(&#x27;test 4 at equal ability: %.2f and %.2f\n&#x27;, mean(X1(k1, 4)), mean(X3(k3, 4)));</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a></p>
+<pre class="out">difference / loading, invariant:  0.40 0.40 0.40 0.40
+difference / loading, one shift:  0.40 0.40 0.40 1.00
+test 4 at equal ability: 0.20 and 0.49</pre>
+</details>
+<p>In the invariant case, every ratio is 0.40, the true factor difference. After a shift of 0.3 in subtest 4, its ratio is 1.00. Persons with the same factor score then differ by about 0.3 on subtest 4, 0.20 against 0.49. A sum of the four subtests would report the difference \(0.4\cdot2.6+0.3=1.34\) in place of \(1.04\), which is 29% too large.</p>
+<p>Real tests fail this check in some comparisons. Wicherts and coauthors studied five intelligence tests across generations. Invariance did not hold, so the Flynn effect of <a class="xr" href="33-scores.html#s33-1">30.1</a> is not only a rise of the common factors (Source: <a href="https://doi.org/10.1016/j.intell.2004.07.002">Wicherts and coauthors 2004</a>).</p>
+<h4>What invariance does not show <span class="r b">■ medium</span></h4>
+<p>Suppose that a test passes all four levels, and two groups differ in the factor mean. The test then measures the same thing in both groups. The result says nothing about why the means differ. Schooling, health, language, and the way that the persons entered the sample can all move the factor itself. A cause needs the designs of <a class="xr" href="23-causal.html#s23-1">23.1</a>.</p>
+<p>A second trap is to use differences inside a group to explain differences between groups. Plant seeds of mixed genes in two fields, one with good soil and one with poor soil. Inside each field, all plants share the soil, so the differences in height come from the genes. But the difference between the two field means comes from the soil. The variance inside groups does not reveal the cause of the gap between them (Source: <a href="https://en.wikipedia.org/wiki/Heritability">Wikipedia, Heritability</a>).</p>
+<div class="pat miscon"><p><span class="pat-t">Common misconception.</span> "The groups have different means, so the test is biased", and "the test is invariant, so the difference is innate". Both sentences jump. A mean difference alone shows impact, not DIF. Invariance shows equal measurement, not a cause.</p></div>
+<p class="tie">This was the last method. Section <a class="xr" href="35-map.html">32</a> helps you to select one.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A test with equal group means is fair, and a test with unequal means is unfair." Fair measurement concerns persons with the same ability, not the means.</p></div>
+<div class="selftest"><h4>Self-test 31.4</h4>
+<div class="quiz" id="ex-34-4-1"><p><a class="qn" href="#ex-34-4-1">Exercise 31.4.1</a> <span class="r g">● easy</span> <span class="tag">Multiple choice</span></p><p>Which finding shows DIF?<br>A. Group 1 solves item 7 more often than group 2.<br>B. Among persons with the same ability, group 1 solves item 7 more often than group 2.<br>C. Item 7 is harder than item 6 in both groups.</p>
+<details class="hint"><summary>Hint</summary><div><p>DIF compares persons with the same ability.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>B. A is impact, which can come from different abilities. C describes the difficulty of two items and compares no groups.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-34-4-2"><p><a class="qn" href="#ex-34-4-2">Exercise 31.4.2</a> <span class="r b">■ medium</span></p><p>Three subtests have the loadings 0.8, 0.6, and 0.5 in both groups. The mean differences are 0.40, 0.30, and 0.55. Which subtest is suspicious, and how large is its intercept shift?</p>
+<details class="hint"><summary>Hint</summary><div><p>Divide each difference by its loading.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The ratios are 0.5, 0.5, and 1.1. By Theorem <a class="xr" href="#L34-8">31.8</a>, they must be equal. Subtests 1 and 2 agree on the factor difference 0.5.</p><p>Subtest 3 must then show \(0.5\cdot0.5=0.25\). Answer: subtest 3, with the shift \(0.55-0.25=0.30\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-34-4-3"><p><a class="qn" href="#ex-34-4-3">Exercise 31.4.3</a> <span class="r k">◆ hard</span></p><p>Six subtests load on one factor in two groups. The factor has the mean 0 and the variance 1 in group 1, and both are free in group 2. How many degrees of freedom does the likelihood ratio test of equal loadings have? How many does the next step, equal intercepts, have?</p>
+<details class="hint"><summary>Hint</summary><div><p>Equal loadings let the data find the factor variance of group 2. Equal intercepts let the data find its mean. Before each step, that parameter is fixed.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Equal loadings: 6 loadings of group 2 disappear, and the factor variance of group 2 becomes free. So the df is \(6-1=5\).</p><p>Equal intercepts: 6 intercepts disappear, and the factor mean of group 2 becomes free. So the df is again \(6-1=5\). Answer: 5 and 5.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-34-4-4"><p><a class="qn" href="#ex-34-4-4">Exercise 31.4.4</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span></p><p>In Exercise 31.4.2, a colleague says that subtests 1 and 2 could be the shifted ones, and subtest 3 the correct one. Can the data alone refute this?</p>
+<details class="hint"><summary>Hint</summary><div><p>What does the comparison use as its fixed point?</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>No. The data show only that the three ratios disagree. The usual choice assumes that most subtests are invariant, here 1 and 2. That is an assumption. A decision needs knowledge of the content of the subtests, or more subtests.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>Item response theory puts people and items on one scale. An adaptive test chooses the items that tell the most. A difference between groups is not proof of a biased test.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Difficulty</b></td><td><b>discrimination</b></td><td>The place or the slope of the curve. The difficulty \(b\) says for whom an item is informative, and the discrimination \(a\) says how informative it is (<a class="xr" href="#s34-1">31.1</a>).</td></tr><tr><td><b>\(\omega\)</b></td><td><b>\(\omega_h\)</b></td><td>The numerator. \(\omega\) counts all common factors, and \(\omega_h\) counts only \(g\). In the example, they are 0.88 and 0.65 (<a class="xr" href="#s34-3">31.3</a>).</td></tr><tr><td><b>Impact</b></td><td><b>DIF</b></td><td>The condition "at the same ability" (<a class="xr" href="#s34-4">31.4</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a href="33-scores.html">Previous: Section 30. Test scores</a><a class="up" href="index.html">Contents</a><a href="35-map.html">Next: Section 32. Which method? A decision map</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

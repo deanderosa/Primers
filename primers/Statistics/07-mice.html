@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Nested data | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a href="06-anova.html">Previous: Section 6. One-way ANOVA</a><a class="up" href="index.html">Contents</a><a href="08-mw.html">Next: Section 8. Mann–Whitney</a></nav>
+
+<h2 id="mice">Section 7. Nested data <a class="hl" href="#mice" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">Many measurements per subject, and pseudoreplication</p>
+<p class="meta"><span class="r g">● easy</span><span>! important</span><span>60–80 min</span></p>
+<nav class="subs"><ul><li><a href="#s7-1">7.1 The design: many neurons from few mice</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <small class="time">5–10 min</small></li><li><a href="#s7-2">7.2 The nested ANOVA table</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">10–15 min</small></li><li><a href="#s7-3">7.3 What goes wrong when each neuron counts as independent</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="very important">!!</span> <small class="time">10–15 min</small></li><li><a href="#s7-4">7.4 The design effect: what the shared mouse offset costs</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">15–20 min</small></li><li><a href="#s7-5">7.5 Correct analyses</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <span class="imp" title="important">!</span> <small class="time">10–15 min</small></li><li><a href="#s7-6">7.6 Handmer's check: read the analysis from the printed df</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <small class="time">5–10 min</small></li><li><a href="#s7-7">7.7 Examples, non-examples, and misconceptions</a> <span class="diff" title="easy"><span style="color:#1a8f3a">●</span></span> <small class="time">5–10 min</small></li></ul></nav>
+<p>This section applies the df rule of <a class="xr" href="06-anova.html#s6-5">6.5</a> to data with two levels, mice and neurons. It shows what goes wrong when an analysis counts dependent measurements as independent evidence, and how to find and fix that error.</p>
+<h3 id="s7-1">7.1 The design: many neurons from few mice <a class="hl" href="#s7-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>5–10 min</span></p>
+<p class="secq">What is the unit of the experiment?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://youtu.be/Exk0OoRG0PQ">Video: StatQuest, Technical and biological replicates</a>: the difference between a cell and a mouse.</li><li><a href="https://doi.org/10.2307/1942661">Hurlbert, 1984</a>: the paper that made pseudoreplication known.</li><li><a href="https://doi.org/10.1186/1471-2202-11-5">Lazic, 2010</a>: the same problem in neuroscience, easy to read.</li></ul></aside>
+<p class="tie">The rule of <a class="xr" href="06-anova.html#s6-5">6.5</a> counts independent units. In this section, those units are easy to miscount.</p>
+<p>A drug is tested on \(G=2\) groups (drug and control) with \(n=3\) mice per group. From each mouse, you record \(m=20\) neurons. So you have \(2\cdot3\cdot20=120\) numbers. But the drug was given to mice, not to neurons. The neurons of one mouse share an offset, a shift that comes from that mouse, for example from its age or its brain slice quality. The model is:</p>
+\[ Y_{gij}=\mu+\tau_g+b_{gi}+e_{gij},\qquad b_{gi}\sim N(0,\sigma_b^2),\quad e_{gij}\sim N(0,\sigma_w^2) \]
+<ul class="vars"><li>\(Y_{gij}\): "neuron \(j\) of mouse \(i\) in group \(g\)". \(g\): group. \(i\): mouse within the group. \(j\): neuron within the mouse. The Greek letter \(\tau\) is tau. \(\tau_g\): the drug effect. \(b_{gi}\): the offset of a mouse. \(\sigma_b^2\): the variance between mice. \(e_{gij}\): the neuron noise, with variance \(\sigma_w^2\).</li></ul>
+<div class="key"><p><span class="lab" id="L7-1">Definition 7.1</span> (nested design). A design with two levels of units is <b>nested</b> if each unit of the lower level belongs to exactly one unit of the level above.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Example.</b> Each neuron belongs to exactly one mouse, and each mouse to exactly one group.</p>
+<figure>
+<svg viewBox="0 0 640 150" width="640" height="150" role="img" aria-label="Tree: 2 groups, 3 mice in each, 20 neurons in each mouse">
+<style>text{font:13px Georgia,serif;fill:#1f2a26}.b{fill:#e3ece6;stroke:#4d7a5e}.l{stroke:#4d7a5e}</style>
+<rect class="b" x="120" y="10" width="110" height="26" rx="4"/><text x="175" y="28" text-anchor="middle">control</text>
+<rect class="b" x="410" y="10" width="110" height="26" rx="4"/><text x="465" y="28" text-anchor="middle">drug</text>
+<g id="mtree">
+<line class="l" x1="175" y1="36" x2="75" y2="70"/><line class="l" x1="175" y1="36" x2="175" y2="70"/><line class="l" x1="175" y1="36" x2="275" y2="70"/>
+<rect class="b" x="45" y="70" width="60" height="24" rx="4"/><text x="75" y="87" text-anchor="middle">mouse</text>
+<rect class="b" x="145" y="70" width="60" height="24" rx="4"/><text x="175" y="87" text-anchor="middle">mouse</text>
+<rect class="b" x="245" y="70" width="60" height="24" rx="4"/><text x="275" y="87" text-anchor="middle">mouse</text>
+<text x="75" y="118" text-anchor="middle">20 neurons</text><text x="175" y="118" text-anchor="middle">20 neurons</text><text x="275" y="118" text-anchor="middle">20 neurons</text>
+</g>
+<use href="#mtree" x="290"/>
+<text x="320" y="144" text-anchor="middle" style="font-size:12px;fill:#4a5a51">The drug is applied at the mouse level, so the mouse is the experimental unit.</text>
+</svg>
+</figure>
+<div class="key"><p><span class="lab" id="L7-2">Definition 7.2</span> (experimental unit and pseudoreplication).</p>
+<ol><li>The <b>experimental unit</b> is the smallest unit that gets the treatment independently of the others.</li><li>The <b>observational unit</b> is the unit that is measured.</li><li><b>Pseudoreplication</b> is a test that treats observational units as if they were experimental units.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+
+<p class="tie">Section <a class="xr" href="#s7-2">7.2</a> splits the variation of this design.</p>
+<div class="selftest"><h4>Self-test 7.1</h4>
+<div class="quiz" id="ex-7-1-1"><p><a class="qn" href="#ex-7-1-1">Exercise 7.1.1</a> <span class="r g">● easy</span> <p>A drug is given to 4 rats, and a placebo to 4 other rats. From each rat, you take 10 blood pressure readings. How many numbers do you have? What is the experimental unit, and what is the observational unit?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Ask which unit receives the treatment independently, and which unit gives one measured number.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The count is \(G\cdot n\cdot m=2\cdot4\cdot10=80\) numbers (<a class="xr" href="#s7-1">7.1</a>).</p><p>The drug is given to rats, so the rat is the experimental unit (<a class="xr" href="#s7-1">7.1</a>).</p><p>Each reading gives one number, so the reading is the observational unit.</p><p>Answer: 80 numbers. The experimental unit is the rat. The observational unit is the reading. A test on 80 independent readings is pseudoreplication.</p><p class="src">(Source: Hurlbert (1984), <a href="https://doi.org/10.2307/1942661">Pseudoreplication and the design of ecological field experiments</a>, Ecological Monographs 54(2))</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-7-1-2"><p><a class="qn" href="#ex-7-1-2">Exercise 7.1.2</a> <span class="r g">● easy</span> <p>In the model \(Y_{gij}=\mu+\tau_g+b_{gi}+e_{gij}\), which random terms do two neurons of the same mouse share? Which do two neurons of different mice in the same group share?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>List the terms with each index. A term is shared when its indices are equal for both neurons.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The random terms are \(b_{gi}\sim N(0,\sigma_b^2)\) and \(e_{gij}\sim N(0,\sigma_w^2)\), all independent. The terms \(\mu\) and \(\tau_g\) are fixed constants (<a class="xr" href="#s7-1">7.1</a>).</p><p>Two neurons of the same mouse have the same \(g\) and \(i\), so they share \(b_{gi}\). Their errors \(e_{gij}\) differ.</p><p>Two neurons of different mice have different \(i\), so they share no random term.</p><p>Answer: the same mouse shares the offset \(b_{gi}\). Different mice share no random term. This shared offset makes the neurons of one mouse dependent.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s7-2">7.2 The nested ANOVA table <a class="hl" href="#s7-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>10–15 min</span></p>
+<p class="secq">How does the variation split into mice and neurons?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://users.stat.umn.edu/~gary/book/fcdae.pdf">Oehlert, Design and Analysis of Experiments</a>, chapter 12: nested designs, with worked tables.</li></ul></aside>
+<p>The variation splits into three parts, as in <a class="xr" href="06-anova.html#s6-2">6.2</a>, but now with two levels of nesting:</p>
+<table>
+<tr><th>Source</th><th>df</th><th>df here</th><th>E[MS]</th></tr>
+<tr><td>treatment</td><td>\(G-1\)</td><td class="n">1</td><td>\(\sigma_w^2+m\sigma_b^2+\) effect</td></tr>
+<tr><td>mice within treatment</td><td>\(G(n-1)\)</td><td class="n">4</td><td>\(\sigma_w^2+m\sigma_b^2\)</td></tr>
+<tr><td>neurons within mice</td><td>\(Gn(m-1)\)</td><td class="n">114</td><td>\(\sigma_w^2\)</td></tr>
+<tr><td>total</td><td>\(Gnm-1\)</td><td class="n">119</td><td></td></tr>
+</table>
+<p>By the rule of <a class="xr" href="06-anova.html#s6-3">6.3</a>, the denominator for the treatment must have the expectation \(\sigma_w^2+m\sigma_b^2\) when the effect is zero. That is the mouse row:</p>
+\[ F=\frac{MS_{\mathrm{treat}}}{MS_{\mathrm{mice}}}\sim F_{1,4} \]
+<p>The denominator df is 4, because the noise that can make the groups differ is the noise between mice. The data contain only 4 independent pieces of it: 6 mouse means, minus 2 group means (<a class="xr" href="06-anova.html#s6-5">6.5</a>). The 114 df of the neuron row describe only \(\sigma_w^2\), which cancels in the mouse means. More neurons per mouse never increase the 4.</p>
+<div class="key"><p><span class="lab" id="L7-2a">Theorem 7.2a</span> (expected mean squares of a nested design). Let \(G\ge2\), \(n\ge2\) and \(m\ge2\). Let \(Y_{gij}=\mu+\tau_g+b_{gi}+e_{gij}\) be the value of neuron \(j\) of mouse \(i\) in group \(g\), with \(g\le G\), \(i\le n\) and \(j\le m\).</p>
+<p>Let \(\mu\) and \(\tau_g\) be constants. Let all \(b_{gi}\) and \(e_{gij}\) be independent with the mean 0, \(\operatorname{Var}(b_{gi})=\sigma_b^2\) and \(\operatorname{Var}(e_{gij})=\sigma_w^2\). Let \(Z_{gi}\), \(\bar Y_g\) and \(\bar Y\) be the means of a mouse, of a group, and of all values. Define the mean squares</p>
+\[ MS_{\mathrm{treat}}=\frac{\sum_{g,i,j}(\bar Y_g-\bar Y)^2}{G-1},\quad MS_{\mathrm{mice}}=\frac{\sum_{g,i,j}(Z_{gi}-\bar Y_g)^2}{G(n-1)},\quad MS_{\mathrm{neurons}}=\frac{\sum_{g,i,j}(Y_{gij}-Z_{gi})^2}{Gn(m-1)} \]
+<p>Let \(\bar\tau\) be the mean of the \(\tau_g\). Then:</p>
+<ol><li>\(E[MS_{\mathrm{treat}}]=\sigma_w^2+m\sigma_b^2+\dfrac{nm\sum_g(\tau_g-\bar\tau)^2}{G-1}\).</li><li>\(E[MS_{\mathrm{mice}}]=\sigma_w^2+m\sigma_b^2\).</li><li>\(E[MS_{\mathrm{neurons}}]=\sigma_w^2\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 7.2a <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find the three expectations.</p>
+<p><b>1 and 2.</b> Let \(\bar e_{gi}\) be the mean error of a mouse. Then \(Z_{gi}=(\mu+\tau_g)+(b_{gi}+\bar e_{gi})\). The terms \(b_{gi}+\bar e_{gi}\) are independent, with the mean 0 and the variance \(v=\sigma_b^2+\sigma_w^2/m\). They have the same distribution inside each group, and only their mean and variance matter below. So the \(Gn\) values \(Z_{gi}\) follow the one-way model of Theorem <a class="xr" href="06-anova.html#L6-2a">6.2a</a>, with \(G\) groups of the size \(n\) and the error variance \(v\).</p>
+<p>\(\bar Y_g\) is the mean of the \(Z_{gi}\) of group \(g\), and \(\bar Y\) is the mean of all \(Z_{gi}\). The terms in the first two sums do not depend on \(j\), so each sum is \(m\) times a sum over the mice. So \(MS_{\mathrm{treat}}\) and \(MS_{\mathrm{mice}}\) are \(m\) times the mean squares between and within the groups of the \(Z_{gi}\). By Theorem <a class="xr" href="06-anova.html#L6-2a">6.2a</a>,</p>
+\[ \begin{aligned} E[MS_{\mathrm{mice}}]&=m\,v=\sigma_w^2+m\sigma_b^2\\ E[MS_{\mathrm{treat}}]&=m\Big(v+\frac{n\sum_g(\tau_g-\bar\tau)^2}{G-1}\Big)=\sigma_w^2+m\sigma_b^2+\frac{nm\sum_g(\tau_g-\bar\tau)^2}{G-1} \end{aligned} \]
+<p>This proves parts 1 and 2.</p>
+<p><b>3.</b> Inside one mouse, the terms \(\mu\), \(\tau_g\) and \(b_{gi}\) cancel: \(Y_{gij}-Z_{gi}=e_{gij}-\bar e_{gi}\). By the proof of Lemma <a class="xr" href="02-est.html#L2-6a">2.6a</a>, \(E[\sum_j(e_{gij}-\bar e_{gi})^2]=(m-1)\sigma_w^2\). Add over the \(Gn\) mice, and divide by \(Gn(m-1)\). This proves part 3. ∎</p>
+</details>
+
+<div class="key"><p><span class="lab" id="L7-2b">Corollary 7.2b</span> (the nested F test is a test on the mouse means). In Theorem <a class="xr" href="#L7-2a">7.2a</a>, the ratio \(MS_{\mathrm{treat}}/MS_{\mathrm{mice}}\) equals the one-way F statistic of the \(Gn\) mouse means \(Z_{gi}\) in the \(G\) groups. For \(G=2\), it equals the square of Student's t statistic of the mouse means, with \(2n-2\) df.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Corollary 7.2b <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must show that the two statistics agree. By the proof of Theorem <a class="xr" href="#L7-2a">7.2a</a>, both mean squares are \(m\) times the mean squares of the values \(Z_{gi}\). The factor \(m\) cancels in the ratio. This proves the first claim.</p>
+<p>For \(G=2\), Theorem <a class="xr" href="06-anova.html#L6-2b">6.2b</a> says that a one-way F with two groups is the square of Student's t. Its df are \(n+n-2\). This proves the second claim. ∎</p>
+</details>
+
+
+<p class="tie">Section <a class="xr" href="#s7-3">7.3</a> shows what happens when an analysis ignores the level of the mouse.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"The neuron row is the right denominator for the treatment, because it has the most df." Its expectation is only \(\sigma_w^2\). The mouse row has the expectation \(\sigma_w^2+m\sigma_b^2\), which the rule of <a class="xr" href="06-anova.html#s6-3">6.3</a> requires.</p><p>"The nested F test and a t-test on the mouse means are two different analyses." The factor \(m\) cancels in the ratio of mean squares. So the nested F equals \(T^2\) of the t-test on the mouse means, with 4 df.</p></div>
+<div class="selftest"><h4>Self-test 7.2</h4>
+<div class="quiz" id="ex-7-2-1"><p><a class="qn" href="#ex-7-2-1">Exercise 7.2.1</a> <span class="r g">● easy</span> <p>A nested design has \(G=2\) groups, \(n=5\) mice per group, and \(m=8\) neurons per mouse. Give the df of each row of the nested ANOVA table. Then give the df of the correct F test for the treatment.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the df column of the table in <a class="xr" href="#s7-2">7.2</a>. The denominator is the row whose expectation equals the treatment row when the effect is zero.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Treatment: \(G-1=1\). Mice within treatment: \(G(n-1)=2\cdot4=8\). Neurons within mice: \(Gn(m-1)=10\cdot7=70\). Total: \(Gnm-1=79\), by <a class="xr" href="#s7-2">7.2</a>.</p><p>Check: \(1+8+70=79\).</p><p>By the rule of <a class="xr" href="06-anova.html#s6-3">6.3</a>, the denominator is the mouse row. So \(F=MS_{\mathrm{treat}}/MS_{\mathrm{mice}}\sim F_{1,8}\). Its critical value at \(\alpha=0.05\) is \(5.3177\).</p><p>Answer: df 1, 8, 70, 79. The treatment test has df \((1,8)\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-7-2-2"><p><a class="qn" href="#ex-7-2-2">Exercise 7.2.2</a> <span class="r b">■ medium</span> <p>Take \(\sigma_w^2=2\), \(\sigma_b^2=0.5\), and \(m=8\). Compute \(E[MS_{\mathrm{mice}}]\) and \(E[MS_{\mathrm{neurons}}]\). Why is the neuron row the wrong denominator for the treatment?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the E[MS] column of <a class="xr" href="#s7-2">7.2</a>. Then apply the rule of <a class="xr" href="06-anova.html#s6-3">6.3</a> for the denominator.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(E[MS_{\mathrm{mice}}]=\sigma_w^2+m\sigma_b^2=2+8\cdot0.5=6\), by <a class="xr" href="#s7-2">7.2</a>.</p><p>\(E[MS_{\mathrm{neurons}}]=\sigma_w^2=2\), by <a class="xr" href="#s7-2">7.2</a>.</p><p>With no effect, \(E[MS_{\mathrm{treat}}]=6\). The rule of <a class="xr" href="06-anova.html#s6-3">6.3</a> needs a denominator with the same expectation. The mouse row has it. The neuron row has only 2.</p><p>Answer: 6 and 2. With the neuron row, the F ratio is centered near \(6/2=3\) even with no drug effect, so the test gives too many false positives.</p><p class="src">(Source: Lazic (2010), <a href="https://doi.org/10.1186/1471-2202-11-5">The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis?</a>, BMC Neuroscience 11)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-7-2-3"><p><a class="qn" href="#ex-7-2-3">Exercise 7.2.3</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span> <p>Explain why more neurons per mouse never increase the 4 denominator df of the treatment F test in <a class="xr" href="#s7-2">7.2</a>.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Find the row whose expectation matches the treatment row when the effect is zero. Then count its independent units.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write \(Y_{gij}=\mu+\tau_g+b_{gi}+e_{gij}\) for neuron \(j\) of mouse \(i\) in group \(g\), with \(g=1,2\), \(i=1,2,3\), and \(j=1,\dots,m\). The offsets \(b_{gi}\sim N(0,\sigma_b^2)\) and the noises \(e_{gij}\sim N(0,\sigma_w^2)\) are random and independent. The effects \(\mu\) and \(\tau_g\) are fixed numbers.</p><p>The mean of mouse \(i\) in group \(g\) is \(\bar Y_{gi}=\mu+\tau_g+b_{gi}+\bar e_{gi}\). Its variance has a mouse part and a noise part:</p>\[ \operatorname{Var}(\bar Y_{gi})=\sigma_b^2+\frac{\sigma_w^2}{m} \]<p>The treatment row compares the two group means of these mouse means. Under \(\tau_1=\tau_2\), its mean square has the expectation \(m\operatorname{Var}(\bar Y_{gi})=\sigma_w^2+m\sigma_b^2\) (by <a class="xr" href="#s7-2">7.2</a> and <a class="xr" href="06-anova.html#s6-3">6.3</a>). The denominator must have the same expectation. That is the mouse row, which depends on the data only through the 6 mouse means. Its df are 6 mouse means minus 2 group means, which is 4 (by <a class="xr" href="06-anova.html#s6-5">6.5</a>).</p><p>More neurons change only \(m\) and the neuron row, which describes \(\sigma_w^2\). The number of independent offsets \(b_{gi}\) stays 6, so the denominator df stay 4.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s7-3">7.3 What goes wrong when each neuron counts as independent <a class="hl" href="#s7-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>!! very important</span><span>10–15 min</span></p>
+<p class="secq">What does pseudoreplication do to the p-value?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://doi.org/10.1186/1471-2202-11-5">Lazic, 2010</a>: published studies with this error.</li></ul></aside>
+<p class="tie">The table of <a class="xr" href="#s7-2">7.2</a> shows which mean square is the right noise. The common mistake uses the other one.</p>
+<p>The naive analysis runs a two-sample test on the 120 neurons as if they were independent. Its noise estimate pools the two lower rows of the table in <a class="xr" href="#s7-2">7.2</a>:</p>
+\[ MS_{\mathrm{naive}}=\frac{SS_{\mathrm{mice}}+SS_{\mathrm{neurons}}}{4+114},\qquad df=118 \]
+<p>This naive noise estimate makes two errors at once. Take \(\sigma_b^2=\sigma_w^2=1\) to see their size:</p>
+<table>
+<tr><th>Error</th><th>Naive</th><th>Correct</th></tr>
+<tr><td>size of the noise</td><td>\(E[MS]=(4\cdot21+114\cdot1)/118\approx1.68\)</td><td>\(E[MS]=1+20\cdot1=21\)</td></tr>
+<tr><td>trust in the noise estimate</td><td>118 df, threshold \(F&gt;3.92\) (\(|t|&gt;1.98\))</td><td>4 df, threshold \(F&gt;7.71\) (\(|t|&gt;2.78\))</td></tr>
+<tr><td>false positive rate at \(\alpha=0.05\)</td><td class="n">0.580</td><td class="n">0.0499</td></tr>
+</table>
+<p>The naive denominator is about 12 times too small, so the naive F is about 12 times too large. It also uses a threshold that is too small. The rates come from 100,000 simulated experiments with no drug effect. The thresholds are <code>finv(0.95,1,118)</code> = 3.921 and <code>finv(0.95,1,4)</code> = 7.709. Lazic (2010, <a href="https://doi.org/10.1186/1471-2202-11-5">doi:10.1186/1471-2202-11-5</a>) shows that this error is common in neuroscience papers.</p>
+<details><summary>MATLAB: One experiment, two analyses</summary>
+<pre>rng(0)
+G = 2; n = 3; m = 20;                   % groups, mice per group, neurons per mouse
+u = randn(G, n);                        % mouse offsets, sigma_b = 1
+y = repmat(u, 1, 1, m) + randn(G, n, m);   % no drug effect, sigma_w = 1
+naive = squeeze(reshape(permute(y, [3 2 1]), [], G));   % 60 neurons per group
+[~, pNaive, ~, sN] = ttest2(naive(:, 1), naive(:, 2));
+mice = mean(y, 3);                      % 6 mouse means
+[~, pMice, ~, sM] = ttest2(mice(1, :), mice(2, :));
+fprintf(&#x27;naive: df = %d, p = %.4f    mouse means: df = %d, p = %.4f\n&#x27;, sN.df, pNaive, sM.df, pMice)</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.permute.html"><code>permute</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/repmat.html"><code>repmat</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.reshape.html"><code>reshape</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/squeeze.html"><code>squeeze</code></a>, <a href="https://www.mathworks.com/help/stats/ttest2.html"><code>ttest2</code></a></p>
+<pre class="out">naive: df = 118, p = 0.0030    mouse means: df = 4, p = 0.4869</pre>
+</details>
+
+<p class="tie">Section <a class="xr" href="#s7-4">7.4</a> expresses the same cost as a single factor.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"Pseudoreplication only inflates the df." It also makes the noise estimate too small. With \(\sigma_b^2=\sigma_w^2=1\), the naive \(E[MS]\) is about 1.68, and the correct one is 21.</p><p>"Pseudoreplication raises the false positive rate only a little." In 100,000 simulated experiments without a drug effect, the naive test rejects at the rate 0.580. The correct test with 4 df rejects at 0.0499.</p></div>
+<div class="selftest"><h4>Self-test 7.3</h4>
+<div class="quiz" id="ex-7-3-1"><p><a class="qn" href="#ex-7-3-1">Exercise 7.3.1</a> <span class="r b">■ medium</span> <p>Use the design of <a class="xr" href="#s7-3">7.3</a> (\(G=2\), \(n=3\), \(m=20\)), but with \(\sigma_b^2=0.5\) and \(\sigma_w^2=1\). Compute \(E[MS]\) of the correct denominator and of the naive denominator. By what factor is the naive F too large?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The naive denominator pools the mouse row (4 df) and the neuron row (114 df) by their df.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Correct: \(E[MS_{\mathrm{mice}}]=\sigma_w^2+m\sigma_b^2=1+20\cdot0.5=11\), by <a class="xr" href="#s7-2">7.2</a>.</p><p>Naive. By <a class="xr" href="#s7-3">7.3</a>, the naive estimate pools 4 df with the expectation 11 and 114 df with the expectation \(\sigma_w^2=1\):</p>\[ \begin{aligned} E[MS_{\mathrm{naive}}]&=\frac{4\cdot11+114\cdot1}{118}\\ &=\frac{44+114}{118}\\ &=\frac{158}{118}\\ &\approx1.339 \end{aligned} \]<p>The ratio is \(11/1.339\approx8.215\).</p><p>Answer: 11 against 1.339. The naive F is about 8.2 times too large, and it also uses 118 df in place of 4.</p><p class="src">(Source: Lazic (2010), <a href="https://doi.org/10.1186/1471-2202-11-5">The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis?</a>, BMC Neuroscience 11)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-7-3-2"><p><a class="qn" href="#ex-7-3-2">Exercise 7.3.2</a> <span class="r g">● easy</span> <p>Now take \(G=2\), \(n=4\) mice per group, and \(m=10\) neurons per mouse. Give the df and the 5% critical value of \(F\) for the naive test and for the correct test.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The naive test counts neurons. The correct test counts mice and subtracts the group means.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Naive: \(Gnm-2=80-2=78\) df (<a class="xr" href="#s7-3">7.3</a>). The critical value is \(F_{0.95;1,78}=3.9635\), that is \(|t|&gt;1.9908\).</p><p>Correct: \(G(n-1)=2\cdot3=6\) df (<a class="xr" href="#s7-2">7.2</a>). The critical value is \(F_{0.95;1,6}=5.9874\), that is \(|t|&gt;2.4469\).</p><p>Answer: naive 78 df and 3.9635, correct 6 df and 5.9874. The naive threshold is too small, which is the second error of <a class="xr" href="#s7-3">7.3</a>.</p><p class="src">(Source: Lazic (2010), <a href="https://doi.org/10.1186/1471-2202-11-5">The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis?</a>, BMC Neuroscience 11)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-7-3-3"><p><a class="qn" href="#ex-7-3-3">Exercise 7.3.3</a> <span class="r b">■ medium</span> <span class="tag">MATLAB</span> Write a MATLAB script that simulates 2000 null experiments with 3 animals per group and 10 cells per animal. Use animal SD 1 and cell SD 1. Compare the false positive rate of a t-test on all cells with a t-test on animal means.</p>
+<details class="hint"><summary>Hint</summary><div>Use randn with an animal effect of size 1-by-3 added to a 10-by-3 cell matrix. Use ttest2 on A(:) and on mean(A)', and the design effect \(1 + (m-1)\rho\).</div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><pre><code>rng(0)
+reps = 2000; a = 3; m = 10; sA = 1; sE = 1;
+naive = 0; correct = 0;
+for r = 1:reps
+    A = sA*randn(1, a) + sE*randn(m, a);
+    B = sA*randn(1, a) + sE*randn(m, a);
+    naive = naive + ttest2(A(:), B(:));
+    correct = correct + ttest2(mean(A)', mean(B)');
+end
+fprintf('naive, df %d: rate %.3f\n', 2*a*m - 2, naive/reps)
+fprintf('animal means, df %d: rate %.3f\n', 2*a - 2, correct/reps)
+fprintf('design effect: %.2f\n', 1 + (m-1)*sA^2/(sA^2 + sE^2))</code></pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/stats/ttest2.html"><code>ttest2</code></a></p><p>Output:</p><pre><code>naive, df 58: rate 0.460
+animal means, df 4: rate 0.050
+design effect: 5.50</code></pre><p>The naive test on 60 cells rejects in about 46% of null experiments instead of 5%. The test on animal means with 4 df keeps the rate at 0.05. The design effect of <a class="xr" href="05-ttests.html#s5-5">5.5</a> shows that the naive test treats 60 cells as about 11 independent values.</p><p class="src">(Source: Lazic (2010), <a href="https://doi.org/10.1186/1471-2202-11-5">The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis?</a>, BMC Neuroscience 11)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-7-3-4"><p><a class="qn" href="#ex-7-3-4">Exercise 7.3.4</a> <span class="r b">■ medium</span> <span class="tag">True or false</span> <p>True or false: the naive analysis of the 120 neurons errs only because its 118 df are too large. Explain why.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Look at the two rows of errors in the table of <a class="xr" href="#s7-3">7.3</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False.</p><p>The naive analysis makes two errors at once (by <a class="xr" href="#s7-3">7.3</a>). First, it pools the mouse and the neuron rows. With \(\sigma_b^2=\sigma_w^2=1\), its denominator has the expectation 1.68 instead of 21. So the naive F is about 12 times too large. Second, its 118 df give the threshold 3.92 instead of 7.71. Together, the two errors give a false positive rate of 0.580 at \(\alpha=0.05\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s7-4">7.4 The design effect: what the shared mouse offset costs <a class="hl" href="#s7-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>15–20 min</span></p>
+<p class="secq">How many independent values are the neurons worth?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://en.wikipedia.org/wiki/Design_effect">Wikipedia: Design effect</a>: the same factor in survey sampling.</li><li><a href="https://doi.org/10.1186/1471-2202-11-5">Lazic, 2010</a>: the effect of the correlation on the error rate.</li><li><a href="https://grodri.github.io">Rodríguez, course notes on multilevel models</a>: the intraclass correlation in multilevel models.</li></ul></aside>
+<p>A second view of the same problem needs no normal distribution, only the variance of a sum. Look at one group, with \(n\) mice and \(m\) neurons per mouse. Write \(\sigma^2=\sigma_b^2+\sigma_w^2\) for the variance of one neuron.</p>
+<div class="key"><p><span class="lab" id="L7-3">Definition 7.3.</span> <span id="fm-intraclass-correlation"></span>(Intraclass correlation.) Let a value be the sum of a constant, a mouse offset with the variance \(\sigma_b^2\), and an independent error with the variance \(\sigma_w^2\), with \(\sigma_b^2+\sigma_w^2\gt0\). The <b>intraclass correlation</b> (ICC) is the number \(\rho=\sigma_b^2/(\sigma_b^2+\sigma_w^2)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> \(\rho\) is the share of the variance that comes from the mouse. It is also the correlation of two neurons of the same mouse. They share only the offset, so their covariance is \(\sigma_b^2\), and each has the variance \(\sigma_b^2+\sigma_w^2\).</p>
+<p>Read \(\rho\) as "rho", the Greek r. The subscripts b and w mean "between mice" and "within a mouse".</p>
+<div class="key"><p><span class="lab" id="L7-4">Theorem 7.4.</span> <span id="fm-design-effect"></span>(Design effect.) Let a group have \(n\) mice with \(m\) neurons each, and let \(Y_{ij}=\mu+b_i+e_{ij}\) be the value of neuron \(j\) of mouse \(i\). Let all \(b_i\) and \(e_{ij}\) be independent with the mean 0, \(\operatorname{Var}(b_i)=\sigma_b^2\) and \(\operatorname{Var}(e_{ij})=\sigma_w^2\). Let \(\sigma^2=\sigma_b^2+\sigma_w^2\gt0\) and \(\rho=\sigma_b^2/\sigma^2\). Then the mean \(\bar Y\) of all \(nm\) values has the variance</p>
+\[ \operatorname{Var}(\bar Y)=\frac{\sigma^2}{nm}\,\big[1+(m-1)\rho\big] \]
+<p>The factor \(\mathrm{deff}=1+(m-1)\rho\) is called the <b>design effect</b>.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> The naive analysis uses \(\sigma^2/(nm)\), so it is wrong by the factor \(\mathrm{deff}\). A check: with \(\rho\sigma^2=\sigma_b^2\), the result is \(\sigma_b^2/n+\sigma_w^2/(nm)\), the variance of a mean of \(n\) mouse means.</p>
+<div class="key"><p><span class="lab" id="L7-5">Definition 7.5.</span> <span id="fm-effective-sample-size"></span>(Effective sample size.) Let a mean \(\bar Y\) of values with the variance \(\sigma^2\) have the variance \(\operatorname{Var}(\bar Y)\gt0\). The <b>effective sample size</b> is the number \(n_{\mathrm{eff}}=\sigma^2/\operatorname{Var}(\bar Y)\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> It is the number of independent values whose mean has the same variance. In Theorem <a class="xr" href="#L7-4">7.4</a>, \(n_{\mathrm{eff}}=nm/\mathrm{deff}\).</p>
+<details><summary>Proof: Theorem 7.4 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must find the variance of the mean of all \(nm\) values. Let \(S_i=\sum_{j=1}^mY_{ij}\) be the sum of mouse \(i\).</p>
+<p>Two different neurons of one mouse share only \(b_i\). So their covariance is \(\operatorname{Var}(b_i)=\sigma_b^2=\rho\sigma^2\). The variance of a sum is the sum of all variances and all covariances (Lemma <a class="xr" href="01-prob.html#L1-4a">1.4a</a>). \(S_i\) has \(m\) variances and \(m(m-1)\) ordered pairs of different neurons:</p>
+\[ \operatorname{Var}(S_i)=m\sigma^2+m(m-1)\rho\sigma^2=m\sigma^2\big[1+(m-1)\rho\big] \]
+<p>The mice are independent, so the variances of their sums add:</p>
+\[ \operatorname{Var}(\bar Y)=\frac1{(nm)^2}\sum_{i=1}^n\operatorname{Var}(S_i)=\frac{n\cdot m\sigma^2[1+(m-1)\rho]}{(nm)^2}=\frac{\sigma^2}{nm}\big[1+(m-1)\rho\big] \]
+<p>This is the claim. ∎</p>
+</details>
+<table>
+<tr><th>Case</th><th>\(\mathrm{deff}\)</th><th>\(n_{\mathrm{eff}}\)</th><th>Meaning</th></tr>
+<tr><td>\(\rho=0\)</td><td>1</td><td>\(nm\)</td><td>the neurons are independent, and the naive analysis is right</td></tr>
+<tr><td>\(\rho=1\)</td><td>\(m\)</td><td>\(n\)</td><td>the neurons of a mouse are copies, so only mice count</td></tr>
+<tr><td>\(m=1\)</td><td>1</td><td>\(n\)</td><td>no nesting</td></tr>
+<tr><td>\(m\to\infty\)</td><td>\(\infty\)</td><td>\(n/\rho\)</td><td>the upper limit of the information in \(n\) mice</td></tr>
+</table>
+<p>Example: with \(n=3\), \(m=20\), and \(\rho=0.5\), \(\mathrm{deff}=1+19\cdot0.5=10.5\) and \(n_{\mathrm{eff}}=60/10.5\approx5.7\). That is more than 3, because the mean of a mouse removes most of \(\sigma_w^2\). But it can never be more than \(n/\rho=6\), however many neurons you record. This limit is the last row of the table. Divide the numerator and the denominator of \(n_{\mathrm{eff}}\) by \(m\), and let \(m\to\infty\):</p>
+\[ \begin{aligned} n_{\mathrm{eff}}=\frac{nm}{1+(m-1)\rho}&=\frac{n}{1/m+\rho-\rho/m}\\ &\to\frac{n}{\rho} \end{aligned} \]
+<p>The standard error is the square root of the variance, so the naive t is too large by \(\sqrt{\mathrm{deff}}\): \(t_{\mathrm{naive}}\approx\sqrt{\mathrm{deff}}\,t_{\mathrm{correct}}\). Here \(\sqrt{10.5}=3.24\). The naive test rejects when \(|t_{\mathrm{naive}}|&gt;1.98\), that is, when \(|t_{\mathrm{correct}}|&gt;1.98/3.24=0.611\). A normal approximation gives this event the probability \(P(|Z|&gt;0.611)\approx0.54\).</p>
+<p>The correct t has 4 df, so its tails are heavier than those of \(Z\), and \(P(|t_4|&gt;0.611)=0.574\). That is close to the 0.58 of the simulation in <a class="xr" href="#s7-3">7.3</a>. \(\mathrm{deff}\) corrects only the size of the noise. The df must also come from the mice, \(2n-2\), and not from the neurons, \(2nm-2\).</p>
+<p>The formula has limits. It assumes equal numbers of neurons per mouse, and one correlation \(\rho\) for every pair in a mouse. With few mice, the estimate of \(\rho\) is also very noisy. For these reasons, use one of the analyses in <a class="xr" href="#s7-5">7.5</a>, not a naive analysis corrected by an estimated \(\mathrm{deff}\).</p>
+
+<p class="tie">Section <a class="xr" href="#s7-5">7.5</a> shows two analyses that count the mice.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A naive analysis becomes correct after a division of its t by \(\sqrt{\mathrm{deff}}\)." This fixes only the size of the noise. The df must still come from the mice, \(2n-2\), and the estimate of \(\rho\) is noisy with few mice.</p></div>
+<div class="selftest"><h4>Self-test 7.4</h4>
+<div class="quiz" id="ex-7-4-1"><p><a class="qn" href="#ex-7-4-1">Exercise 7.4.1</a> <span class="r g">● easy</span> <p>One group has \(n=4\) mice with \(m=10\) neurons each, and \(\rho=0.2\). Compute the design effect \(\mathrm{deff}\), the effective sample size \(n_{\mathrm{eff}}\), and the upper limit of \(n_{\mathrm{eff}}\) for \(m\to\infty\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L7-4">7.4</a> and the last row of the table in <a class="xr" href="#s7-4">7.4</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(\mathrm{deff}=1+(m-1)\rho=1+9\cdot0.2=2.8\), by Theorem <a class="xr" href="#L7-4">7.4</a>.</p><p>\(n_{\mathrm{eff}}=nm/\mathrm{deff}=40/2.8\approx14.29\), by Theorem <a class="xr" href="#L7-4">7.4</a>.</p><p>For \(m\to\infty\), \(n_{\mathrm{eff}}\to n/\rho=4/0.2=20\), by <a class="xr" href="#s7-4">7.4</a>.</p><p>Answer: \(\mathrm{deff}=2.8\), \(n_{\mathrm{eff}}\approx14.29\), and the limit is 20. The 40 neurons are worth about 14 independent neurons.</p><p class="src">(Source: Kish (1965), Survey Sampling, Wiley. <a href="https://en.wikipedia.org/wiki/Design_effect">Wikipedia, Design effect</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-7-4-2"><p><a class="qn" href="#ex-7-4-2">Exercise 7.4.2</a> <span class="r b">■ medium</span> <p>Take \(\sigma_b^2=1\), \(\sigma_w^2=3\), and \(m=13\). Compute \(\rho\) and \(\mathrm{deff}\). A naive analysis gives \(t_{\mathrm{naive}}=2.5\). What is the approximate correct t?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Definition <a class="xr" href="#L7-3">7.3</a> for \(\rho\). The naive t is too large by the factor \(\sqrt{\mathrm{deff}}\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(\rho=1/(1+3)=0.25\), by Definition <a class="xr" href="#L7-3">7.3</a>.</p><p>\(\mathrm{deff}=1+12\cdot0.25=4\), by Theorem <a class="xr" href="#L7-4">7.4</a>.</p><p>The standard error is the square root of the variance, so \(t_{\mathrm{naive}}\approx\sqrt{\mathrm{deff}}\,t_{\mathrm{correct}}\), by <a class="xr" href="#s7-4">7.4</a>. Then \(t_{\mathrm{correct}}\approx2.5/\sqrt4=2.5/2=1.25\).</p><p>Answer: \(\rho=0.25\), \(\mathrm{deff}=4\), and \(t_{\mathrm{correct}}\approx1.25\). The correct test also needs the df of the mice, not of the neurons.</p><p class="src">(Source: Kish (1965), Survey Sampling, Wiley. <a href="https://en.wikipedia.org/wiki/Design_effect">Wikipedia, Design effect</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-7-4-3"><p><a class="qn" href="#ex-7-4-3">Exercise 7.4.3</a> <span class="r b">■ medium</span> <span class="tag">Matching</span> <p>Match each case to its design effect \(\mathrm{deff}=1+(m-1)\rho\) and effective sample size \(n_{\mathrm{eff}}=nm/\mathrm{deff}\).</p><ol><li>\(\rho=0\)</li><li>\(\rho=1\)</li><li>\(m=1\)</li><li>\(m\to\infty\) with a fixed \(\rho\gt0\)</li></ol><ol type="A"><li>\(\mathrm{deff}=m\) and \(n_{\mathrm{eff}}=n\), because the neurons of one mouse are copies</li><li>\(n_{\mathrm{eff}}\) approaches \(n/\rho\), the upper limit of the information in \(n\) mice</li><li>\(\mathrm{deff}=1\) and \(n_{\mathrm{eff}}=nm\), so the naive analysis is right</li><li>\(\mathrm{deff}=1\) and \(n_{\mathrm{eff}}=n\), because there is no nesting</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>Put each case into the two formulas of Theorem <a class="xr" href="#L7-4">7.4</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>1-C, 2-A, 3-D, 4-B (by <a class="xr" href="#s7-4">7.4</a>).</p><p>1-C: \(\rho=0\) gives \(\mathrm{deff}=1\), so \(n_{\mathrm{eff}}=nm\).</p><p>2-A: \(\rho=1\) gives \(\mathrm{deff}=1+(m-1)=m\), so \(n_{\mathrm{eff}}=nm/m=n\).</p><p>3-D: \(m=1\) gives \(\mathrm{deff}=1\) for any \(\rho\), so \(n_{\mathrm{eff}}=n\).</p><p>4-B: divide by \(m\) to get \(n_{\mathrm{eff}}=n/(1/m+\rho-\rho/m)\), which approaches \(n/\rho\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s7-5">7.5 Correct analyses <a class="hl" href="#s7-5" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>! important</span><span>10–15 min</span></p>
+<p class="secq">Which analyses respect the mouse as the unit?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://users.stat.umn.edu/~gary/book/fcdae.pdf">Oehlert, Design and Analysis of Experiments</a>, chapter 11: random effects, such as the mouse.</li><li><a href="https://grodri.github.io">Rodríguez, course notes on multilevel models</a>: random-intercept models with real data.</li></ul></aside>
+<p class="tie">Sections <a class="xr" href="#s7-3">7.3</a> and <a class="xr" href="#s7-4">7.4</a> showed the error. This subsection shows how to avoid it.</p>
+<p>Two analyses count the mouse as the unit. The second uses a random effect.</p>
+<div class="key"><p><span class="lab" id="L7-6">Definition 7.6</span> (random effect). A <b>random effect</b> is a term of a model whose values are random draws from a distribution. A <b>fixed effect</b> is a term whose values are unknown constants.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<table>
+<tr><th>Method</th><th>How</th><th>When</th></tr>
+<tr><td>mean per mouse</td><td>compute one mean per mouse, then a t-test on 3 against 3 values, with 4 df</td><td>about equal numbers of neurons per mouse. By <a class="xr" href="#s7-2">7.2</a>, it gives the same result as the nested F.</td></tr>
+<tr><td>mixed-effects model</td><td>fit the model of <a class="xr" href="#s7-1">7.1</a> with "mouse" as a random effect (Source: <a href="https://en.wikipedia.org/wiki/Mixed_model">Wikipedia</a>)</td><td>unequal numbers per mouse, or more factors</td></tr>
+</table>
+<p>In MATLAB, a mixed model needs two options to give the correct test. <code>fitlme</code> fits by maximum likelihood (ML) by default. The ML estimate of a random-effect variance is biased low, as \(\hat\sigma^2\) in <a class="xr" href="02-est.html#s2-4">2.4</a> is. The fit must use REML, and the F test must use the Satterthwaite df of <a class="xr" href="05-ttests.html#s5-4">5.4</a>.</p>
+<div class="key"><p><span class="lab" id="L7-7">Definition 7.7.</span> <span id="fm-fixed-effect"></span>(REML.) Let a model have fixed effects and one or more variances. <b>Restricted maximum likelihood</b> (REML) estimates the variances by a maximum of a likelihood. It is the likelihood of the residuals after the fit of the fixed effects.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p><b>Remark.</b> Maximum likelihood on the full data gives variances that are too low on average. REML corrects this. With one mean and one variance, REML gives the divisor \(n-1\).</p>
+<p> On the data of <a class="xr" href="#s7-3">7.3</a>, the REML fit with Satterthwaite df gives \(F=0.585\), df \((1,\,4.00)\), \(p=0.4869\). This result is exactly the t-test on the mouse means. With the default ML fit, the result is \(F=0.878\), df \((1,6)\), \(p=0.385\).</p>
+<details><summary>MATLAB: A mixed model that agrees with the mouse means</summary>
+<pre>rng(0)
+G = 2; n = 3; m = 20;
+u = randn(G, n); y = repmat(u, 1, 1, m) + randn(G, n, m);   % same data as the snippet in 7.3
+[g, i, ~] = ndgrid(1:G, 1:n, 1:m);
+T = table(y(:), categorical(g(:)), categorical(g(:)*10 + i(:)), &#x27;VariableNames&#x27;, {&#x27;y&#x27;, &#x27;drug&#x27;, &#x27;mouse&#x27;});
+lme = fitlme(T, &#x27;y ~ drug + (1|mouse)&#x27;, &#x27;FitMethod&#x27;, &#x27;REML&#x27;);   % the default ML biases the variances, as in 2.4
+a = anova(lme, &#x27;DFMethod&#x27;, &#x27;satterthwaite&#x27;);                  % df from moment matching, as in 5.4
+fprintf(&#x27;mixed model: F = %.3f, df = (%d, %.2f), p = %.4f\n&#x27;, a.FStat(2), a.DF1(2), a.DF2(2), a.pValue(2))</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/linearmixedmodel.anova.html"><code>anova</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/categorical.html"><code>categorical</code></a>, <a href="https://www.mathworks.com/help/stats/fitlme.html"><code>fitlme</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ndgrid.html"><code>ndgrid</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/repmat.html"><code>repmat</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/table.html"><code>table</code></a></p>
+<pre class="out">mixed model: F = 0.585, df = (1, 4.00), p = 0.4869</pre>
+</details>
+
+<details class="steps" id="m-nested"><summary>Steps: data with several measurements per subject</summary>
+<p><b>Use it when</b> each mouse, patient, device or day gives more than one value.</p>
+<ol><li>Ask what was assigned to the treatments at random. That is the unit.</li><li>Count units, not values. The df can never exceed that count.</li><li>With about equal numbers per unit: average each unit, and use the ordinary test on the averages.</li><li>With unequal numbers, or more factors: fit a mixed model, with REML and Satterthwaite df.</li><li>Check the printed df against step 2 (<a class="xr" href="07-mice.html#s7-6">7.6</a>).</li></ol>
+<p><b>Example.</b> 3 mice per group with many neurons each: the test has 4 df, however many neurons you record.</p>
+<p><b>The usual slip:</b> treating each neuron as a unit. The p-value is then far too small.</p>
+<p><b>In MATLAB:</b> <code>fitlme(tbl,'y ~ g + (1|mouse)','FitMethod','REML')</code></p>
+</details>
+
+<p class="tie">Section <a class="xr" href="#s7-6">7.6</a> uses the df of these analyses to check a published paper.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"A mixed model with the default settings of fitlme gives the correct test." The default ML fit biases the variances low and gives \(p=0.385\). REML with Satterthwaite df gives \(p=0.4869\), the result of the mouse means.</p></div>
+<div class="selftest"><h4>Self-test 7.5</h4>
+<div class="quiz" id="ex-7-5-1"><p><a class="qn" href="#ex-7-5-1">Exercise 7.5.1</a> <span class="r b">■ medium</span> <p>The three drug mice have the means 5.0, 6.0, 7.0. The three control mice have the means 4.0, 4.5, 5.5. Each mouse has the same number of neurons. Run the correct t-test and give \(t\), df, and the two-sided p-value.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the mean per mouse method of <a class="xr" href="#s7-5">7.5</a>: Student's pooled t-test on 3 against 3 values.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(\bar Y_{gi}\) be the mean of the \(m\) neurons of mouse \(i\) in group \(g\), with \(g=1,2\) and \(i=1,2,3\). By the model of <a class="xr" href="#s7-1">7.1</a>, \(\bar Y_{gi}=\mu+\tau_g+b_{gi}+\bar e_{gi}\). So the three \(\bar Y_{gi}\) of group \(g\) are iid \(N(\mu+\tau_g,\ \sigma_b^2+\sigma_w^2/m)\). The test is Student's test of \(H_0:\tau_1=\tau_2\) on these six values.</p><p>The group means are 6.0 and \(14/3\approx4.667\), so \(d\approx1.333\).</p><p>The within sums are \(1+0+1=2\) and \(0.444+0.028+0.694\approx1.167\). Pool them over \(3+3-2=4\) df, as in <a class="xr" href="05-ttests.html#s5-2">5.2</a>:</p>\[ \begin{aligned} s_p^2&=\frac{2+1.167}{4}\\ &=\frac{3.167}{4}\\ &\approx0.7917 \end{aligned} \]<p>The standard error and the t statistic follow. By Rule <a class="xr" href="06-anova.html#L6-3">6.3</a>, the df are \(3+3-2=4\):</p>\[ \begin{aligned} SE&=\sqrt{0.7917\,(1/3+1/3)}\\ &=\sqrt{0.5278}\\ &\approx0.7265\\ t&=\frac{1.333}{0.7265}\\ &\approx1.835 \end{aligned} \]<p>The two-sided p-value is \(P(|t_4|&gt;1.835)\approx0.1404\). The critical value is 2.776.</p><p>Answer: \(t\approx1.835\), 4 df, \(p\approx0.140\). By <a class="xr" href="#s7-2">7.2</a>, the nested F gives the same result: \(F=t^2\approx3.368\) with df \((1,4)\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-7-5-2"><p><a class="qn" href="#ex-7-5-2">Exercise 7.5.2</a> <span class="r b">■ medium</span> <p>The mice have 5, 20, and 40 neurons. Which analysis of <a class="xr" href="#s7-5">7.5</a> fits best? Which two options of <code>fitlme</code> and <code>anova</code> make its test agree with the mouse count?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Look at the condition in the When column of the table in <a class="xr" href="#s7-5">7.5</a>. Then recall the bias of ML from 2.4.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The numbers per mouse are not equal. So the mean per mouse method is a non-example here. The mixed-effects model fits this case (<a class="xr" href="#s7-5">7.5</a>).</p><p>The default ML fit gives a random-effect variance that is biased low, like \(\hat\sigma^2\) in <a class="xr" href="02-est.html#s2-4">2.4</a>. So use <code>'FitMethod','REML'</code>.</p><p>The F test needs the Satterthwaite df of <a class="xr" href="05-ttests.html#s5-4">5.4</a>. So use <code>'DFMethod','satterthwaite'</code> in <code>anova</code>.</p><p>Answer: a mixed-effects model with the mouse as a random effect, fitted by REML, with Satterthwaite df.</p><p class="src">(Source: Satterthwaite (1946), <a href="https://doi.org/10.2307/3002019">An approximate distribution of estimates of variance components</a>, Biometrics Bulletin 2(6))</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-7-5-3"><p><a class="qn" href="#ex-7-5-3">Exercise 7.5.3</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span> <p>Explain why a mixed model in fitlme needs REML and the Satterthwaite df to agree with the t-test on the mouse means.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compare the ML variance estimate with \(\hat\sigma^2\) of <a class="xr" href="02-est.html#s2-4">2.4</a>. Then ask what the df of the test must describe.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The default ML fit estimates a random-effect variance with a low bias, like \(\hat\sigma^2\) in <a class="xr" href="02-est.html#s2-4">2.4</a> (by <a class="xr" href="#s7-5">7.5</a>). REML estimates the variances from the residuals after the fit of the fixed effects, and that corrects the bias. The test also needs df that describe the precision of the mouse-level noise. The Satterthwaite df come from moment matching, as in <a class="xr" href="05-ttests.html#s5-4">5.4</a>, and here they are 4.00. With both options, \(p=0.4869\), exactly the mouse-means test. With ML, the df are 6 and \(p=0.385\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s7-6">7.6 Handmer's check: read the analysis from the printed df <a class="hl" href="#s7-6" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>5–10 min</span></p>
+<p class="secq">Can a reader find the error from the printed numbers?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://doi.org/10.1186/1471-2202-11-5">Lazic, 2010</a>: how to see the error from the reported degrees of freedom.</li></ul></aside>
+<p class="tie">A right analysis of <a class="xr" href="#s7-5">7.5</a> leaves few df. This fact gives a quick check.</p>
+<p>Casey Handmer's list of checks for papers compares the residual df of a printed test with the number of animals (Source: <a href="https://science.caseyhandmer.com">science.caseyhandmer.com</a>). In a one-way ANOVA, a printed \(F(k-1,\,N-k)\) gives the number of independent observations \(N\) that the analysis used. The check has three steps:</p>
+<ol>
+<li>Read the printed statistic, for example \(F(16,\,595)\).</li>
+<li>Compute the \(N\) that the residual df requires, with \(k=16+1=17\): \(N=df_{\mathrm{residual}}+k=595+17=612\).</li>
+<li>Compare that \(N\) with the number of animals in the methods section.</li>
+</ol>
+<p>The article's example has \(595=17\times35\). One reading is 17 groups of 36 observations: then \(N=17\cdot36=612\) and \(N-k=595\). If the paper used, for example, 6 mice per group, then 36 observations per group are not mice. They are probably cells or image fields. The arithmetic is exact. The reading of the design is an interpretation, not a statement of the article.</p>
+<p>The check has limits. A large df is correct when there are many animals, or when the cell really is the experimental unit. The check works only when the paper prints df. Also, a failed check shows an error of analysis, not fake data. The measurements themselves can be real.</p>
+
+<p class="tie">Section <a class="xr" href="#s7-7">7.7</a> sorts more designs into right and wrong.</p>
+<div class="selftest"><h4>Self-test 7.6</h4>
+<div class="quiz" id="ex-7-6-1"><p><a class="qn" href="#ex-7-6-1">Exercise 7.6.1</a> <span class="r b">■ medium</span> <p>A paper prints \(F(3,\,116)\) for a one-way ANOVA. Its methods section states 5 mice per group. Apply Handmer's check. What residual df does a test on the mice give?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Recover \(k\) from the numerator df, then \(N=df_{\mathrm{residual}}+k\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>\(k=3+1=4\) groups (<a class="xr" href="#s7-6">7.6</a>).</p><p>\(N=116+4=120\) observations (<a class="xr" href="#s7-6">7.6</a>).</p><p>The paper has \(4\cdot5=20\) mice. So the analysis used \(120/20=6\) observations per mouse.</p><p>A test on the mice has \(N-k=20-4=16\) residual df (Rule <a class="xr" href="06-anova.html#L6-3">6.3</a>).</p><p>Answer: \(N=120\), six times the 20 mice. The check fails, and the correct test has df \((3,16)\). This shows an analysis error, not fake data.</p><p class="src">(Source: Casey Handmer, list of checks for papers, <a href="https://science.caseyhandmer.com">science.caseyhandmer.com</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s7-7">7.7 Examples, non-examples, and misconceptions <a class="hl" href="#s7-7" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r g">● easy</span><span>5–10 min</span></p>
+<p class="secq">Where does the rule apply, and where not?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://doi.org/10.2307/1942661">Hurlbert, 1984</a>: many examples of designs, right and wrong.</li></ul></aside>
+<p class="tie">The mice of <a class="xr" href="#s7-1">7.1</a> are one case. The same question applies to many designs.</p>
+<table>
+<tr><th>Situation</th><th>Pseudoreplication?</th><th>Why</th></tr>
+<tr><td>3 mice per group, 20 neurons each, t-test on 60 against 60 neurons</td><td>yes</td><td>the drug was given to mice</td></tr>
+<tr><td>the same data, one mean per mouse, t-test on 3 against 3</td><td>no</td><td>the unit is the mouse</td></tr>
+<tr><td>the same data, mixed model with the mouse as a random effect</td><td>no</td><td>the model counts the shared mouse variance</td></tr>
+<tr><td>western blot: one lysate in 3 lanes, \(n=3\)</td><td>yes</td><td>technical replicates of one sample</td></tr>
+<tr><td>western blot: 3 lysates from 3 mice, \(n=3\)</td><td>no</td><td>biological replicates</td></tr>
+<tr><td>water maze: 4 trials a day for 5 days per mouse, each trial counted as one \(n\)</td><td>yes</td><td>the trials are repeated measures of one mouse</td></tr>
+<tr><td>cell culture: 6 wells from one dish, each treated separately</td><td>arguable</td><td>the wells are treated separately but share one culture. Good practice repeats the experiment on different days.</td></tr>
+<tr><td>patients randomized one by one, one measurement each</td><td>no</td><td>experimental unit and observational unit are the same</td></tr>
+</table>
+<div class="key"><p><span class="lab" id="L7-8">Definition 7.8</span> (technical and biological replicates).</p>
+<ol><li>A <b>technical replicate</b> is a repeated measurement of the same sample. The spread of technical replicates is measurement noise.</li><li>A <b>biological replicate</b> is a measurement of another independent animal or sample. The spread of biological replicates is biological variation.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<table>
+<tr><th>False statement</th><th>Correct statement</th></tr>
+<tr><td>df is the sample size minus one</td><td>That holds for one sample only. In general, df counts independent units of the noise minus estimated parameters (<a class="xr" href="06-anova.html#s6-5">6.5</a>).</td></tr>
+<tr><td>more neurons per mouse give more df and more power</td><td>They add df only to the neuron row, and they help only until \(\sigma_w^2/(nm)\) is small against \(\sigma_b^2/n\). After that, only more mice help.</td></tr>
+<tr><td>if \(\rho\) is small, it does not matter</td><td>\(\mathrm{deff}\) depends on \((m-1)\rho\). With \(m=100\) and \(\rho=0.05\), \(\mathrm{deff}=5.95\), so the SE is 2.4 times too small.</td></tr>
+<tr><td>a mean per mouse throws away data</td><td>With equal numbers per mouse, it removes no independent information about the drug (<a class="xr" href="#s7-2">7.2</a>).</td></tr>
+<tr><td>pseudoreplication means that the data are fake</td><td>It is an error in the analysis of real data.</td></tr>
+<tr><td>a large df is always suspicious</td><td>No. Many independent animals give a large df correctly.</td></tr>
+</table>
+
+<p class="tie">All tests so far assumed normal data. Section <a class="xr" href="08-mw.html">8</a> replaces the values by their ranks.</p>
+<div class="selftest"><h4>Self-test 7.7</h4>
+<div class="quiz" id="ex-7-7-1"><p><a class="qn" href="#ex-7-7-1">Exercise 7.7.1</a> <span class="r g">● easy</span> <p>Is each western blot case pseudoreplication? (a) 2 lysates from 2 mice, each run in 3 lanes, reported as \(n=6\). (b) 6 lysates from 6 mice, one lane each, reported as \(n=6\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Separate technical replicates from biological replicates.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>In (a), the 3 lanes of one lysate are technical replicates. They measure the same sample again (<a class="xr" href="#s7-7">7.7</a>). Only 2 biological replicates exist, so \(n=6\) is pseudoreplication.</p><p>In (b), each lane comes from a different mouse. These are 6 biological replicates, so \(n=6\) is correct.</p><p>Answer: (a) yes, (b) no.</p><p class="src">(Source: Hurlbert (1984), <a href="https://doi.org/10.2307/1942661">Pseudoreplication and the design of ecological field experiments</a>, Ecological Monographs 54(2))</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>Count the independent units and not the measurements. Many neurons from one mouse share that mouse. If you ignore this, false alarms multiply.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>Experimental unit</b></td><td><b>Observational unit</b></td><td>The treatment: it is assigned to the first and measured on the second. Here the first is the mouse, and the second is the neuron. (<a class="xr" href="#s7-1">7.1</a>)</td></tr><tr><td><b>Technical replicate</b></td><td><b>Biological replicate</b></td><td>Whether a new sample enters. Only biological replicates support a general conclusion about the treatment. (<a class="xr" href="#s7-7">7.7</a>)</td></tr><tr><td><b>Fixed effect</b></td><td><b>random effect</b></td><td>Whether the values are unknown constants or a random sample from a distribution. The drug effect \(\tau_g\) is fixed, and the mouse offset \(b_{gi}\) is random (<a class="xr" href="#s7-5">7.5</a>).</td></tr><tr><td><b>ML</b></td><td><b>REML</b></td><td>Whether the variances are estimated from the residuals after the fit of the fixed effects. On the data of <a class="xr" href="#s7-3">7.3</a>, ML gives df \((1,6)\), and REML gives \((1,\,4.00)\), by <a class="xr" href="#s7-5">7.5</a>.</td></tr><tr><td><b>Intraclass correlation</b></td><td><b>design effect</b></td><td>The dependence on the number \(m\) of neurons per mouse. \(\rho=0.5\) stays fixed, but \(m=20\) gives \(\mathrm{deff}=10.5\), by <a class="xr" href="#s7-4">7.4</a>.</td></tr><tr><td><b>Number of measurements</b></td><td><b>effective sample size</b></td><td>Independence. One group has \(nm=60\) neurons, but with \(\rho=0.5\) they give the variance of only about 5.7 independent values (<a class="xr" href="#s7-4">7.4</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a href="06-anova.html">Previous: Section 6. One-way ANOVA</a><a class="up" href="index.html">Contents</a><a href="08-mw.html">Next: Section 8. Mann–Whitney</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

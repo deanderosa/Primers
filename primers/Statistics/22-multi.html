@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22. Multilevel models | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a href="21-meas.html">Previous: Section 21. Measurement</a><a class="up" href="index.html">Contents</a><a href="23-causal.html">Next: Section 23. Causal inference</a></nav>
+
+<h2 id="multi">Section 22. Multilevel models <a class="hl" href="#multi" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">Groups, unequal samples, and gaps: survey weights and missing data</p>
+<p class="meta"><span class="r b">■ medium</span><span>1.5–2.5 h</span></p>
+<nav class="subs"><ul><li><a href="#s22-1">22.1 Random intercepts, random slopes, and shrinkage</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <span class="imp" title="important">!</span> <small class="time">40–60 min</small></li><li><a href="#s22-2">22.2 Survey weights</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="optional">?</span> <small class="time">25–30 min</small></li><li><a href="#s22-3">22.3 Missing data: MCAR, MAR, and MNAR</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="important">!</span> <small class="time">15–25 min</small></li><li><a href="#s22-4">22.4 Multiple imputation and Rubin's rules</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <small class="time">20–30 min</small></li></ul></nav>
+<p>The goal of this section is to analyze data that are nested in groups, drawn with unequal chances, or partly missing. The section builds shrinkage estimates in <span id="fm-multilevel-model"></span>multilevel models, <span id="fm-survey-weight"></span>survey weights and their cost, and the corrections for missing data by weighting and by <span id="fm-multiple-imputation"></span>multiple imputation.</p>
+<p>Social science data rarely come as an iid sample. Here iid means "independent and identically distributed": each value comes from the same distribution, independently of the others. Pupils sit in classes, classes sit in schools, and a survey picks some people with a higher chance than others. Some people also skip questions. This section treats these three problems with one tool: the variance of a weighted sum, from 1.2 and 7.4.</p>
+
+<h3 id="s22-1">22.1 Random intercepts, random slopes, and shrinkage <a class="hl" href="#s22-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>! important</span><span>40–60 min</span></p>
+<p class="secq">How to model groups that share an average but differ?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://www.bayesrulesbook.com/">Johnson, Ott and Dogucu, Bayes Rules!</a>, chapters 15 and 16: hierarchical models, easy to read.</li><li><a href="https://grodri.github.io">Rodríguez, course notes on multilevel models</a>: random intercepts and random slopes.</li><li><a href="https://sites.stat.columbia.edu/gelman/book">Gelman and coauthors, Bayesian Data Analysis, 3rd ed.</a>, sections 5.4 and 5.5: the normal model and the eight schools.</li></ul></aside>
+<p>What is the true mean score of one school, when some schools have only a few pupils? Section <a class="xr" href="07-mice.html">7</a> gives the model, with a school in place of a mouse and a pupil in place of a neuron. Each school adds one random offset to the scores of all its pupils.</p>
+<div class="key"><p><span class="lab" id="L22-1">Definition 22.1</span> (random intercept model, multilevel model). Let group \(i=1,\dots,J\) have the values \(Y_{i1},\dots,Y_{in_i}\). In the <b>random intercept model</b>, \(Y_{ij}=\mu+b_i+e_{ij}\) with \(b_i\sim N(0,\tau^2)\) and \(e_{ij}\sim N(0,\sigma^2)\), all independent, and unknown \(\mu\), \(\tau^2\ge0\) and \(\sigma^2\gt0\). A model with random effects at more than one level is a <b>multilevel model</b> (hierarchical model).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>In the example, \(i\) is the school, \(j\) is the pupil in school \(i\), and \(Y_{ij}\) is the test score. The variances \(\tau^2\) and \(\sigma^2\) are the \(\sigma_b^2\) and \(\sigma_w^2\) of Section 7.</li></ul>
+<p>The intraclass correlation of Definition <a class="xr" href="07-mice.html#L7-3">7.3</a> is \(\rho=\tau^2/(\tau^2+\sigma^2)\).</p>
+<p>Section <a class="xr" href="07-mice.html">7</a> asked about the treatment. The question here is the true mean \(\mu_i=\mu+b_i\) of one school. Two simple answers exist. The school mean \(\bar Y_i\) uses only the pupils of school \(i\), so it is noisy for a small school. The grand mean \(\mu\) ignores them, so it ignores real differences. A compromise mixes the two:</p>
+\[ \hat\mu_i=w\,\bar Y_i+(1-w)\,\mu=\mu+w\,(\bar Y_i-\mu) \]
+<ul class="vars"><li>\(\bar Y_i\): the mean of the \(n_i\) pupils of school \(i\). \(w\): a weight between 0 and 1. \(\hat\mu_i\): the estimate of \(\mu_i\). The bar in \(\bar Y_i\) means "the average", and the hat in \(\hat\mu_i\) means "the estimate of".</li></ul>
+<div class="key"><p><span class="lab" id="L22-2">Definition 22.2</span> (shrinkage). In the random intercept model with a known \(\mu\), let \(\bar Y_i\) be the mean of group \(i\), and \(0\le w\lt1\). The estimate \(\hat\mu_i=\mu+w(\bar Y_i-\mu)\) of the group mean \(\mu_i=\mu+b_i\) lies between \(\bar Y_i\) and \(\mu\). This pull toward \(\mu\) is <b>shrinkage</b>, and \(w\) is the shrinkage weight.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>A tiny example suggests the best \(w\). Take \(\tau^2=9\), \(\sigma^2=36\), and a school with \(n_i=4\) pupils. The school mean has the noise variance \(\sigma^2/n_i=9\). That equals \(\tau^2\), so the school mean and the grand mean are equally reliable guides to \(\mu_i\). The best weight is then \(w=1/2\). If \(\bar Y_i=60\) and \(\mu=50\), the estimate is 55.</p>
+<div class="key"><p><span class="lab" id="L22-3">Theorem 22.3</span> (best shrinkage weight). In the random intercept model, let \(\mu\), \(\tau^2\) and \(\sigma^2\) be known, with \(\sigma^2\gt0\). For group \(i\), let \(\mu_i=\mu+b_i\) and \(\hat\mu_i(w)=\mu+w(\bar Y_i-\mu)\), and \(\mathrm{MSE}(w)=E\big[(\hat\mu_i(w)-\mu_i)^2\big]\). Then:</p>
+<ol><li>\(\mathrm{MSE}(w)\) is smallest at exactly one \(w\in\mathbb R\), and this is \(w_i=\dfrac{\tau^2}{\tau^2+\sigma^2/n_i}\).</li><li>The smallest value is \(\mathrm{MSE}(w_i)=w_i\,\dfrac{\sigma^2}{n_i}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The expectation is over the random \(b_i\) and the random errors.</li></ul>
+<details><summary>Proof: Theorem 22.3 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must minimize a quadratic function of \(w\).</p>
+<p><b>1.</b> Let \(a=\sigma^2/n_i\gt0\). The school mean is \(\bar Y_i=\mu+b_i+\bar e_i\), where \(\bar e_i\) is the mean of the \(n_i\) errors. Insert it into the estimate and subtract \(\mu_i=\mu+b_i\):</p>
+\[ \begin{aligned} \hat\mu_i-\mu_i&=\mu+w(b_i+\bar e_i)-\mu-b_i\\ &=w\,\bar e_i-(1-w)\,b_i \end{aligned} \]
+<p>Both terms have mean 0, and they are independent. So their variances add, by <a class="xr" href="01-prob.html#s1-2">1.2</a>. The variance of \(\bar e_i\) is \(a\), by <a class="xr" href="02-est.html#s2-1">2.1</a>:</p>
+\[ \begin{aligned} \mathrm{MSE}(w)&=E\big[(w\,\bar e_i-(1-w)\,b_i)^2\big]\\ &=w^2a+(1-w)^2\tau^2 \end{aligned} \]
+<p>This is a parabola in \(w\) that opens upward. So it has exactly one minimum, where its derivative is 0:</p>
+\[ \begin{aligned} \frac{d\,\mathrm{MSE}}{dw}=2wa-2(1-w)\tau^2&=0\\ w(a+\tau^2)&=\tau^2\\ w&=\frac{\tau^2}{\tau^2+a} \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> Now \(1-w=a/(\tau^2+a)\). Insert both into the MSE and cancel one factor \(\tau^2+a\):</p>
+\[ \begin{aligned} \mathrm{MSE}_{\min}&=\frac{\tau^4a+a^2\tau^2}{(\tau^2+a)^2}\\ &=\frac{\tau^2a\,(\tau^2+a)}{(\tau^2+a)^2}\\ &=\frac{\tau^2a}{\tau^2+a}=w\,a \end{aligned} \]
+
+<p>This proves part 2. ∎</p>
+</details>
+<p><b>Remark.</b> For \(\tau^2\gt0\), the smallest MSE is \(\big(1/\tau^2+n_i/\sigma^2\big)^{-1}\). So the precisions of the two sources add.</p>
+
+<p>The weight grows with the school size. With \(\tau^2=9\) and \(\sigma^2=36\), the weight is 0.2 for one pupil, 0.5 for 4 pupils, and 0.9 for 36 pupils. A large school keeps its own mean. The estimate for a small school uses information from the others, and moves toward their mean.</p>
+<p>If \(\tau^2\to\infty\), then \(w_i\to1\), and each school keeps its own mean. This is the no pooling analysis. If \(\tau^2=0\), then \(w_i=0\), and all schools get the grand mean. This is complete pooling. The random intercept model is <span id="fm-partial-pooling"></span>partial pooling, between the two.</p>
+<p>A model with one fixed constant per school, as in the one-way ANOVA of <a class="xr" href="06-anova.html#s6-2">6.2</a>, is the no pooling case. It does no shrinkage, because it treats the schools as unrelated. It is right when the schools are the only units of interest and each has many pupils.</p>
+<p>The weight also has a form in \(\rho\). Divide the numerator and the denominator by \(\tau^2+\sigma^2\), and multiply both by \(n_i\):</p>
+\[ \begin{aligned} w_i&=\frac{n_i\tau^2}{n_i\tau^2+\sigma^2}\\ &=\frac{n_i\rho}{n_i\rho+1-\rho}\\ &=\frac{n_i\rho}{1+(n_i-1)\rho} \end{aligned} \]
+<p>The denominator is the design effect of Theorem <a class="xr" href="07-mice.html#L7-4">7.4</a>. So \(w_i=n_i\rho/\mathrm{deff}\).</p>
+<p>Why is this weight best? First, the last form of \(\mathrm{MSE}_{\min}\) adds precisions. The precisions \(1/\tau^2\) and \(n_i/\sigma^2\) add like conductances in parallel (Source: <a href="https://en.wikipedia.org/wiki/Series_and_parallel_circuits">Wikipedia</a>). Read \(a\parallel b\) as "\(a\) in parallel with \(b\)", that is, \(ab/(a+b)\). So the error variance is \(\tau^2\parallel\sigma^2/n_i\), which is smaller than both. For \(n_i=4\), the raw school mean has the MSE 9, and the shrunken estimate has the MSE \(9\parallel9=4.5\).</p>
+<p>Second, the same weight combines two noisy sensors that measure one quantity \(x\). Let the readings be \(z_1=x+v_1\) and \(z_2=x+v_2\), with independent noises of mean 0 and the variances \(\sigma_1^2\) and \(\sigma_2^2\). Any mix \(\hat x=c\,z_1+(1-c)\,z_2\) is unbiased, because the two weights add to 1.</p>
+\[ \hat x=c\,z_1+(1-c)\,z_2,\qquad c=\frac{1/\sigma_1^2}{1/\sigma_1^2+1/\sigma_2^2},\qquad \operatorname{Var}(\hat x)=\frac{1}{1/\sigma_1^2+1/\sigma_2^2} \]
+<ul class="vars"><li>\(z_1\), \(z_2\): the two readings. \(v_1\), \(v_2\): their noises. \(c\): the weight of the first reading. \(\hat x\): the combined estimate.</li></ul>
+<details><summary>Derivation: Best weight for two sensors <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>The error is \(\hat x-x=c\,v_1+(1-c)\,v_2\). The noises are independent, so their variances add, by <a class="xr" href="01-prob.html#s1-2">1.2</a>:</p>
+\[ \operatorname{Var}(\hat x)=c^2\sigma_1^2+(1-c)^2\sigma_2^2 \]
+<p>This is the same parabola as in the proof of Theorem <a class="xr" href="#L22-3">22.3</a>. Set its derivative to 0:</p>
+\[ \begin{aligned} 2c\,\sigma_1^2-2(1-c)\,\sigma_2^2&=0\\ c\,(\sigma_1^2+\sigma_2^2)&=\sigma_2^2\\ c&=\frac{\sigma_2^2}{\sigma_1^2+\sigma_2^2}=\frac{1/\sigma_1^2}{1/\sigma_1^2+1/\sigma_2^2} \end{aligned} \]
+<p>The last form divides the numerator and the denominator by \(\sigma_1^2\sigma_2^2\). Then \(1-c=\sigma_1^2/(\sigma_1^2+\sigma_2^2)\). Insert both weights into the variance and cancel one factor \(\sigma_1^2+\sigma_2^2\):</p>
+\[ \begin{aligned} \operatorname{Var}(\hat x)&=\frac{\sigma_2^4\sigma_1^2+\sigma_1^4\sigma_2^2}{(\sigma_1^2+\sigma_2^2)^2}\\ &=\frac{\sigma_1^2\sigma_2^2\,(\sigma_2^2+\sigma_1^2)}{(\sigma_1^2+\sigma_2^2)^2}\\ &=\frac{\sigma_1^2\sigma_2^2}{\sigma_1^2+\sigma_2^2}=\frac{1}{1/\sigma_1^2+1/\sigma_2^2} \end{aligned} \]
+<p>∎</p>
+</details>
+<p>So each reading gets a weight proportional to \(1/\sigma^2\), and the precisions add. For example, take readings 58 and 50 with the variances 12 and 4. Then \(c=(1/12)/(1/12+1/4)=0.25\), the estimate is \(0.25\cdot58+0.75\cdot50=52\), and its variance is \(1/(1/12+1/4)=3\).</p>
+<p>Now map the schools onto the sensors. The school mean \(\bar Y_i\) is a reading of \(\mu_i\) with the noise \(\bar e_i\), of variance \(\sigma^2/n_i\). The grand mean \(\mu\) is a second reading of \(\mu_i\), with the noise \(-b_i\), of variance \(\tau^2\).</p>
+<p>The two noises are independent. So \(c=w_i\) of Theorem <a class="xr" href="#L22-3">22.3</a>, and the variance is \(\mathrm{MSE}_{\min}\). The Kalman filter repeats this update at every time step, with a prediction in the role of \(\mu\) (Source: <a href="https://en.wikipedia.org/wiki/Kalman_filter">Wikipedia</a>). In Bayesian language, \(\hat\mu_i\) is the posterior mean under the prior \(N(\mu,\tau^2)\) (Sources: <a href="https://en.wikipedia.org/wiki/Posterior_probability">Wikipedia</a>, Rice, Mathematical Statistics, 8.6, Example B).</p>
+<p>Theorem <a class="xr" href="#L22-3">22.3</a> assumes that \(\mu\), \(\tau^2\), and \(\sigma^2\) are known. In practice \(\mu\) is unknown. Each school mean has the variance \(v_i=\tau^2+\sigma^2/n_i\). The best linear unbiased estimate of \(\mu\) weights each school mean by \(1/v_i\), from the first proof in <a class="xr" href="07-mice.html#s7-2">7.2</a>:</p>
+\[ \hat\mu=\frac{\sum_iv_i^{-1}\bar Y_i}{\sum_iv_i^{-1}} \]
+<ul class="vars"><li>\(v_i\): the variance of \(\bar Y_i\) around \(\mu\). \(\hat\mu\): the inverse-variance weighted mean.</li></ul>
+<details><summary>Derivation: Inverse-variance weights give the smallest variance <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>Look for weights \(c_i\) with \(\sum_ic_i=1\), so that \(\sum_ic_i\bar Y_i\) is unbiased. The \(\bar Y_i\) are independent, so its variance is \(\sum_ic_i^2v_i\), by <a class="xr" href="01-prob.html#s1-2">1.2</a>. Add a Lagrange multiplier \(\lambda\) for the constraint. Then set the derivative with respect to \(c_i\) to 0:</p>
+\[ \begin{aligned} \frac{\partial}{\partial c_i}\Big[\sum_kc_k^2v_k-\lambda\Big(\sum_kc_k-1\Big)\Big]&=2c_iv_i-\lambda=0\\ c_i&=\frac{\lambda}{2v_i} \end{aligned} \]
+<p>So \(c_i\) is proportional to \(1/v_i\). Insert this form into the constraint to find the constant:</p>
+\[ \begin{aligned} \sum_kc_k=\frac{\lambda}{2}\sum_kv_k^{-1}&=1\\ \frac{\lambda}{2}&=\frac{1}{\sum_kv_k^{-1}}\\ c_i&=\frac{v_i^{-1}}{\sum_kv_k^{-1}} \end{aligned} \]
+<p>The variance \(\sum_kc_k^2v_k\) is a sum of upward parabolas in the \(c_k\). So its only stationary point on the plane \(\sum_kc_k=1\) is the minimum.</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Lagrange_multiplier">Wikipedia</a>) ∎</p>
+</details>
+<p>This is the two-sensor rule, extended to \(J\) sensors. The pair of \(\hat\mu\) and the shrunken school means is the best linear unbiased prediction, or <span id="fm-blup"></span>BLUP (Sources: <a href="https://en.wikipedia.org/wiki/Best_linear_unbiased_prediction">Wikipedia</a>, Henderson 1975, <a href="https://doi.org/10.2307/2529430">doi:10.2307/2529430</a>). The variances \(\tau^2\) and \(\sigma^2\) are also unknown. A REML fit, as in <a class="xr" href="07-mice.html#s7-5">7.5</a>, estimates them, so the data choose the degree of pooling through \(\hat\tau^2\). The result is the empirical BLUP. In MATLAB, fitlme fits the model, and randomEffects returns the shrunken offsets \(w_i(\bar Y_i-\hat\mu)\).</p>
+<p>Does Theorem <a class="xr" href="#L22-3">22.3</a> with the estimated variances match fitlme? The snippet simulates 8 schools with 2 to 50 pupils, \(\tau=3\), and \(\sigma=6\).</p>
+<details><summary>MATLAB: Shrinkage weights by hand and by fitlme</summary>
+<pre>rng(6)
+J = 8; nj = [2 3 5 8 12 20 30 50]&#x27;;            % pupils in each of 8 schools
+s = repelem((1:J)&#x27;, nj);                        % school of each pupil
+b = 3*randn(J, 1);                              % school offsets, tau = 3
+y = 50 + b(s) + 6*randn(sum(nj), 1);            % pupil scores, sigma = 6
+T = table(y, categorical(s), &#x27;VariableNames&#x27;, {&#x27;y&#x27;, &#x27;school&#x27;});
+lme = fitlme(T, &#x27;y ~ 1 + (1|school)&#x27;, &#x27;FitMethod&#x27;, &#x27;REML&#x27;);
+mu = lme.Coefficients.Estimate;                 % estimated grand mean
+[psi, s2] = covarianceParameters(lme); t2 = psi{1};   % estimated tau^2 and sigma^2
+ybar = accumarray(s, y)./nj;                    % raw school means
+w = t2./(t2 + s2./nj);                          % shrinkage weight of Theorem 22.3
+disp([nj, ybar, w, mu + w.*(ybar - mu), mu + randomEffects(lme)])   % columns 4 and 5 agree
+fprintf(&#x27;mu = %.3f, tau^2 = %.3f, sigma^2 = %.3f\n&#x27;, mu, t2, s2)
+fprintf(&#x27;squared error: raw %.2f, shrunken %.2f\n&#x27;, sum((ybar - 50 - b).^2), sum((mu + w.*(ybar - mu) - 50 - b).^2))   % one data set: shrinkage can lose</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/accumarray.html"><code>accumarray</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/categorical.html"><code>categorical</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/disp.html"><code>disp</code></a>, <a href="https://www.mathworks.com/help/stats/fitlme.html"><code>fitlme</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/repelem.html"><code>repelem</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/table.html"><code>table</code></a></p>
+<pre class="out">    2.0000   56.7323    0.3585   52.3865   52.3865
+    3.0000   49.8160    0.4560   49.8931   49.8931
+    5.0000   55.9093    0.5828   53.4265   53.4265
+    8.0000   49.1285    0.6909   49.3848   49.3848
+   12.0000   44.0022    0.7703   45.3703   45.3703
+   20.0000   49.9840    0.8482   49.9800   49.9800
+   30.0000   50.8504    0.8934   50.7553   50.7553
+   50.0000   48.3592    0.9332   48.4659   48.4659
+mu = 49.958, tau^2 = 8.811, sigma^2 = 31.534
+squared error: raw 34.54, shrunken 43.30</pre>
+</details>
+<p>The REML fit gives \(\hat\mu=49.96\), \(\hat\tau^2=8.81\), and \(\hat\sigma^2=31.53\). The weights run from 0.36 for 2 pupils to 0.93 for 50 pupils. The school with 2 pupils has \(\bar Y_i=56.73\), and its shrunken mean is 52.39. The formula matches randomEffects to every printed digit.</p>
+<p>Shrinkage lowers the expected error, not the error in every data set. In the data set above, the total squared error of the 8 shrunken means is 43.30, and that of the raw means is 34.54. Over 1000 repeated data sets, the mean total squared error is 50.07 for the raw means and 33.55 for the empirical BLUP. The empirical BLUP wins in 73.2% of them. With known variances, Theorem <a class="xr" href="#L22-3">22.3</a> gives the totals \(\sum_i\sigma^2/n_i=48.42\) and \(\sum_iw_i\sigma^2/n_i=23.62\). The estimated variances cost part of the gain.</p>
+<p>BLUP does not mean that each \(\hat\mu_i\) is unbiased for its own school. The word unbiased refers to the average over random schools, where \(E[\hat\mu_i-\mu_i]=0\). For one fixed school, the proof gives \(E[\hat\mu_i-\mu_i\mid b_i]=-(1-w_i)b_i\). So an extreme school is pulled toward \(\mu\). The method accepts this bias for a smaller variance, as in <a class="xr" href="02-est.html#s2-2">2.2</a>. The <span id="fm-james-stein-estimator"></span>James–Stein estimator is the famous case of this trade (Source: <a href="https://en.wikipedia.org/wiki/James%E2%80%93Stein_estimator">Wikipedia</a>).</p>
+<h4>Random slopes and more levels <span class="r b">■ medium</span></h4>
+<p>The school can also change the effect of a covariate. Let \(x_{ij}\) be a family income score of the pupil, and let the slope on \(x_{ij}\) differ between schools.</p>
+<div class="key"><p><span class="lab" id="L22-4">Definition 22.4</span> (random slope model). Let \(x_{ij}\) be a known predictor of value \(j\) in group \(i\). In a <b>random slope model</b>, \(Y_{ij}=(\beta_0+b_{0i})+(\beta_1+b_{1i})\,x_{ij}+e_{ij}\). The pairs \((b_{0i},b_{1i})\) are iid normal with the mean \(\mathbf 0\) and the covariance matrix \(\Sigma_b=\begin{pmatrix}\tau_0^2&\tau_{01}\\\tau_{01}&\tau_1^2\end{pmatrix}\). The errors \(e_{ij}\sim N(0,\sigma^2)\) are independent of them and of each other.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(\beta_0\) and \(\beta_1\) are the mean intercept and the mean slope. \(b_{0i}\) and \(b_{1i}\) are the offsets of group \(i\).</li></ul>
+<p>The variance of one score now depends on \(x\). Write the random part as \(b_{0i}+b_{1i}x=\mathbf u^\top\mathbf b_i\) with \(\mathbf u=(1,x)^\top\). Its variance is the quadratic form \(\mathbf u^\top\Sigma_b\mathbf u\), a standard rule of linear algebra for a linear combination. Expand it and add the pupil noise:</p>
+\[ \begin{aligned} \operatorname{Var}(Y_{ij})&=\mathbf u^\top\Sigma_b\,\mathbf u+\sigma^2\\ &=\tau_0^2+2x_{ij}\tau_{01}+x_{ij}^2\tau_1^2+\sigma^2 \end{aligned} \]
+<p>So the spread between schools is smallest near one income value and grows away from it. The same model with \(x\) as time is a growth curve model for repeated measures of one person.</p>
+<p>Does a random slope change the inference about the mean slope? The snippet simulates 30 schools of 20 pupils with \(\beta_1=2\), \(\tau_0=3\), \(\tau_1=1\), \(\tau_{01}=0\), and \(\sigma=5\). The snippet fits the model with and without the random slope.</p>
+<details><summary>MATLAB: Random slopes with fitlme, and the SE of the mean slope</summary>
+<pre>rng(2)
+J = 30; m = 20; s = repelem((1:J)&#x27;, m); x = randn(J*m, 1);   % 30 schools, 20 pupils, x = family income score
+b0 = 3*randn(J, 1); b1 = randn(J, 1);           % random intercepts (SD 3) and slopes (SD 1)
+y = 50 + b0(s) + (2 + b1(s)).*x + 5*randn(J*m, 1);   % mean slope 2, pupil SD 5
+T = table(y, x, categorical(s), &#x27;VariableNames&#x27;, {&#x27;y&#x27;, &#x27;x&#x27;, &#x27;school&#x27;});
+lme1 = fitlme(T, &#x27;y ~ x + (1|school)&#x27;, &#x27;FitMethod&#x27;, &#x27;REML&#x27;);   % random intercept only
+lme2 = fitlme(T, &#x27;y ~ x + (x|school)&#x27;, &#x27;FitMethod&#x27;, &#x27;REML&#x27;);   % random intercept and slope
+disp([lme1.Coefficients.SE(2), lme2.Coefficients.SE(2)])   % SE of the mean slope in each model
+[psi, s2] = covarianceParameters(lme2); disp(psi{1}), disp(s2)   % 2x2 covariance matrix and sigma^2
+disp(compare(lme1, lme2))                        % likelihood ratio test of the random slope</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/categorical.html"><code>categorical</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/disp.html"><code>disp</code></a>, <a href="https://www.mathworks.com/help/stats/fitlme.html"><code>fitlme</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/repelem.html"><code>repelem</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/table.html"><code>table</code></a></p>
+<pre class="out">    0.2361    0.3343
+    8.2984    0.7862
+    0.7862    1.6864
+   29.2403
+    &lt;strong&gt;Theoretical Likelihood Ratio Test&lt;/strong&gt;
+    Model    DF    AIC       BIC       LogLik     LRStat    deltaDF    pValue   
+    lme1     4     3824.4      3842    -1908.2                                  
+    lme2     6     3815.3    3841.7    -1901.7    13.056    2          0.0014621</pre>
+</details>
+<p>The REML fit gives \(\hat\Sigma_b\) with the entries 8.30, 0.79, and 1.69, and \(\hat\sigma^2=29.24\). The likelihood ratio test of <a class="xr" href="04-tests.html#s4-4">4.4</a> for the random slope gives 13.06 on 2 df, with \(p=0.0015\). By <a class="xr" href="04-tests.html#s4-4">4.4</a>, a variance of 0 lies on the edge of its range, so this chi-square p-value is only approximate.</p>
+<p>The standard error of the mean slope \(\hat\beta_1\) is 0.236 in the random intercept model and 0.334 in the random slope model. The first model treats the 600 pupils as independent evidence about the slope. But the slopes vary by school, so only 30 schools carry that information. This is the pseudoreplication of section 7 again, now for a slope.</p>
+<p>Three levels work the same way. For pupils \(k\) in classes \(j\) in schools \(i\), the model \(Y_{ijk}=\mu+a_i+c_{ij}+e_{ijk}\) has a school variance \(\tau_s^2\) and a class variance \(\tau_c^2\). In fitlme the formula is <code>y ~ 1 + (1|school) + (1|school:class)</code>.</p>
+<p>Two pupils of one class share \(a_i\) and \(c_{ij}\). Two pupils of one school in different classes share only \(a_i\). With \(\tau_s^2=4\), \(\tau_c^2=2\), and \(\sigma^2=14\), the total variance is 20. The correlation is \(6/20=0.3\) within a class, and \(4/20=0.2\) between classes of one school.</p>
+<p>So a multilevel model shrinks each group mean toward the overall mean, with a weight that grows with the group size. Random slopes and more levels follow from the same variance algebra.</p>
+
+<p class="tie">Section <a class="xr" href="#s22-2">22.2</a> treats another kind of unequal data, samples with unequal chances.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"The empirical BLUP beats the raw school means in every data set." It lowers only the expected error. One data set gave 43.30 against the raw 34.54, but the averages over 1000 sets are 33.55 and 50.07.</p><p>"A random intercept model gives a valid SE for the mean slope." If the slopes vary by school, it treats the 600 pupils as independent evidence. Its SE is 0.236, but the random slope model gives 0.334.</p></div>
+<div class="selftest"><h4>Self-test 22.1</h4>
+<div class="quiz" id="ex-22-1-1"><p><a class="qn" href="#ex-22-1-1">Exercise 22.1.1</a> <span class="r b">■ medium</span> <p>The true school means vary around the known grand mean 60 with the variance 16. Pupil scores vary around their school mean with the variance 64. A school with 16 pupils has the sample mean 72. (a) Find the shrinkage weight and the shrunken mean. (b) Compare the MSE of the sample mean with the MSE of the shrunken mean. (c) Find the weight for a school with one pupil.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L22-3">22.3</a> with \(a=\sigma^2/n_i\). The smallest MSE is \(w_ia\), or the parallel combination of \(\tau^2\) and \(a\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Write \(Y_{ij}=\mu_i+e_{ij}\) for pupil \(j=1,\dots,n_i\) of school \(i\). The school mean \(\mu_i\) is random, with the mean \(\mu=60\) and the variance \(\tau^2=16\). The errors \(e_{ij}\) are independent of \(\mu_i\), with the variance \(\sigma^2=64\). The sample mean \(\bar Y_i\) has the observed value 72. The MSE of an estimator \(\hat\mu_i\) is \(E[(\hat\mu_i-\mu_i)^2]\).</p><p>(a) The noise variance of the sample mean is \(a=\operatorname{Var}(\bar Y_i\mid\mu_i)=64/16=4\). By Theorem <a class="xr" href="#L22-3">22.3</a>:</p>\[ \begin{aligned} w_i&=\frac{16}{16+4}=0.8\\ \hat\mu_i&=60+0.8\,(72-60)\\ &=60+9.6=69.6 \end{aligned} \]<p>(b) The raw mean has the MSE \(a=4\). The shrunken mean has the MSE \(w_ia\). Check it with the parallel form:</p>\[ \begin{aligned} w_ia&=0.8\cdot4=3.2\\ \Big(\frac1{16}+\frac14\Big)^{-1}&=\Big(\frac{5}{16}\Big)^{-1}=3.2 \end{aligned} \]<p>(c) For one pupil, \(a=64\) and \(w=16/(16+64)=0.2\).</p><p>Answer: \(w=0.8\) and \(\hat\mu_i=69.6\). The MSE drops from 4 to 3.2. A one-pupil school gets the weight 0.2.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-22-1-2"><p><a class="qn" href="#ex-22-1-2">Exercise 22.1.2</a> <span class="r b">■ medium</span> <p>Two independent sensors measure one voltage. Sensor A reads 50 with the noise variance 4. Sensor B reads 58 with the noise variance 12. (a) Find the best unbiased combination and its variance. (b) Give a school setting with \(\tau^2=4\) and \(\mu=50\) that has the same shrinkage weight, and check the weight with the form \(n\rho/(1+(n-1)\rho)\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Weight each reading by \(1/\sigma^2\), as in the two-sensor rule of <a class="xr" href="#s22-1">22.1</a>. In the school model, the grand mean is a reading with the variance \(\tau^2\). The school mean is a reading with the variance \(\sigma^2/n\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(v\) be the true voltage, a fixed number. The readings are \(X_A=v+e_A\) and \(X_B=v+e_B\), with independent errors of the mean 0 and the variances 4 and 12. A combination \(\hat v=c_AX_A+c_BX_B\) is unbiased when \(c_A+c_B=1\).</p><p>(a) The weight of sensor B is its precision share. Then combine and add the precisions:</p>\[ \begin{aligned} c_B&=\frac{1/12}{1/12+1/4}=\frac{1}{1+3}=0.25\\ \hat v&=0.25\cdot58+0.75\cdot50=52\\ \operatorname{Var}(\hat v)&=\frac{1}{1/12+1/4}=\frac{1}{1/3}=3 \end{aligned} \]<p>(b) Take \(\tau^2=4\), \(n=4\), and \(\sigma^2=48\). Then \(\sigma^2/n=12\), so the school mean plays sensor B and \(w=0.25\). Also \(\rho=4/(4+48)=4/52\). Multiply the numerator and the denominator by 52:</p>\[ \begin{aligned} \frac{n\rho}{1+(n-1)\rho}&=\frac{16/52}{1+12/52}\\ &=\frac{16}{52+12}\\ &=\frac{16}{64}=0.25 \end{aligned} \]<p>Answer: the combined reading is 52 with the variance 3. A school of 4 pupils with \(\tau^2=4\) and \(\sigma^2=48\) has the same weight 0.25. A school mean of 58 then shrinks to 52.</p><p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Inverse-variance_weighting">Wikipedia, Inverse-variance weighting</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-22-1-3"><p><a class="qn" href="#ex-22-1-3">Exercise 22.1.3</a> <span class="r b">■ medium</span> <span class="tag">True or false</span> <p>True or false: in a random intercept model, the BLUP \(\hat\mu_i\) of one extreme school is biased toward the overall mean \(\mu\).</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Fix the offset \(b_i\) of one school, and compute \(E[\hat\mu_i-\mu_i\mid b_i]\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>True.</p><p>For one fixed school, \(E[\hat\mu_i-\mu_i\mid b_i]=-(1-w_i)b_i\) (by <a class="xr" href="#s22-1">22.1</a>). So a school with a large offset is pulled toward \(\mu\). The word unbiased in BLUP refers to the average over random schools, where the bias is 0. The method accepts this bias in exchange for a smaller mean squared error.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s22-2">22.2 Survey weights <a class="hl" href="#s22-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>? optional</span><span>25–30 min</span></p>
+<p class="secq">How to correct for a sample that is not representative?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://en.wikipedia.org/wiki/Horvitz%E2%80%93Thompson_estimator">Wikipedia: Horvitz–Thompson estimator</a>: the estimator, with a proof.</li><li><a href="https://doi.org/10.1080/01621459.1952.10483446">Horvitz and Thompson, 1952</a>: the original paper. ◆&nbsp;hard</li></ul></aside>
+<p class="tie">The schools of <a class="xr" href="#s22-1">22.1</a> had unequal sizes. In a survey, the chance to enter the sample is unequal.</p>
+<p>How can a survey that gives some people a larger chance still estimate the mean of a whole population? A survey studies a finite population of \(N\) units, for example all the households of a country. It measures a value \(y_i\) only for the units in a sample \(S\). Here the \(y_i\) are fixed numbers. The only randomness is the choice of \(S\).</p>
+<p>In a simple random sample of size \(n\), every set of \(n\) units has the same chance (Source: <a href="https://en.wikipedia.org/wiki/Simple_random_sample">Wikipedia</a>). Then the sample mean is unbiased for the population mean (Source: Rice, Mathematical Statistics, 7.3.1). But many surveys give some units a larger chance on purpose. A small group, such as a rural region, gets more interviews so that its own estimate is precise.</p>
+<div class="key"><p><span class="lab" id="L22-5">Definition 22.5.</span> <span id="fm-inclusion-probability"></span>(Inclusion probability.) Let \(S\) be a random subset of the units \(1,\dots,N\), the sample. The <b>inclusion probability</b> of unit \(i\) is \(\pi_i=P(i\in S)\). For two units, \(\pi_{ik}=P(i\in S\text{ and }k\in S)\), so \(\pi_{ii}=\pi_i\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>Here \(\pi_i\) is a probability, not the number 3.14159.</p>
+<p>A tiny example shows the problem. A town has 900 urban and 100 rural households. The survey takes 50 of each. So \(\pi_i=50/900\) in the city and \(\pi_i=50/100=0.5\) in the country.</p>
+<p>Suppose the urban mean is 40 and the rural mean is 60. The population mean is \(0.9\cdot40+0.1\cdot60=42\). If both samples hit their group means, the plain sample mean is \((50\cdot40+50\cdot60)/100=50\). The plain sample mean counts the rural households half the time, but they are only a tenth of the town.</p>
+<p>The fix weights each sampled unit by \(w_i=1/\pi_i\). An urban household in the sample stands for 18 households, and a rural one stands for 2. The weighted total is \(50\cdot18\cdot40+50\cdot2\cdot60=42{,}000\), and \(42{,}000/1000=42\). This is the <span id="fm-horvitz-thompson-estimator"></span>Horvitz–Thompson estimator (Sources: <a href="https://en.wikipedia.org/wiki/Horvitz%E2%80%93Thompson_estimator">Wikipedia</a>, Horvitz and Thompson 1952, <a href="https://doi.org/10.1080/01621459.1952.10483446">doi:10.1080/01621459.1952.10483446</a>).</p>
+<div class="key"><p><span class="lab" id="L22-6">Theorem 22.6</span> (Horvitz–Thompson). Let the units \(1,\dots,N\) have fixed values \(y_1,\dots,y_N\) with the total \(T=\sum_iy_i\). Let \(S\) be a random sample with the inclusion probabilities \(\pi_i\gt0\) for every \(i\), and \(\pi_{ik}\) for pairs. Let \(\hat T_{\mathrm{HT}}=\sum_{i\in S}y_i/\pi_i\). Then:</p>
+<ol><li>\(E[\hat T_{\mathrm{HT}}]=T\).</li><li>\(\operatorname{Var}(\hat T_{\mathrm{HT}})=\displaystyle\sum_{i=1}^N\sum_{k=1}^N\big(\pi_{ik}-\pi_i\pi_k\big)\,\frac{y_i}{\pi_i}\,\frac{y_k}{\pi_k}\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>Only the sample \(S\) is random. The estimator \(\hat T_{\mathrm{HT}}\) is the <b>Horvitz–Thompson estimator</b>.</li></ul>
+<details><summary>Proof: Theorem 22.6 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find the mean and the variance of the estimator.</p>
+<p>Let \(I_i\) be the indicator of the event "unit \(i\) is in \(S\)", as in <a class="xr" href="01-prob.html#s1-5">1.5</a>. Then \(E[I_i]=\pi_i\).</p>
+<p><b>1.</b> The sum over the sample is a sum over the whole population, with the indicator as a switch. The \(y_i\) and \(\pi_i\) are constants, so linearity (<a class="xr" href="01-prob.html#s1-2">1.2</a>) moves \(E\) inside:</p>
+\[ \begin{aligned} E[\hat T_{\mathrm{HT}}]&=E\Big[\sum_{i=1}^NI_i\,\frac{y_i}{\pi_i}\Big]\\ &=\sum_{i=1}^NE[I_i]\,\frac{y_i}{\pi_i}\\ &=\sum_{i=1}^N\pi_i\,\frac{y_i}{\pi_i}\\ &=\sum_{i=1}^Ny_i=T \end{aligned} \]
+<p>This step uses \(\pi_i\gt0\). This proves part 1.</p>
+<p><b>2.</b> Let \(a_i=y_i/\pi_i\). The variance of a sum is the sum of all covariances, by <a class="xr" href="01-prob.html#s1-2">1.2</a> and the proof of Theorem <a class="xr" href="07-mice.html#L7-4">7.4</a>. The covariance of two indicators follows from \(I_iI_k=1\) exactly when both units are in \(S\):</p>
+\[ \begin{aligned} \operatorname{Cov}(I_i,I_k)&=E[I_iI_k]-E[I_i]\,E[I_k]\\ &=\pi_{ik}-\pi_i\pi_k\\ \operatorname{Var}\Big(\sum_iI_ia_i\Big)&=\sum_i\sum_ka_ia_k\operatorname{Cov}(I_i,I_k) \end{aligned} \]
+<p>Insert the covariances. ∎</p>
+</details>
+
+<p>Poisson sampling draws each unit by an independent coin with the probability \(\pi_i\) (Source: <a href="https://en.wikipedia.org/wiki/Poisson_sampling">Wikipedia</a>). Its sample size is random. The coins are independent, so \(\pi_{ik}=\pi_i\pi_k\) for \(i\ne k\), and only the diagonal terms remain:</p>
+\[ \operatorname{Var}(\hat T_{\mathrm{HT}})=\sum_{i=1}^N\frac{1-\pi_i}{\pi_i}\,y_i^2 \]
+<p>The variance grows with \(y_i^2\), not with the spread of \(y_i\) around its mean. So the estimate is noisy when all \(y_i\) are large. The <span id="fm-h-jek-estimator"></span>Hájek estimator reduces this noise. It divides by the sum of the weights in place of \(N\):</p>
+\[ \hat{\bar y}_{\mathrm{H}}=\frac{\sum_{i\in S}w_iy_i}{\sum_{i\in S}w_i},\qquad w_i=\frac1{\pi_i} \]
+<ul class="vars"><li>\(w_i\): the survey weight of unit \(i\). \(\hat{\bar y}_{\mathrm{H}}\): the Hájek estimate of the population mean. The bar says "mean", and the hat says "estimate". The denominator estimates \(N\), by Theorem <a class="xr" href="#L22-6">22.6</a> with all \(y_i=1\).</li></ul>
+<p>The Hájek estimate is a ratio, so it has a small bias. But a random sample size changes its numerator and its denominator together, and the ratio cancels most of that noise.</p>
+<p>How large is the difference? The snippet repeats the town example with larger numbers. A population has 1000 rural units with mean 60 and 9000 urban units with mean 40, both with the SD 10. Poisson sampling uses \(\pi=0.05\) in the country and \(\pi=0.005\) in the city. The expected sample size is 95.</p>
+<details><summary>MATLAB: Horvitz–Thompson, Hájek, and the Kish effective sample size</summary>
+<pre>rng(3)
+N = 10000; rural = (1:N)&#x27; &lt;= 1000;              % population: 1000 rural, 9000 urban
+y = 40 + 20*rural + 10*randn(N, 1);             % rural mean 60, urban mean 40
+p = 0.005 + 0.045*rural;                        % inclusion probabilities: 0.05 rural, 0.005 urban
+est = zeros(2000, 3); ne = zeros(2000, 1);
+for r = 1:2000
+    S = rand(N, 1) &lt; p; w = 1./p(S);            % Poisson sampling and weights 1/pi
+    est(r, :) = [mean(y(S)), sum(w.*y(S))/N, sum(w.*y(S))/sum(w)];   % naive, HT, Hajek
+    ne(r) = sum(w)^2/sum(w.^2);                 % Kish effective sample size
+end
+fprintf(&#x27;true mean %.3f\n&#x27;, mean(y))
+fprintf(&#x27;mean of estimates: naive %.3f, HT %.3f, Hajek %.3f\n&#x27;, mean(est))   % naive is biased
+fprintf(&#x27;SD of estimates:   naive %.3f, HT %.3f, Hajek %.3f\n&#x27;, std(est))
+fprintf(&#x27;expected n = %.1f, mean Kish n_eff = %.1f\n&#x27;, sum(p), mean(ne))</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">true mean 41.929
+mean of estimates: naive 50.571, HT 41.918, Hajek 41.985
+SD of estimates:   naive 1.468, HT 5.617, Hajek 1.437
+expected n = 95.0, mean Kish n_eff = 54.9</pre>
+</details>
+<p>Over 2000 samples, the true mean is 41.93. The plain sample mean averages 50.57. The Horvitz–Thompson mean averages 41.92, with the SD 5.62. The Hájek mean averages 41.99, with the SD 1.44. The variance formula above, with \(E[y_i^2]=\mu^2+100\) inserted for each group, predicts the SD 5.58 for Horvitz–Thompson.</p>
+<p>Even the Hájek estimate loses precision because of its unequal weights. Kish (1965) measured the cost with one number (Sources: <a href="https://en.wikipedia.org/wiki/Design_effect">Wikipedia</a>, <a href="https://en.wikipedia.org/wiki/Effective_sample_size">Wikipedia</a>).</p>
+<div class="key"><p><span class="lab" id="L22-7">Theorem 22.7.</span> <span id="fm-kish-effective-sample-size"></span>(Kish effective sample size.) Let \(y_1,\dots,y_n\) be independent with the same variance \(\sigma^2\gt0\), and let \(w_1,\dots,w_n\gt0\) be fixed numbers. Let \(\bar y_w=\sum_iw_iy_i/\sum_iw_i\) and \(n_{\mathrm{eff}}=\big(\sum_iw_i\big)^2/\sum_iw_i^2\). Let \(\mathrm{CV}_w\) be the SD of the \(n\) weights (divisor \(n\)) over their mean. Then:</p>
+<ol><li>\(\operatorname{Var}(\bar y_w)=\sigma^2/n_{\mathrm{eff}}\).</li><li>\(n_{\mathrm{eff}}\le n\), with equality if and only if all weights are equal.</li><li>\(n/n_{\mathrm{eff}}=1+\mathrm{CV}_w^2\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The number \(n_{\mathrm{eff}}\) is the <b>Kish effective sample size</b>. The ratio \(\mathrm{deff}_w=n/n_{\mathrm{eff}}\) is the design effect of the weights.</li></ul>
+<details><summary>Proof: Theorem 22.7 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must compute the variance, bound \(n_{\mathrm{eff}}\), and find the ratio.</p>
+<p><b>1.</b> The factor \(1/\sum w\) comes out squared, and the independent terms add, by <a class="xr" href="01-prob.html#s1-2">1.2</a>:</p>
+\[ \begin{aligned} \operatorname{Var}(\bar y_w)&=\frac{1}{(\sum_iw_i)^2}\sum_iw_i^2\,\sigma^2\\ &=\sigma^2\,\frac{\sum_iw_i^2}{(\sum_iw_i)^2}=\frac{\sigma^2}{n_{\mathrm{eff}}} \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> The Cauchy–Schwarz inequality of <a class="xr" href="02-est.html#s2-7">2.7</a>, for the vectors \((w_1,\dots,w_n)\) and \((1,\dots,1)\), gives \((\sum_iw_i\cdot1)^2\le\sum_iw_i^2\cdot n\). So \(n_{\mathrm{eff}}\le n\), with equality only for equal weights. This proves part 2.</p>
+<p><b>3.</b> Let \(\bar w\) be the mean weight and \(s_w^2=\frac1n\sum_iw_i^2-\bar w^2\) the variance of the weights:</p>
+\[ \begin{aligned} \frac{n}{n_{\mathrm{eff}}}&=\frac{n\sum_iw_i^2}{(n\bar w)^2}\\ &=\frac{\frac1n\sum_iw_i^2}{\bar w^2}\\ &=\frac{s_w^2+\bar w^2}{\bar w^2}\\ &=1+\frac{s_w^2}{\bar w^2} \end{aligned} \]
+
+<p>This proves part 3. ∎</p>
+</details>
+
+<p>In the town example, 50 weights are 18 and 50 are 2. Then \(\sum w=1000\) and \(\sum w^2=16{,}400\), so \(n_{\mathrm{eff}}=10^6/16{,}400=60.98\). The CV form agrees: the mean weight is 10, the SD is 8, and \(1+0.64=1.64=100/60.98\). In the simulation above, the mean \(n_{\mathrm{eff}}\) is 54.9 for an expected 95 units.</p>
+<p>Theorem <a class="xr" href="#L22-7">22.7</a> assumes equal variances, so it does not apply to inverse-variance weights. If \(y_i\) has the variance \(\sigma_i^2\) and \(w_i=1/\sigma_i^2\), the weights lower the variance, by the derivation in <a class="xr" href="#s22-1">22.1</a>. Survey weights come from the design, not from the noise of each value. So they remove bias, but they do not match the noise.</p>
+<p>Two more design features change the variance. <span id="fm-stratification"></span>Stratification splits the population into groups, called strata, and samples every stratum separately (Source: <a href="https://en.wikipedia.org/wiki/Stratified_sampling">Wikipedia</a>). Let stratum \(l\) hold \(N_l\) units, a share \(W_l=N_l/N\), with the sample size \(n_l\). Inside a stratum, \(\pi_i=n_l/N_l\). Insert this into Theorem <a class="xr" href="#L22-6">22.6</a> and divide by \(N\):</p>
+\[ \begin{aligned} \frac{\hat T_{\mathrm{HT}}}{N}&=\frac1N\sum_l\sum_{i\in S_l}\frac{N_l}{n_l}\,y_i\\ &=\sum_l\frac{N_l}{N}\cdot\frac1{n_l}\sum_{i\in S_l}y_i\\ &=\sum_lW_l\,\bar y_l \end{aligned} \]
+<ul class="vars"><li>\(S_l\): the sample in stratum \(l\). \(\bar y_l\): its mean. \(\sum_lW_l\bar y_l\) is the stratified mean of Rice, Mathematical Statistics, 7.5.2.</li></ul>
+<p>The strata are sampled independently. For a large population, \(\operatorname{Var}(\bar y_l)\approx\sigma_l^2/n_l\), so the stratified mean has the variance \(\sum_lW_l^2\sigma_l^2/n_l\). With proportional allocation, \(n_l=nW_l\), this becomes \(\frac1n\sum_lW_l\sigma_l^2\). A simple random sample has \(\sigma^2/n\). To compare the two, split the population variance into a within part and a between part, as \(SS\) splits in <a class="xr" href="06-anova.html#s6-2">6.2</a>. This is the law of total variance with the stratum as the condition (Source: <a href="https://en.wikipedia.org/wiki/Law_of_total_variance">Wikipedia</a>):</p>
+\[ \sigma^2=\sum_lW_l\,\sigma_l^2+\sum_lW_l\,(\mu_l-\mu)^2 \]
+<ul class="vars"><li>\(\sigma_l^2\), \(\mu_l\): the variance and the mean of stratum \(l\). \(\sigma^2\), \(\mu\): those of the whole population.</li></ul>
+<p>So stratification removes the between part. In the town of the simulation, \(\sigma^2=100+0.9\cdot0.1\cdot20^2=136\), and the within part is 100. A proportional stratified sample of \(n\) units thus has the variance \(100/n\) in place of \(136/n\).</p>
+<p>Clustering samples whole groups, such as schools, and then pupils inside them (Source: <a href="https://en.wikipedia.org/wiki/Cluster_sampling">Wikipedia</a>). The pupils of one school share \(b_i\), so Theorem <a class="xr" href="07-mice.html#L7-4">7.4</a> applies: the variance grows by \(1+(m-1)\rho\). Strata and clusters are both groups, but every stratum is in the sample, and only some clusters are. The table collects the three effects.</p>
+<table>
+<tr><th>Design feature</th><th>Effect on the variance of the mean</th><th>Reason</th></tr>
+<tr><td>stratification</td><td>lowers it</td><td>removes the between-strata part of \(\sigma^2\)</td></tr>
+<tr><td>clustering</td><td>raises it by \(1+(m-1)\rho\)</td><td>the units of a cluster share an offset (Theorem <a class="xr" href="07-mice.html#L7-4">7.4</a>)</td></tr>
+<tr><td>unequal weights</td><td>raises it by \(1+\mathrm{CV}_w^2\)</td><td>a few units carry most of the weight (Theorem <a class="xr" href="#L22-7">22.7</a>)</td></tr>
+</table>
+<p>So the standard error of a weighted analysis also needs the strata and the clusters. Software that treats the weights as frequency counts reports a sample of size \(\sum w_i\), which is far too large.</p>
+<p>Weights also have a hard limit: a unit with \(\pi_i=0\). No weight repairs it, because Theorem <a class="xr" href="#L22-6">22.6</a> needs \(\pi_i\gt0\). The Literary Digest poll of 1936 took its names from telephone books and club lists. These lists omitted many poor voters (Sources: Freedman, Pisani, and Purves, Statistics, 19.2, <a href="https://en.wikipedia.org/wiki/The_Literary_Digest">Wikipedia</a>). This is <span id="fm-selection-bias"></span>selection bias (Source: <a href="https://en.wikipedia.org/wiki/Selection_bias">Wikipedia</a>).</p>
+<p>The weight \(1/\pi_i\) is familiar from importance sampling (Source: <a href="https://en.wikipedia.org/wiki/Importance_sampling">Wikipedia</a>). A bit error rate simulation draws more noise samples near the decision threshold than the true noise density gives. Each sample then gets the weight "true density over sampling density". The survey weight is the same ratio for a finite population.</p>
+<p>So the weights \(1/\pi_i\) remove the bias of a design with unequal chances, and the Kish factor \(1+\mathrm{CV}_w^2\) states their cost in precision.</p>
+
+<p class="tie">Section <a class="xr" href="#s22-3">22.3</a> treats persons who were selected but did not answer.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"The weights \(1/\pi_i\) remove the bias at no cost." Unequal weights raise the variance. In the simulation, an expected 95 units give a mean Kish \(n_{\mathrm{eff}}\) of only 54.9.</p></div>
+<div class="selftest"><h4>Self-test 22.2</h4>
+<div class="quiz" id="ex-22-2-1"><p><a class="qn" href="#ex-22-2-1">Exercise 22.2.1</a> <span class="r b">■ medium</span> <p>A sample has three units with the values \(y=10,\ 4,\ 30\) and the inclusion probabilities \(\pi=0.5,\ 0.1,\ 0.25\). Compute the Horvitz–Thompson estimate of the population total, the Hájek estimate of the mean, and the Kish effective sample size.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The weights are \(w_i=1/\pi_i\). Use Theorem <a class="xr" href="#L22-6">22.6</a>, the Hájek formula, and Theorem <a class="xr" href="#L22-7">22.7</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The population values \(y_i\) are fixed numbers. The randomness is in the sample: unit \(i\) enters it with the probability \(\pi_i\). The estimators are functions of the sampled units, and the numbers below are their values for this sample.</p><p>The weights are 2, 10, and 4. By Theorem <a class="xr" href="#L22-6">22.6</a>:</p>\[ \begin{aligned} \hat T_{\mathrm{HT}}&=2\cdot10+10\cdot4+4\cdot30\\ &=20+40+120=180 \end{aligned} \]<p>The weights add to 16, so the Hájek mean is \(180/16=11.25\). By Theorem <a class="xr" href="#L22-7">22.7</a>:</p>\[ \begin{aligned} n_{\mathrm{eff}}&=\frac{(2+10+4)^2}{2^2+10^2+4^2}\\ &=\frac{256}{120}=2.13 \end{aligned} \]<p>Answer: the total is 180, the Hájek mean is 11.25, and the 3 units are worth about 2.13 equally weighted units.</p><p class="src">(Source: Horvitz and Thompson (1952), <a href="https://doi.org/10.1080/01621459.1952.10483446">doi:10.1080/01621459.1952.10483446</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-22-2-2"><p><a class="qn" href="#ex-22-2-2">Exercise 22.2.2</a> <span class="r b">■ medium</span> <p>A population has two strata with the shares 0.6 and 0.4, the means 50 and 80, and the SDs 10 and 20. Compare the SE of the mean for a proportional stratified sample of \(n=100\) with that of a simple random sample of the same size. Ignore the finite population correction.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Proportional allocation gives the variance \(\frac1n\sum_lW_l\sigma_l^2\). For the simple random sample, split \(\sigma^2\) into the within and the between parts of <a class="xr" href="#s22-2">22.2</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let stratum \(l=1,2\) have the share \(W_l\), the mean \(\mu_l\), and the SD \(\sigma_l\), all fixed numbers. The stratified estimator is \(\bar Y_{\mathrm{st}}=\sum_lW_l\bar Y_l\), with the sample mean \(\bar Y_l\) of stratum \(l\). The simple random sample uses the plain sample mean \(\bar Y\).</p><p>The within part is \(0.6\cdot100+0.4\cdot400=220\). The population mean is \(0.6\cdot50+0.4\cdot80=62\). The between part follows, and the two parts add:</p>\[ \begin{aligned} \sum_lW_l(\mu_l-\mu)^2&=0.6\cdot12^2+0.4\cdot18^2\\ &=86.4+129.6=216\\ \sigma^2&=220+216=436 \end{aligned} \]<p>So the two variances of the mean and their SEs are:</p>\[ \begin{aligned} \text{stratified: }\ \frac{220}{100}&=2.20,\quad \mathrm{SE}=1.48\\ \text{simple random: }\ \frac{436}{100}&=4.36,\quad \mathrm{SE}=2.09 \end{aligned} \]<p>Answer: the SE falls from 2.09 to 1.48, because stratification removes the between part 216.</p><p class="src">(Source: Rice, Mathematical Statistics, 7.5)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-22-2-3"><p><a class="qn" href="#ex-22-2-3">Exercise 22.2.3</a> <span class="r b">■ medium</span> <span class="tag">Multiple choice</span> <p>Which survey design feature lowers the variance of the estimated mean, compared with a simple random sample of the same size?</p><ol type="A"><li>Stratification with proportional allocation</li><li>Clustering of pupils in schools</li><li>Unequal survey weights</li><li>Software that treats the weights as frequency counts</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>Recall the law of total variance, with the stratum as the condition.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>A.</p><p>The population variance splits into a within part and a between part, and stratification removes the between part (by <a class="xr" href="#s22-2">22.2</a>). In the town example, the variance falls from \(136/n\) to \(100/n\). B fails, because the units of one cluster share an offset, so the variance grows by \(1+(m-1)\rho\). C fails, because unequal weights raise the variance by \(1+\mathrm{CV}_w^2\). D fails, because it only reports a too small SE for a sample of size \(\sum w_i\). The true variance stays the same.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s22-3">22.3 Missing data: MCAR, MAR, and MNAR <a class="hl" href="#s22-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>! important</span><span>15–25 min</span></p>
+<p class="secq">When does missing data bias the result?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://stefvanbuuren.name/fimd/">van Buuren, Flexible Imputation of Missing Data</a>, section 1.2: the three cases in simple words.</li><li><a href="https://stefvanbuuren.name/fimd/">van Buuren, Flexible Imputation of Missing Data</a>, section 2.2.4: the three cases again, with formulas.</li></ul></aside>
+<p class="tie">The weights of <a class="xr" href="#s22-2">22.2</a> correct for a known selection.</p>
+<p>A survey selects a person, and the person skips a question. This is item nonresponse, one kind of missing data (Source: <a href="https://en.wikipedia.org/wiki/Missing_data">Wikipedia</a>). When does the gap bias the result, and how can the bias be repaired? The weights of <a class="xr" href="#s22-2">22.2</a> corrected for a known chance of selection. Missing data need a chance of response, which nobody controls. Rubin (1976, <a href="https://doi.org/10.1093/biomet/63.3.581">doi:10.1093/biomet/63.3.581</a>) sorted the cases by what this chance depends on.</p>
+<p>Let each unit have an always observed variable \(X\), such as age, and a variable \(Y\) that can be missing, such as blood pressure. Let \(R\) be the indicator of <a class="xr" href="01-prob.html#s1-5">1.5</a> for "\(Y\) is observed". The vertical line \(\mid\) is read "given".</p>
+<div class="key"><p><span class="lab" id="L22-8">Definition 22.8</span> (missingness mechanism). For each unit, let \(X\) be always observed, and let \(R=1\) if the value \(Y\) is observed and \(R=0\) if it is missing. The <b>missingness mechanism</b> is the conditional probability \(P(R=1\mid X,Y)\), as a function of the values of \(X\) and \(Y\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<div class="key"><p><span class="lab" id="L22-9">Definition 22.9.</span> <span id="fm-mcar"></span><span id="fm-mar"></span><span id="fm-mnar"></span>(Rubin's three cases.) In the setting of Definition <a class="xr" href="#L22-8">22.8</a>, the data are:</p>
+<ol><li><b>missing completely at random</b> (MCAR), if \(P(R=1\mid X,Y)\) is a constant.</li><li><b>missing at random</b> (MAR), if \(P(R=1\mid X,Y)=\pi(X)\) for a function \(\pi\) of the observed \(X\) only.</li><li><b>missing not at random</b> (MNAR), if they are not MAR.</li></ol>
+<p class="src">(Source: van Buuren, <a href="https://stefvanbuuren.name/fimd/sec-idconcepts.html">Flexible Imputation of Missing Data</a>, 2.2.4.)</p>
+</div>
+<ul class="vars"><li>\(\pi(X)\) is the propensity to respond. MCAR is a special case of MAR.</li></ul>
+<table>
+<tr><th>Case</th><th>Example</th><th>Non-example</th></tr>
+<tr><td>MCAR</td><td>a lab drops 5% of the blood samples by accident, whoever the patient is</td><td>older patients miss more visits</td></tr>
+<tr><td>MAR</td><td>older patients miss more visits, and the age of every patient is on file</td><td>the same, but age is not recorded</td></tr>
+<tr><td>MNAR</td><td>people with high incomes skip the income question more often, at every age</td><td>a random half of the forms lacks the income page</td></tr>
+</table>
+<p>Measurement systems give the same cases. A data logger that loses packets on a busy bus at random times gives MCAR data. An ADC that drops every sample above full scale gives MNAR data, because the loss depends on the lost value itself.</p>
+<p>The simple analysis is <span id="fm-complete-case-analysis"></span>complete-case analysis: drop every unit with a missing value. A tiny example shows its bias under MAR. Half of the patients are young, with a mean pressure of 120, and half are old, with a mean of 140. So \(E[Y]=130\).</p>
+<p>The young respond with the probability 0.9, and the old with 0.5. The observed patients are \(0.45/0.70=64.3\%\) young. So the complete-case mean is \(0.643\cdot120+0.357\cdot140=127.14\).</p>
+<div class="key"><p><span class="lab" id="L22-10">Theorem 22.10</span> (bias of complete cases, and its repair). Let the data be MAR with the response probability \(\pi(X)\gt0\) for every value of \(X\), and let \(E|Y|\) be finite. Let \(R\) be the response indicator. Then:</p>
+<ol><li>\(E[Y\mid R=1]-E[Y]=\dfrac{\operatorname{Cov}\big(Y,\pi(X)\big)}{E[\pi(X)]}\).</li><li>\(E\Big[\dfrac{R\,Y}{\pi(X)}\Big]=E[Y]\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(E[Y\mid R=1]\) is the mean of the complete cases. The value \(RY/\pi(X)\) is 0 for a missing value.</li></ul>
+<details><summary>Proof: Theorem 22.10 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find two expectations. The idea is to condition on \(X\) and \(Y\).</p>
+<p><b>1.</b> Use the law of total expectation, \(E[Z]=E\big[E[Z\mid X,Y]\big]\). Given \(X\) and \(Y\), the value \(Y\) is fixed, and \(E[R\mid X,Y]=\pi(X)\) under MAR. So</p>
+\[ \begin{aligned} E[RY]&=E\big[E[R\mid X,Y]\,Y\big]=E[\pi(X)\,Y]\\ P(R=1)&=E[R]=E[\pi(X)] \end{aligned} \]
+<p>A conditional mean given an event is a ratio, \(E[Y\mid R=1]=E[RY]/P(R=1)\). Write \(E[\pi Y]\) with the covariance formula of <a class="xr" href="01-prob.html#s1-2">1.2</a> and subtract \(E[Y]\):</p>
+\[ \begin{aligned} E[Y\mid R=1]&=\frac{E[\pi(X)\,Y]}{E[\pi(X)]}\\ &=\frac{\operatorname{Cov}(Y,\pi(X))+E[Y]\,E[\pi(X)]}{E[\pi(X)]}\\ &=E[Y]+\frac{\operatorname{Cov}(Y,\pi(X))}{E[\pi(X)]} \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> Condition in the same way. The factor \(\pi(X)\) cancels:</p>
+\[ \begin{aligned} E\Big[\frac{RY}{\pi(X)}\Big]&=E\Big[\frac{E[R\mid X,Y]\,Y}{\pi(X)}\Big]\\ &=E\Big[\frac{\pi(X)\,Y}{\pi(X)}\Big]=E[Y] \end{aligned} \]
+<p class="src"></p>
+<p>This step uses \(\pi(X)\gt0\). This proves part 2. ∎</p>
+</details>
+
+<p>Check with the tiny example. \(E[\pi]=0.7\) and \(E[\pi Y]=0.5\cdot0.9\cdot120+0.5\cdot0.5\cdot140=89\). So \(\operatorname{Cov}=89-130\cdot0.7=-2\), and the bias is \(-2/0.7=-2.857\). Indeed \(130-2.857=127.14\). Under MCAR, \(\pi\) is a constant, its covariance with \(Y\) is 0, and the complete cases are unbiased. They only lose precision.</p>
+<p>The second claim gives the repair. It is Theorem <a class="xr" href="#L22-6">22.6</a> again: the response is a second stage of sampling, with the inclusion probability \(\pi(X)\). Its name is <span id="fm-inverse-probability-weighting"></span>inverse probability weighting, or IPW (Source: <a href="https://en.wikipedia.org/wiki/Inverse_probability_weighting">Wikipedia</a>). In the tiny example, the weights \(1/0.9\) and \(1/0.5\) restore the share of the old patients to one half, and the mean to 130. In practice \(\pi(X)\) is unknown. A logistic regression of \(R\) on \(X\), as in section 16, estimates it.</p>
+<p>A regression of \(Y\) on \(X\) needs no repair. Under MAR, \(R\) depends only on \(X\). So, for a fixed \(X\), the observed \(Y\) have the same distribution as all \(Y\), and \(E[Y\mid X,R=1]=E[Y\mid X]\). The complete-case regression line is unbiased, although the complete-case mean is not (Source: Wooldridge, Introductory Econometrics, 9.5).</p>
+<p>Do these claims hold in each of the three cases? The snippet simulates \(10^5\) people with age uniform on 20 to 80 and \(Y=100+0.5\,\mathrm{age}+\) noise with the SD 10. So \(E[Y]=125\) and the slope is 0.5.</p>
+<details><summary>MATLAB: Complete cases and IPW under MCAR, MAR, and MNAR</summary>
+<pre>rng(4)
+n = 1e5; age = 20 + 60*rand(n, 1);              % age, always observed
+bp = 100 + 0.5*age + 10*randn(n, 1);            % blood pressure, true mean 125, slope 0.5
+pm = {0.3*ones(n, 1), 1./(1 + exp(-(age - 50)/10)), 1./(1 + exp(-(bp - 125)/10))};
+name = {&#x27;MCAR&#x27;, &#x27;MAR&#x27;, &#x27;MNAR&#x27;};                 % P(missing) depends on nothing, on age, on bp
+for k = 1:3
+    obs = rand(n, 1) &gt; pm{k};                   % R = 1 when bp is observed
+    g = fitglm(age, obs, &#x27;Distribution&#x27;, &#x27;binomial&#x27;);   % model P(R = 1 | age)
+    q = predict(g, age(obs));                   % estimated observation probabilities
+    ipw = sum(bp(obs)./q)/sum(1./q);            % inverse probability weighted mean
+    c = fitlm(age(obs), bp(obs)).Coefficients.Estimate;  % complete-case regression
+    fprintf(&#x27;%-4s: observed %.2f, CC mean %.2f, IPW mean %.2f, CC slope %.3f\n&#x27;, ...
+        name{k}, mean(obs), mean(bp(obs)), ipw, c(2))
+end</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.exp.html"><code>exp</code></a>, <a href="https://www.mathworks.com/help/stats/fitglm.html"><code>fitglm</code></a>, <a href="https://www.mathworks.com/help/stats/fitlm.html"><code>fitlm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p>
+<pre class="out">MCAR: observed 0.70, CC mean 124.95, IPW mean 124.96, CC slope 0.502
+MAR : observed 0.50, CC mean 119.51, IPW mean 125.04, CC slope 0.505
+MNAR: observed 0.50, CC mean 118.30, IPW mean 120.81, CC slope 0.422</pre>
+</details>
+<table>
+<tr><th>Mechanism</th><th>observed</th><th>complete-case mean</th><th>IPW mean, \(\hat\pi\) from age</th><th>complete-case slope</th></tr>
+<tr><td>MCAR, 30% missing</td><td class="n">0.70</td><td class="n">124.95</td><td class="n">124.96</td><td class="n">0.502</td></tr>
+<tr><td>MAR, more missing at high age</td><td class="n">0.50</td><td class="n">119.51</td><td class="n">125.04</td><td class="n">0.505</td></tr>
+<tr><td>MNAR, more missing at high \(Y\)</td><td class="n">0.50</td><td class="n">118.30</td><td class="n">120.81</td><td class="n">0.422</td></tr>
+</table>
+<p>Under MCAR, every method is right. Under MAR, IPW repairs the mean, and the slope is right without repair. Under MNAR, all three fail.</p>
+<p>No method fixes this bias from the observed data alone. IPW with \(\hat\pi\) from age helps only for the part of the loss that age explains. The data also cannot tell MAR from MNAR, because the test needs the very values that are missing. The usual answer is a sensitivity analysis: repeat the analysis under several assumed MNAR mechanisms, and report how much the result moves.</p>
+<p>The Literary Digest poll had MNAR data too. Of 10 million questionnaires, only 2.4 million came back, and the people who answered differed from the rest. The poll gave Roosevelt 43%, and he won 62% (Source: Freedman, Pisani, and Purves, Statistics, 19.2). This is nonresponse bias (Source: <a href="https://en.wikipedia.org/wiki/Participation_bias">Wikipedia</a>). A large sample did not protect the poll, because the bias of Theorem <a class="xr" href="#L22-10">22.10</a> does not depend on \(n\).</p>
+<p>"Missing at random" does not mean that the values are missing haphazardly. That is MCAR. MAR allows a strong pattern, as long as observed variables explain it.</p>
+<p>So complete cases are unbiased under MCAR, IPW repairs the mean under MAR, and nothing repairs MNAR without extra assumptions. Section <a class="xr" href="#s22-4">22.4</a> gives a second repair under MAR.</p>
+
+<div class="mis"><p class="box-t">Common misconception</p><p>"Under MAR, every complete-case estimate is biased." The complete-case regression line of \(Y\) on \(X\) is unbiased, because \(E[Y\mid X,R=1]=E[Y\mid X]\). Only the complete-case mean is biased.</p><p>"A test on the observed data can tell MAR from MNAR." Such a test needs the very values that are missing. The usual answer is a sensitivity analysis under several assumed MNAR mechanisms.</p></div>
+<div class="selftest"><h4>Self-test 22.3</h4>
+<div class="quiz" id="ex-22-3-1"><p><a class="qn" href="#ex-22-3-1">Exercise 22.3.1</a> <span class="r g">● easy</span> <p>Classify each case as MCAR, MAR, or MNAR. (a) A weather station loses its humidity reading when the temperature is high, and a second sensor records the temperature every time. (b) The most depressed patients skip a depression questionnaire. (c) By design, a random third of the forms omit one question.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Ask what the probability of a missing value depends on: nothing, only observed variables, or the missing value itself (Definition <a class="xr" href="#L22-9">22.9</a>).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>(a) The loss depends on the temperature, which is always observed. So it is MAR. It is not MCAR, because hot days lose more readings.</p><p>(b) The loss depends on the depression score itself, the value that is missing. So it is MNAR.</p><p>(c) A random draw decides, independently of all values. So it is MCAR.</p><p>Answer: (a) MAR, (b) MNAR, (c) MCAR.</p><p class="src">(Source: Rubin (1976), <a href="https://doi.org/10.1093/biomet/63.3.581">doi:10.1093/biomet/63.3.581</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-22-3-2"><p><a class="qn" href="#ex-22-3-2">Exercise 22.3.2</a> <span class="r b">■ medium</span> <span class="tag">MATLAB</span> <p>In a population, 40% have a low income, with the mean outcome 20 and the response probability 0.5. The other 60% have a high income, with the mean 50 and the response probability 0.8. Income is always observed. Compute the complete-case mean with Theorem <a class="xr" href="#L22-10">22.10</a>. Then write a MATLAB script that simulates \(10^6\) people and prints the true mean, the complete-case mean, and the IPW mean.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compute \(E[\pi]\), \(E[\pi Y]\), and the covariance. In MATLAB, draw the group with rand, the response with rand(n, 1) &lt; p, and weight each observed value by 1./p.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>For a random person, let \(H=1\) for a high income and \(H=0\) for a low income. Let \(Y\) be the outcome, and \(R=1\) if the person responds. The response probability \(\pi=P(R=1\mid H)\) is a function of \(H\), so it is a random variable.</p><p>By Theorem <a class="xr" href="#L22-10">22.10</a>, with \(E[Y]=0.4\cdot20+0.6\cdot50=38\):</p>\[ \begin{aligned} E[\pi]&=0.4\cdot0.5+0.6\cdot0.8=0.68\\ E[\pi Y]&=0.4\cdot0.5\cdot20+0.6\cdot0.8\cdot50=28\\ \operatorname{Cov}(Y,\pi)&=28-38\cdot0.68=2.16\\ E[Y\mid R=1]&=38+\frac{2.16}{0.68}=41.18 \end{aligned} \]<pre><code>rng(7)
+n = 1e6; high = rand(n, 1) &lt; 0.6;              % 60% high income
+y = 20 + 30*high + 5*randn(n, 1);              % group means 20 and 50
+p = 0.5 + 0.3*high;                            % response probability 0.5 or 0.8
+R = rand(n, 1) &lt; p;                            % MAR: response depends on income only
+fprintf('true %.3f, CC %.3f, IPW %.3f\n', mean(y), mean(y(R)), sum(y(R)./p(R))/sum(1./p(R)))
+fprintf('bias by formula %.3f\n', (mean(p.*y) - mean(y)*mean(p))/mean(p))
+</code></pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p><p>Output:</p><pre><code>true 38.006, CC 41.197, IPW 38.023
+bias by formula 3.175</code></pre><p>The complete cases overstate the mean by about 3.18, as the formula says. The weights 1/0.5 and 1/0.8 restore the true mean 38.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-22-3-3"><p><a class="qn" href="#ex-22-3-3">Exercise 22.3.3</a> <span class="r b">■ medium</span> <span class="tag">Matching</span> <p>Age \(X\) is always observed, and blood pressure \(Y\) is sometimes missing. Match each case to the behavior of the estimate.</p><ol><li>MCAR, the complete-case mean of \(Y\)</li><li>MAR, the complete-case mean of \(Y\)</li><li>MAR, the complete-case regression line of \(Y\) on \(X\)</li><li>MNAR, the IPW mean with \(\hat\pi\) from age</li></ol><ol type="A"><li>An unbiased line</li><li>Still biased</li><li>Unbiased, only less precise</li><li>Biased, but IPW repairs it</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>Ask on what the response probability depends in each case.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>1-C, 2-D, 3-A, 4-B.</p><p>1-C: under MCAR, \(\pi\) is a constant, so \(\operatorname{Cov}(Y,\pi)=0\) and the bias formula gives 0 (by <a class="xr" href="#s22-3">22.3</a>).</p><p>2-D: the bias is \(\operatorname{Cov}(Y,\pi(X))/E[\pi(X)]\), and the weights \(1/\pi(X)\) remove it (by <a class="xr" href="#s22-3">22.3</a>).</p><p>3-A: for a fixed \(X\), the observed \(Y\) have the same distribution as all \(Y\), so \(E[Y\mid X,R=1]=E[Y\mid X]\) (by <a class="xr" href="#s22-3">22.3</a>).</p><p>4-B: the loss depends on \(Y\) itself, and age explains only part of it (by <a class="xr" href="#s22-3">22.3</a>).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s22-4">22.4 Multiple imputation and Rubin's rules <a class="hl" href="#s22-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>20–30 min</span></p>
+<p class="secq">How do you replace missing values and keep honest errors?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://stefvanbuuren.name/fimd/">van Buuren, Flexible Imputation of Missing Data</a>, section 2.3: why and when multiple imputation works.</li></ul></aside>
+<p class="tie">The weights of <a class="xr" href="#s22-3">22.3</a> are one repair for missing values.</p>
+<p>IPW discards the incomplete units and reweights the others. Can the gaps be filled in instead, without faking precision? Imputation replaces each missing value with a guess (Source: <a href="https://en.wikipedia.org/wiki/Imputation_(statistics)">Wikipedia</a>). Then a standard method runs on the completed data. Two simple versions fail.</p>
+<p>Mean imputation puts the mean of the observed values into every gap. Under MAR, that mean is biased in general, by Theorem <a class="xr" href="#L22-10">22.10</a>. Also all filled values are equal, so the sample variance shrinks, and the standard errors are too small.</p>
+<p>Regression imputation puts the predicted value \(\hat Y=\hat\beta_0+\hat\beta_1X\) of a complete-case regression into each gap. Under MAR, the regression line is unbiased, by <a class="xr" href="#s22-3">22.3</a>, so the mean is right. But the filled values lie exactly on the line, without the noise of real data. And the method treats them as measured, so it ignores the uncertainty of \(\hat\beta\).</p>
+<p>Multiple imputation fixes both errors.</p>
+<div class="key"><p><span class="lab" id="L22-11">Definition 22.11</span> (multiple imputation). Let a data set have missing values, and let \(m\ge2\). <b>Multiple imputation</b> makes \(m\) complete data sets. For each one, it draws the missing values at random from their predictive distribution, given the observed data. Then it analyses each complete data set in the same way.</p>
+<p class="src">(Source: van Buuren, <a href="https://stefvanbuuren.name/fimd/sec-whyandwhen.html">Flexible Imputation of Missing Data</a>, 2.3.)</p>
+</div>
+<p><b>Remark.</b> The predictive distribution includes the uncertainty of the parameters. So each data set also gets its own random draw of the parameters \(\beta\) and \(\sigma\).</p>
+<p>The random draw adds the noise back. The new parameters add the parameter uncertainty. Each completed data set \(k\) gives an estimate \(\hat Q_k\) and its usual variance \(U_k\). <span id="fm-rubin-s-rules"></span>Rubin's rules combine the \(m\) results.</p>
+<div class="key"><p><span class="lab" id="L22-12">Theorem 22.12</span> (Rubin's rules). Let \(Q\) be the unknown number of interest, and \(Y_{\mathrm{mis}}\) the missing values, both random given the observed data. Given the observed data and \(Y_{\mathrm{mis}}\), let \(Q\) have the mean \(\hat Q(Y_{\mathrm{mis}})\) and the variance \(U(Y_{\mathrm{mis}})\). Let \(Y^{(1)},\dots,Y^{(m)}\), \(m\ge2\), be independent draws from the distribution of \(Y_{\mathrm{mis}}\) given the observed data, made independently of \(Q\). Let \(\hat Q_k=\hat Q(Y^{(k)})\) and \(U_k=U(Y^{(k)})\), and</p>
+\[ \bar Q=\frac1m\sum_{k=1}^m\hat Q_k,\quad \bar W=\frac1m\sum_{k=1}^mU_k,\quad B=\frac1{m-1}\sum_{k=1}^m\big(\hat Q_k-\bar Q\big)^2,\quad T=\bar W+\Big(1+\frac1m\Big)B \]
+<p>Let all variances be finite. Then, given the observed data, \(E\big[(Q-\bar Q)^2\big]=E[T]\).</p>
+<p class="src">(Source: van Buuren, <a href="https://stefvanbuuren.name/fimd/sec-whyandwhen.html">Flexible Imputation of Missing Data</a>, 2.3.2, the formulas.)</p>
+</div>
+<ul class="vars"><li>\(\bar Q\) is the combined estimate. \(\bar W\) is the within-imputation variance, and \(B\) is the between-imputation variance. \(T\) is the total variance.</li></ul>
+<details><summary>Proof: Theorem 22.12 <span class="diff" title="Proof: hard"><span style="color:#000">◆</span></span></summary>
+<p>We must show that \(T\) has the right mean. All expectations and variances here are given the observed data. Let \(q=E[\hat Q(Y_{\mathrm{mis}})]\), \(W_0=E[U(Y_{\mathrm{mis}})]\) and \(B_0=\operatorname{Var}(\hat Q(Y_{\mathrm{mis}}))\).</p>
+<p><b>The error of \(Q\).</b> The law of total expectation gives \(E[Q]=q\). The law of total variance gives</p>
+\[ \operatorname{Var}(Q)=E\big[\operatorname{Var}(Q\mid Y_{\mathrm{mis}})\big]+\operatorname{Var}\big(E[Q\mid Y_{\mathrm{mis}}]\big)=W_0+B_0 \]
+<p><b>The error of \(\bar Q\).</b> The \(\hat Q_k\) are iid with the mean \(q\) and the variance \(B_0\). So \(E[\bar Q]=q\) and \(\operatorname{Var}(\bar Q)=B_0/m\).</p>
+<p><b>Together.</b> The draws are independent of \(Q\), so the variances add. The difference \(Q-\bar Q\) has the mean \(q-q=0\):</p>
+\[ E\big[(Q-\bar Q)^2\big]=\operatorname{Var}(Q)+\operatorname{Var}(\bar Q)=W_0+\Big(1+\frac1m\Big)B_0 \]
+<p><b>The mean of \(T\).</b> The \(U_k\) have the mean \(W_0\), so \(E[\bar W]=W_0\). The sample variance of iid values is unbiased, so \(E[B]=B_0\). So \(E[T]=W_0+(1+\frac1m)B_0\), the same number. ∎</p>
+</details>
+<p><b>Remark.</b> This is a Bayesian statement. Rubin (1987) gives the conditions under which \(T\) is also valid for repeated samples.</p>
+<p>Five imputations give \(\hat Q_k=10.2,\ 10.8,\ 9.9,\ 10.5,\ 10.6\) and \(U_k=0.40,\ 0.38,\ 0.42,\ 0.41,\ 0.39\). The deviations from \(\bar Q=10.4\) are \(-0.2,\ 0.4,\ -0.5,\ 0.1,\ 0.2\). Their squares add to 0.50:</p>
+\[ \begin{aligned} \bar W&=\frac{2.00}{5}=0.400\\ B&=\frac{0.50}{4}=0.125\\ T&=0.400+1.2\cdot0.125=0.550\\ \sqrt T&=0.742 \end{aligned} \]
+<p>A single imputation reports only a \(U_k\) near 0.40, so its SE of 0.63 is too small.</p>
+
+<p>The term \(B/m\) is the residual noise of an average of \(m\) noisy runs, as in signal averaging of \(m\) repeated sweeps. More sweeps cut it by \(1/m\).</p>
+<p>The share \(\lambda=(1+1/m)B/T\) estimates the <span id="fm-fraction-of-missing-information"></span>fraction of missing information. It is the part of the variance that the missing values cause. In the tiny example, \(\lambda=0.15/0.55=0.27\).</p>
+<p>The rules also show how many imputations suffice. Compare \(T\) for \(m\) imputations with \(T\) for \(m=\infty\), and divide by \(W_\infty+B_\infty\). Write \(\lambda_\infty=B_\infty/(W_\infty+B_\infty)\):</p>
+\[ \begin{aligned} \frac{W_\infty+(1+1/m)B_\infty}{W_\infty+B_\infty}&=1+\frac{B_\infty/m}{W_\infty+B_\infty}\\ &=1+\frac{\lambda_\infty}{m} \end{aligned} \]
+<p>With half of the information missing, \(\lambda_\infty=0.5\), five imputations give a variance 1.10 times the ideal, and 20 give 1.025. The SE grows by the square root, 1.049 and 1.012. So a few imputations give a good estimate. More imputations make the p-values and the df more stable.</p>
+<p>The ratio \(T/\bar W\) is not exact, so the interval uses a t distribution. Its df come from moment matching, in the spirit of Welch in <a class="xr" href="05-ttests.html#s5-4">5.4</a>. Rubin's df are \(\nu=(m-1)(1+1/r)^2\) with \(r=(1+1/m)B/\bar W\). In the tiny example, \(r=0.375\) and \(\nu=53.8\). The 95% interval is \(10.4\pm2.005\cdot0.742\), that is, 8.91 to 11.89.</p>
+<p>How do the methods compare on real MAR data? The snippet draws 200 values of \(x\sim N(0,1)\) and \(y=1+0.5x+\) noise with the SD 1, so \(E[y]=1\). The value of \(y\) is missing with the probability \(1/(1+e^{-2x})\), which is MAR.</p>
+<details><summary>MATLAB: Multiple imputation by hand and Rubin's rules</summary>
+<pre>rng(5); n = 200; x = randn(n, 1); y = 1 + 0.5*x + randn(n, 1);   % the target is E[y] = 1
+miss = rand(n, 1) &lt; 1./(1 + exp(-2*x));         % MAR: y is missing more often for large x
+mdl = fitlm(x(~miss), y(~miss));                % imputation model from the complete cases
+m = 20; Q = zeros(m, 1); U = zeros(m, 1);
+for k = 1:m
+    s = sqrt(mdl.SSE/chi2rnd(mdl.DFE));         % draw sigma from its posterior
+    b = mvnrnd(mdl.Coefficients.Estimate, mdl.CoefficientCovariance*s^2/mdl.MSE);   % draw beta
+    yk = y; yk(miss) = b(1) + b(2)*x(miss) + s*randn(sum(miss), 1);   % draw the missing y
+    Q(k) = mean(yk); U(k) = var(yk)/n;          % estimate and its variance in data set k
+end
+W = mean(U); B = var(Q); T = W + (1 + 1/m)*B;   % Rubin&#x27;s rules
+fprintf(&#x27;missing %d of %d, CC mean %.3f (SE %.3f)\n&#x27;, sum(miss), n, mean(y(~miss)), std(y(~miss))/sqrt(sum(~miss)))
+fprintf(&#x27;MI mean %.3f, W = %.5f, B = %.5f, T = %.5f, SE %.3f\n&#x27;, mean(Q), W, B, T, sqrt(T))
+yi = y; yi(miss) = predict(mdl, x(miss));       % single imputation without noise
+fprintf(&#x27;single imputation: mean %.3f, naive SE %.3f\n&#x27;, mean(yi), std(yi)/sqrt(n))</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/chi2rnd.html"><code>chi2rnd</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.exp.html"><code>exp</code></a>, <a href="https://www.mathworks.com/help/stats/fitlm.html"><code>fitlm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/fprintf.html"><code>fprintf</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/stats/mvnrnd.html"><code>mvnrnd</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.std.html"><code>std</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.var.html"><code>var</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">missing 101 of 200, CC mean 0.794 (SE 0.106)
+MI mean 0.985, W = 0.00572, B = 0.01270, T = 0.01905, SE 0.138
+single imputation: mean 0.985, naive SE 0.055</pre>
+</details>
+<p>Here 101 of 200 values are missing.</p>
+<table>
+<tr><th>Analysis</th><th>mean of \(y\)</th><th>reported SE</th></tr>
+<tr><td>complete cases</td><td class="n">0.794</td><td class="n">0.106</td></tr>
+<tr><td>single regression imputation</td><td class="n">0.985</td><td class="n">0.055</td></tr>
+<tr><td>multiple imputation, \(m=20\)</td><td class="n">0.985</td><td class="n">0.138</td></tr>
+</table>
+<p>The complete cases are biased low, because \(y\) is missing mostly for large \(x\). The single imputation fixes the mean, but its SE is less than half of the honest one. Multiple imputation gives \(\bar W=0.00572\) and \(B=0.01270\). So \(T=0.01905\) and \(\lambda=0.70\). The missing values cause most of the uncertainty, because the large \(x\) values are mostly missing.</p>
+<p>Multiple imputation needs MAR, given the variables in the imputation model. It does not cure MNAR. The imputation model must also contain every variable of the analysis model, including the outcome. Otherwise the imputed values carry no relation to it, and the analysis shrinks that relation toward 0.</p>
+<p>Imputation is not cheating. The imputed values are not reported as data. They are a device to average over what the missing values plausibly are. The spread \(B\) makes the result less certain, not more.</p>
+<p>Multiple imputation and IPW answer the same question. Both target \(E[Y]\) under MAR. IPW models the response \(R\) given \(X\). Multiple imputation models the value \(Y\) given \(X\). Each is biased when its own model is wrong.</p>
+<p>So multiple imputation fills the gaps with random draws, and Rubin's rules add the between-imputation spread \(B\) to the variance.</p>
+<p class="tie">Section <a class="xr" href="23-causal.html">23</a> treats a value that is always missing: the outcome under the other treatment.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"Multiple imputation needs hundreds of imputations." The variance is \(1+\lambda_\infty/m\) times the ideal. With \(\lambda_\infty=0.5\), five imputations give 1.10, and the SE grows only by 1.049.</p></div>
+<div class="selftest"><h4>Self-test 22.4</h4>
+<div class="quiz" id="ex-22-4-1"><p><a class="qn" href="#ex-22-4-1">Exercise 22.4.1</a> <span class="r b">■ medium</span> <p>Four imputations give the estimates \(\hat Q_k=3.1,\ 2.7,\ 3.4,\ 2.8\) with the variances \(U_k=0.20,\ 0.22,\ 0.18,\ 0.20\). Apply Rubin's rules. Give \(\bar Q\), \(\bar W\), \(B\), \(T\), the SE, and the fraction of missing information.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L22-12">22.12</a>. \(B\) is a sample variance with the divisor \(m-1=3\). The fraction is \(\lambda=(1+1/m)B/T\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The mean of the estimates is \(\bar Q=12.0/4=3.0\). The deviations are \(0.1,\ -0.3,\ 0.4,\ -0.2\), and their squares add to 0.30:</p>\[ \begin{aligned} \bar W&=\frac{0.80}{4}=0.200\\ B&=\frac{0.30}{3}=0.100\\ T&=0.200+1.25\cdot0.100=0.325\\ \mathrm{SE}&=\sqrt{0.325}=0.570\\ \lambda&=\frac{0.125}{0.325}=0.38 \end{aligned} \]<p>Answer: \(\bar Q=3.0\), \(\bar W=0.2\), \(B=0.1\), \(T=0.325\), SE 0.570, and about 38% of the information is missing. A single imputation reports an SE near \(\sqrt{0.2}=0.447\), which is too small.</p><p class="src">(Source: Rubin (1987), <a href="https://doi.org/10.1002/9780470316696">doi:10.1002/9780470316696</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-22-4-2"><p><a class="qn" href="#ex-22-4-2">Exercise 22.4.2</a> <span class="r g">● easy</span> <p>The fraction of missing information is \(\lambda_\infty=0.4\). How many imputations make the SE at most 1% larger than with infinitely many imputations?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>By <a class="xr" href="#s22-4">22.4</a>, the variance ratio is \(1+\lambda_\infty/m\). The SE ratio is its square root.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Require \(\sqrt{1+0.4/m}\le1.01\). Square both sides and solve for \(m\):</p>\[ \begin{aligned} 1+\frac{0.4}{m}&\le1.0201\\ \frac{0.4}{m}&\le0.0201\\ m&\ge\frac{0.4}{0.0201}=19.9 \end{aligned} \]<p>Check: \(m=20\) gives \(\sqrt{1.02}=1.00995\), and \(m=19\) gives 1.0105.</p><p>Answer: 20 imputations.</p><p class="src">(Source: Rubin (1987), <a href="https://doi.org/10.1002/9780470316696">doi:10.1002/9780470316696</a>)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-22-4-3"><p><a class="qn" href="#ex-22-4-3">Exercise 22.4.3</a> <span class="r b">■ medium</span> <span class="tag">Short answer</span> <p>Single regression imputation fills each gap with \(\hat Y=\hat\beta_0+\hat\beta_1X\). Explain why its standard error is too small, even when the mean is right.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Compare the filled values with real data. Then ask what the method assumes about \(\hat\beta\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The filled values lie exactly on the line, without the noise of real data (by <a class="xr" href="#s22-4">22.4</a>). The method also treats them as measured, so it ignores the uncertainty of \(\hat\beta\). Both errors make the data look less variable and more complete than they are. In the example, its SE is 0.055, less than half of the multiple imputation SE 0.138. Multiple imputation adds the noise back and draws new parameters, so the spread \(B\) enters \(T\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>Groups that are measured poorly borrow strength from the others. Weights correct a sample that is not balanced. Multiple imputation keeps the uncertainty about missing values.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>The Horvitz–Thompson mean</b></td><td><b>the Hájek mean</b></td><td>The denominator: the known \(N\) or the sum of the weights \(\sum w_i\). In the simulation, their SDs are 5.62 and 1.44 (<a class="xr" href="#s22-2">22.2</a>).</td></tr><tr><td><b>MCAR</b></td><td><b>MAR</b></td><td>Whether the response probability depends on the observed \(X\). A lab that drops 5% of the samples by accident gives MCAR. Older patients who miss more visits give MAR (<a class="xr" href="#s22-3">22.3</a>).</td></tr><tr><td><b>The within-imputation variance \(\bar W\)</b></td><td><b>the between-imputation variance \(B\)</b></td><td>The source of the spread: the usual variance inside each data set, or the spread of the \(\hat Q_k\). In the example, \(\bar W=0.400\) and \(B=0.125\), by <a class="xr" href="#s22-4">22.4</a>.</td></tr><tr><td><b>The random intercept model</b></td><td><b>the random slope model</b></td><td>Whether the slope gets a random offset \(b_{1i}\) per school. With only \(b_{0i}\), all school lines are parallel (<a class="xr" href="#s22-1">22.1</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a href="21-meas.html">Previous: Section 21. Measurement</a><a class="up" href="index.html">Contents</a><a href="23-causal.html">Next: Section 23. Causal inference</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23. Causal inference | Statistics primer</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'ams' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font: 16.5px/1.6 "Source Serif 4", Georgia, serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a26; background: #fbfcfa; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2.6rem; padding-bottom: .15rem; border-bottom: 2px solid #4d7a5e; }
+h3 { font-size: 1.1rem; margin-top: 1.7rem; }
+code, pre { font: 13.5px/1.45 "JetBrains Mono", Menlo, monospace; }
+pre { background: #eef3ef; padding: .6rem .7rem; overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; }
+th, td { border: 1px solid #bccbc1; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+th { background: #e3ece6; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: .7rem 0; border-left: 3px solid #4d7a5e; padding: .2rem .8rem; background: #f3f7f4; }
+details[open] { padding-bottom: .7rem; }
+summary { cursor: pointer; color: #2f5e43; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #2f5e43; outline-offset: 2px; }
+a { color: #2f5e43; }
+.vars { font-size: 15px; margin-top: 0; }
+.ev { font: 600 11.5px/1 "Source Serif 4", Georgia, serif; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.proven { background: #d6ecdc; color: #1d5530; }
+.traced { background: #e2e8f4; color: #2a4475; }
+.guess { background: #f5e8d2; color: #6b4a12; }
+pre.out { background: #f7f3e8; border-left: 3px solid #b89b4a; }
+.lab { font-style: italic; font-weight: 600; color: #2f5e43; }
+h4 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+.key { background: #eef3ef; border: 1px solid #bccbc1; padding: .5rem .8rem; margin: .8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 14px; color: #4a5a51; }
+nav ol { columns: 2; font-size: 15px; }
+@media (max-width: 40rem) { nav ol { columns: 1; } }
+a.ipa { color: inherit; font-size: .88em; text-decoration: none; font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", sans-serif; opacity: .8; }
+a.ipa:hover, a.ipa:focus-visible { text-decoration: underline; opacity: 1; }
+.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1.5em}
+a.hl{color:#999;text-decoration:none;font-weight:400;opacity:0}h2:hover a.hl,h3:hover a.hl,dt:hover a.hl,a.hl:focus{opacity:1}
+.mis{background:#fbf1ec;border-left:4px solid #b5533c;padding:.2rem .9rem;margin:1rem 0}.pairs{background:#edf5f0;border-left:4px solid #2a6f5f;padding:.2rem .9rem;margin:1rem 0}.box-t{font-weight:600;margin:.4rem 0}figure.dep{width:min(96vw,72rem);position:relative;left:50%;transform:translateX(-50%);margin:1.2rem 0}.mis li,.pairs li{margin:.3rem 0}
+.selftest{border-left:3px solid #c9d8d2;padding:.2em 0 .2em 1em;margin:1.5em 0}
+.selftest h4{margin:.2em 0 .6em}.quiz{margin:0 0 1.1em}.quiz>p{margin:.2em 0}
+.qn{font-weight:600;color:inherit;text-decoration:none}.diff{color:#8a5a00;font-weight:700;letter-spacing:.1em}
+.legend{font-size:.92em;color:#555}ul.legend{list-style:none;padding-left:1.2em}.tag{font-size:.8em;border:1px solid #2a6f5f;color:#2a6f5f;border-radius:3px;padding:0 .35em}
+details.hint,details.sol{margin:.2em 0 .2em 1em}details.hint>summary,details.sol>summary{cursor:pointer;color:#2a6f5f}
+.veil{position:relative;cursor:pointer;border-radius:4px}.veil:focus-visible{outline:2px solid #2a6f5f}
+.veil-body{filter:blur(7px);user-select:none;transition:filter .2s}
+.veil-cue{position:absolute;top:.6em;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #2a6f5f;color:#2a6f5f;padding:.1em .6em;border-radius:3px;font-size:.9em}
+.veil.open{cursor:auto}.veil.open .veil-body{filter:none;user-select:auto}.veil.open .veil-cue{display:none}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+.subtitle{font-size:1.15em;color:#555;margin-top:-.4em}
+.cue{background:#f2f6fb;border-left:3px solid #4a6fa5;padding:.4em 1em;margin:1em 0}.cue ol{margin:.3em 0}.src{font-size:.9em;color:#555}
+
+.sumtab{font-size:.9rem;width:100%}.sumtab td:first-child{width:24%}.sumtab td:nth-child(2){width:28%}.sumtab tr.grp th{background:#f1f5f2;font-weight:600;padding-top:.6rem}.sumtab tr.grp a{text-decoration:none}.sumtab tr.head th{position:sticky;top:0;z-index:1}.az{font-size:1.05rem;letter-spacing:.15em;margin:.6rem 0}.az a{text-decoration:none}.gloss{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1.2rem;margin:0 0 .8rem}.gloss dt{font-weight:600;margin:0}.gloss dd{margin:0}h4.gl{margin:1.1rem 0 .3rem;border-bottom:1px solid #bccbc1}@media (max-width:40rem){.gloss{grid-template-columns:1fr}.gloss dd{margin:0 0 .5rem 1rem}}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0;font-size:.95rem}.pager a{text-decoration:none}.pager .up{margin:0 auto}.level{color:#555;margin-top:-.6em}nav.subs ul{margin:.4rem 0 1rem;padding-left:0;list-style:none}nav.subs li{margin:.15rem 0}span.imp{color:#c62828;font-weight:900;font-style:italic;letter-spacing:-.02em;font-family:Georgia,serif}div.pat{border-left:3px solid;padding:.1em .9em;margin:.9em 0;border-radius:0 4px 4px 0}div.pat>p{margin:.45em 0}div.nonex{border-color:#8a8a8a;background:#f4f4f4}div.miscon{border-color:#c62828;background:#fdf1f0}div.pair{border-color:#6a4c9c;background:#f5f1fa}span.pat-t{font-weight:bold;margin-right:.2em}div.nonex span.pat-t{color:#555}div.miscon span.pat-t{color:#a52020}div.pair span.pat-t{color:#553a85}span.pat-s{font-style:italic;color:#553a85}p.level small.time{font-size:1em;color:#444}p.secq{color:#555;font-style:italic;margin:-.5em 0 1em}small.time{color:#666;font-size:.75em;font-weight:normal;white-space:nowrap}
+form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-width:28rem;padding:.35rem .5rem;font:inherit;border:1px solid #999;border-radius:4px}#hits{position:absolute;z-index:9;background:#fff;border:1px solid #ccc;max-width:44rem;max-height:70vh;overflow:auto;margin:0;padding:.3rem .6rem .3rem 2rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}#hits:empty{display:none}#hits li{margin:.35rem 0}#hits small{display:block;color:#444}#hits mark{background:#fe8}
+</style>
+<link rel="stylesheet" href="dark.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="extras.css">
+<script defer src="extras.js"></script>
+</head>
+<body>
+<p class="crumb"><a href="index.html">Statistics primer</a></p><form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><ol id="hits"></ol></form>
+
+<nav class="pager" aria-label="Sections"><a href="22-multi.html">Previous: Section 22. Multilevel models</a><a class="up" href="index.html">Contents</a><a href="24-ts.html">Next: Section 24. Time series</a></nav>
+
+<h2 id="causal">Section 23. Causal inference <a class="hl" href="#causal" aria-label="Link to this section">#</a></h2>
+<p class="subtitle">Cause and effect without an experiment</p>
+<p class="meta"><span class="r k">◆ hard</span><span>2–3 h</span></p>
+<nav class="subs"><ul><li><a href="#s23-1">23.1 Potential outcomes and confounding</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="very important">!!</span> <small class="time">20–30 min</small></li><li><a href="#s23-2">23.2 Instrumental variables</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">40–50 min</small></li><li><a href="#s23-3">23.3 Panel data: fixed effects and difference-in-differences</a> <span class="diff" title="hard"><span style="color:#000">◆</span></span> <small class="time">35–45 min</small></li><li><a href="#s23-4">23.4 Regression discontinuity and synthetic control</a> <span class="diff" title="medium"><span style="color:#1f5fbf">■</span></span> <span class="imp" title="optional">?</span> <small class="time">30–40 min</small></li></ul></nav>
+<p>The goal of this section is to estimate a causal effect from data that no experiment produced. The section shows why a confounder biases a plain regression. It then builds five designs that remove the bias under stated assumptions: instruments, fixed effects, <span id="fm-difference-in-differences"></span>difference-in-differences, <span id="fm-regression-discontinuity"></span>regression discontinuity, and <span id="fm-synthetic-control"></span>synthetic control.</p>
+<h3 id="s23-1">23.1 Potential outcomes and confounding <a class="hl" href="#s23-1" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>!! very important</span><span>20–30 min</span></p>
+<p class="secq">What does "X causes Y" mean?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://en.wikipedia.org/wiki/Confounding">Wikipedia: Confounding</a>: the word in different fields.</li><li><a href="https://web.stanford.edu/~swager/causal_inf_book.pdf">Wager, Causal Inference (book draft)</a>, chapter 1: randomized trials with potential outcomes. ◆&nbsp;hard</li><li><a href="https://mixtape.scunning.com/01-introduction">Cunningham, Causal Inference: The Mixtape</a>: the chapters on potential outcomes and causal graphs.</li><li><a href="https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/04/hernanrobins_WhatIf_26apr24.pdf">Hernán and Robins, Causal Inference: What If</a>, pp. 3–4: potential outcomes in plain words.</li></ul></aside>
+<p class="tie">The regressions of sections <a class="xr" href="14-reg.html">14</a> and <a class="xr" href="15-regp.html">15</a> describe data. This subsection asks what a change would cause.</p>
+<p>Does a drug help the patients who take it? A regression slope describes how \(y\) differs across units with different \(x\). A causal effect asks how \(y\) of the same unit changes when \(x\) is set to a new value. This section builds the tools to answer the second question from data that no experiment produced.</p>
+<p>Start with a binary treatment such as the drug. Before the doctor decides, each patient has two possible futures. In one the patient takes the drug, and in the other the patient does not.</p>
+<div class="key"><p><span class="lab" id="L23-1">Definition 23.1.</span> <span id="fm-potential-outcomes"></span>(Potential outcomes and the causal effect.) Let \(D_i=1\) if unit \(i\) gets the treatment, and \(D_i=0\) if not. Unit \(i\) has two <b>potential outcomes</b>: \(Y_i(1)\) with the treatment, and \(Y_i(0)\) without it. The <b>causal effect</b> on unit \(i\) is \(\tau_i=Y_i(1)-Y_i(0)\). The observed outcome is \(Y_i=D_iY_i(1)+(1-D_i)Y_i(0)\).</p>
+<p class="src">(Source: Hernán and Robins, <a href="https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/04/hernanrobins_WhatIf_26apr24.pdf">Causal Inference: What If</a>, Section 1.1 (p. 3).)</p>
+</div>
+<ul class="vars"><li>So the data show only one of the two potential outcomes of each unit.</li></ul>
+<p><b>Remark.</b> The definition assumes that the outcome of unit \(i\) does not depend on the treatments of other units.</p>
+<p>The other potential outcome is a counterfactual, a value for a world that did not happen. This is the fundamental problem of causal inference. So no method estimates \(\tau_i\) for one unit, and methods estimate averages instead.</p>
+<div class="key"><p><span class="lab" id="L23-2">Definition 23.2.</span> <span id="fm-average-treatment-effect"></span><span id="fm-average-treatment-effect-on-the-treated"></span>(Average treatment effects.) Let \((D,Y(1),Y(0))\) be the values of a randomly selected unit, with finite \(E|Y(1)|\) and \(E|Y(0)|\), and \(P(D=1)\gt0\).</p>
+<ol><li>The <b>average treatment effect</b> is \(\mathrm{ATE}=E[Y(1)-Y(0)]\).</li><li>The <b>average treatment effect on the treated</b> is \(\mathrm{ATT}=E[Y(1)-Y(0)\mid D=1]\).</li></ol>
+<p class="src">(Source: Hernán and Robins, <a href="https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/04/hernanrobins_WhatIf_26apr24.pdf">Causal Inference: What If</a>, Section 1.2 (p. 4), for the effect in the population.)</p>
+</div>
+<p>A small example shows the danger of a plain comparison. Take four patients, with a higher \(Y\) for better health. The table shows both potential outcomes, which no real study sees. The drug adds 1 to each patient, so \(\mathrm{ATE}=1\). The doctor gives the drug to the two sickest patients.</p>
+<table><tr><th>Patient</th><th>\(Y(0)\)</th><th>\(Y(1)\)</th><th>\(D\)</th><th>Seen \(Y\)</th></tr>
+<tr><td>1</td><td>2</td><td>3</td><td>1</td><td>3</td></tr>
+<tr><td>2</td><td>4</td><td>5</td><td>1</td><td>5</td></tr>
+<tr><td>3</td><td>6</td><td>7</td><td>0</td><td>6</td></tr>
+<tr><td>4</td><td>8</td><td>9</td><td>0</td><td>8</td></tr></table>
+<p>The treated mean is 4 and the control mean is 7, so the naive difference of means is \(-3\). The drug looks harmful, but it helps every patient. The reason is that the treated patients were sicker before the drug. Their mean \(Y(0)\) is 3, and the mean \(Y(0)\) of the controls is 7.</p>
+<p>Add and subtract \(E[Y(0)\mid D=1]\) in the naive difference of any data set:</p>
+\[ \begin{aligned} E[Y\mid D=1]-E[Y\mid D=0]&=E[Y(1)\mid D=1]-E[Y(0)\mid D=0]\\ &=E[Y(1)\mid D=1]-E[Y(0)\mid D=1]+E[Y(0)\mid D=1]-E[Y(0)\mid D=0]\\ &=\underbrace{E[Y(1)-Y(0)\mid D=1]}_{\mathrm{ATT}}+\underbrace{E[Y(0)\mid D=1]-E[Y(0)\mid D=0]}_{\text{selection bias}} \end{aligned} \]
+<p>The second term is the selection bias (Source: <a href="https://en.wikipedia.org/wiki/Selection_bias">Wikipedia</a>). In the example, \(-3=1+(3-7)\), so the selection bias is \(-4\). The selection bias arises because the health before the drug drives both the choice of the doctor and the outcome.</p>
+<div class="key"><p><span class="lab" id="L23-3">Definition 23.3</span> (confounder of a causal effect). A <b>confounder</b> of the effect of a treatment on an outcome is a variable that is a cause of both the treatment and the outcome.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>Randomization removes the selection bias. If a coin decides \(D\), then \(D\) is independent of \((Y(0),Y(1))\). Then \(E[Y(0)\mid D=1]=E[Y(0)\mid D=0]\), and the naive difference equals the ATE. Section <a class="xr" href="19-trials.html#s19-1">19.1</a> treats randomized trials.</p>
+<p>A rule can act like a coin, for example the last digit of the patient number. That digit has no link to health, so it is not a confounder.</p>
+<p>The rest of this section is about data where no coin decided \(D\). Such data are observational. What happens to a regression on such data when a confounder is missing?</p>
+<p>By <a class="xr" href="14-reg.html#s14-1">14.1</a>, ordinary least squares (OLS) fits \(y=X\beta+\varepsilon\) with \(\hat\beta=(X^{\mathsf T} X)^{-1}X^{\mathsf T} y\). Read \(\hat\beta\) as "the estimate of \(\beta\) from the data". Suppose that the true model has a second variable \(w\) that the analyst does not have:</p>
+\[ y=\beta_0+\beta_1x+\beta_2w+u,\qquad E[u\mid x,w]=0 \]
+<ul class="vars"><li>\(x\): the variable whose effect \(\beta_1\) is of interest. \(w\): an omitted variable, for example ability in a wage equation. \(u\): the error. \(\beta_2\): the effect of \(w\) on \(y\).</li></ul>
+<p>In a wage equation, let \(x\) be the schooling and \(w\) the ability. Ability raises the wage, so \(\beta_2\gt0\), and it goes with more schooling. So a regression on schooling alone credits schooling with part of the effect of ability.</p>
+<p>The short regression of \(y\) on \(x\) alone gives the slope \(\tilde\beta_1\). The long regression on \(x\) and \(w\) gives \(\hat\beta_1,\hat\beta_2\). The auxiliary regression of \(w\) on \(x\) gives the slope \(\tilde\delta_1\). The tilde marks a slope of a short or auxiliary regression, and the hat marks a slope of the long regression. In the theorem, \(\sum_i\) means "add up over all units \(i\)", and the bar in \(\bar x\) means "the average of \(x\)".</p>
+<div class="key"><p><span class="lab" id="L23-4">Theorem 23.4</span> (omitted variable bias). Let \(n\) units have the values \((x_i,w_i,y_i)\). Let the vectors \(\mathbf 1\), \(x\) and \(w\) be linearly independent.</p>
+<p>Let \(\hat\beta_1,\hat\beta_2\) be the OLS slopes of the long regression of \(y\) on a constant, \(x\) and \(w\). Let \(\tilde\beta_1\) be the slope of the short regression of \(y\) on a constant and \(x\). Let \(\tilde\delta_1=\sum_i(x_i-\bar x)(w_i-\bar w)\big/\sum_i(x_i-\bar x)^2\). Then:</p>
+<ol><li>\(\tilde\beta_1=\hat\beta_1+\hat\beta_2\tilde\delta_1\).</li><li>If \(y_i=\beta_0+\beta_1x_i+\beta_2w_i+u_i\) with \(E[u_i\mid x,w]=0\) for every \(i\), then \(E[\tilde\beta_1\mid x,w]=\beta_1+\beta_2\tilde\delta_1\).</li><li>In part 2, the bias \(\beta_2\tilde\delta_1\) is 0 if and only if \(\beta_2=0\) or \(x\) and \(w\) are uncorrelated in the sample.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 23.4 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must compare the slopes of the two regressions.</p>
+<p><b>1.</b> The OLS fit of the long model has residuals \(\hat u_i\) with \(\sum_i\hat u_i=0\) and \(\sum_i x_i\hat u_i=0\). These are the normal equations of <a class="xr" href="14-reg.html#s14-1">14.1</a>. Write each \(y_i\) as its long fit plus its residual. Then put this into the short slope:</p>
+\[ \begin{aligned} y_i&=\hat\beta_0+\hat\beta_1x_i+\hat\beta_2w_i+\hat u_i\\ \tilde\beta_1&=\frac{\sum_i(x_i-\bar x)\,y_i}{\sum_i(x_i-\bar x)^2}\\ &=\hat\beta_1\frac{\sum_i(x_i-\bar x)x_i}{\sum_i(x_i-\bar x)^2}+\hat\beta_2\frac{\sum_i(x_i-\bar x)w_i}{\sum_i(x_i-\bar x)^2}+\frac{\sum_i(x_i-\bar x)\hat u_i}{\sum_i(x_i-\bar x)^2}\\ &=\hat\beta_1\cdot1+\hat\beta_2\,\tilde\delta_1+0 \end{aligned} \]
+<p>The constant \(\hat\beta_0\) cancels because \(\sum_i(x_i-\bar x)=0\). The first ratio is 1 because \(\sum_i(x_i-\bar x)x_i=\sum_i(x_i-\bar x)^2\). The last ratio is 0 by the two normal equations. This proves part 1.</p>
+<p><b>2.</b> The long model is true, so \(E[\hat\beta_1]=\beta_1\) and \(E[\hat\beta_2]=\beta_2\), by Theorem <a class="xr" href="14-reg.html#L14-7">14.7</a>. The slope \(\tilde\delta_1\) is fixed given \(x\) and \(w\). Take expectations of the identity in part 1. This proves part 2.</p>
+<p><b>3.</b> A product is 0 if and only if one factor is 0. The slope \(\tilde\delta_1\) is 0 if and only if its numerator, \(n-1\) times the sample covariance of \(x\) and \(w\), is 0.</p>
+<p>This proves part 3. ∎</p>
+</details>
+
+<p>So the sign of the bias is the sign of \(\beta_2\) times the sign of the correlation of \(x\) and \(w\). In the wage equation, both signs are positive, so the short regression overstates the return to schooling (Source: Wooldridge, Introductory Econometrics, 3.3).</p>
+<p>A simulation checks the size of the bias. Simulate \(10^5\) units with \(x=0.5w+e\), and \(y=x+2w+u\), with standard normal \(w,e,u\). Then \(\operatorname{Cov}(x,w)=0.5\) and \(\operatorname{Var}(x)=1.25\), by <a class="xr" href="01-prob.html#s1-2">1.2</a>. So the population value of \(\tilde\delta_1\) is \(0.5/1.25=0.4\), and the predicted bias is \(2\cdot0.4=0.8\).</p>
+<p>The long regression gives \(\hat\beta_1=1.006\), near the true 1. The short regression gives \(\tilde\beta_1=1.800\), with the predicted bias. The auxiliary slope is \(\tilde\delta_1=0.399\). The identity of Theorem <a class="xr" href="#L23-4">23.4</a> holds to the last digit.</p>
+<details><summary>MATLAB: Omitted variable bias: the short, long, and auxiliary regressions</summary>
+<pre>rng(1); n = 1e5;
+w = randn(n, 1);                      % confounder, for example ability
+x = 0.5*w + randn(n, 1);              % the treatment level depends on w
+y = 1*x + 2*w + randn(n, 1);          % true effect of x on y is 1
+long = fitlm([x w], y);  bL = long.Coefficients.Estimate&#x27;   % [b0 b1 b2]: b1 near 1
+short = fitlm(x, y);     bS = short.Coefficients.Estimate&#x27;  % slope near 1.8: biased
+aux = fitlm(x, w);       d1 = aux.Coefficients.Estimate(2)  % slope of w on x: near 0.4
+bL(2) + bL(3)*d1 - bS(2)              % the identity of Theorem 23.4: zero up to rounding</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/fitlm.html"><code>fitlm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a></p>
+<pre class="out">bL =
+   -0.0021    1.0059    1.9893
+bS =
+   -0.0032    1.8003
+d1 =
+    0.3993
+ans =
+     0</pre>
+</details>
+<p>The bias needs both links. If the omitted \(w\) is independent of \(x\), then \(\tilde\delta_1\) is near 0, and the short slope has almost no bias. The omitted \(w\) then only adds to the noise, so the standard error grows.</p>
+<p>So a missing confounder biases OLS at any sample size. The next three subsections remove the bias under stated assumptions.</p>
+
+<div class="mis"><p class="box-t">Common misconception</p><p>"A large sample removes the omitted variable bias." The bias \(\beta_2\tilde\delta_1\) does not shrink as \(n\) grows. A large sample only makes the wrong value more precise. In the example, \(n=10^5\) gives 1.800, far from the true 1.</p><p>"A negative naive difference of means shows that the treatment harms." The drug helps every patient, yet the naive difference is \(-3\). It splits into the ATT 1 and the selection bias \(-4\), by <a class="xr" href="#s23-1">23.1</a>.</p></div>
+<div class="selftest"><h4>Self-test 23.1</h4>
+<div class="quiz" id="ex-23-1-1"><p><a class="qn" href="#ex-23-1-1">Exercise 23.1.1</a> <span class="r g">● easy</span> <p>In a study, the treated units have the mean outcome 50 and the control units have 40. An oracle gives the mean outcome of the treated units without the treatment: 46. Find the naive difference, the ATT, and the selection bias.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Split the naive difference into the ATT and the selection bias, as in <a class="xr" href="#s23-1">23.1</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>For a unit, let \(D\) be 1 if it is treated and 0 if not. Let \(Y(1)\) and \(Y(0)\) be its potential outcomes with and without the treatment. The data give \(E[Y(1)\mid D=1]=50\) and \(E[Y(0)\mid D=0]=40\). The oracle gives \(E[Y(0)\mid D=1]=46\), which the data never show.</p><p>By <a class="xr" href="#s23-1">23.1</a>, the naive difference is the ATT plus the selection bias:</p>\[ \begin{aligned} \text{naive}&=50-40=10\\ \mathrm{ATT}&=E[Y(1)\mid D=1]-E[Y(0)\mid D=1]=50-46=4\\ \text{selection bias}&=E[Y(0)\mid D=1]-E[Y(0)\mid D=0]=46-40=6\\ 10&=4+6 \end{aligned} \]<p>Answer: the naive difference is 10, the ATT is 4, and the selection bias is 6. Selection, and not the treatment, causes more than half of the naive difference.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-23-1-2"><p><a class="qn" href="#ex-23-1-2">Exercise 23.1.2</a> <span class="r g">● easy</span> <p>The true model is \(y=2+0.5x+3w+u\). The slope of \(w\) on \(x\) in the sample is \(\tilde\delta_1=0.2\). (a) Find the expected slope of the short regression of \(y\) on \(x\). (b) Repeat with \(\tilde\delta_1=-0.2\). (c) In (b), what does the short regression say about the sign of the effect?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use Theorem <a class="xr" href="#L23-4">23.4</a>: the expected short slope is \(\beta_1+\beta_2\tilde\delta_1\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(\tilde\beta_1\) be the OLS slope of the short regression of \(y\) on \(x\) alone. It is random through the error \(u\). The expectation holds the sample values of \(x\) and \(w\) fixed, so \(\tilde\delta_1\) is a fixed number.</p><p>By Theorem <a class="xr" href="#L23-4">23.4</a>, with \(\beta_1=0.5\) and \(\beta_2=3\):</p>\[ \begin{aligned} \text{(a)}\quad E[\tilde\beta_1]&=0.5+3\cdot0.2=1.1\\ \text{(b)}\quad E[\tilde\beta_1]&=0.5+3\cdot(-0.2)=-0.1 \end{aligned} \]<p>(c) In (b), the short regression gives a negative slope, but the true effect is positive. The omitted variable flips the sign.</p><p>Answer: 1.1 and \(-0.1\). The bias can be larger than the effect itself.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-23-1-3"><p><a class="qn" href="#ex-23-1-3">Exercise 23.1.3</a> <span class="r k">◆ hard</span> <p>Four units have potential outcomes. Unit 1 has \(Y(0)=10\) and \(Y(1)=11\). Unit 2 has 12 and 15, unit 3 has 14 and 15, and unit 4 has 16 and 22. Units 2 and 4 take the treatment. Find the ATE, the ATT, and the naive difference of the observed means. Split the naive difference into the ATT and a selection term.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The selection term compares \(Y(0)\) of the treated units with \(Y(0)\) of the controls.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(D_i=1\) if unit \(i\) takes the treatment, and \(D_i=0\) otherwise. Here \(E[\cdot]\) is the mean over a unit drawn at random from the four.</p><p>The unit effects are \(\tau_i=1,3,1,6\). So \(\mathrm{ATE}=11/4=2.75\), and \(\mathrm{ATT}=(3+6)/2=4.5\).</p><p>The data show \(Y(1)\) for units 2 and 4, and \(Y(0)\) for units 1 and 3. The naive difference is \((15+22)/2-(10+14)/2=18.5-12=6.5\).</p><p>Add and subtract the mean \(Y(0)\) of the treated units, which is 14:</p>\[ \begin{aligned} 6.5&=(18.5-14)+(14-12)\\ &=\mathrm{ATT}+\big(E[Y(0)\mid D=1]-E[Y(0)\mid D=0]\big)\\ &=4.5+2 \end{aligned} \]<p>The selection term is 2, because the treated units have higher outcomes even without the treatment. The ATT differs from the ATE, because the units with the largest effects chose the treatment. Random assignment makes the selection term 0 on average, and it makes the ATT equal the ATE on average.</p><p class="src">(Source: Angrist and Pischke, Mostly Harmless Econometrics)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-23-1-4"><p><a class="qn" href="#ex-23-1-4">Exercise 23.1.4</a> <span class="r g">● easy</span> <span class="tag">True or false</span> <p>True or false: with \(n=10^5\) units, the short regression of \(y\) on \(x\) has almost no omitted variable bias.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Ask whether the bias \(\beta_2\tilde\delta_1\) depends on \(n\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>False.</p><p>The bias of the short slope is \(\beta_2\tilde\delta_1\) (by <a class="xr" href="#s23-1">23.1</a>). It depends on the effect of \(w\) and on the link of \(w\) with \(x\), not on \(n\). A large sample only makes the wrong value more precise. In the simulation with \(n=10^5\), the short slope is 1.800, far from the true 1.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s23-2">23.2 Instrumental variables <a class="hl" href="#s23-2" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>40–50 min</span></p>
+<p class="secq">How to find a cause when confounders are unseen?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://mixtape.scunning.com/01-introduction">Cunningham, Causal Inference: The Mixtape</a>: the chapter on instrumental variables.</li><li><a href="https://web.stanford.edu/~swager/causal_inf_book.pdf">Wager, Causal Inference (book draft)</a>, section 9.2: the same method with modern theory. ◆&nbsp;hard</li><li><a href="https://faculty.washington.edu/ezivot/econ583/gmm.pdf">Zivot, Generalized Method of Moments</a>, p. viii: a compact chapter on linear GMM. ◆&nbsp;hard</li></ul></aside>
+<p>What if the confounder \(w\) of <a class="xr" href="#s23-1">23.1</a> is not in the data? An <span id="fm-instrumental-variable"></span>instrumental variable is one way out (Source: <a href="https://en.wikipedia.org/wiki/Instrumental_variables_estimation">Wikipedia</a>). Put \(w\) into the error, and write the simple model:</p>
+\[ y=\beta_0+\beta_1x+u,\qquad \operatorname{Cov}(x,u)\ne0 \]
+<p>The error \(u\) now holds \(w\). In the wage example, \(u\) holds ability, and ability goes with schooling. So \(x\) and \(u\) move together, and OLS gives \(x\) the credit for part of the effect of \(u\).</p>
+<div class="key"><p><span class="lab" id="L23-5">Definition 23.5.</span> <span id="fm-endogenous-regressor"></span>(Endogeneity.) Let \(y=\beta_0+\beta_1x+u\) be a model with the error \(u\), and let \(x\) and \(u\) have finite variances. The regressor \(x\) is <b>endogenous</b> if \(\operatorname{Cov}(x,u)\ne0\), and <b>exogenous</b> if \(\operatorname{Cov}(x,u)=0\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<p>The way out needs a variable \(z\) that shakes \(x\) in a way that has nothing to do with \(u\). Then any change in \(y\) that follows the shake comes through \(x\). So the response of \(y\) divided by the response of \(x\) gives \(\beta_1\).</p>
+<p>A school lottery that offers places at random shows the idea. Let \(z=1\) for an offer. Among the applicants with an offer, 80% attend and the mean test score is 70. Among the others, 30% attend and the mean score is 65. The offer raised attendance by 0.5 and the score by 5. So attendance raised the score by \(5/0.5=10\) points, among the students that the offer moved.</p>
+<p>Such a variable is an instrument.</p>
+<div class="key"><p><span class="lab" id="L23-6">Definition 23.6</span> (instrument). Let \(y=\beta_0+\beta_1x+u\) be a model with an endogenous regressor \(x\). An <b>instrument</b> for \(x\) is a random variable \(z\) with two properties:</p>
+<ol><li><b>Exogeneity:</b> \(\operatorname{Cov}(z,u)=0\).</li><li><b>Relevance:</b> \(\operatorname{Cov}(z,x)\ne0\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>Exogeneity says that \(z\) is related to \(y\) only through \(x\). Relevance says that \(z\) is related to \(x\).</li></ul>
+<p>The lottery offer has both properties. A random draw has no link to ability, and the offer moved attendance. The IQ score is not an instrument for schooling. It is relevant, but it measures ability, which is in \(u\). So exogeneity fails (Source: Wooldridge, Introductory Econometrics, 15.1).</p>
+<p>The lottery ratio holds in general.</p>
+<div class="key"><p><span class="lab" id="L23-7">Theorem 23.7.</span> <span id="fm-wald-ratio"></span>(The IV estimator.) Let \(y=\beta_0+\beta_1x+u\), and let \(z\) be an instrument for \(x\). Let \((x_i,y_i,z_i)\), \(i=1,\dots,n\), be iid copies with finite variances. The IV estimator is \(\hat\beta_1^{\mathrm{IV}}=\dfrac{\sum_i(z_i-\bar z)(y_i-\bar y)}{\sum_i(z_i-\bar z)(x_i-\bar x)}\), when the denominator is not 0. Then:</p>
+<ol><li>\(\beta_1=\operatorname{Cov}(z,y)/\operatorname{Cov}(z,x)\).</li><li>\(\hat\beta_1^{\mathrm{IV}}\) is consistent for \(\beta_1\).</li><li>Let every \(z_i\) be 0 or 1, and let both values occur. Let \(\bar y_1,\bar x_1\) be the means of the units with \(z_i=1\), and \(\bar y_0,\bar x_0\) those with \(z_i=0\). Then \(\hat\beta_1^{\mathrm{IV}}=\dfrac{\bar y_1-\bar y_0}{\bar x_1-\bar x_0}\), the <b>Wald ratio</b>.</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The superscript IV is a label, not a power.</li></ul>
+<details><summary>Proof: Theorem 23.7 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must find \(\beta_1\) from covariances, and then study the estimator.</p>
+<p><b>1.</b> Take the covariance of both sides of the model with \(z\). Use the linearity of covariance from 1.2, and \(\operatorname{Cov}(z,\beta_0)=0\):</p>
+\[ \begin{aligned} \operatorname{Cov}(z,y)&=\operatorname{Cov}(z,\beta_0+\beta_1x+u)\\ &=\beta_1\operatorname{Cov}(z,x)+\operatorname{Cov}(z,u)\\ &=\beta_1\operatorname{Cov}(z,x) \end{aligned} \]
+<p>Relevance lets the last line be divided by \(\operatorname{Cov}(z,x)\). This proves part 1.</p>
+<p><b>2.</b> Divide the numerator and the denominator of the estimator by \(n\). By the law of large numbers, they converge in probability to \(\operatorname{Cov}(z,y)\) and \(\operatorname{Cov}(z,x)\ne0\). By the continuous mapping theorem, the ratio converges in probability to \(\operatorname{Cov}(z,y)/\operatorname{Cov}(z,x)\). By part 1, this is \(\beta_1\). This proves part 2.</p>
+<p><b>3.</b> Let \(n_1\) units have \(z=1\), and let \(p=n_1/n\). Then \(\bar z=p\). Also \(\sum_i(z_i-\bar z)=0\), so \(\bar y\) cancels in the sample covariance:</p>
+\[ \begin{aligned} \frac1n\sum_i(z_i-\bar z)\,y_i&=\frac1n\Big(\sum_{z_i=1}y_i-p\sum_iy_i\Big)\\ &=p\,\bar y_1-p\big(p\,\bar y_1+(1-p)\,\bar y_0\big)\\ &=p(1-p)\,(\bar y_1-\bar y_0) \end{aligned} \]
+<p>The same holds with \(x\) in place of \(y\). The factor \(p(1-p)\) cancels in the ratio.</p>
+<p>This proves part 3. ∎</p>
+</details>
+<p>The lottery estimate \(5/0.5=10\) is this Wald ratio.</p>
+
+<p>A harder example comes from control engineering, in closed-loop system identification (Source: <a href="https://en.wikipedia.org/wiki/System_identification">Wikipedia</a>). A plant has the gain \(g\) and output noise \(v\). A controller feeds the output back, so the plant input is \(x=r-ky\).</p>
+<p>A known test signal \(r\) enters at the reference (Source: <a href="https://en.wikipedia.org/wiki/Closed-loop_transfer_function">Wikipedia</a>). The noise travels around the loop into \(x\). So \(x\) is endogenous, and OLS of \(y\) on \(x\) is biased. The test signal \(r\) is uncorrelated with \(v\) and moves \(x\), so \(r\) is an instrument.</p>
+<details><summary>Derivation: Closed-loop bias <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>Solve the two loop equations for \(x\) and \(y\). Insert \(y\) into the equation for \(x\), and collect the terms in \(x\):</p>
+\[ \begin{aligned} y&=gx+v,\qquad x=r-ky\\ x&=r-kgx-kv\\ x&=\frac{r-kv}{1+kg} \end{aligned} \]
+<p>Insert this \(x\) into \(y=gx+v\), and put both terms over the denominator \(1+kg\). The terms \(\pm kgv\) cancel:</p>
+\[ \begin{aligned} y&=\frac{gr-kgv}{1+kg}+\frac{v+kgv}{1+kg}\\ &=\frac{gr+v}{1+kg} \end{aligned} \]
+<p>Take \(g=2\), \(k=0.5\), and \(r,v\) independent with unit variance. Then \(1+kg=2\), \(x=(r-0.5v)/2\), and \(y=(2r+v)/2\). Use 1.2 for the covariances:</p>
+\[ \begin{aligned} \operatorname{Cov}(x,y)&=\tfrac14\big(2\operatorname{Var}(r)-0.5\operatorname{Var}(v)\big)=\tfrac14(2-0.5)=0.375\\ \operatorname{Var}(x)&=\tfrac14\big(1+0.25\big)=0.3125\\ \frac{\operatorname{Cov}(x,y)}{\operatorname{Var}(x)}&=1.2\\ \frac{\operatorname{Cov}(r,y)}{\operatorname{Cov}(r,x)}&=\frac{2/2}{1/2}=2=g \end{aligned} \]
+<p>∎</p>
+</details>
+<p>A simulation with \(n=10^4\) confirms both limits. The OLS slope is 1.218, near the biased limit 1.2. The IV ratio is 1.994, near the true gain 2.</p>
+<details><summary>MATLAB: Closed-loop gain: OLS, the IV ratio, and two-stage least squares</summary>
+<pre>rng(2); n = 1e4; g = 2; k = 0.5;      % plant gain g, feedback gain k
+r = randn(n, 1);                      % known test signal, injected at the reference
+v = randn(n, 1);                      % plant noise, not measured
+x = (r - k*v) / (1 + k*g);            % plant input in the loop x = r - k*y
+y = g*x + v;                          % plant output
+C = cov([r x y]);
+C(2,3) / C(2,2)                       % OLS slope of y on x: near 1.2, biased
+C(1,3) / C(1,2)                       % IV ratio Cov(r,y)/Cov(r,x): near g = 2
+Z = [ones(n,1) r];  X = [ones(n,1) x];
+Xh = Z * (Z \ X);                     % first stage: project X onto the columns of Z
+b2sls = (Xh \ y)&#x27;                     % second stage: [intercept slope], slope near 2
+first = fitlm(r, x);
+first.ModelFitVsNullModel.Fstat       % first-stage F: far above 10, a strong instrument</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/cov.html"><code>cov</code></a>, <a href="https://www.mathworks.com/help/stats/fitlm.html"><code>fitlm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a></p>
+<pre class="out">ans =
+    1.2184
+ans =
+    1.9937
+b2sls =
+    0.0151    1.9937
+ans =
+   4.1500e+04</pre>
+</details>
+<p>How does a study combine more instruments than endogenous variables? Collect the regressors in the \(n\times k\) matrix \(X\), and the instruments in the \(n\times m\) matrix \(Z\), with \(m\ge k\). A regressor that is exogenous, such as the constant, is its own instrument and goes in both.</p>
+<p>The orthogonal projection onto the columns of \(Z\) is \(P_Z=Z(Z^{\mathsf T} Z)^{-1}Z^{\mathsf T}\). The projection has the form of the hat matrix \(H\) of <a class="xr" href="14-reg.html#s14-1">14.1</a>, with \(Z\) in place of \(X\). The projection is symmetric and idempotent, \(P_Z^{\mathsf T}=P_Z=P_Z^2\) (Source: <a href="https://en.wikipedia.org/wiki/Projection_(linear_algebra)">Wikipedia</a>).</p>
+<p><span id="fm-two-stage-least-squares"></span>Two-stage least squares (2SLS) uses two projections. The first stage projects each column of \(X\) onto the columns of \(Z\). This keeps the part of \(X\) that the instruments explain, \(\hat X=P_ZX\). The second stage projects \(y\) onto the columns of \(\hat X\), which is OLS of \(y\) on \(\hat X\) (Source: Wooldridge, Introductory Econometrics, 15.3).</p>
+<div class="key"><p><span class="lab" id="L23-8">Theorem 23.8</span> (two-stage least squares). Let \(X\) be an \(n\times k\) matrix of regressors, \(Z\) an \(n\times m\) matrix of instruments with \(m\ge k\), and \(y\in\mathbb R^n\). Let \(Z\) have the rank \(m\) and \(Z^{\mathsf T}X\) the rank \(k\). Let \(P_Z=Z(Z^{\mathsf T}Z)^{-1}Z^{\mathsf T}\) be the projection onto the columns of \(Z\). The <b>two-stage least squares</b> estimate \(\hat\beta^{\mathrm{2SLS}}\) is the OLS estimate of \(y\) on the first-stage fitted values \(\hat X=P_ZX\). Then:</p>
+<ol><li>\(\hat\beta^{\mathrm{2SLS}}=(X^{\mathsf T}P_ZX)^{-1}X^{\mathsf T}P_Zy\).</li><li>If \(m=k\), then \(\hat\beta^{\mathrm{2SLS}}=(Z^{\mathsf T}X)^{-1}Z^{\mathsf T}y\).</li><li>Let \(y=X\beta+u\). Let the rows \((x_i,z_i,u_i)\) be iid with finite second moments, \(E[z_iu_i]=0\), an invertible \(E[z_iz_i^{\mathsf T}]\), and \(E[z_ix_i^{\mathsf T}]\) of the rank \(k\). Then \(\hat\beta^{\mathrm{2SLS}}\) is consistent for \(\beta\).</li></ol>
+<p class="src">(Source: Zivot, <a href="https://faculty.washington.edu/ezivot/econ583/gmm.pdf">Generalized Method of Moments (chapter)</a>, "Two Stage Least Squares" (p. viii), for the formula.)</p>
+</div>
+<details><summary>Proof: Theorem 23.8 <span class="diff" title="Proof: medium"><span style="color:#1f5fbf">■</span></span></summary>
+<p>We must find the formula, simplify it for \(m=k\), and find its limit.</p>
+<p><b>1.</b> The matrix \(X^{\mathsf T}P_ZX=(Z^{\mathsf T}X)^{\mathsf T}(Z^{\mathsf T}Z)^{-1}(Z^{\mathsf T}X)\) is positive definite, because \(Z^{\mathsf T}X\) has the rank \(k\). So it is invertible. The second stage is OLS of \(y\) on \(\hat X\). Use \(\hat X=P_ZX\), and then \(P_Z^{\mathsf T} P_Z=P_Z^2=P_Z\):</p>
+\[ \begin{aligned} \hat\beta^{\mathrm{2SLS}}&=(\hat X^{\mathsf T}\hat X)^{-1}\hat X^{\mathsf T} y\\ &=(X^{\mathsf T} P_Z^{\mathsf T} P_ZX)^{-1}X^{\mathsf T} P_Z^{\mathsf T} y\\ &=(X^{\mathsf T} P_ZX)^{-1}X^{\mathsf T} P_Zy \end{aligned} \]
+<p>This proves part 1.</p>
+<p><b>2.</b> If \(m=k\), then \(Z^{\mathsf T} X\) is square and invertible. Use \((ABC)^{-1}=C^{-1}B^{-1}A^{-1}\) for square invertible matrices:</p>
+\[ \begin{aligned} X^{\mathsf T} P_ZX&=(X^{\mathsf T} Z)(Z^{\mathsf T} Z)^{-1}(Z^{\mathsf T} X)\\ (X^{\mathsf T} P_ZX)^{-1}&=(Z^{\mathsf T} X)^{-1}(Z^{\mathsf T} Z)(X^{\mathsf T} Z)^{-1}\\ \hat\beta^{\mathrm{2SLS}}&=(Z^{\mathsf T} X)^{-1}(Z^{\mathsf T} Z)(X^{\mathsf T} Z)^{-1}(X^{\mathsf T} Z)(Z^{\mathsf T} Z)^{-1}Z^{\mathsf T} y\\ &=(Z^{\mathsf T} X)^{-1}Z^{\mathsf T} y \end{aligned} \]
+<p>This proves part 2.</p>
+<p><b>3.</b> Put \(y=X\beta+u\) into the formula:</p>
+\[ \begin{aligned} \hat\beta^{\mathrm{2SLS}}&=\beta+(X^{\mathsf T} P_ZX)^{-1}X^{\mathsf T} P_Zu\\ &=\beta+\Big[\tfrac{X^{\mathsf T} Z}{n}\Big(\tfrac{Z^{\mathsf T} Z}{n}\Big)^{-1}\tfrac{Z^{\mathsf T} X}{n}\Big]^{-1}\tfrac{X^{\mathsf T} Z}{n}\Big(\tfrac{Z^{\mathsf T} Z}{n}\Big)^{-1}\tfrac{Z^{\mathsf T} u}{n} \end{aligned} \]
+<p>By the law of large numbers of <a class="xr" href="02-est.html#s2-5">2.5</a>, \(Z^{\mathsf T} u/n\) tends to \(E[z\,u]=0\), by exogeneity. The other averages tend to the matrices \(E[z_iz_i^{\mathsf T}]\) and \(E[z_ix_i^{\mathsf T}]\). By their ranks, all inverses in the limit exist. So the second term tends to 0.</p>
+<p>This proves part 3. ∎</p>
+</details>
+<p><b>Remark.</b> For one regressor, a constant, and one instrument, part 2 gives the estimator of Theorem <a class="xr" href="#L23-7">23.7</a>.</p>
+
+<p>In the closed-loop example, \(Z=[1,\ r]\) and \(X=[1,\ x]\). The 2SLS slope is 1.994, the same as the IV ratio, as Theorem <a class="xr" href="#L23-8">23.8</a> says for \(m=k\).</p>
+<p>An instrument can also fail in a second way: it can move \(x\) too little. A famous instrument is the quarter of birth. Angrist and Krueger used it as an instrument for years of schooling (Source: <a href="https://doi.org/10.2307/2937954">Angrist and Krueger 1991</a>). School laws let a student leave at a fixed age. So the birth date shifts the schooling of some students a little. The correlation of the quarter of birth with schooling is very small (Source: Wooldridge, Introductory Econometrics, 15.1, unverified).</p>
+<p>A <span id="fm-weak-instrument"></span>weak instrument has a small correlation with \(x\), as the quarter of birth does. Two problems follow. First, a small violation of exogeneity gets large. Repeat the proof of Theorem <a class="xr" href="#L23-7">23.7</a> with \(\operatorname{Cov}(z,u)\ne0\), and divide by \(\operatorname{Cov}(z,x)\):</p>
+\[ \begin{aligned} \frac{\operatorname{Cov}(z,y)}{\operatorname{Cov}(z,x)}&=\beta_1+\frac{\operatorname{Cov}(z,u)}{\operatorname{Cov}(z,x)}\\ &=\beta_1+\frac{\operatorname{Corr}(z,u)}{\operatorname{Corr}(z,x)}\cdot\frac{\sigma_u}{\sigma_x} \end{aligned} \]
+<ul class="vars"><li>\(\operatorname{Corr}\): the correlation, the covariance over the product of the standard deviations. \(\sigma_u,\sigma_x\): the standard deviations of \(u\) and \(x\).</li></ul>
+<p>A small \(\operatorname{Corr}(z,x)\) in the denominator magnifies a small \(\operatorname{Corr}(z,u)\) (Source: Wooldridge, Introductory Econometrics, 15.1). Second, even with exact exogeneity, the IV estimate in a finite sample is biased toward the OLS estimate.</p>
+<p>The <span id="fm-first-stage-f-statistic"></span>first-stage F statistic measures the strength of an instrument. It is the F test of <a class="xr" href="06-anova.html#s6-3">6.3</a> for the hypothesis that all instrument coefficients are 0 in the first-stage regression of \(x\) on \(Z\). A common rule of thumb calls an instrument weak if this F is below 10 (Source: <a href="https://doi.org/10.2307/2171753">Staiger and Stock 1997</a>).</p>
+<p>A simulation shows the second problem and the F statistic at work. Simulate \(x=\pi z+v\) and \(y=x+u\), with \(\operatorname{Corr}(u,v)=0.8\) and \(n=200\), in \(2\times10^4\) samples. The true slope is 1. The mean OLS slope is about 1.64 for \(\pi=0.5\) and 1.80 for \(\pi=0.05\).</p>
+<p>With \(\pi=0.5\), the median first-stage F is 50, and the median IV estimate is 1.003. With \(\pi=0.05\), the median F is 0.71, and the median IV estimate is 1.47, far toward OLS. Half of its values lie between 0.84 and 2.06. In the closed loop, the first-stage F is \(4.15\times10^4\), a very strong instrument.</p>
+<p>So an instrument removes the bias of an unseen confounder if it is exogenous and strong. The data check only the strength.</p>
+
+<p class="tie">Section <a class="xr" href="#s23-3">23.3</a> uses repeated observations instead of an instrument.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"The two stages can be run by hand with the usual standard errors." The point estimate is right, but the standard errors are wrong (Source: Wooldridge, Introductory Econometrics, 15.3). The second-stage residuals use \(\hat X\). The correct residuals are \(y-X\hat\beta^{\mathrm{2SLS}}\), with the real \(X\).</p><p>"Exogeneity can be tested like relevance." Relevance is a property of \(x\) and \(z\), which the data show. Exogeneity is a property of \(z\) and the unseen \(u\). With one instrument, no test can check exogeneity. Exogeneity rests on knowledge of how \(z\) arose, for example a lottery or an injected test signal.</p><p>"A weak instrument with a tiny flaw still beats OLS." A small \(\operatorname{Corr}(z,x)\) magnifies a small \(\operatorname{Corr}(z,u)\). In the exercise, the IV bias is 0.8 and the OLS bias is 0.6.</p><p>"An exactly exogenous instrument gives an unbiased estimate in any sample." In a finite sample, the IV estimate is biased toward OLS. With the median first-stage F 0.71, the median IV estimate is 1.47, not 1.</p></div>
+<div class="selftest"><h4>Self-test 23.2</h4>
+<div class="quiz" id="ex-23-2-1"><p><a class="qn" href="#ex-23-2-1">Exercise 23.2.1</a> <span class="r b">■ medium</span> <p>A random reminder letter goes to half of the patients. Among the patients with a letter, 90% get a flu shot and the mean number of sick days is 10.4. Among the others, 40% get the shot and the mean is 12.4. Estimate the effect of the shot on sick days. State the two assumptions that the estimate needs.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the Wald ratio of Theorem <a class="xr" href="#L23-7">23.7</a>.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>For a patient, let \(z\) be 1 with a letter and 0 without. Let \(x\) be 1 if the patient gets the shot, and let \(y\) be the number of sick days. The model is \(y=\beta_0+\beta_1x+u\). Let \(\bar y_1,\bar x_1\) be the means among the patients with \(z=1\), and \(\bar y_0,\bar x_0\) the means with \(z=0\).</p><p>By Theorem <a class="xr" href="#L23-7">23.7</a>, the Wald ratio divides the change in \(y\) by the change in \(x\):</p>\[ \begin{aligned} \bar y_1-\bar y_0&=10.4-12.4=-2\\ \bar x_1-\bar x_0&=0.9-0.4=0.5\\ \hat\beta_1^{\mathrm{IV}}&=\frac{-2}{0.5}=-4 \end{aligned} \]<p>The estimate needs relevance, which holds because the letter raised the share by 0.5. It also needs exogeneity: the letter changes sick days only through the shot. A letter that also says to wash hands breaks this.</p><p>Answer: the shot cuts about 4 sick days.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-23-2-2"><p><a class="qn" href="#ex-23-2-2">Exercise 23.2.2</a> <span class="r b">■ medium</span> <p>An instrument has \(\operatorname{Corr}(z,x)=0.05\) and a small flaw, \(\operatorname{Corr}(z,u)=0.02\). Also \(\operatorname{Corr}(x,u)=0.3\) and \(\sigma_u/\sigma_x=2\). Compare the large-sample bias of IV with that of OLS.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the bias formula for a weak instrument in <a class="xr" href="#s23-2">23.2</a>. For OLS, the slope tends to \(\beta_1+\operatorname{Cov}(x,u)/\operatorname{Var}(x)\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>The model is \(y=\beta_0+\beta_1x+u\). The correlations are properties of the population, so they are fixed numbers. The bias is the limit of the estimate minus \(\beta_1\) as \(n\to\infty\).</p><p>By <a class="xr" href="#s23-2">23.2</a>, the IV ratio tends to \(\beta_1\) plus a bias. For OLS, write \(\operatorname{Cov}(x,u)=\operatorname{Corr}(x,u)\sigma_x\sigma_u\):</p>\[ \begin{aligned} \text{IV bias}&=\frac{\operatorname{Corr}(z,u)}{\operatorname{Corr}(z,x)}\cdot\frac{\sigma_u}{\sigma_x}=\frac{0.02}{0.05}\cdot2=0.8\\ \text{OLS bias}&=\frac{\operatorname{Corr}(x,u)\,\sigma_x\sigma_u}{\sigma_x^2}=0.3\cdot2=0.6 \end{aligned} \]<p>Answer: the IV bias 0.8 is larger than the OLS bias 0.6. A weak instrument magnifies a small flaw.</p><p class="src">(Source: Wooldridge, Introductory Econometrics, 15.1)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-23-2-3"><p><a class="qn" href="#ex-23-2-3">Exercise 23.2.3</a> <span class="r k">◆ hard</span> <p>A lottery offers a job-training slot (\(z=1\)). Of the winners, 60% take the training, and of the others, 10% do. The winners earn 400 dollars more on average. (a) Find the Wald estimate of the effect of the training.</p>
+<p>(b) The offer letter also contains a job-search booklet, which by itself raises earnings by 100 dollars. Which property of Definition <a class="xr" href="#L23-6">23.6</a> fails? Find the effect of the training. (c) Give the bias as a formula.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The Wald ratio divides the effect of \(z\) on \(y\) by the effect of \(z\) on \(x\). Remove the direct path first.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(z=1\) for a lottery winner and \(z=0\) otherwise. Let \(x=1\) if the person takes the training, and let \(y\) be the earnings. Write \(y=\beta_0+\beta_1x+u\), where \(\beta_1\) is the effect of the training. The Wald estimate is \(\big(E[y\mid z=1]-E[y\mid z=0]\big)/\big(E[x\mid z=1]-E[x\mid z=0]\big)\).</p><p>(a) The first stage is \(0.6-0.1=0.5\). The Wald estimate is \(400/0.5=800\) dollars.</p><p>(b) The booklet gives \(z\) a path to \(y\) that does not pass through \(x\). So \(z\) is correlated with the error \(u\), and the instrument is not exogenous. This is a violation of the exclusion restriction. Only \(400-100=300\) dollars pass through the training, so its effect is \(300/0.5=600\) dollars.</p><p>(c) The bias is the direct effect divided by the first stage, \(100/0.5=200\) dollars. A weak first stage divides by a small number, so it multiplies the bias of a small flaw.</p><p class="src">(Source: Angrist and Pischke, Mostly Harmless Econometrics)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-23-2-4"><p><a class="qn" href="#ex-23-2-4">Exercise 23.2.4</a> <span class="r g">● easy</span> <span class="tag">Multiple choice</span> <p>Which candidate fails as an instrument for its regressor?</p><ol type="A"><li>A school lottery offer, for school attendance</li><li>An injected test signal \(r\), for the plant input in a closed loop</li><li>The IQ score, for schooling in a wage equation</li><li>A coin flip that assigns a training offer, for the hours of training</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>Check the two properties of Definition <a class="xr" href="#L23-6">23.6</a>. Ask whether the candidate is linked to the error \(u\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>C.</p><p>IQ is relevant, because it goes with schooling. But IQ is a measure of ability, which is in the error \(u\), so exogeneity fails (by <a class="xr" href="#s23-2">23.2</a>). A is valid, because the lottery is random and moves attendance. B is valid, because \(r\) is uncorrelated with the noise \(v\) and moves \(x\). D is valid for the same reason as A, since a coin is independent of \(u\) and the offer moves training.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s23-3">23.3 Panel data: fixed effects and difference-in-differences <a class="hl" href="#s23-3" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r k">◆ hard</span><span>35–45 min</span></p>
+<p class="secq">How can repeated measurements remove fixed confounders?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://mixtape.scunning.com/01-introduction">Cunningham, Causal Inference: The Mixtape</a>: the chapters on fixed effects and difference-in-differences.</li><li><a href="https://web.stanford.edu/~swager/causal_inf_book.pdf">Wager, Causal Inference (book draft)</a>, section 13.1: difference-in-differences. ◆&nbsp;hard</li></ul></aside>
+<p class="tie">Section <a class="xr" href="#s23-2">23.2</a> needed an instrument, and a good one is rare.</p>
+<p>Many confounders are fixed for a unit, for example the management quality of a firm. Can repeated observations of each unit remove them, even unseen ones?</p>
+<p><span id="fm-panel-data"></span>Panel data follow the same units over several periods (Source: <a href="https://en.wikipedia.org/wiki/Panel_data">Wikipedia</a>). Examples are firms over years or patients over visits.</p>
+<div class="key"><p><span class="lab" id="L23-9">Definition 23.9</span> (fixed effects model). Let unit \(i=1,\dots,N\) have the values \((x_{it},y_{it})\) in the periods \(t=1,\dots,T\), \(T\ge2\). In the <b>fixed effects model</b>, \(y_{it}=\beta x_{it}+a_i+u_{it}\) with an unknown constant \(a_i\) for each unit, the <b>fixed effect</b>. The error \(u_{it}\) has the mean 0 and is uncorrelated with \(x_{is}\) for all periods \(s\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>The fixed effect \(a_i\) does not change over time, and it can be correlated with \(x_{it}\).</li></ul>
+<p>For example, take two firms and three years, with \(\beta=1\) and no noise. Firm A has \(x=1,2,3\) and \(a_A=10\), so \(y=11,12,13\). Firm B has \(x=5,6,7\) and \(a_B=0\), so \(y=5,6,7\). Pooled OLS of all six points gives the slope \(-1.14\).</p>
+<p>The sign is wrong, because the firm with the large \(x\) has the small \(a_i\). Now subtract each firm's mean. Both firms give \(\ddot x=-1,0,1\) and \(\ddot y=-1,0,1\), so the slope is exactly 1. This sign reversal is a case of Simpson's paradox of <a class="xr" href="01-prob.html#s1-4">1.4</a>.</p>
+<p>This subtraction is the <span id="fm-within-transformation"></span>within transformation (Source: <a href="https://en.wikipedia.org/wiki/Fixed_effects_model">Wikipedia</a>). The mean of the model over \(t\) is \(\bar y_i=\beta\bar x_i+a_i+\bar u_i\). Subtract it, and \(a_i\) cancels:</p>
+\[ \begin{aligned} y_{it}-\bar y_i&=\beta(x_{it}-\bar x_i)+(a_i-a_i)+(u_{it}-\bar u_i)\\ \ddot y_{it}&=\beta\,\ddot x_{it}+\ddot u_{it} \end{aligned} \]
+<ul class="vars"><li>\(\bar y_i,\bar x_i,\bar u_i\): the means of unit \(i\) over its \(T\) periods. \(\ddot y_{it}=y_{it}-\bar y_i\), read "y double dot": the demeaned value, and the same for \(\ddot x_{it},\ddot u_{it}\).</li></ul>
+<p>The within estimator is OLS of \(\ddot y\) on \(\ddot x\), with no constant. A regression with one dummy per unit gives the same slope, because the within transformation is a projection. Stack the \(NT\) rows unit by unit. Let \(D\) be the \(NT\times N\) matrix of unit dummies, with \(D_{(it),j}=1\) if \(i=j\). Then \(D^{\mathsf T} D=T\,I_N\), because each unit has \(T\) rows. So the projection onto the dummies averages within each unit:</p>
+\[ \begin{aligned} P_D&=D(D^{\mathsf T} D)^{-1}D^{\mathsf T}=\tfrac1T\,DD^{\mathsf T}\\ (P_Dy)_{it}&=\tfrac1T\sum_{s=1}^{T}y_{is}=\bar y_i\\ M_D&=I-P_D,\qquad (M_Dy)_{it}=y_{it}-\bar y_i=\ddot y_{it} \end{aligned} \]
+<ul class="vars"><li>\(D\): the matrix of unit dummies. \(P_D\): the projection onto its columns. \(M_D\): the projection onto the orthogonal complement. \(M_D\) is also symmetric and idempotent, and \(M_DD=0\).</li></ul>
+<div class="key"><p><span class="lab" id="L23-10">Theorem 23.10</span> (the within estimator, a case of the Frisch–Waugh–Lovell theorem). Let \(X\) be an \(n\times k\) and \(D\) an \(n\times q\) matrix, such that all \(k+q\) columns together are linearly independent. Let \(y\in\mathbb R^n\), and let \(M_D=I-D(D^{\mathsf T}D)^{-1}D^{\mathsf T}\) be the projection onto the residuals of regressions on \(D\). Let \(\hat\beta\) be the coefficients of \(X\) in the OLS regression of \(y\) on \(X\) and \(D\). Then \(\hat\beta\) is also the OLS estimate of \(M_Dy\) on \(M_DX\):</p>
+\[ \hat\beta=(X^{\mathsf T}M_DX)^{-1}X^{\mathsf T}M_Dy \]
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Theorem 23.10 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must show that both regressions give the same \(\hat\beta\).</p>
+<p>Let the dummy regression give \(y=X\hat\beta+D\hat\alpha+e\). Its residual \(e\) is orthogonal to all regressors, so \(X^{\mathsf T} e=0\) and \(D^{\mathsf T} e=0\). The second fact gives \(P_De=0\), so \(M_De=e\). Multiply the fit by \(M_D\), and use \(M_DD=0\):</p>
+\[ \begin{aligned} M_Dy&=M_DX\hat\beta+M_DD\hat\alpha+M_De\\ &=M_DX\hat\beta+e\\ X^{\mathsf T} M_Dy&=X^{\mathsf T} M_DX\hat\beta+X^{\mathsf T} e\\ &=X^{\mathsf T} M_DX\hat\beta \end{aligned} \]
+<p>The matrix \(X^{\mathsf T}M_DX\) is invertible. If \(M_DXc=0\), then \(Xc\) is a combination of the columns of \(D\), so \(c=0\) by the independence of the columns. Solve the last line for \(\hat\beta\). Also \(X^{\mathsf T} M_D=X^{\mathsf T} M_D^{\mathsf T} M_D=(M_DX)^{\mathsf T} M_D\), so this is the OLS formula for \(M_Dy\) on \(M_DX\).</p>
+<p>This proves Theorem 23.10. ∎</p>
+</details>
+<p><b>Remark.</b> If \(D\) has one dummy column per unit, \(M_D\) subtracts the mean of each unit. So the dummy regression and the within regression give the same slope \(\hat\beta_{\mathrm{FE}}\).</p>
+
+<p>A simulation compares the three estimates. Simulate \(N=200\) units and \(T=5\) periods, with \(x_{it}=a_i+e_{it}\) and \(y_{it}=x_{it}+2a_i+u_{it}\). The true slope is 1. The pooled OLS slope is 1.994, near \(1+2\cdot\operatorname{Cov}(x,a)/\operatorname{Var}(x)=1+2\cdot\tfrac12=2\), by Theorem <a class="xr" href="#L23-4">23.4</a>. The within estimate is 1.021, and the regression with 200 dummies gives the same 1.021.</p>
+<p>A confounder that changes over time, for example a firm's new manager in year 3, is not in \(a_i\). So the within transformation keeps it.</p>
+<p>A policy often affects one group from one date on. Difference-in-differences (DiD) compares the change over time in the treated group with the change in a control group (Sources: <a href="https://en.wikipedia.org/wiki/Difference_in_differences">Wikipedia</a>, Wooldridge, Introductory Econometrics, 13.2).</p>
+<p>Card and Krueger compared fast-food jobs in New Jersey and Pennsylvania. New Jersey raised its minimum wage between the two surveys (Source: <a href="https://www.jstor.org/stable/2118030">Card and Krueger 1994</a>). Such a policy change is a natural experiment (Source: <a href="https://en.wikipedia.org/wiki/Natural_experiment">Wikipedia</a>).</p>
+<p>For example, the treated group has the mean outcome 20 before and 24 after. The control group has 18 before and 19 after. The treated group rose by 4 and the control group by 1. So the DiD estimate is \(4-1=3\). In general:</p>
+\[ \hat\delta=(\bar y_{\mathrm{tr},\mathrm{post}}-\bar y_{\mathrm{tr},\mathrm{pre}})-(\bar y_{\mathrm{co},\mathrm{post}}-\bar y_{\mathrm{co},\mathrm{pre}}) \]
+<ul class="vars"><li>\(\bar y_{\mathrm{tr},\mathrm{post}}\): the mean outcome of the treated group after the policy, and similarly for the other three cells. \(\hat\delta\): the DiD estimate.</li></ul>
+<p>The first difference removes a fixed gap between the groups. The second removes a change over time that hits both groups. What is left is the effect, under the assumption of <span id="fm-parallel-trends"></span>parallel trends. It says that without the policy, the treated group changes as the control group does.</p>
+<div class="key"><p><span class="lab" id="L23-11">Theorem 23.11</span> (difference-in-differences). Let a treated group (tr) and a control group (co) be observed before (pre) and after (post) a policy. Only the treated group gets the treatment, and only after the policy. Let all expectations be finite. Let the <b>parallel trends</b> condition hold: \(E[Y(0)_{\mathrm{post}}-Y(0)_{\mathrm{pre}}\mid\mathrm{tr}]=E[Y(0)_{\mathrm{post}}-Y(0)_{\mathrm{pre}}\mid\mathrm{co}]\). Then:</p>
+<ol><li>\(E[Y_{\mathrm{post}}-Y_{\mathrm{pre}}\mid\mathrm{tr}]-E[Y_{\mathrm{post}}-Y_{\mathrm{pre}}\mid\mathrm{co}]=E[Y(1)_{\mathrm{post}}-Y(0)_{\mathrm{post}}\mid\mathrm{tr}]\), the ATT after the policy.</li><li>In a sample with data in all four cells, let \(\hat\delta=(\bar y_{\mathrm{tr,post}}-\bar y_{\mathrm{tr,pre}})-(\bar y_{\mathrm{co,post}}-\bar y_{\mathrm{co,pre}})\). Then \(\hat\delta\) is the OLS coefficient \(\hat\delta_1\) in \(y=\beta_0+\delta_0\,\mathrm{post}+\beta_1\,\mathrm{treat}+\delta_1\,\mathrm{post}\cdot\mathrm{treat}+u\).</li></ol>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<ul class="vars"><li>\(\mathrm{post}\) is 1 after the policy and 0 before it. \(\mathrm{treat}\) is 1 for the treated group and 0 for the control group. Part 2 does not need parallel trends.</li></ul>
+<details><summary>Proof: Theorem 23.11 <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
+<p>We must find the population difference, and then the OLS coefficient.</p>
+<p><b>1.</b> The treated group is untreated before the policy and treated after it. The control group is untreated in both periods. Write the population DiD in potential outcomes. Add and subtract \(E[Y(0)_{\mathrm{post}}\mid \mathrm{tr}]\):</p>
+\[ \begin{aligned} \delta&=E[Y(1)_{\mathrm{post}}-Y(0)_{\mathrm{pre}}\mid \mathrm{tr}]-E[Y(0)_{\mathrm{post}}-Y(0)_{\mathrm{pre}}\mid \mathrm{co}]\\ &=E[Y(1)_{\mathrm{post}}-Y(0)_{\mathrm{post}}\mid \mathrm{tr}]+\big(E[Y(0)_{\mathrm{post}}-Y(0)_{\mathrm{pre}}\mid \mathrm{tr}]-E[Y(0)_{\mathrm{post}}-Y(0)_{\mathrm{pre}}\mid \mathrm{co}]\big)\\ &=\mathrm{ATT}+0 \end{aligned} \]
+<p>The last bracket is 0 by parallel trends. This proves part 1.</p>
+<p><b>2.</b> The model has four parameters and the data have four cells. So OLS fits the four cell means exactly. Find the fitted mean of each cell:</p>
+\[ \begin{aligned} \bar y_{\mathrm{co},\mathrm{pre}}&=\hat\beta_0,\qquad \bar y_{\mathrm{co},\mathrm{post}}=\hat\beta_0+\hat\delta_0\\ \bar y_{\mathrm{tr},\mathrm{pre}}&=\hat\beta_0+\hat\beta_1,\qquad \bar y_{\mathrm{tr},\mathrm{post}}=\hat\beta_0+\hat\delta_0+\hat\beta_1+\hat\delta_1\\ \hat\delta&=(\hat\delta_0+\hat\delta_1)-\hat\delta_0=\hat\delta_1 \end{aligned} \]
+
+<p>This proves part 2. ∎</p>
+</details>
+
+<p>The regression form gives a standard error, and it allows more covariates. In a simulation with 200 units per cell and a true effect of 3, the interaction coefficient is 3.035. The 2×2 table of means gives the same 3.035.</p>
+<details><summary>MATLAB: Pooled OLS, the within estimator, the dummy regression, and DiD</summary>
+<pre>rng(3); N = 200; T = 5; id = repelem((1:N)&#x27;, T);   % N units, T periods each
+a = randn(N, 1);                      % unit effects, not observed
+x = a(id) + randn(N*T, 1);            % x is correlated with the unit effect
+y = x + 2*a(id) + randn(N*T, 1);      % true slope 1
+b = [ones(N*T,1) x] \ y;  b(2)        % pooled OLS: near 2, biased
+mx = accumarray(id, x, [], @mean);  my = accumarray(id, y, [], @mean);
+(x - mx(id)) \ (y - my(id))           % within estimator: near 1
+bd = [x dummyvar(id)] \ y;  bd(1)     % one dummy per unit: the same number
+g = [zeros(400,1); ones(400,1)];  p = repmat([0; 1], 400, 1);   % group, period
+yy = 18 + 2*g + 1*p + 3*g.*p + randn(800, 1);                   % effect 3
+mdl = fitlm(table(g, p, yy), &#x27;yy ~ g*p&#x27;);  mdl.Coefficients{&#x27;g:p&#x27;, 1}   % near 3
+cm = @(G, P) mean(yy(g == G &amp; p == P));
+(cm(1,1) - cm(1,0)) - (cm(0,1) - cm(0,0))   % 2x2 of means: the same number</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/accumarray.html"><code>accumarray</code></a>, <a href="https://www.mathworks.com/help/stats/dummyvar.html"><code>dummyvar</code></a>, <a href="https://www.mathworks.com/help/stats/fitlm.html"><code>fitlm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/repelem.html"><code>repelem</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/repmat.html"><code>repmat</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/table.html"><code>table</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">ans =
+    1.9939
+ans =
+    1.0211
+ans =
+    1.0211
+ans =
+    3.0353
+ans =
+    3.0353</pre>
+</details>
+<p>A dummy strain gauge does the same in a circuit (Source: <a href="https://en.wikipedia.org/wiki/Strain_gauge">Wikipedia</a>). It sits on an unstrained sample next to the active gauge, in the adjacent arm of a Wheatstone bridge (Source: <a href="https://en.wikipedia.org/wiki/Wheatstone_bridge">Wikipedia</a>). Both gauges see the same temperature, so the temperature effect cancels. The control group is the dummy gauge, and the common trend is the temperature drift.</p>
+<p>DiD fails, like the gauge, if the trends are not parallel. Let the control group have the means 18, 19, 20 in three periods. Let the treated group, without the policy, rise by 2.5 per period, with 20, 22.5, 25. The policy adds 3 in period 3, so the treated group shows 20, 22.5, 28. The DiD of periods 2 and 3 is \((28-22.5)-(20-19)=4.5\), not 3. The extra 1.5 is the gap in the trends.</p>
+<p>With two periods before the policy, a <span id="fm-placebo-test"></span>placebo test shows the problem. The DiD of periods 1 and 2, when no unit is treated, is \((22.5-20)-(19-18)=1.5\). A placebo DiD far from 0 is evidence against parallel trends. A placebo DiD near 0 supports them, but it does not prove them for the period after the policy.</p>
+<p>So fixed effects and DiD remove the confounders that are constant within a unit or common to both groups.</p>
+
+<p class="tie">Section <a class="xr" href="#s23-4">23.4</a> uses a rule with a cutoff, or a weighted group of controls.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"DiD needs the two groups to have the same level." It does not. The first difference removes any fixed gap in level. DiD needs the same trend without the treatment.</p><p>"Fixed effects remove every confounder in a panel." The within transformation removes only the constant \(a_i\) of each unit. A new manager in year 3 changes over time, so its effect stays.</p><p>"A placebo DiD near 0 proves parallel trends." It only supports them for the periods before the policy. It cannot prove them for the period after the policy.</p></div>
+<div class="selftest"><h4>Self-test 23.3</h4>
+<div class="quiz" id="ex-23-3-1"><p><a class="qn" href="#ex-23-3-1">Exercise 23.3.1</a> <span class="r g">● easy</span> <p>The mean outcomes are 10 (control, before), 12 (control, after), 15 (treated, before), and 20 (treated, after). Find the DiD estimate, and all four coefficients of the regression with the interaction.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>The regression of Theorem <a class="xr" href="#L23-11">23.11</a> fits the four cell means exactly.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(\mathrm{tr}\) be 1 for a treated unit and 0 for a control unit, and let \(\mathrm{post}\) be 1 after and 0 before. The regression is \(y=\beta_0+\delta_0\,\mathrm{post}+\beta_1\,\mathrm{tr}+\delta_1\,\mathrm{post}\cdot\mathrm{tr}+u\). Let \(\bar y_{\mathrm{co},\mathrm{pre}}\) be the mean of the control units before, and define the other three cell means in the same way.</p><p>By Theorem <a class="xr" href="#L23-11">23.11</a>, read the coefficients from the cell means:</p>\[ \begin{aligned} \hat\beta_0&=\bar y_{\mathrm{co},\mathrm{pre}}=10\\ \hat\delta_0&=\bar y_{\mathrm{co},\mathrm{post}}-\bar y_{\mathrm{co},\mathrm{pre}}=12-10=2\\ \hat\beta_1&=\bar y_{\mathrm{tr},\mathrm{pre}}-\bar y_{\mathrm{co},\mathrm{pre}}=15-10=5\\ \hat\delta_1&=(20-15)-(12-10)=5-2=3 \end{aligned} \]<p>Answer: \(\hat\beta_0=10\), \(\hat\delta_0=2\), \(\hat\beta_1=5\), and the DiD estimate is \(\hat\delta_1=3\).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-23-3-2"><p><a class="qn" href="#ex-23-3-2">Exercise 23.3.2</a> <span class="r k">◆ hard</span> <span class="tag">MATLAB</span> <p>Write a MATLAB script for a panel of \(N=3\) units and \(T=2\) periods, with \(x=(0,1,0,2,1,2)\) and \(y=(1,3,2,6,5,5)\). Stack the data unit by unit. Build the dummy matrix \(D\), the projection \(P_D\), and \(M_D=I-P_D\). Check that \(M_D\) is idempotent. Then compute the within slope and the slope of the dummy regression.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use repelem and dummyvar for \(D\). The projection is D / (D' * D) * D'. Use the backslash operator for both regressions.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><pre><code>N = 3; T = 2; id = repelem((1:N)', T);
+D = dummyvar(id);                     % 6x3 unit dummies
+P = D / (D' * D) * D';                % projection onto the dummies
+M = eye(N*T) - P;
+norm(M*M - M)                         % zero: M is idempotent
+x = [0 1 0 2 1 2]';  y = [1 3 2 6 5 5]';
+(M*x) \ (M*y)                         % within slope
+b = [x D] \ y;  b(1)                  % dummy regression: same slope</code></pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/stats/dummyvar.html"><code>dummyvar</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/eye.html"><code>eye</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/norm.html"><code>norm</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/repelem.html"><code>repelem</code></a></p><p>Output:</p><pre><code>ans =
+     0
+ans =
+    1.6667
+ans =
+    1.6667</code></pre><p>By hand, the demeaned values are \(\ddot x=(-0.5,0.5,-1,1,-0.5,0.5)\) and \(\ddot y=(-1,1,-2,2,0,0)\):</p>\[ \begin{aligned} \sum\ddot x\ddot y&=0.5+0.5+2+2+0+0=5\\ \sum\ddot x^2&=0.25+0.25+1+1+0.25+0.25=3\\ \hat\beta_{\mathrm{FE}}&=5/3=1.667 \end{aligned} \]<p>The two regressions agree, as Theorem <a class="xr" href="#L23-10">23.10</a> says.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-23-3-3"><p><a class="qn" href="#ex-23-3-3">Exercise 23.3.3</a> <span class="r k">◆ hard</span> <p>A policy starts after period 2. The control group has the mean outcomes 10, 12, 14 in periods 1, 2, 3. The treated group has 15, 18, 24.</p>
+<p>(a) Find the DiD estimate with periods 2 and 3. (b) Find the placebo DiD with periods 1 and 2. (c) What does (b) say about the assumption of Theorem <a class="xr" href="#L23-11">23.11</a>? Give an estimate that corrects for it, and name its new assumption.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Before the policy, the true effect is 0. So the placebo estimate measures only the gap in trends.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(\bar y_{g,t}\) be the mean outcome of group \(g\) in period \(t\), with \(g\) equal to T for treated and C for control. The DiD with periods \(s\) and \(t\) is \((\bar y_{T,t}-\bar y_{T,s})-(\bar y_{C,t}-\bar y_{C,s})\).</p><p>(a) \((24-18)-(14-12)=6-2=4\).</p><p>(b) \((18-15)-(12-10)=3-2=1\).</p><p>(c) Under parallel trends, the placebo DiD has the mean 0. Here the treated group grows by 1 more per period before the policy. So the parallel trends assumption fails.</p>
+<p>Assume that the gap of 1 per period continues. Then the trend gap adds 1 to the estimate of (a), and the ATT is about \(4-1=3\). This correction assumes that the gap in trends stays constant, which the data cannot prove. With only two pre periods, a placebo of 0 is weak evidence for parallel trends.</p><p class="src">(Source: Angrist and Pischke, Mostly Harmless Econometrics)</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-23-3-4"><p><a class="qn" href="#ex-23-3-4">Exercise 23.3.4</a> <span class="r b">■ medium</span> <span class="tag">Matching</span> <p>Match each panel data case to its result.</p><ol><li>Pooled OLS of two firms, where the firm with the large \(x\) has the small \(a_i\)</li><li>The within estimator on the same two firms</li><li>A confounder that changes over time, such as a new manager in year 3</li><li>A placebo DiD of two periods before the policy, far from 0</li></ol><ol type="A"><li>Not removed by the within transformation</li><li>Evidence against parallel trends</li><li>A slope with the wrong sign</li><li>The exact slope</li></ol></p>
+<details class="hint"><summary>Hint</summary><div><p>The within transformation subtracts the unit mean. A placebo period has no treated unit.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>1-C, 2-D, 3-A, 4-B.</p><p>1-C: pooled OLS mixes \(a_i\) into the slope and gives \(-1.14\), a case of Simpson's paradox (by <a class="xr" href="#s23-3">23.3</a>).</p><p>2-D: demeaning cancels \(a_i\), and both firms give a slope of exactly 1 (by <a class="xr" href="#s23-3">23.3</a>).</p><p>3-A: only a constant \(a_i\) cancels, and a change over time is not in \(a_i\) (by <a class="xr" href="#s23-3">23.3</a>).</p><p>4-B: with no treated unit, a true DiD is 0, so a large value shows a gap in the trends (by <a class="xr" href="#s23-3">23.3</a>).</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+<h3 id="s23-4">23.4 Regression discontinuity and synthetic control <a class="hl" href="#s23-4" aria-label="Link to this section">#</a></h3>
+<p class="meta"><span class="r b">■ medium</span><span>? optional</span><span>30–40 min</span></p>
+<p class="secq">How can a cutoff or a weighted copy act as a control group?</p>
+<aside class="box comp" aria-label="Companion reading"><h4>Companion reading</h4><ul><li><a href="https://mixtape.scunning.com/01-introduction">Cunningham, Causal Inference: The Mixtape</a>: the chapters on regression discontinuity and synthetic control.</li><li><a href="https://web.stanford.edu/~swager/causal_inf_book.pdf">Wager, Causal Inference (book draft)</a>, chapter 8: regression discontinuity designs. ◆&nbsp;hard</li></ul></aside>
+<p class="tie">The methods of <a class="xr" href="#s23-3">23.3</a> compare a unit with itself over time.</p>
+<p>Some rules assign a treatment by a cutoff on a score. Can the cutoff serve as the experiment? A scholarship goes to every student with a test score of at least 80. A student at 79.9 and a student at 80.1 are almost alike, but only one gets the scholarship. So a jump of the outcome at the cutoff estimates the effect there.</p>
+<p>This is the regression discontinuity design (RD) (Sources: <a href="https://en.wikipedia.org/wiki/Regression_discontinuity_design">Wikipedia</a>, <a href="https://doi.org/10.1037/h0044319">Thistlethwaite and Campbell 1960</a>). In symbols:</p>
+\[ D_i=\mathbf 1\{r_i\ge c\},\qquad \tau_c=\lim_{r\downarrow c}E[Y\mid r]-\lim_{r\uparrow c}E[Y\mid r] \]
+<ul class="vars"><li>\(r_i\): the <span id="fm-running-variable"></span>running variable, the score that the rule uses. \(c\): the cutoff. \(D_i\): the treatment, set by the rule. \(\mathbf 1\{\cdot\}\): 1 if the condition in the braces holds, and 0 if not. \(\lim_{r\downarrow c}\): the limit as \(r\) comes down to \(c\) from above. \(r\uparrow c\): \(r\) comes up to \(c\) from below. \(\tau_c\): the effect at the cutoff, the size of the jump.</li></ul>
+<p>The key assumption is that \(E[Y(0)\mid r]\) and \(E[Y(1)\mid r]\) are continuous at \(c\). Then any jump of \(E[Y\mid r]\) at \(c\) comes from the treatment. Under this assumption, \(\tau_c=E[Y(1)-Y(0)\mid r=c]\). This is the effect for units at the cutoff only.</p>
+<p>The estimate fits one line on each side, within a window of half-width \(h\), the <span id="fm-bandwidth"></span>bandwidth. The jump is the gap between the two lines at \(c\). This is a local linear fit (Source: <a href="https://en.wikipedia.org/wiki/Local_regression">Wikipedia</a>). One regression does both fits:</p>
+\[ y_i=\alpha+\tau D_i+\beta(r_i-c)+\gamma D_i(r_i-c)+e_i,\qquad |r_i-c|\lt h \]
+<ul class="vars"><li>\(h\): the bandwidth. \(\alpha,\beta\): the intercept and slope of the line below \(c\). \(\alpha+\tau,\ \beta+\gamma\): the intercept and slope above \(c\). \(\hat\tau\): the RD estimate.</li></ul>
+<p>At \(r=c\), the line below gives \(\alpha\) and the line above gives \(\alpha+\tau\). So \(\tau\) is the jump. Why a line and not a mean? Expand the smooth mean \(m(r)=E[Y(0)\mid r]\) about \(c\) by Taylor's theorem (Source: <a href="https://en.wikipedia.org/wiki/Taylor%27s_theorem">Wikipedia</a>):</p>
+\[ \begin{aligned} m(r)&=m(c)+m'(c)(r-c)+\tfrac12m''(\xi)(r-c)^2\\ \text{mean of }m\text{ on }[c,c+h)-\text{mean on }(c-h,c)&\approx m'(c)\,\tfrac h2-m'(c)\,\big(-\tfrac h2\big)=m'(c)\,h \end{aligned} \]
+<ul class="vars"><li>\(m'(c),m''(\xi)\): the slope and the curvature of \(m\). \(\xi\): a point between \(c\) and \(r\).</li></ul>
+<p>So a difference of means in the window has a bias of about \(m'(c)\,h\). A line on each side fits the slope term exactly, so its bias comes only from the curvature, of order \(h^2\). A small \(h\) cuts the bias but leaves few points, so the variance grows. The choice of \(h\) is a bias–variance trade-off (Source: <a href="https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff">Wikipedia</a>).</p>
+<p>A simulation compares three estimates. Take \(n=2000\) scores, uniform on \((-1,1)\), with \(c=0\). The outcome is \(e^{2r}+D+\text{noise}\) with the noise standard deviation 0.3, so \(\tau=1\) and \(m'(0)=2\).</p>
+<p>With \(h=0.2\), 391 points fall in the window. The local linear estimate is 1.020. The difference of means in the window is 1.334, close to \(1+m'(0)h=1.4\). Two lines on the whole range give 0.347, because a line does not follow the curve of \(e^{2r}\) far from 0.</p>
+<details><summary>MATLAB: Regression discontinuity: local linear, global linear, and the difference of means</summary>
+<pre>rng(4); n = 2000; r = 2*rand(n, 1) - 1;    % running variable on (-1, 1), cutoff 0
+D = double(r &gt;= 0);                         % treated at and above the cutoff
+y = exp(2*r) + 1*D + 0.3*randn(n, 1);       % curved trend plus a jump of 1
+X = [ones(n,1) D r D.*r];                   % two lines: one per side
+h = 0.2; k = abs(r) &lt; h;                    % window of half-width h
+bl = X(k,:) \ y(k);  bl(2)                  % local linear: near 1
+bg = X \ y;  bg(2)                          % linear on the whole range: biased
+mean(y(k &amp; D==1)) - mean(y(k &amp; D==0))       % difference of means in the window: biased
+sum(k)                                      % points that the local fit uses</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.abs.html"><code>abs</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.exp.html"><code>exp</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sum.html"><code>sum</code></a></p>
+<pre class="out">ans =
+    1.0204
+ans =
+    0.3473
+ans =
+    1.3342
+ans =
+   391</pre>
+</details>
+<p>RD fails if the units can move their score across the cutoff. If students who just miss 80 can ask for a regrade, then the students just above 80 differ from those just below. Continuity fails, and the jump mixes the effect with this selection. A pile of units just above the cutoff in a histogram of \(r\) is a warning sign.</p>
+<p>RD needs many units near a cutoff. Sometimes only one unit is treated, for example one state with a new tobacco law. The synthetic control method builds a fake control as a weighted mix of untreated units (Sources: <a href="https://en.wikipedia.org/wiki/Synthetic_control_method">Wikipedia</a>, <a href="https://doi.org/10.1198/jasa.2009.ap08746">Abadie, Diamond, and Hainmueller 2010</a>).</p>
+<p>The weights make the mix follow the treated unit before the policy. After the policy, the gap between the two estimates the effect.</p>
+<p>Let \(y_1\) hold the \(T_0\) outcomes of the treated unit before the policy. Let the \(T_0\times J\) matrix \(Y_0\) hold the same outcomes of \(J\) control units. The weights solve a constrained least squares problem:</p>
+\[ \begin{aligned} \hat w&=\arg\min_w\ \|y_1-Y_0w\|^2\quad\text{subject to}\quad w_j\ge0,\ \ \textstyle\sum_jw_j=1\\ \hat\alpha_t&=y_{1t}-\textstyle\sum_j\hat w_j\,y_{jt},\qquad t\gt T_0 \end{aligned} \]
+<ul class="vars"><li>\(\arg\min_w\): "the \(w\) that makes the expression smallest". \(\|v\|^2\): the squared length of a vector \(v\), the sum of the squares of its entries. \(T_0\): the number of periods before the policy. \(J\): the number of control units. \(w\): the vector of weights, one per control unit. \(\hat\alpha_t\): the estimated effect in period \(t\). \(y_{jt}\): the outcome of unit \(j\) in period \(t\), with \(j=1\) for the treated unit.</li></ul>
+<p>The original method also matches covariates, with a <span id="fm-weight-matrix"></span>weight matrix on them. The form above uses the outcomes before the policy only. Expand the squared norm:</p>
+\[ \begin{aligned} \|y_1-Y_0w\|^2&=(y_1-Y_0w)^{\mathsf T}(y_1-Y_0w)\\ &=y_1^{\mathsf T} y_1-2\,y_1^{\mathsf T} Y_0w+w^{\mathsf T} Y_0^{\mathsf T} Y_0w \end{aligned} \]
+<p>This is a quadratic in \(w\) with linear constraints, a quadratic program (Source: <a href="https://en.wikipedia.org/wiki/Quadratic_programming">Wikipedia</a>). The matrix \(Y_0^{\mathsf T} Y_0\) is positive semidefinite, so the problem is convex and any local minimum is global. The constraints keep \(Y_0w\) in the convex hull of the control series (Source: <a href="https://en.wikipedia.org/wiki/Convex_hull">Wikipedia</a>). So the fake control interpolates between real units and does not extrapolate.</p>
+<p>The constraints matter most when \(J\gt T_0\). Then \(Y_0\) has rank at most \(T_0\lt J\), so its null space is not \(\{0\}\) (Source: <a href="https://en.wikipedia.org/wiki/Kernel_(linear_algebra)">Wikipedia</a>). Many unconstrained \(w\) then fit the past exactly, with wild and different predictions after \(T_0\).</p>
+<p>A simulation checks whether the weights find the true mix. Let \(J=10\) control units follow two common factors over \(T=50\) periods. Each factor is a random walk, a running sum of independent normal steps (Source: <a href="https://en.wikipedia.org/wiki/Random_walk">Wikipedia</a>). The treated unit is \(0.6\) times unit 2 plus \(0.4\) times unit 5, plus noise. The policy adds 3 after \(T_0=40\).</p>
+<p>The weights are 0.42 on unit 2, 0.53 on unit 5, and at most 0.03 on each other unit. The root mean square gap before the policy is 0.137. The mean gap after the policy is 3.047, close to the true 3.</p>
+<details><summary>MATLAB: Synthetic control weights with lsqlin, and a unit outside the convex hull</summary>
+<pre>rng(5); J = 10; T = 50; T0 = 40; pre = 1:T0; post = T0+1:T;
+F = cumsum(randn(T, 2));                    % two common factors, random walks
+Y0 = F*(2*rand(2, J)) + 0.2*randn(T, J);    % outcomes of the J control units
+w0 = zeros(J, 1); w0([2 5]) = [0.6 0.4];    % treated unit is a mix of units 2 and 5
+y1 = Y0*w0 + 0.2*randn(T, 1) + 3*((1:T)&#x27; &gt; T0);   % effect 3 after T0
+opt = optimoptions(&#x27;lsqlin&#x27;, &#x27;Display&#x27;, &#x27;off&#x27;);
+w = lsqlin(Y0(pre,:), y1(pre), [], [], ones(1,J), 1, zeros(J,1), [], [], opt);
+round(w&#x27;, 2)                                % weights: mass on units 2 and 5
+gap = y1 - Y0*w;  mean(gap(post))           % effect estimate: near 3
+sqrt(mean(gap(pre).^2))                     % pre-period fit error
+ys = 3*Y0(:,2);                             % non-example: far outside the controls
+ws = lsqlin(Y0(pre,:), ys(pre), [], [], ones(1,J), 1, zeros(J,1), [], [], opt);
+sqrt(mean((ys(pre) - Y0(pre,:)*ws).^2))     % large pre-period error: no good match</pre>
+<p class="src">Doc: <a href="https://www.mathworks.com/help/matlab/ref/double.cumsum.html"><code>cumsum</code></a>, <a href="https://www.mathworks.com/help/optim/ug/lsqlin.html"><code>lsqlin</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.mean.html"><code>mean</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/ones.html"><code>ones</code></a>, <a href="https://www.mathworks.com/help/optim/ug/optimoptions.html"><code>optimoptions</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.rand.html"><code>rand</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.randn.html"><code>randn</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/rng.html"><code>rng</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.round.html"><code>round</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/double.sqrt.html"><code>sqrt</code></a>, <a href="https://www.mathworks.com/help/matlab/ref/zeros.html"><code>zeros</code></a></p>
+<pre class="out">ans =
+  Columns 1 through 7
+    0.0300    0.4200         0         0    0.5300    0.0200         0
+  Columns 8 through 10
+    0.0100         0         0
+ans =
+    3.0471
+ans =
+    0.1372
+ans =
+   10.7293</pre>
+</details>
+<p>The method fails for a treated unit outside the convex hull. Let the treated series be 3 times the series of unit 2. No mix of the controls reaches it. The best weights leave a root mean square gap of <a class="xr" href="08-mw.html#s8-7">8.7</a> before the policy. A large gap before the policy says that the synthetic control is not a valid comparison.</p>
+<p>For inference with one treated unit, the method repeats the fit with each control unit as a fake treated unit. These are placebo runs. If the treated gap is large next to the placebo gaps, the effect is not likely to be chance.</p>
+<p>So RD and synthetic control each build a close comparison. RD assumes no sorting at the cutoff, and synthetic control assumes no other shock at the policy date.</p>
+<p class="tie">Repeated observations of one unit form a time series. Section <a class="xr" href="24-ts.html">24</a> studies them.</p>
+<div class="mis"><p class="box-t">Common misconception</p><p>"RD gives the average effect for all units." It gives the effect at the cutoff only. A scholarship can help a student at 80 and not a student at 95.</p><p>"A close fit before the policy proves the method." A close fit shows that the mix follows the treated unit in the past. It does not exclude a shock that hits only the treated unit at the same time as the policy.</p><p>"A narrower RD window always gives a better estimate." A small \(h\) cuts the bias but leaves few points, so the variance grows. The choice of \(h\) is a bias–variance trade-off.</p></div>
+<div class="selftest"><h4>Self-test 23.4</h4>
+<div class="quiz" id="ex-23-4-1"><p><a class="qn" href="#ex-23-4-1">Exercise 23.4.1</a> <span class="r b">■ medium</span> <p>A scholarship goes to students with a score of at least 80. Near the cutoff, the mean later grade rises by 0.5 per score point, with no curvature. An analyst compares the mean grade of students in \([80,84)\) with that of students in \([76,80)\), with scores uniform in the window. Find the bias of this difference of means. Which estimate removes it?</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Use the Taylor argument of <a class="xr" href="#s23-4">23.4</a>: the bias of the difference of means is about \(m'(c)\,h\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(R\) be the score of a student, \(c=80\) the cutoff, and \(Y\) the later grade. Let \(m(r)=E[Y\mid R=r]\) be the mean grade without the scholarship, with the slope \(m'(c)=0.5\). The analyst computes \(E[Y\mid 80\le R\lt84]-E[Y\mid 76\le R\lt80]\). Its bias is the part that comes from the slope, not from the scholarship.</p><p>By <a class="xr" href="#s23-4">23.4</a>, the mean of \(r-c\) is \(h/2\) above the cutoff and \(-h/2\) below it. Here \(h=4\) and \(m'(c)=0.5\). With no curvature, the result is exact:</p>\[ \begin{aligned} \text{bias}&=m'(c)\,\tfrac h2-m'(c)\big(-\tfrac h2\big)\\ &=m'(c)\,h=0.5\cdot4=2 \end{aligned} \]<p>Answer: the bias is 2 grade points. The local linear fit of <a class="xr" href="#s23-4">23.4</a> removes it, because a line on each side fits the slope.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-23-4-2"><p><a class="qn" href="#ex-23-4-2">Exercise 23.4.2</a> <span class="r k">◆ hard</span> <p>A treated unit has the outcomes 4 and 6 in two periods before a policy. Control A has 2 and 4, and control B has 6 and 8. After the policy, A has 5, B has 9, and the treated unit has 10. Find the synthetic control weights and the effect estimate.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Let the weights be \(w\) and \(1-w\). Minimize the sum of squared gaps before the policy over \(w\).</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(y_1=(4,6)'\) be the treated unit before the policy, and let the columns of \(Y_0\) be the controls A and B before the policy. Let \(\mathbf w=(w,1-w)'\) be the weight vector, with the weight \(w\) on A. By <a class="xr" href="#s23-4">23.4</a>, the synthetic series is \(wA+(1-w)B\). Its gaps before the policy are:</p>\[ \begin{aligned} 4-\big(2w+6(1-w)\big)&=4w-2\\ 6-\big(4w+8(1-w)\big)&=4w-2\\ \|y_1-Y_0\mathbf w\|^2&=2(4w-2)^2 \end{aligned} \]<p>This is 0 at \(w=0.5\), which also meets \(0\le w\le1\). After the policy:</p>\[ \begin{aligned} \text{synthetic}&=0.5\cdot5+0.5\cdot9=7\\ \hat\alpha&=10-7=3 \end{aligned} \]<p>Answer: the weights are 0.5 and 0.5, and the effect estimate is 3.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+<div class="quiz" id="ex-23-4-3"><p><a class="qn" href="#ex-23-4-3">Exercise 23.4.3</a> <span class="r k">◆ hard</span> <span class="tag">Short answer</span> <p>Explain why a regression discontinuity estimate fits a line on each side of the cutoff, in place of a difference of means in the window.</p></p>
+<details class="hint"><summary>Hint</summary><div><p>Let \(R\) be the running variable. Expand \(m(r)=E[Y(0)\mid R=r]\) about \(c\) by Taylor's theorem.</p></div></details>
+<details class="sol"><summary>Solution</summary><div class="veil" tabindex="0" role="button" aria-label="Reveal the solution"><div class="veil-body"><p>Let \(R\) be the running variable with the cutoff \(c\), and let \(Y(0)\) be the outcome without treatment. Write \(m(r)=E[Y(0)\mid R=r]\) for its conditional mean, a smooth function of the number \(r\). By Taylor's theorem, near the cutoff (by <a class="xr" href="#s23-4">23.4</a>):</p>\[ m(r)\approx m(c)+m'(c)\,(r-c) \]<p>Take a window of half-width \(h\), with \(R\) about uniform in it. The mean of \(m\) on \([c,c+h)\) is then about \(m(c)+m'(c)\,h/2\), and the mean on \((c-h,c)\) is about \(m(c)-m'(c)\,h/2\). So a difference of means also contains the slope:</p>\[ \Big(m(c)+m'(c)\tfrac h2\Big)-\Big(m(c)-m'(c)\tfrac h2\Big)=m'(c)\,h \]<p>A line on each side fits the slope term exactly, so its bias comes only from the curvature, of order \(h^2\). In the example, the means give 1.334, and the lines give 1.020, with the true jump 1.</p></div><span class="veil-cue">Click to reveal</span></div></details></div>
+</div>
+
+<div class="keep"><p class="box-t">What to carry forward</p><p>A cause is a comparison between two possible outcomes, and we see only one. Each design replaces the missing one with a different assumption. State that assumption.</p></div>
+<div class="pairs"><p class="box-t">Confusion pairs in this section</p><table><thead><tr><th>One thing</th><th>The other</th><th>What separates them</th></tr></thead><tbody><tr><td><b>The ATE</b></td><td><b>the ATT</b></td><td>The set of units in the average: all units or the treated units only. If only the patients with the largest gains get the drug, the ATT exceeds the ATE (<a class="xr" href="#s23-1">23.1</a>).</td></tr><tr><td><b>A confounder</b></td><td><b>an instrument</b></td><td>Whether the variable affects \(y\) other than through \(x\). The health before the drug drives the outcome directly, but a school lottery moves only attendance (<a class="xr" href="#s23-2">23.2</a>).</td></tr><tr><td><b>An endogenous regressor</b></td><td><b>an exogenous regressor</b></td><td>Whether \(\operatorname{Cov}(x,u)\) is zero. Schooling in a wage equation is endogenous, because ability is in \(u\) and goes with schooling (<a class="xr" href="#s23-2">23.2</a>).</td></tr></tbody></table></div>
+<nav class="pager" aria-label="Sections"><a href="22-multi.html">Previous: Section 22. Multilevel models</a><a class="up" href="index.html">Contents</a><a href="24-ts.html">Next: Section 24. Time series</a></nav>
+<script>
+document.addEventListener('click', e => { const v = e.target.closest('.veil'); if (v) v.classList.add('open') })
+document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.veil'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.add('open') } })
+</script>
+<script>
+(function(){var q=document.getElementById('q'),ol=document.getElementById('hits'),idx=null,t;
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){if(idx||window.SEARCH)return;var s=document.createElement('script');s.src='search-index.js';s.onload=run;document.head.appendChild(s)}
+function run(){idx=window.SEARCH;if(!idx)return;var w=q.value.toLowerCase().split(/\s+/).filter(function(x){return x.length>1});ol.innerHTML='';if(!w.length)return;
+var r=[];idx.forEach(function(e){var h=e[1].toLowerCase(),b=e[2].toLowerCase(),s=0;for(var i=0;i<w.length;i++){var a=h.indexOf(w[i]),c=b.indexOf(w[i]);if(a<0&&c<0)return;s+=(a>=0?10:0)+(c>=0?1:0)}r.push([s,e])});
+r.sort(function(x,y){return y[0]-x[0]});
+ol.innerHTML=r.slice(0,40).map(function(x){var e=x[1],b=e[2],k=b.toLowerCase().indexOf(w[0]),a=Math.max(0,k-60),sn=esc((a?'… ':'')+b.slice(a,a+160)+' …');
+w.forEach(function(v){sn=sn.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'})});
+return '<li><a href="'+e[0]+'">'+esc(e[1])+'</a><small>'+sn+'</small></li>'}).join('')||'<li>No match.</li>'}
+q.addEventListener('focus',load);q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){idx?run():load()},150)});
+q.addEventListener('keydown',function(ev){if(ev.key==='Escape'){q.value='';ol.innerHTML=''}if(ev.key==='Enter'){var a=ol.querySelector('a');if(a)location.href=a.href}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('form.search'))ol.innerHTML=''});})();
+</script>
+</body>
+</html>
