@@ -86,7 +86,7 @@ tries: 95304  square root of 2^32: 65536</pre></figure>
 <ul><li>If <span class=nw>$i=\ell$,</span> then $t_\ell=t'_\ell$ is the equal hash value.</li><li>If <span class=nw>$i<\ell$,</span> the inputs of step $i+1$ are equal, by the choice of <span class=nw>$i$.</span> Their first parts are <span class=nw>$t_i$</span> and <span class=nw>$t_i'$,</span> so <span class=nw>$t_i=t_i'$.</span></li></ul>
 <p>Hence</p>
 <div class=eq>$$h(t_{i-1},m_i)=t_i=t_i'=h(t'_{i-1},m'_i)$$</div>
-<p>These are two different inputs of $h$ with the same output: a collision. (Source: <a href="https://toc.cryptobook.us/">BS</a> 8.4, Theorem 8.1.)</p>
+<p>These are two different inputs of $h$ with the same output: a collision. (Source: <a href="https://toc.cryptobook.us/">BS</a> 8.4.)</p>
 <p><b>The cost.</b> We only computed the two hash values. This proves part (1).</p>
 <p><b>(2) Security.</b> Suppose that an efficient algorithm finds collisions of $H$ with a probability that is not negligible. By (1), it also finds collisions of $h$ with the same probability. That contradicts the assumption on <span class=nw>$h$.</span> This proves part (2). ∎</p></div></details>
 

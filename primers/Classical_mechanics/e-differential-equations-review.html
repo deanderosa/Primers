@@ -378,7 +378,7 @@
 <p>Here a solution is continuous on the closed rod for $t\ge0$, with $u_t$, $u_x$ and $u_{xx}$ continuous for $t&gt;0$, up to the edges. Let $w$ be the difference of two solutions. Then $w=0$ at the start and at the ends, and for $t&gt;0$</p>
 <div class=eq>$$\frac{d}{dt}\int_0^L\tfrac12w^2dx=\int_0^Lw\,Dw_{xx}\,dx=\big[Dww_x\big]_0^L-D\int_0^Lw_x^2dx\le0$$</div>
 <p>The integral is continuous at $t=0$, starts at 0, never grows, and is never negative. So it stays 0, and <span class=nw>$w=0$.</span> ∎ (Source: Strauss, <em>Partial Differential Equations</em>, Section 2.3.)</p>
-<p>The series is such a solution. For $t\ge t_0&gt;0$ the factors $e^{-Dn^2\pi^2t/L^2}$ make the series, and the series of all its derivatives, converge uniformly (Weierstrass M-test, because the $b_n$ are bounded). At $t=0$ it is $f$.</p>
+<p>The series is such a solution. For $t\ge t_0&gt;0$ the factors $e^{-Dn^2\pi^2t/L^2}$ make the series, and the series of all its derivatives, converge uniformly (Weierstrass M-test, because the $b_n$ are bounded). If $f$ is continuous, with <span class=nw>$f(0)=f(L)=0$</span> and a piecewise continuous slope, then $\sum|b_n|$ is finite. So the series converges uniformly for $t\ge0$, it is continuous there, and at $t=0$ it is $f$.</p>
 </div></details>
 <p><b>The wave equation, by the same method.</b> A string of mass per length $\mu$ is pulled tight with tension <span class=nw>$F_T$.</span> For small slopes, the upward pull on the piece $[x,x+dx]$ is <span class=nw>$F_Tu_x(x+dx)-F_Tu_x(x)$.</span> Newton's law gives <span class=nw>$\mu\,u_{tt}=F_T\,u_{xx}$,</span> or</p>
 <div class=eq>$$u_{tt}=c^2u_{xx},\qquad c=\sqrt{F_T/\mu}$$</div>

@@ -376,7 +376,7 @@ n = 30: rate 0.056</pre>
 </details>
 <p><b>Remark.</b> At \(\lambda=0\), where \(H_0\) is true, both functions give \(\alpha\), as the level demands.</p>
 
-<p>(Sources: Wasserman, All of Statistics, 10.1 and Theorem <a class="xr" href="08-mw.html#L8-6">8.6</a>, and Rice, Mathematical Statistics and Data Analysis, 11.2.2.)</p>
+<p>(Sources: Wasserman, All of Statistics, 10.1 and Theorem 8.6, and Rice, Mathematical Statistics and Data Analysis, 11.2.2.)</p>
 <p>Three facts follow from the theorem. First, the power grows with \(|\lambda|\) from \(\alpha\) toward 1. Second, \(\mu\), \(\sigma\), and \(n\) enter only through \(\lambda=d\sqrt n\). Third, because of the square root, a twice as large \(d\) gives the same power as four times the \(n\).</p>
 <p>Electrical engineering twin: the z-test is a threshold detector for a known constant signal in white Gaussian <span class="ipa" title="pronunciation">(Gauss: /ɡaʊs/)</span> noise (Source: <a href="https://en.wikipedia.org/wiki/Detection_theory">Wikipedia</a>). The level \(\alpha\) is the false alarm probability \(P_{FA}\). The power is the detection probability \(P_D\). The average of \(n\) samples is the matched filter for a constant signal (Source: <a href="https://en.wikipedia.org/wiki/Matched_filter">Wikipedia</a>). With the Q-function \(Q(x)=1-\Phi(x)\), \(\pi_1\) takes the familiar detector form (Source: <a href="https://en.wikipedia.org/wiki/Q-function">Wikipedia</a>):</p>
 \[ \begin{aligned} P_D&=\Phi\big(\lambda-z_{1-P_{FA}}\big)\\ &=Q\big(z_{1-P_{FA}}-\lambda\big)\\ &=Q\big(Q^{-1}(P_{FA})-\sqrt{\mathrm{SNR}}\big),\qquad \mathrm{SNR}=\lambda^2=n\,\frac{A^2}{\sigma^2} \end{aligned} \]

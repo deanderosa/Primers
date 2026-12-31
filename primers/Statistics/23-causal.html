@@ -422,7 +422,7 @@ ans =
 <ul class="vars"><li>\(r_i\): the <span id="fm-running-variable"></span>running variable, the score that the rule uses. \(c\): the cutoff. \(D_i\): the treatment, set by the rule. \(\mathbf 1\{\cdot\}\): 1 if the condition in the braces holds, and 0 if not. \(\lim_{r\downarrow c}\): the limit as \(r\) comes down to \(c\) from above. \(r\uparrow c\): \(r\) comes up to \(c\) from below. \(\tau_c\): the effect at the cutoff, the size of the jump.</li></ul>
 <p>The key assumption is that \(E[Y(0)\mid r]\) and \(E[Y(1)\mid r]\) are continuous at \(c\). Then any jump of \(E[Y\mid r]\) at \(c\) comes from the treatment. Under this assumption, \(\tau_c=E[Y(1)-Y(0)\mid r=c]\). This is the effect for units at the cutoff only.</p>
 <div class="key"><p><span class="lab" id="L23-12a">Proposition 23.12a</span> (identification at the cutoff). Let \(D=\mathbf 1\{r\ge c\}\), \(Y=Y(1)\) if \(D=1\) and \(Y=Y(0)\) if \(D=0\), and let \(E[Y(0)\mid r]\) and \(E[Y(1)\mid r]\) be continuous at \(c\). Then \(\tau_c=E[Y(1)-Y(0)\mid r=c]\).</p>
-<p class="src">(Source: Imbens and Lemieux 2008, <a href="https://doi.org/10.1016/j.jeconom.2007.05.001">doi:10.1016/j.jeconom.2007.05.001</a>, section 3.)</p>
+<p class="src">(Source: Imbens and Lemieux 2008, <a href="https://doi.org/10.1016/j.jeconom.2007.05.001">doi:10.1016/j.jeconom.2007.05.001</a>.)</p>
 </div>
 <details><summary>Proof: Proposition 23.12a <span class="diff" title="Proof: easy"><span style="color:#1a8f3a">●</span></span></summary>
 <p>For \(r\ge c\), \(D=1\), so \(E[Y\mid r]=E[Y(1)\mid r]\). For \(r\lt c\), \(D=0\), so \(E[Y\mid r]=E[Y(0)\mid r]\). Take the two limits at \(c\) and use continuity:</p>

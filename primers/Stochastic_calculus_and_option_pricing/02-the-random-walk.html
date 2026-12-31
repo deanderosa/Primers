@@ -41,7 +41,7 @@
 
 <p>The random walk is the record of a fair game: you win or lose 1 with equal chance. To use this idea for more complicated games, we need to say exactly what "fair" means. It means that your best guess of your future wealth is your present wealth.</p>
 <div class="box thm" id=L-2-3>
-<p><b>Definition 2.3</b> (martingale). A process $M_0,M_1,\dots$ is a <b>martingale</b> if each $M_n$ is known at time $n$ and has <span class=nw>$E|M_n|&lt;\infty$,</span> and <span class=nw>$E_m[M_n]=M_m$</span> for all <span class=nw>$m\le n$.</span> (The two extra conditions make $E_m[M_n]$ well defined. Source: Shreve II, Definition 2.4.1.)</p>
+<p><b>Definition 2.3</b> (martingale). A process $M_0,M_1,\dots$ is a <b>martingale</b> if each $M_n$ is known at time $n$ and has <span class=nw>$E|M_n|&lt;\infty$,</span> and <span class=nw>$E_m[M_n]=M_m$</span> for all <span class=nw>$m\le n$.</span> (The two extra conditions make $E_m[M_n]$ well defined. Source: Shreve II, Chapter 2.)</p>
 </div>
 <p><b>Examples.</b> The random walk $S_n$ is a martingale, by Exercise 1.3.2. So is <span class=nw>$S_n^2-n$,</span> because $E_m[S_n^2-n]=S_m^2+(n-m)-n=S_m^2-m$.</p>
 <p><b>Non-examples.</b> $S_n^2$ is not: it grows by 1 per step on average. A walk with a biased coin is not either.</p>

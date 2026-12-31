@@ -198,7 +198,7 @@ secret found: True</pre></figure>
 <p><b>(1) Solve for <span class=nw>$k$.</span></b> Let $h$ be the hash of the message, and let $k$ be the nonce. The signer computed <span class=nw>$s\equiv k^{-1}(h+rd)$.</span> From $sk\equiv h+rd$ we get <span class=nw>$k\equiv s^{-1}(h+rd)\pmod n$.</span></p>
 <p><b>Compute what the verifier computes.</b> She uses $u_1=hs^{-1}$ and <span class=nw>$u_2=rs^{-1}$.</span> The point $G$ has the order <span class=nw>$n$,</span> so coefficients of $G$ count modulo <span class=nw>$n$:</span></p>
 <div class=eq>$$\begin{aligned}u_1G+u_2Q&amp;=s^{-1}h\,G+s^{-1}r\,(dG)\\&amp;=s^{-1}(h+rd)\,G\\&amp;=k\,G\end{aligned}$$</div>
-<p>The point $kG$ is not <span class=nw>$O$,</span> since $1\le k<n$ and $G$ has the order <span class=nw>$n$.</span> The inverse $s^{-1}$ exists, since $n$ is prime and $1\le s<n$. The $x$-coordinate of $kG$ is $r$ modulo <span class=nw>$n$.</span> So the verification algorithm accepts the signature. This proves part (1).</p>
+<p>The point $kG$ is not <span class=nw>$O$,</span> since $1\le k&lt;n$ and $G$ has the order <span class=nw>$n$.</span> The inverse $s^{-1}$ exists, since $n$ is prime and $1\le s&lt;n$. The $x$-coordinate of $kG$ is $r$ modulo <span class=nw>$n$.</span> So the verification algorithm accepts the signature. This proves part (1).</p>
 <p><b>(2) Two equations.</b> The same $k$ gives the same point <span class=nw>$kG$,</span> and so the same <span class=nw>$r$.</span> Let the two signatures be $(r,s_1)$ and <span class=nw>$(r,s_2)$.</span> Then</p>
 <div class=eq>$$\begin{aligned}k\,s_1&amp;\equiv h_1+rd\pmod n\\k\,s_2&amp;\equiv h_2+rd\pmod n\end{aligned}$$</div>
 <p><b>Subtract them.</b> The secret $d$ disappears:</p>
