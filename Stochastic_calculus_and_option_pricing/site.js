@@ -41,7 +41,7 @@ const neg=s=>String(s).replace('-','−');
 if($('fut')){const M=60,Z=Array.from({length:26},()=>Array.from({length:M},rn)),q=$('fut');
 const go=()=>{const s=$('fs').value/100,m=$('fm').value/100,W=q.clientWidth,H=q.clientHeight;if(!W)return;const X=i=>8+i/M*(W-16),top=220,Y=v=>H-8-Math.min(Math.max(v,0),top)/top*(H-16);let o=`<path d="M8 ${Y(100)}H${W-8}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5"/>`,n=0;
 for(const z of Z){let l=Math.log(100),p=[[X(0),Y(100)]];for(let i=0;i<M;i++){l+=(m-s*s/2)/M+s*Math.sqrt(1/M)*z[i];p.push([X(i+1),Y(Math.exp(l))])}const up=l>Math.log(100);n+=up;o+=`<polyline points="${p.map(a=>a[0].toFixed(1)+','+a[1].toFixed(1)).join(' ')}" fill="none" stroke="var(${up?'--hot':'--ink'})" stroke-width="${up?2.2:1.3}" opacity="${up?.85:.4}"/>`}
-q.setAttribute('viewBox',`0 0 ${W} ${H}`);q.innerHTML=o+`<text x="12" y="${Y(100)-10}" font-size="15" font-weight="600" fill="var(--ink)">$100</text>`;
+q.setAttribute('viewBox',`0 0 ${W} ${H}`);q.innerHTML=o+`<text x="12" y="${Y(100)-10}" font-size="15" font-weight="600" fill="var(--ink)">$100</text><text x="12" y="${H-14}" font-size="14" fill="var(--ink)" opacity=".7">today</text><text x="${W-12}" y="${H-14}" font-size="14" text-anchor="end" fill="var(--ink)" opacity=".7">one year later</text>`;
 $('say').innerHTML=`σ = <b>${(100*s).toFixed(0)}%</b>, μ = <b>${neg((100*m).toFixed(0))}%</b> a year. In this sample, ${n} of 26 futures end above $100.<br>Fair price of the contract, at 5% interest: <b>$${call(100,100,.05,s,1).C.toFixed(2)}</b>.`};
 $('fs').oninput=$('fm').oninput=go;const o=new ResizeObserver(go);o.observe(q)}
 

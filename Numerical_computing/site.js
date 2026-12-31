@@ -12,10 +12,10 @@ function plot(el,o){const W=el.clientWidth||600,H=+el.getAttribute('height'),L=5
  for(const s of o.s){const q=s.p.filter(p=>isFinite(p[1])&&(!o.ly||p[1]>0));h+=`<path clip-path="url(#c${el.id})" d="M${q.map(p=>X(p[0]).toFixed(1)+' '+Math.max(-9e3,Math.min(9e3,Y(p[1]))).toFixed(1)).join('L')}" fill="none" stroke="var(--${s.c})" stroke-width="${s.w||2.2}" ${s.d?'stroke-dasharray="5 4"':''}/>`;
   if(s.n){const p0=q[Math.floor((s.at??.6)*(q.length-1))],p=[s.lx??p0[0],s.ly??p0[1]];h+=`<text x="${Math.min(W-110,X(p[0])+6)}" y="${Math.max(T+10,Y(p[1])+(s.dy??-8))}" style="fill:var(--${s.c});font-weight:700">${s.n}</text>`}}
  el.innerHTML=h}
-function lab(){if(!$('hs'))return;const h=10**+$('hs').value,e=10**+$('es').value,b=2/e+1,d=Math.sqrt(b*b-4/e),fast=(b+d)/2,slow=1/e/fast,T=Math.min(10,40*h),N=40;
- let a=0,c=0,p=[[0,0]],u=0,w=0,q=[[0,0]];for(let i=1;i<=N;i++){const a2=a+h*(1-2*a+c)/e,c2=c+h*(a-c);a=a2;c=c2;p.push([i*h,a]);const m11=1+2*h/e,m12=-h/e,m21=-h,m22=1+h,r1=u+h/e,D=m11*m22-m12*m21;[u,w]=[(r1*m22-m12*w)/D,(m11*w-m21*r1)/D];q.push([i*h,u])}
+function lab(){if(!$('hs'))return;const h=10**+$('hs').value,e=10**+$('es').value,b=2/e+1,d=Math.sqrt(b*b-4/e),fast=(b+d)/2,slow=1/e/fast,N=Math.min(4000,Math.ceil(8/h)),T=N*h;
+ let a=0,c=0,p=[[h/2,0]],u=0,w=0,q=[[h/2,0]];for(let i=1;i<=N;i++){const a2=a+h*(1-2*a+c)/e,c2=c+h*(a-c);a=a2;c=c2;if(p.length==i&&Math.abs(p[i-1][1])<3)p.push([i*h,a]);const m11=1+2*h/e,m12=-h/e,m21=-h,m22=1+h,r1=u+h/e,D=m11*m22-m12*m21;[u,w]=[(r1*m22-m12*w)/D,(m11*w-m21*r1)/D];q.push([i*h,u])}
  $('ho').textContent=h.toPrecision(3);$('eo').textContent=e.toPrecision(2);
- plot($('lab'),{s:[{c:'ac',p,n:'forward Euler',at:0,dy:-120},{c:'c2',p:q,n:'backward Euler',at:.72,ly:.12,w:4}],x:'time (s)',y:'node voltage (V)',xr:[0,T],yr:[-.5,1.6]});
+ plot($('lab'),{s:[{c:'ac',p,n:'forward Euler',at:0,dy:-120},{c:'c2',p:q,n:'backward Euler',at:.72,ly:.12,w:4}],x:'time (s), log scale',y:'node voltage (V)',lx:1,xr:[h/2,T],yr:[-.5,1.6]});
  const lim=2/fast;$('lm').textContent=h>lim?`Unstable: h is above the limit 2/|λ| = ${lim.toPrecision(3)}, so forward Euler amplifies its error every step.`:`Stable: h is below the limit 2/|λ| = ${lim.toPrecision(3)}. Backward Euler has no such limit.`}
 const C={};
 {const a=[];for(let k=0;k<=17;k+=.1){const e=10**-k,b=2/e+1,d=Math.sqrt(b*b-4/e),t=-1/e/((b+d)/2),n=(d-b)/2;a.push([e,Math.max(1e-17,Math.abs((n-t)/t))])}

@@ -15,6 +15,14 @@ const fit=id=>{const s=$(id);if(!s)return null;const w=s.clientWidth;if(!w)retur
 function plot(id,o){const f=fit(id);if(!f)return;const[s,w,h]=f,l=48,r=14,t=30,b=44,X=v=>l+(v-o.x[0])/(o.x[1]-o.x[0])*(w-l-r),Y=v=>h-b-(v-o.y[0])/(o.y[1]-o.y[0])*(h-b-t);
  s.innerHTML=o.yt.map(v=>L(l,Y(v),w-r,Y(v),'var(--line)')+T(l-8,Y(v)+4,v,M,'end')).join('')+o.xt.map(v=>T(X(v),h-b+19,v,M,'middle')).join('')+T((l+w-r)/2,h-6,o.xl,I,'middle')+T(4,16,o.yl)+o.body(X,Y,w,h)}
 
+// Euler's formula: partial sums of the series for e^(i theta)
+if($('eul')){const q=$('eul'),go=()=>{const th=+$('eth').value,n=+$('en').value,W=q.clientWidth;if(!W)return;let E=1.25;{let r=0,i=0,a=1,b=0;for(let k=0;k<24;k++){r+=a;i+=b;E=Math.max(E,Math.abs(r)*1.1,Math.abs(i)*1.1);[a,b]=[-b*th/(k+1),a*th/(k+1)]}}const H=380,R=Math.min(W/2-20,H/2-20)/E,cx=W/2,cy=H/2,X=x=>cx+R*x,Y=y=>cy-R*y;
+let o=L(X(-E),cy,X(E),cy,'var(--line)')+L(cx,Y(E),cx,Y(-E),'var(--line)')+`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--dim)" stroke-dasharray="5 4"/>`;
+let re=0,im=0,tr=1,ti=0;for(let k=0;k<n;k++){const nr=re+tr,ni=im+ti;o+=arrow(X(re),Y(im),X(nr),Y(ni),k%2?'var(--sup)':'var(--hot)');re=nr;im=ni;const a=-ti*th/(k+1),b=tr*th/(k+1);tr=a;ti=b}
+const c=Math.cos(th),s=Math.sin(th);o+=dot(X(c),Y(s),'var(--ink)',6)+T(X(c)+(c<0?-10:10),Y(s)-10,'cos θ + i sin θ',I,c<0?'end':'start')+T(X(E),cy-8,'real',M,'end')+T(cx+8,Y(-E)+4,'imaginary',M);
+q.setAttribute('viewBox',`0 0 ${W} ${H}`);q.innerHTML=o;$('etho').textContent=th.toFixed(2);$('eno').textContent=n;
+const g=Math.hypot(re-c,im-s);$('esay').textContent=`After ${n} terms the sum is ${re.toFixed(3)} ${im<0?'−':'+'} ${Math.abs(im).toFixed(3)}i. The point on the circle is ${c.toFixed(3)} ${s<0?'−':'+'} ${Math.abs(s).toFixed(3)}i. The gap is ${g<5e-4?'less than 0.001':g.toFixed(3)}.`};
+$('eth').oninput=$('en').oninput=go;new ResizeObserver(go).observe(q)}
 // The real curve y^2 = x^3 - x + 1. Its parameter s gives x = root + s^2, and the sign of s is the sign of y
 const cu=x=>x**3-x+1;let r0=-1.3;for(let i=0;i<40;i++)r0-=cu(r0)/(3*r0*r0-1);
 const pt=s=>{const x=r0+s*s;return[x,Math.sign(s)*Math.sqrt(Math.max(0,cu(x)))]};
