@@ -62,8 +62,8 @@ $$\begin{aligned}\Pr(A\text{ is right})&amp;=\tfrac12W_1+\tfrac12(1-W_0)\\&amp;=
 <p>The generator is <b>secure</b> if every efficient attacker has a negligible advantage in this game.</p></div>
 <p class=src>Source: <a href="https://toc.cryptobook.us/">BS</a> attack game 3.1, definition 3.1.</p>
 <p>The outputs of $G$ are at most $2^s$ of the $2^L$ strings, a vanishing fraction. An attacker with unlimited time would list them all. So the security of a PRG is always computational.</p>
-<p><b>Non-example: the shift register.</b> Engineers generate pseudorandom bits with a linear feedback shift register, such as</p>
-<div class=eq>$$s_{t+4}=s_{t+1}\oplus s_t$$</div>
+<div class="box nonex"><h4>Non-example: the shift register</h4><p>Engineers generate pseudorandom bits with a linear feedback shift register, such as</p>
+<div class=eq>$$s_{t+4}=s_{t+1}\oplus s_t$$</div></div>
 <p>Starting from 1000, it produces <span class=nw>$1000\,1001\,1010\,111\,1000\dots$,</span> with a period of 15. It passes many statistical tests, and it is excellent for testing hardware. It is not secure as a PRG, because an attacker who sees five bits checks the equation <span class=nw>$s_4=s_1\oplus s_0$.</span> A random string passes this check half of the time, and with more bits hardly ever. Even if the feedback is secret, $2n$ output bits of an $n$-bit register give $n$ linear equations modulo 2 for the feedback coefficients. <b>Good statistics are not security.</b> The attacker is not a fixed test. She knows your design.</p>
 <div class="box thm def" id=D-2-4><p><b>Definition 2.4</b> (stream cipher). Let $G:\{0,1\}^s\to\{0,1\}^L$ be a PRG. The <b>stream cipher</b> of $G$ has the keys $\{0,1\}^s$ and the messages <span class=nw>$\{0,1\}^L$,</span> with $E(k,m)=m\oplus G(k)$ and <span class=nw>$D(k,c)=c\oplus G(k)$.</span></p></div>
 <p class=src>Source: <a href="https://toc.cryptobook.us/">BS</a> 3.2.</p>
@@ -130,8 +130,8 @@ fprintf('rule %s, prediction correct: %d\n', mat2str(best'), isequal(x, y));</pr
 <p class=src>Source: <a href="https://toc.cryptobook.us/">BS</a> 3.2.</p>
 <p><b>Remark.</b> It lets us prove security for <em>one</em> use, and get security for many uses. The bound on the advantage grows by the factor <span class=nw>$q$.</span> That is why building blocks can be defined with a single sample.</p>
 <p>In the other direction: if no attacker has more than $\varepsilon$ on one sample, none has more than $q\varepsilon$ on $q$ samples. With $\varepsilon=2^{-100}$ and <span class=nw>$q=2^{40}$,</span> the bound is still <span class=nw>$2^{-60}$.</span></p>
-<p><b>Example.</b> If $G$ is a secure PRG, then $q$ pads $G(k_1),\dots,G(k_q)$ from independent keys look like $q$ random strings.</p>
-<p><b>Non-example.</b> The samples must be independent. If all pads come from the <em>same</em> key, then the first two are equal, and the theorem says nothing.</p>
+<div class="box ex"><h4>Example</h4><p>If $G$ is a secure PRG, then $q$ pads $G(k_1),\dots,G(k_q)$ from independent keys look like $q$ random strings.</p></div>
+<div class="box nonex"><h4>Non-example</h4><p>The samples must be independent. If all pads come from the <em>same</em> key, then the first two are equal, and the theorem says nothing.</p></div>
 <p class=src>Sources: <a href="https://toc.cryptobook.us/">BS</a> chapter 3.</p>
 <h4 class=st>Self-test 2.3 <span class="r b">■ medium</span></h4>
 <div class="q" id=ex-2-3-1><p class=ql><a class=qn href="#ex-2-3-1">Exercise 2.3.1</a> <span class="r b">■ medium</span></p><div>A PRG has $\varepsilon=2^{-80}$ for any feasible attacker. A service uses $2^{30}$ independent seeds. Bound the advantage of an attacker who sees all outputs, against $2^{30}$ random strings.</div><details><summary>Hint</summary><div>Multiply.</div></details><details class=sol><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=veil-body>At most <span class=nw>$2^{30}\cdot2^{-80}=2^{-50}$.</span> For this reason, designers want a margin. Large systems need it.</div><span class=veil-cue>Click to reveal</span></div></details></div>

@@ -39,8 +39,8 @@
 <p>$\mu$ is an exponential, so it is never 0, and we may divide by it. This shows that <em>if</em> a solution exists, it is this one. Conversely, each step can be reversed, so this function is a solution. ∎</p>
 </div></details>
 <p>So for linear first-order equations you have proved the existence and uniqueness theorem that <a class=xr href="a-math-review.html#a5">A.5</a> only stated.</p>
-<p><b>Example: a low-pass filter.</b> An RC circuit is driven by <span class=nw>$V_0\cos\omega t$.</span> Let $y$ be the capacitor voltage and <span class=nw>$\tau=RC$.</span> The loop rule of <a class=xr href="d-electricity-and-magnetism-review.html#d6">D.6</a> gives $\ \dot y+\frac y\tau=\frac{V_0}\tau\cos\omega t$. With $\mu=e^{t/\tau}$ and <span class=nw>$y(0)=0$,</span> and $\int e^{s/\tau}\cos\omega s\,ds=\dfrac{e^{s/\tau}(\frac1\tau\cos\omega s+\omega\sin\omega s)}{1/\tau^2+\omega^2}$:</p>
-<div class=eq>$$y(t)=\frac{V_0}{1+\omega^2\tau^2}\big(\cos\omega t+\omega\tau\sin\omega t\big)-\frac{V_0}{1+\omega^2\tau^2}e^{-t/\tau}$$</div>
+<div class="box ex"><h4>Example: a low-pass filter</h4><p>An RC circuit is driven by <span class=nw>$V_0\cos\omega t$.</span> Let $y$ be the capacitor voltage and <span class=nw>$\tau=RC$.</span> The loop rule of <a class=xr href="d-electricity-and-magnetism-review.html#d6">D.6</a> gives $\ \dot y+\frac y\tau=\frac{V_0}\tau\cos\omega t$. With $\mu=e^{t/\tau}$ and <span class=nw>$y(0)=0$,</span> and $\int e^{s/\tau}\cos\omega s\,ds=\dfrac{e^{s/\tau}(\frac1\tau\cos\omega s+\omega\sin\omega s)}{1/\tau^2+\omega^2}$:</p>
+<div class=eq>$$y(t)=\frac{V_0}{1+\omega^2\tau^2}\big(\cos\omega t+\omega\tau\sin\omega t\big)-\frac{V_0}{1+\omega^2\tau^2}e^{-t/\tau}$$</div></div>
 <p>The first part lasts. The second is a <b>transient</b>: it dies, and it is there only to match the start. The lasting part has amplitude <span class=nw>$V_0/\sqrt{1+\omega^2\tau^2}$,</span> which is small for fast signals.</p>
 <details class="box steps" id=m-lin><summary>Steps: a first-order linear equation</summary><div>
 <p><b>Use it when</b> $y$ and $\dot y$ appear only to the first power, and are not multiplied together.</p>
@@ -68,8 +68,8 @@
 <div class=eq>$$\begin{aligned}\frac{\partial(\mu M)}{\partial y}&=\frac{\partial(\mu N)}{\partial x}\\\mu\frac{\partial M}{\partial y}&=\mu'N+\mu\frac{\partial N}{\partial x}\\\frac{\mu'}\mu&=\frac1N\Big(\frac{\partial M}{\partial y}-\frac{\partial N}{\partial x}\Big)=r(x)\end{aligned}$$</div>
 <p>The left side depends only on <span class=nw>$x$,</span> and by assumption so does the right. Integrate: <span class=nw>$\mu=e^{\int r\,dx}$.</span> ∎</p>
 </div></details>
-<p><b>Example, every step.</b> <span class=nw>$(3xy+y^2)\,dx+(x^2+xy)\,dy=0$.</span> Here $M_y=3x+2y$ and <span class=nw>$N_x=2x+y$,</span> so the equation is not exact. But the theorem applies, because</p>
-<div class=eq>$$r=\frac{(3x+2y)-(2x+y)}{x^2+xy}=\frac{x+y}{x(x+y)}=\frac1x\quad\Rightarrow\quad\mu=x$$</div>
+<div class="box ex"><h4>Example, every step</h4><p><span class=nw>$(3xy+y^2)\,dx+(x^2+xy)\,dy=0$.</span> Here $M_y=3x+2y$ and <span class=nw>$N_x=2x+y$,</span> so the equation is not exact. But the theorem applies, because</p>
+<div class=eq>$$r=\frac{(3x+2y)-(2x+y)}{x^2+xy}=\frac{x+y}{x(x+y)}=\frac1x\quad\Rightarrow\quad\mu=x$$</div></div>
 <p>Multiply by <span class=nw>$\mu=x$,</span> and the left side becomes $(3x^2y+xy^2)\,dx+(x^3+x^2y)\,dy=d\big(x^3y+\tfrac12x^2y^2\big)$. So the solutions are <span class=nw>$x^3y+\frac12x^2y^2=c$.</span></p>
 <p><b>In two variables, an integrating factor always exists</b> near a point where <span class=nw>$(M,N)\neq0$</span> (for $C^1$ functions $M,N$). The reason: the curves of $M\,dx+N\,dy=0$ fill the neighborhood, and they are the level sets of a function $\psi$ with <span class=nw>$\nabla\psi\ne0$.</span> Then $\nabla\psi$ is parallel to $(M,N)$, so $\nabla\psi=\mu\,(M,N)$ for some $\mu$. In three or more variables, usually none does. Hold on to that, because it is why the second law of thermodynamics in <a class=xr href="08-statistical-mechanics.html#sm5">Section 8</a>, with $1/T$ as the integrating factor of the heat $\delta Q$, is a <em>law</em>, and not a piece of mathematics.</p>
 <details class="box steps" id=m-exact><summary>Steps: an exact equation</summary><div>

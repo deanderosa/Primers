@@ -82,7 +82,7 @@
 <p class=src>Source: <a href="https://toc.cryptobook.us/">BS</a> 2.2, <a class=xr href="10-reference.html#books">HPS</a> 4.55.</p>
 <p><b>Remark.</b> It is unconditional. The proof needs no assumption about Eve's computers. So no future discovery can break the cipher. The rest of the course tries to get something similar with short keys.</p>
 <p>We used no assumption about Eve's computer. She may try all $2^n$ keys, and she will find every message of length $n$ exactly once, with no hint which one is right.</p>
-<p><b>Example.</b> The ciphertext 1011 decrypts to 0000 under the key 1011, and to 1111 under the key 0100. Every plaintext is still possible, and none is more likely than before.</p>
+<div class="box ex"><h4>Example</h4><p>The ciphertext 1011 decrypts to 0000 under the key 1011, and to 1111 under the key 0100. Every plaintext is still possible, and none is more likely than before.</p></div>
 <p><b>What it does not hide.</b> The length of the message is visible. And Eve can change bits: if she XORs $c$ with <span class=nw>$d$,</span> Bob decrypts <span class=nw>$m\oplus d$.</span> She cannot read the message, but she can change it in a controlled way. <b>Secrecy is not integrity.</b> Section 4 solves this problem.</p>
 <p class=src>Sources: <a href="https://toc.cryptobook.us/">BS</a> chapter 2. The theorem is due to Shannon (1949) · <a class=xr href="10-reference.html#books">HPS</a> 4.6, pp. 243–248.</p>
 <div class=drill><h4>Drill 1.2: by hand <span class="r g">● easy</span></h4><ol><li>Encrypt 1100 with the key 0101</li><li>Which key turns the ciphertext 1001 into the message 1111?</li></ol><details><summary>Answers</summary><ol><li>1001</li><li>0110</li></ol></details></div>
@@ -113,7 +113,7 @@
 <p><b>What happens if you reuse a pad?</b> Suppose $c_1=m_1\oplus k$ and <span class=nw>$c_2=m_2\oplus k$.</span> Then</p>
 <div class=eq>$$\begin{aligned}c_1\oplus c_2&amp;=m_1\oplus k\oplus m_2\oplus k\\&amp;=m_1\oplus m_2\end{aligned}$$</div>
 <p>The key cancels. If Eve can guess a word in one message, she reads the same place in the other. This is not a theoretical worry. In the Venona project, American analysts read parts of Soviet messages from the 1940s, because the printer made some pads twice.</p>
-<p><b>Example.</b> In ASCII, XOR of a letter and a space changes the case of the letter. So wherever $c_1\oplus c_2$ shows a letter, one of the messages probably has a space, and the other has that letter with its case changed.</p>
+<div class="box ex"><h4>Example</h4><p>In ASCII, XOR of a letter and a space changes the case of the letter. So wherever $c_1\oplus c_2$ shows a letter, one of the messages probably has a space, and the other has that letter with its case changed.</p></div>
 <p>There are now two ways out. We can accept less than perfection, and ask only that no <em>feasible</em> computation finds anything. Section 2 does this. Or we can find a way to share keys in public. Section 5 does that.</p>
 <figure class=code><figcaption><b>Program: The two-time pad.</b> Python</figcaption><pre tabindex=0>import secrets
 m1, m2 = b"attack at dawn", b"retreat at six"

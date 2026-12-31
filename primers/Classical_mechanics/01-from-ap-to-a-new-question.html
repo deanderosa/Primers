@@ -38,9 +38,9 @@
 <p><b>Start easy.</b> For a mass on a spring, the energy $E=\tfrac12m\dot x^2+\tfrac12kx^2$ never changes. So its time derivative is zero. Differentiate it with the chain rule:</p>
 <div class=eq>$$\begin{aligned}0=\frac{dE}{dt}&=m\dot x\ddot x+kx\dot x\\&=\dot x\,(m\ddot x+kx)\end{aligned}$$</div>
 <p>Divide by <span class=nw>$\dot x$.</span> You get <span class=nw>$m\ddot x=-kx$.</span> This works where <span class=nw>$\dot x$</span> is not zero. A path that rests at a point other than 0, <span class=nw>$x=\text{const}\ne0$,</span> also keeps $E$ constant but is not a solution, so <span class=nw>$dE/dt=0$</span> is weaker than Newton's law, even for one coordinate. Still, <b>Newton's law came out of a scalar</b> wherever the mass moves. You drew no force arrows. This is worth trying on something harder.</p>
-<p><b>Example: Atwood again.</b> Let $x$ be how far $m_1$ has fallen. The string makes both masses move at the same speed <span class=nw>$\dot x$,</span> so</p>
+<div class="box ex"><h4>Example: Atwood again</h4><p>Let $x$ be how far $m_1$ has fallen. The string makes both masses move at the same speed <span class=nw>$\dot x$,</span> so</p>
 <div class=eq>$$\begin{aligned}E&=\tfrac12(m_1+m_2)\dot x^2-(m_1-m_2)gx\\0=\frac{dE}{dt}&=\dot x\,\big[(m_1+m_2)\ddot x-(m_1-m_2)g\big]\end{aligned}$$</div>
-<p>This gives the same $a$ as before, and the tension never appeared.</p>
+<p>This gives the same $a$ as before, and the tension never appeared.</p></div>
 <p><b>Where the trick breaks.</b> Both examples had a single coordinate. Now take a particle in a plane, with potential energy <span class=nw>$U(x,y)$,</span> and do the same:</p>
 <div class=eq>$$\begin{aligned}E&=\tfrac12m(\dot x^2+\dot y^2)+U(x,y)\\0=\frac{dE}{dt}&=\dot x\Big(m\ddot x+\frac{\partial U}{\partial x}\Big)+\dot y\Big(m\ddot y+\frac{\partial U}{\partial y}\Big)\end{aligned}$$</div>
 <p>This is one equation for two unknown accelerations. It says that the <em>sum</em> is zero, and it does not say that each bracket is zero.</p>

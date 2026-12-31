@@ -44,7 +44,8 @@ After all exchanges, the sum is <span class=nw>$\sqrt{v_m}\,Z$.</span> And $E|h(
 <div class="box thm" id=L-11-2>
 <p><b>Definition 11.2</b> (stopping time). A random time $\tau$ is a <b>stopping time</b> if the event $\{\tau\le n\}$ belongs to $\mathcal F_n$ for every <span class=nw>$n$.</span> In words: at each moment you know whether you have stopped.</p>
 </div>
-<p><b>Example.</b> "The first time that the walk reaches 5" is a stopping time. <b>Non-example.</b> "The last time that it is at 0 before step 100" is not, because at the moment itself you cannot know that it will not return.</p>
+<div class="box ex"><h4>Example</h4><p>"The first time that the walk reaches 5" is a stopping time. </p></div>
+<div class="box nonex"><h4>Non-example</h4><p>"The last time that it is at 0 before step 100" is not, because at the moment itself you cannot know that it will not return.</p></div>
 <p><b>Intuition.</b> Stopping is a betting strategy: bet 1 before <span class=nw>$\tau$,</span> and 0 after it. By the theorem of <a class=xr href="02-the-random-walk.html#s22">2.2</a>, no strategy beats a fair game, so the average at the time $\min(n,\tau)$ is correct for every fixed <span class=nw>$n$.</span> What remains is the limit <span class=nw>$n\to\infty$,</span> and this is a question for dominated convergence. It succeeds if the game stays bounded, and it fails for the gambler who doubles.</p>
 <div class="box thm" id=L-11-3>
 <p><b>Theorem 11.3</b> (optional stopping). Let $M$ be a martingale and $\tau$ a stopping time that is finite almost surely. If $|M_{\min(n,\tau)}|\le c$ for all <span class=nw>$n$,</span> then <span class=nw>$E[M_\tau]=E[M_0]$.</span></p>
@@ -70,7 +71,7 @@ On the right, the variables grow with <span class=nw>$n$,</span> so monotone con
 <div class="box thm" id=L-11-4p>
 <p><b>Definition</b> (the past of a stopping time). For a stopping time $\tau$, the <b>past of $\tau$</b> is the set $\mathcal F_\tau$ of events $A$ such that $A\cap\{\tau\le t\}$ belongs to $\mathcal F_t$ for every <span class=nw>$t$.</span> In words: an event is known at $\tau$ if, at each moment $t$ when $\tau$ has already happened, you can tell if the event has happened.</p>
 </div>
-<p><b>Example.</b> For a fixed number $s$, the event $A=\{\tau\le s\}$ is known at <span class=nw>$\tau$:</span> $A\cap\{\tau\le t\}=\{\tau\le\min(s,t)\}$ belongs to <span class=nw>$\mathcal F_t$.</span> <b>Non-example.</b> The event $\{W_{\tau+1}&gt;0\}$ is not known at $\tau$, because it depends on the future.</p>
+<div class="box ex"><h4>Example</h4><p>For a fixed number $s$, the event $A=\{\tau\le s\}$ is known at <span class=nw>$\tau$:</span> $A\cap\{\tau\le t\}=\{\tau\le\min(s,t)\}$ belongs to <span class=nw>$\mathcal F_t$.</span> <b>Non-example.</b> The event $\{W_{\tau+1}&gt;0\}$ is not known at $\tau$, because it depends on the future.</p></div>
 <div class="box thm" id=L-11-4>
 <p><b>Theorem 11.4</b> (Brownian motion starts afresh). Let $\tau$ be a stopping time that is finite almost surely. Then <span class=nw>$W_{\tau+s}-W_\tau$,</span> <span class=nw>$s\ge0$,</span> is again a Brownian motion, and it is independent of everything that happened up to <span class=nw>$\tau$,</span> that is, of <span class=nw>$\mathcal F_\tau$.</span></p>
 </div>

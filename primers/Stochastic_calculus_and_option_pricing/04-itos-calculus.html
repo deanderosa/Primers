@@ -45,8 +45,8 @@ So $E_{i-1}[G_i]=G_{i-1}$.</div>
 $$\begin{aligned}|E[G^n]-E[G]|&\le\sqrt{E[(G^n-G)^2]}\to0\\\big|\sqrt{E[(G^n)^2]}-\sqrt{E[G^2]}\big|&\le\sqrt{E[(G^n-G)^2]}\to0\\E\big[(E_s[G^n]-E_s[G])^2\big]&\le E[(G^n-G)^2]\to0\end{aligned}$$
 The first line is Jensen's inequality for the average, and the second is the triangle inequality for the root of the second moment. The third is Jensen's inequality for $E_s$, because the square of an average is at most the average of the square. So the variance formula holds for $G$, and $E_s[G_t]=\lim E_s[G^n_t]=\lim G^n_s=G_s$. ∎</div>
 </div></details>
-<p><b>Example.</b> For a function $h(t)$ that is not random, $\int_0^Th\,dW$ is a sum of independent normal pieces. So it is normal, with mean 0 and variance <span class=nw>$\int_0^Th^2\,dt$.</span></p>
-<div class="box warn"><h4>Common misconception</h4>
+<div class="box ex"><h4>Example</h4><p>For a function $h(t)$ that is not random, $\int_0^Th\,dW$ is a sum of independent normal pieces. So it is normal, with mean 0 and variance <span class=nw>$\int_0^Th^2\,dt$.</span></p></div>
+<div class="box mis"><h4>Common misconception</h4>
 <p>"The extra $-\frac12T$ is an approximation error that goes away with smaller steps." It does not go away. It <em>is</em> the limit. If you bet at the end of each step instead, you get <span class=nw>$\frac12W_T^2+\frac12T$.</span> But then you would bet after you have seen the coin.</p>
 </div>
 <div class=drill><h4>Drill 4.1: mean and variance</h4><ol><li>$\int_0^43\,dW$</li><li>$\int_0^1t\,dW_t$</li><li>$\int_0^TW\,dW$</li><li>$\int_0^\infty e^{-t}\,dW_t$</li><li>$\int_0^1e^{W_t}\,dW_t$</li></ol><details><summary>Answers</summary><ol><li><span class=nw>$3W_4$:</span> mean 0, variance 36</li><li>0 and $\int_0^1t^2dt=\frac13$</li><li>0 and $\int_0^Tt\,dt=\frac{T^2}2$</li><li>0 and $\frac12$</li><li>0 and $\int_0^1e^{2t}dt=\frac{e^2-1}2=3.19$</li></ol></details></div>
@@ -65,7 +65,7 @@ The first line is Jensen's inequality for the average, and the second is the tri
 <div class=eq>$$f(W+\Delta W)-f(W)=f'(W)\,\Delta W+\tfrac12f''(W)\,(\Delta W)^2+\tfrac16f'''(W)\,(\Delta W)^3+\dots$$</div>
 <p>Now add up over all steps, and look at each term. The first becomes an Itô integral. In the second, $(\Delta W)^2$ may be replaced by <span class=nw>$dt$,</span> by <a class=xr href="03-brownian-motion.html#s32">3.2</a>. The third has the size $\Delta t^{3/2}$ per step, so its sum vanishes, and the same is true of everything after it. What is left is the lemma in its simplest form:</p>
 <div class=eq>$$df(W_t)=f'(W_t)\,dW_t+\tfrac12f''(W_t)\,dt$$</div>
-<p><b>Example.</b> For $f(x)=x^2$ we have $f'=2x$ and <span class=nw>$f''=2$,</span> so <span class=nw>$d(W^2)=2W\,dW+dt$.</span> Integrating from 0 to $T$ gives <span class=nw>$W_T^2=2\int_0^TW\,dW+T$.</span> That is the result of <a class=xr href="#s41">4.1</a>, now in one line.</p>
+<div class="box ex"><h4>Example</h4><p>For $f(x)=x^2$ we have $f'=2x$ and <span class=nw>$f''=2$,</span> so <span class=nw>$d(W^2)=2W\,dW+dt$.</span> Integrating from 0 to $T$ gives <span class=nw>$W_T^2=2\int_0^TW\,dW+T$.</span> That is the result of <a class=xr href="#s41">4.1</a>, now in one line.</p></div>
 <p>Prices need a more general version, because they also have a drift, and because $f$ may contain the time.</p>
 <div class="box thm" id=L-4-3>
 <div class=p><b>Definition 4.3</b> (Itô process). $X_t$ is an <b>Itô process</b> if it moves as $$dX_t=a_t\,dt+b_t\,dW_t$$ where $a_t$ (the <b>drift</b>) and $b_t$ (the <b>diffusion</b>) depend only on the past up to <span class=nw>$t$.</span> This is shorthand for $X_t=X_0+\int_0^ta_s\,ds+\int_0^tb_s\,dW_s$.</div>

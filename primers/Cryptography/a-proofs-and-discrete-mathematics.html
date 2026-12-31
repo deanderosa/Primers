@@ -59,7 +59,8 @@
 <p>(2) surjective if for every $b\in B$ there is an $a\in A$ with <span class=nw>$f(a)=b$.</span> The function reaches every element of <span class=nw>$B$.</span></p>
 <p>(3) bijective if it is injective and surjective. Then there is an inverse function $f^{-1}:B\to A$ that undoes <span class=nw>$f$.</span></p></div>
 <p class=src>Source: Judson, ch. 1, on mappings, and the theorem that a mapping is invertible if and only if it is one-to-one and onto.</p>
-<p><b>Example.</b> A block cipher with a fixed key must be a bijection on blocks, since otherwise it could not be decrypted. <b>Non-example.</b> A hash function sends long files to 256 bits. It cannot be injective, because there are more files than outputs.</p>
+<div class="box ex"><h4>Example</h4><p>A block cipher with a fixed key must be a bijection on blocks, since otherwise it could not be decrypted. </p></div>
+<div class="box nonex"><h4>Non-example</h4><p>A hash function sends long files to 256 bits. It cannot be injective, because there are more files than outputs.</p></div>
 <p>To count functions: a function picks one of the $|B|$ outputs for each of the $|A|$ inputs. So there are $|B|^{|A|}$ functions from $A$ to <span class=nw>$B$</span> (the rule for strings in <a class=xr href="#A5">A.5</a>).</p>
 <p><b>Intuition.</b> A function that never collides needs a different output for each input. So count the outputs that occur.</p>
 <div class="box thm" id=T-A-2><p><b>Theorem A.2</b> (the pigeonhole principle, and equal sizes). Let $A$ and $B$ be finite sets, and let $f:A\to B$ be a function.</p>
@@ -98,9 +99,9 @@
 <p>By hypothesis (1), <span class=nw>$0\notin F$,</span> so <span class=nw>$m\ge1$.</span> Then <span class=nw>$m-1\ge0$,</span> and <span class=nw>$m-1\notin F$,</span> because $m$ is the smallest element. So $P(m-1)$ is true. By hypothesis (2) with <span class=nw>$n=m-1$,</span> $P(m)$ is true. This contradicts <span class=nw>$m\in F$.</span></p>
 <p>So $F$ is empty, and $P(n)$ is true for every <span class=nw>$n\ge0$.</span> ∎</p></div></details>
 <p class=src>Source: Zeitz, section 2.3, p. 42, "standard induction". Judson, ch. 2, First Principle of Mathematical Induction (both start at any integer <span class=nw>$n_0$,</span> and here <span class=nw>$n_0=0$).</span></p>
-<p><b>Example.</b> For every <span class=nw>$n\ge0$,</span> <span class=nw>$1+2+4+\dots+2^n=2^{n+1}-1$.</span> For $n=0$ both sides are 1. If the claim holds for <span class=nw>$n$,</span> then</p>
+<div class="box ex"><h4>Example</h4><p>For every <span class=nw>$n\ge0$,</span> <span class=nw>$1+2+4+\dots+2^n=2^{n+1}-1$.</span> For $n=0$ both sides are 1. If the claim holds for <span class=nw>$n$,</span> then</p>
 <div class=eq>$$\begin{aligned}1+2+\dots+2^n+2^{n+1}&amp;=(2^{n+1}-1)+2^{n+1}\\&amp;=2^{n+2}-1\end{aligned}$$</div>
-<p>which is the claim for <span class=nw>$n+1$.</span></p>
+<p>which is the claim for <span class=nw>$n+1$.</span></p></div>
 <p>In <b>strong induction</b>, the step may use all of $P(0),\dots,P(n)$ to prove <span class=nw>$P(n+1)$.</span> The next theorem states this rule.</p>
 <div class="box thm" id=T-A-3b><p><b>Theorem A.3′</b> (strong induction). For each integer <span class=nw>$n\ge0$,</span> let $P(n)$ be a statement. Suppose that for every integer <span class=nw>$n\ge0$:</span> if $P(k)$ is true for all integers $k$ with <span class=nw>$0\le k\lt n$,</span> then $P(n)$ is true. Then $P(n)$ is true for every integer <span class=nw>$n\ge0$.</span></p></div>
 <details class="box proof"><summary>Proof: Theorem A.3′ <span class="r g">● easy</span></summary><div><p>We show that the set of failures is empty.</p>
@@ -138,7 +139,8 @@
 <div class=eq>$$a\sim b.\qquad(*)$$</div>
 <p>Let $x\in[a]$ be any element. Then <span class=nw>$x\sim a$,</span> and with $(*)$ transitivity gives <span class=nw>$x\sim b$.</span> So <span class=nw>$x\in[b]$.</span> This shows <span class=nw>$[a]\subseteq[b]$.</span> The hypotheses are the same for $a$ and <span class=nw>$b$,</span> so also <span class=nw>$[b]\subseteq[a]$.</span> Hence <span class=nw>$[a]=[b]$.</span> This proves part (2). ∎</p></div></details>
 <p class=src>Source: Judson, ch. 1, theorem on equivalence classes and partitions, with the corollary "either disjoint or equal".</p>
-<p><b>Example.</b> On the integers, let $a\sim b$ mean that $a-b$ is a multiple of 12. There are 12 classes, one for each hour. <b>Non-example.</b> "Differs by at most 1" is reflexive and symmetric but not transitive: $1\sim2$ and <span class=nw>$2\sim3$,</span> but <span class=nw>$1\not\sim3$.</span></p>
+<div class="box ex"><h4>Example</h4><p>On the integers, let $a\sim b$ mean that $a-b$ is a multiple of 12. There are 12 classes, one for each hour. </p></div>
+<div class="box nonex"><h4>Non-example</h4><p>"Differs by at most 1" is reflexive and symmetric but not transitive: $1\sim2$ and <span class=nw>$2\sim3$,</span> but <span class=nw>$1\not\sim3$.</span></p></div>
 <p>We use this theorem for remainders (<a class=xr href="b-number-theory.html#B5">B.5</a>), for cosets (<a class=xr href="c-groups-rings-and-fields.html#C3">C.3</a>), for points of the projective plane (<a class=xr href="06-elliptic-curves.html#s62">6.2</a>), and for ideals (<a class=xr href="06-elliptic-curves.html#s66">6.6</a>).</p>
 <p class=src>Sources: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">MCS</a> 10.10, pp. 445–447.</p>
 <h4 class=st>Self-test A.4 <span class="r g">● easy</span></h4>
@@ -152,7 +154,7 @@
 <p class=tie>We can now cut a set into pieces, and this helps to count it.</p>
 <p>Two rules cover most counts. Suppose that you make a choice in two steps. The first step has $a$ options. The second step has $b$ options for each first choice. Then there are $ab$ outcomes. If the options split into cases that do not overlap, the counts add.</p>
 <ul><li><b>Strings.</b> There are $k^n$ strings of length $n$ over an alphabet of $k$ letters. A 128-bit key has $2^{128}$ values.</li><li><b>Orders.</b> There are $n!=n(n-1)\cdots1$ ways to arrange $n$ different things.</li><li><b>Subsets.</b> There are $\binom nk=\frac{n!}{k!\,(n-k)!}$ ways to choose $k$ of $n$ things. Your information theory primer proves this and the binomial theorem in its <a href="../Information_theory/a-mathematical-background.html#A2">section A.2</a>.</li></ul>
-<p><b>Example.</b> A cipher that replaces each letter by another, by a fixed table, has $26!\approx4\cdot10^{26}$ keys. That is about <span class=nw>$2^{88}$,</span> far too many to try. But you can solve such a cipher by hand from a page of text. The reason is that E usually stays the most common letter under a new name. <b>Many keys are necessary for security, but they are not sufficient.</b></p>
+<div class="box ex"><h4>Example</h4><p>A cipher that replaces each letter by another, by a fixed table, has $26!\approx4\cdot10^{26}$ keys. That is about <span class=nw>$2^{88}$,</span> far too many to try. But you can solve such a cipher by hand from a page of text. The reason is that E usually stays the most common letter under a new name. <b>Many keys are necessary for security, but they are not sufficient.</b></p></div>
 <p>If two cases overlap, the sum counts the overlap two times. So subtract it one time.</p>
 <p><b>Intuition.</b> Adding the two sizes counts the overlap twice. Take it away once.</p>
 <div class="box thm" id=T-A-5><p><b>Theorem A.5</b> (inclusion and exclusion for two sets). Let $A$ and $B$ be finite sets. Then <span class=nw>$|A\cup B|=|A|+|B|-|A\cap B|$.</span></p></div>
@@ -192,7 +194,7 @@
 <p>If <span class=nw>$\Pr(M=m)=0$,</span> both sides of this equation are 0. So it holds for all strings $c$ and <span class=nw>$m$,</span> which is the definition of independence. This proves part (2). ∎</p></div></details>
 <p class=src>Source: Barak, <i>An Intensive Introduction to Cryptography</i>, lecture 1, proof that the one-time pad is perfectly secret. The general form with a mask: no source found.</p>
 <p>The proof used only one property of XOR: for each $m$ and $c$ there is exactly one $k$ with <span class=nw>$m\oplus k=c$.</span> Any operation with this property would do. Subsection <a class=xr href="c-groups-rings-and-fields.html#C1">C.1</a> shows that every group has this property. So addition modulo $n$ and multiplication in a finite group hide a message equally well.</p>
-<p><b>Non-example.</b> Replace XOR by AND. If <span class=nw>$c_i=m_i\wedge k_i=1$,</span> then certainly <span class=nw>$m_i=1$.</span> The output reveals part of the message.</p>
+<div class="box nonex"><h4>Non-example</h4><p>Replace XOR by AND. If <span class=nw>$c_i=m_i\wedge k_i=1$,</span> then certainly <span class=nw>$m_i=1$.</span> The output reveals part of the message.</p>
 <figure class=code><figcaption><b>Program: A biased key leaks, a uniform key does not.</b> MATLAB</figcaption><pre tabindex=0>rand('seed', 1);  n = 1e5;
 m = rand(1, n) &lt; 0.7;                 % message bits, 70% ones
 for p = [0.5 0.9]                     % chance that a key bit is 1
@@ -201,7 +203,7 @@ for p = [0.5 0.9]                     % chance that a key bit is 1
     fprintf('key bias %.1f: P(c=1) = %.3f, P(c=1 | m=1) = %.3f\n', ...
             p, mean(c), mean(c(m)));
 end</pre><p class=outl>Output</p><pre class=out tabindex=0>key bias 0.5: P(c=1) = 0.496, P(c=1 | m=1) = 0.494
-key bias 0.9: P(c=1) = 0.338, P(c=1 | m=1) = 0.099</pre></figure>
+key bias 0.9: P(c=1) = 0.338, P(c=1 | m=1) = 0.099</pre></figure></div>
 <div class="box mis"><h4>Common misconception</h4><p>Thinking that a biased key is nearly as good. If each key bit is 1 with probability 0.9, then $c$ is the complement of $m$ in 90% of the positions.</p></div>
 <p class=src>Sources: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">MCS</a> 17.5, p. 792, 18.2, p. 806, and 18.7, p. 822.</p>
 <div class=drill><h4>Drill A.6: by hand <span class="r g">● easy</span></h4><ol><li>$1011\oplus0110$</li><li>$x$ if $x\oplus0011=0101$</li><li>The chance that a uniform 8-bit string is all zeros</li><li>A bound on the chance that one of $2^{20}$ events occurs, each of chance $2^{-60}$</li></ol><details><summary>Answers</summary><ol><li>1101</li><li>0110</li><li>$1/256$</li><li>$2^{-40}$</li></ol></details></div>
@@ -218,7 +220,8 @@ key bias 0.9: P(c=1) = 0.338, P(c=1 | m=1) = 0.099</pre></figure>
 <p>The age of the universe is about $1.4\cdot10^{10}$ years. For this reason, 128 bits is the usual target.</p>
 <p>To speak about all sizes at once, let $n$ be the length of the key in bits. An algorithm is <b>efficient</b> if its running time is at most a polynomial in the <em>length</em> of its input, such as <span class=nw>$n^3$.</span> Notice the word length. A number $N$ has about $\log_2N$ bits. So trial division up to $\sqrt N$ takes about $2^{n/2}$ steps for an $n$-bit number. That is exponential. Adding two $n$-bit numbers takes about $n$ bit operations, and multiplying them by the school method takes about <span class=nw>$n^2$.</span></p>
 <div class="box thm" data-def><p><b>Definition</b> (negligible). Let $\varepsilon$ be a function from the positive integers to the real numbers <span class=nw>$\ge0$.</span> It is negligible if, for every integer <span class=nw>$c\ge1$,</span> there is an integer $n_0$ such that $\varepsilon(n)\lt1/n^c$ for all <span class=nw>$n\ge n_0$.</span></p>
-<p><b>Example.</b> $2^{-n}$ is negligible. <b>Non-example.</b> $1/n^{10}$ is not: it is not below <span class=nw>$1/n^{11}$.</span></p></div>
+<p><b>Example.</b> $2^{-n}$ is negligible. </p>
+<p><b>Non-example.</b> $1/n^{10}$ is not: it is not below <span class=nw>$1/n^{11}$.</span></p></div>
 <p class=src>Source: Barak, lecture 2, definition of a negligible function.</p>
 <p><b>Intuition.</b> A negligible function beats every power of <span class=nw>$1/n$.</span> So it can afford to lose one power, or several, and still win.</p>
 <div class="box thm" id=T-A-7><p><b>Theorem A.7</b> (negligible stays negligible). Let $\varepsilon$ and $\delta$ be negligible functions, and let $p$ be a polynomial with real coefficients.</p>

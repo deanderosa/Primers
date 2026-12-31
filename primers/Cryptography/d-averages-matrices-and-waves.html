@@ -20,7 +20,7 @@
 <div class=eq>$$\mathrm E[X]=\sum_v v\cdot\Pr(X=v)$$</div></div>
 <p>Read $\mathrm E[\cdot]$ as "the average over many repeats", and $\sum_v$ as "add up over all values $v$".</p>
 <p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">MCS</a> 19.4, p. 869.</p>
-<p><b>Example.</b> For a die, $\mathrm E[X]=\frac16(1+2+3+4+5+6)=3.5$. If $X$ is 1 when an event $A$ happens and 0 otherwise, then <span class=nw>$\mathrm E[X]=\Pr(A)$.</span> Such an $X$ is called an <b>indicator</b>.</p>
+<div class="box ex"><h4>Example</h4><p>For a die, $\mathrm E[X]=\frac16(1+2+3+4+5+6)=3.5$. If $X$ is 1 when an event $A$ happens and 0 otherwise, then <span class=nw>$\mathrm E[X]=\Pr(A)$.</span> Such an $X$ is called an <b>indicator</b>.</p></div>
 <p><b>Intuition.</b> Sum the rows of a table first or the columns first. The total is the same. This is why averages add, even for variables that influence each other.</p>
 <div class="box thm" id=T-D-1><p><b>Theorem D.1</b> (averages add). Let $X$ and $Y$ be random variables with finitely many values in the same experiment, and let $c$ be a real number.</p>
 <p>(1) $\mathrm E[X+Y]=\mathrm E[X]+\mathrm E[Y]$. The variables need not be independent.</p>
@@ -31,7 +31,7 @@
 <div class=eq>$$\begin{aligned}\mathrm E[X+Y]&=\sum_{x,y}(x+y)\,p_{xy}\\&=\sum_x x\sum_y p_{xy}+\sum_y y\sum_x p_{xy}\\&=\sum_x x\Pr(X=x)+\sum_y y\Pr(Y=y)\\&=\mathrm E[X]+\mathrm E[Y]\end{aligned}$$</div>
 <p>This proves part (1).</p><p><b>(2)</b> Every value is multiplied by <span class=nw>$c$,</span> and its probability stays the same. So $c$ is a common factor of the sum. This proves part (2). ∎</p></div></details>
 <p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">MCS</a> 19.5, p. 881.</p>
-<p><b>Example: birthdays.</b> In a class of 23 people there are $\frac{23\cdot22}2=253$ pairs. Each pair shares a birthday with probability <span class=nw>$\frac1{365}$.</span> The number of such pairs is a sum of 253 indicators, so its average is <span class=nw>$\frac{253}{365}\approx0.693$.</span> The pairs are not independent of each other, and we did not need that.</p>
+<div class="box ex"><h4>Example: birthdays</h4><p>In a class of 23 people there are $\frac{23\cdot22}2=253$ pairs. Each pair shares a birthday with probability <span class=nw>$\frac1{365}$.</span> The number of such pairs is a sum of 253 indicators, so its average is <span class=nw>$\frac{253}{365}\approx0.693$.</span> The pairs are not independent of each other, and we did not need that.</p>
 <figure class=code><figcaption><b>Program: Expected number of shared birthdays, and the chance of one.</b> MATLAB</figcaption><pre tabindex=0>rand('seed', 7);  runs = 20000;  n = 23;  pairs = zeros(1, runs);
 for r = 1:runs
     count = accumarray(randi(365, n, 1), 1);
@@ -40,7 +40,7 @@ end
 fprintf('average number of pairs: %.3f, theory: %.3f\n', ...
         mean(pairs), n*(n-1)/2/365);
 fprintf('chance of at least one:  %.3f\n', mean(pairs &gt;= 1));</pre><p class=outl>Output</p><pre class=out tabindex=0>average number of pairs: 0.698, theory: 0.693
-chance of at least one:  0.509</pre></figure>
+chance of at least one:  0.509</pre></figure></div>
 <p><b>Intuition.</b> If the average income in a room is 50, at most half of the people can earn 100 or more. Otherwise they alone would push the average above 50.</p>
 <div class="box thm" id=T-D-2><p><b>Theorem D.2</b> (Markov's inequality). Let $X$ be a random variable with finitely many values, all at least 0. For every real number <span class=nw>$a>0$,</span></p>
 <div class=eq>$$\Pr(X\ge a)\le\frac{\mathrm E[X]}a$$</div></div>
@@ -53,7 +53,7 @@ chance of at least one:  0.509</pre></figure>
 <p>The <b>variance</b> of $X$ is <span class=nw>$\mathrm{Var}(X)=\mathrm E[(X-\mu)^2]$,</span> the average squared distance from the mean $\mu$. The proof shows that <span class=nw>$\mathrm{Var}(X)=\mathrm E[X^2]-\mathrm E[X]^2$,</span> so Theorem D.3 says that the variance is not negative.</p>
 <p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">MCS</a> 20.3.1 (the formula for the variance). <a href="https://shoup.net/ntb/ntb-v2.pdf">Shoup</a> 8.4.</p>
 <p><b>Remark.</b> Let $X$ be uniform on a list of $M$ numbers <span class=nw>$y_1,\dots,y_M$.</span> Then the theorem says <span class=nw>$(\sum y_i)^2\le M\sum y_i^2$.</span> The leftover hash lemma in <a class=xr href="08-the-whole-picture.html#s81">8.1</a> uses exactly this step.</p>
-<p><b>Non-example.</b> Averages do not multiply in general. Let $X$ be a fair bit and <span class=nw>$Y=1-X$.</span> Then $XY$ is always 0, but $\mathrm E[X]\,\mathrm E[Y]=\frac14$.</p>
+<div class="box nonex"><h4>Non-example</h4><p>Averages do not multiply in general. Let $X$ be a fair bit and <span class=nw>$Y=1-X$.</span> Then $XY$ is always 0, but $\mathrm E[X]\,\mathrm E[Y]=\frac14$.</p></div>
 <div class="box mis"><h4>Common misconception</h4><p>"The expected value is the most likely value." A die never shows 3.5.</p></div>
 <div class=drill><h4>Drill D.1: by hand <span class="r g">● easy</span></h4><ol><li>The average of two dice</li><li>The average number of ones in a uniform string of 128 bits</li><li>A bound on $\Pr(X\ge10)$ if $X\ge0$ and $\mathrm E[X]=2$</li></ol><details><summary>Answers</summary><ol><li>7</li><li>64</li><li>$\frac15$</li></ol></details></div>
 <h4 class=st>Self-test D.1 <span class="r b">■ medium</span></h4>
@@ -73,7 +73,7 @@ chance of at least one:  0.509</pre></figure>
 <p class=src>Source: <a href="https://shoup.net/ntb/ntb-v2.pdf">Shoup</a> 14.1, p. 377, <a href="https://web.evanchen.cc/napkin.html">Napkin</a>, chapter "Vector spaces".</p>
 <p>Matrix products are associative: <span class=nw>$(AB)C=A(BC)$</span> for $n\times n$ matrices $A$, $B$ and <span class=nw>$C$.</span> The reason is that $(AB)v=A(Bv)$ for every vector $v$, because both have the entry $\sum_k\sum_j a_{ik}b_{kj}v_j$ in row $i$. Apply this to each column $v=c_j$ of <span class=nw>$C$.</span> Column $j$ of $(AB)C$ is $(AB)c_j=A(Bc_j)$, which is column $j$ of <span class=nw>$A(BC)$.</span></p>
 <p>A system of $n$ linear equations is one equation <span class=nw>$Ax=b$.</span> A <b>row operation</b> swaps two rows, multiplies a row by a nonzero element, or adds a multiple of one row to another. <b>Gaussian elimination</b> uses row operations to turn the columns of $A$ into the columns of <span class=nw>$I$,</span> one after the other.</p>
-<p><b>Example modulo 11.</b> Take $2x+3y=4$ and <span class=nw>$x+5y=1$.</span> The first equation minus twice the second is <span class=nw>$-7y=2$,</span> which is <span class=nw>$4y=2$.</span> Since <span class=nw>$4^{-1}=3$,</span> <span class=nw>$y=6$.</span> Then <span class=nw>$x=1-30=-29\equiv4$.</span></p>
+<div class="box ex"><h4>Example modulo 11</h4><p>Take $2x+3y=4$ and <span class=nw>$x+5y=1$.</span> The first equation minus twice the second is <span class=nw>$-7y=2$,</span> which is <span class=nw>$4y=2$.</span> Since <span class=nw>$4^{-1}=3$,</span> <span class=nw>$y=6$.</span> Then <span class=nw>$x=1-30=-29\equiv4$.</span></p></div>
 <p><b>Intuition.</b> No row operation loses information, since you can undo each one. Elimination can only stop early if some column is a combination of the columns before it. Then two different inputs give the same output.</p>
 <div class="box thm" id=T-D-4><p><b>Theorem D.4</b> (when a square system has one solution). Let $K$ be a field, and let $A$ be an $n\times n$ matrix over <span class=nw>$K$.</span> These three statements are equivalent.</p>
 <p>(a) The only vector with $Ax=0$ is <span class=nw>$x=0$.</span></p><p>(b) For every <span class=nw>$b\in K^n$,</span> the system $Ax=b$ has exactly one solution.</p><p>(c) $A$ has an inverse.</p></div>
@@ -109,7 +109,7 @@ b[0] = (b[0] + 1) % 11                          # one small error
 print("b =", b, " solution:", solve(A, b, 11))</pre><p class=outl>Output</p><pre class=out tabindex=0>b = [4, 1]  solution: [4, 6]
 b = [5, 1]  solution: [0, 9]</pre></figure>
 <p>One small error in one equation changed the whole answer. Remember this for <a class=xr href="08-the-whole-picture.html#s81">8.1</a>, where such errors are the lock.</p>
-<p><b>Non-example.</b> The matrix with the rows $(1,2)$ and $(2,4)$ has no inverse over any field, because $A(2,-1)=0$ and <span class=nw>$(2,-1)\ne0$.</span> And modulo 10, which is not a field, the $1\times1$ system $2x=1$ has no solution, although 2 is not 0.</p>
+<div class="box nonex"><h4>Non-example</h4><p>The matrix with the rows $(1,2)$ and $(2,4)$ has no inverse over any field, because $A(2,-1)=0$ and <span class=nw>$(2,-1)\ne0$.</span> And modulo 10, which is not a field, the $1\times1$ system $2x=1$ has no solution, although 2 is not 0.</p></div>
 <div class="box mis"><h4>Common misconception</h4><p>"$n$ equations always determine $n$ unknowns." They do so only if no equation follows from the others.</p></div>
 <div class=drill><h4>Drill D.2: by hand <span class="r g">● easy</span></h4><ol><li>Solve <span class=nw>$x+y=1$,</span> $x+2y=0$ modulo 5</li><li>The product of the matrix with the rows $(1,2),(3,4)$ and the vector $(1,1)$</li><li>Over <span class=nw>$\mathbb F_2$,</span> a nonzero $x$ with $x_1+x_2=0$ in both rows</li></ol><details><summary>Answers</summary><ol><li><span class=nw>$y=-1=4$,</span> $x=2$</li><li>$(3,7)$</li><li>$(1,1)$</li></ol></details></div>
 <h4 class=st>Self-test D.2 <span class="r b">■ medium</span></h4>
@@ -150,7 +150,7 @@ disp(round(inv(B)))          % an integer matrix again</pre><p class=outl>Output
    5  -8
   -3   5</pre></figure>
 <p><b>Remark: larger matrices.</b> For $n\times n$ matrices, the determinant is a longer sum of products, and all three parts remain true. This course quotes that fact. It uses the determinant only for <span class=nw>$n=2$,</span> and as the volume of a cell in <a class=xr href="08-the-whole-picture.html#s85">8.5</a>.</p>
-<p><b>Non-example.</b> The integer matrix with the rows $(2,0),(0,1)$ has the determinant 2. It has an inverse over <span class=nw>$\mathbb Q$,</span> but not over <span class=nw>$\mathbb Z$.</span> Modulo 7 it has one again, because 2 has the inverse 4.</p>
+<div class="box nonex"><h4>Non-example</h4><p>The integer matrix with the rows $(2,0),(0,1)$ has the determinant 2. It has an inverse over <span class=nw>$\mathbb Q$,</span> but not over <span class=nw>$\mathbb Z$.</span> Modulo 7 it has one again, because 2 has the inverse 4.</p></div>
 <div class="box mis"><h4>Common misconception</h4><p>"A matrix is invertible if its determinant is not 0." That is true over a field. Over $\mathbb Z$ or <span class=nw>$\mathbb Z_n$,</span> the determinant must have an inverse in the ring.</p></div>
 <div class=drill><h4>Drill D.3: by hand <span class="r g">● easy</span></h4><ol><li>The determinant of the rows $(5,8),(3,5)$</li><li>Is the matrix with the rows $(3,1),(1,2)$ invertible modulo 10? Modulo 26?</li><li>Are $(1,2)$ and $(2,4)$ independent over $\mathbb Q$?</li></ol><details><summary>Answers</summary><ol><li>1</li><li>The determinant is 5. No modulo 10, yes modulo 26</li><li>No, since $2(1,2)-(2,4)=0$</li></ol></details></div>
 <h4 class=st>Self-test D.3 <span class="r b">■ medium</span></h4>
@@ -165,7 +165,7 @@ disp(round(inv(B)))          % an integer matrix again</pre><p class=outl>Output
 <p>Stand beside a straight road. The nearest point of the road is the one where your line of sight meets the road at a right angle. The dot product finds this point with one division.</p>
 <div class="box thm def"><p><b>Definition</b> (dot product, length, orthogonal). Let $v=(v_1,\dots,v_n)$ and $w=(w_1,\dots,w_n)$ be real vectors. Their <b>dot product</b> is <span class=nw>$v\cdot w=v_1w_1+\dots+v_nw_n$.</span> The <b>length</b> of $v$ is <span class=nw>$|v|=\sqrt{v\cdot v}$.</span> The two vectors are <b>orthogonal</b> if <span class=nw>$v\cdot w=0$.</span></p></div>
 <p class=src>Source: <a href="https://web.evanchen.cc/napkin.html">Napkin</a>, chapter "Inner product spaces".</p>
-<p><b>Example.</b> $(3,4)$ has the length <span class=nw>$\sqrt{9+16}=5$.</span> It is orthogonal to <span class=nw>$(4,-3)$,</span> because <span class=nw>$12-12=0$.</span></p>
+<div class="box ex"><h4>Example</h4><p>$(3,4)$ has the length <span class=nw>$\sqrt{9+16}=5$.</span> It is orthogonal to <span class=nw>$(4,-3)$,</span> because <span class=nw>$12-12=0$.</span></p></div>
 <p><b>Angle.</b> Let $v$ and $w$ be nonzero. <a class=xr href="#T-D-7">Theorem D.7</a> (1) below shows that <span class=nw>$-1\le\dfrac{v\cdot w}{|v|\,|w|}\le1$.</span> So exactly one number $\theta$ in the range from $0$ to $\pi$ has <span class=nw>$\cos\theta=\dfrac{v\cdot w}{|v|\,|w|}$.</span> This $\theta$ is the <b>angle</b> between $v$ and <span class=nw>$w$.</span></p>
 <p><b>Intuition.</b> Subtract from $w$ the part that points along <span class=nw>$v$.</span> What remains is orthogonal to <span class=nw>$v$,</span> and no other multiple of $v$ leaves less. If only whole multiples are allowed, take the nearest whole number.</p>
 <div class="box thm" id=T-D-6><p><b>Theorem D.6</b> (the best multiple). Let $v\ne0$ and $w$ be vectors in <span class=nw>$\mathbb R^n$,</span> and let $\mu=\dfrac{v\cdot w}{v\cdot v}$.</p>
@@ -203,7 +203,7 @@ k = 4: length 895.0</pre></figure>
 <p>Take the square root. This proves part (2). ∎</p></div></details>
 <p class=src>Source: <a href="https://web.evanchen.cc/napkin.html">Napkin</a>, chapter "Inner product spaces", for part (1).</p>
 <p><b>Remark.</b> Repeat the step "subtract the part along $v$" for each earlier vector of a basis. The result is a basis of orthogonal vectors. This is the <b>Gram–Schmidt method</b>. The algorithm LLL does the same with nearest integers.</p>
-<p><b>Non-example.</b> Modulo <span class=nw>$p$,</span> length has no meaning. Modulo 5, <span class=nw>$(1,2)\cdot(1,2)=5=0$,</span> although the vector is not 0. So these theorems are only for real numbers.</p>
+<div class="box nonex"><h4>Non-example</h4><p>Modulo <span class=nw>$p$,</span> length has no meaning. Modulo 5, <span class=nw>$(1,2)\cdot(1,2)=5=0$,</span> although the vector is not 0. So these theorems are only for real numbers.</p></div>
 <div class="box mis"><h4>Common misconception</h4><p>"Gram–Schmidt gives a short lattice basis." The multiples $\mu$ are usually not integers. So the new vectors leave the lattice.</p></div>
 <div class=drill><h4>Drill D.4: by hand <span class="r g">● easy</span></h4><ol><li>$|(5,12)|$</li><li>$\mu$ for $v=(1,1)$ and $w=(4,2)$</li><li>The area for the sides $(5,8)$ and $(3,5)$</li></ol><details><summary>Answers</summary><ol><li>13</li><li>3</li><li>1</li></ol></details></div>
 <h4 class=st>Self-test D.4 <span class="r b">■ medium</span></h4>
@@ -247,7 +247,7 @@ end</pre><p class=outl>Output</p><pre class=out tabindex=0>shift 0: peaks at [0 
 shift 3: peaks at [0 4 8 12 16 20 24 28], magnitudes [4 4 4 4 4 4 4 4]</pre></figure>
 <p>The peaks are at the multiples of <span class=nw>$\frac{32}8=4$.</span> The shift by 3 changes no magnitude. So a measurement of the magnitudes reveals $r$ and hides <span class=nw>$j_0$.</span></p>
 <p><b>Remark.</b> In Shor's algorithm, the length is not a multiple of the unknown period. Then the peaks are not perfectly sharp, but they stay near the multiples of <span class=nw>$\frac Nr$.</span> The program in <a class=xr href="05-public-keys.html#s56">5.6</a> shows this for a real case.</p>
-<p><b>Non-example.</b> A sequence without a period, such as a single 1 at the position <span class=nw>$j_0$,</span> has $|X_k|=1$ for every <span class=nw>$k$.</span> Its spectrum is flat, and tells nothing about <span class=nw>$j_0$.</span></p>
+<div class="box nonex"><h4>Non-example</h4><p>A sequence without a period, such as a single 1 at the position <span class=nw>$j_0$,</span> has $|X_k|=1$ for every <span class=nw>$k$.</span> Its spectrum is flat, and tells nothing about <span class=nw>$j_0$.</span></p></div>
 <div class="box mis"><h4>Common misconception</h4><p>"The spectrum has a peak at the period $r$." The peaks are at multiples of <span class=nw>$\frac Nr$.</span> A long period gives peaks that are close together.</p></div>
 <div class=drill><h4>Drill D.5: by hand <span class="r g">● easy</span></h4><ol><li>$\omega_4$ and its powers</li><li>$1+\omega_5+\omega_5^2+\omega_5^3+\omega_5^4$</li><li>The positions of the peaks for $N=12$ and $r=3$</li></ol><details><summary>Answers</summary><ol><li>$i,-1,-i,1$</li><li>0</li><li>0, 4 and 8</li></ol></details></div>
 <h4 class=st>Self-test D.5 <span class="r b">■ medium</span></h4>

@@ -18,7 +18,7 @@
 <p class=pw><b>Intuition.</b> The surprise is the number of yes-or-no questions that you need to find the answer.</p>
 <div class="box thm" id=T-2-1><p><b>Definition 2.1</b> (surprise). Let $X$ be a random variable, and let $x$ be a value with the probability <span class=nw>$p(x)>0$.</span> The <b>surprise</b> of <span class=nw>$x$,</span> measured in <b>bits</b>, is</p>
 <div class=eq>$$s(x)=\log_2\frac1{p(x)}$$</div></div>
-<p><b>Example.</b> One card from a set of eight has the surprise $\log_28=3$ bits. A certain event has the surprise 0.</p>
+<div class="box ex"><h4>Example</h4><p>One card from a set of eight has the surprise $\log_28=3$ bits. A certain event has the surprise 0.</p></div>
 <p>A certain event has no surprise, and a rare event has a large surprise.</p>
 <p>Why do we use a logarithm, and not a different decreasing function? If two independent events both occur, we want their surprises to add. Their probabilities multiply, and the logarithm has the property that it changes a product into a sum:</p>
 <div class=eq>$$\log_2\frac1{p(x)\,p(y)}=\log_2\frac1{p(x)}+\log_2\frac1{p(y)}$$</div>
@@ -60,15 +60,15 @@ for size in (8, 52, 1000):
 <div class="box thm" id=T-2-2><p><b>Definition 2.2</b> (entropy). Let $X$ be a random variable with finitely many values, and let $p(x)$ be the probability of the value <span class=nw>$x$.</span> The <b>entropy</b> of <span class=nw>$X$,</span> in bits, is</p>
 <div class=eq>$$H(X)=\sum_xp(x)\log_2\frac1{p(x)}$$</div>
 <p>The sum is over all values of <span class=nw>$X$.</span> Terms with $p(x)=0$ count as 0. The entropy $H(X,Y)$ of two variables is the entropy of the pair, which we treat as one variable. The same is true for more variables.</p></div>
-<p><b>Example.</b> For the probabilities <span class=nw>$\tfrac12,\tfrac14,\tfrac18,\tfrac18$,</span> the entropy is 1.75 bits. The text below shows the calculation.</p>
+<div class="box ex"><h4>Example</h4><p>For the probabilities <span class=nw>$\tfrac12,\tfrac14,\tfrac18,\tfrac18$,</span> the entropy is 1.75 bits. The text below shows the calculation.</p></div>
 <p><b>Remark.</b> <span class=nw>$H(X)\ge0$,</span> because no term is negative. $H(X)=0$ if and only if one value has the probability 1.</p>
-<p><b>Example.</b> Take four symbols with the probabilities <span class=nw>$\tfrac12,\tfrac14,\tfrac18,\tfrac18$.</span> Their surprises are 1, 2, 3 and 3 bits, so</p>
-<div class=eq>$$\begin{aligned}H&=\tfrac12(1)+\tfrac14(2)+\tfrac18(3)+\tfrac18(3)\\&=1.75\text{ bits}\end{aligned}$$</div>
+<div class="box ex"><h4>Example</h4><p>Take four symbols with the probabilities <span class=nw>$\tfrac12,\tfrac14,\tfrac18,\tfrac18$.</span> Their surprises are 1, 2, 3 and 3 bits, so</p>
+<div class=eq>$$\begin{aligned}H&=\tfrac12(1)+\tfrac14(2)+\tfrac18(3)+\tfrac18(3)\\&=1.75\text{ bits}\end{aligned}$$</div></div>
 <p>For four equally likely symbols, the entropy is 2 bits. This is the largest possible value for four symbols, as <a class=xr href="#T-2-7">Corollary 2.7</a> shows.</p>
 <p>One case is so common that it has its own name. For a single biased bit with <span class=nw>$\Pr(1)=p$,</span> the entropy is the <b>binary entropy function</b></p>
 <div class=eq>$$H_2(p)=p\log_2\frac1p+(1-p)\log_2\frac1{1-p}$$</div>
 <figure class="lab fit" style="--h:300px"><svg id=f3 height=300 role=img aria-label="The binary entropy curve, and one minus that curve"></svg><figcaption>The entropy of a biased bit. At <span class=nw>$p=0.1$,</span> it is 0.469 bits. The dashed curve is <span class=nw>$1-H_2(p)$.</span> Section 4 shows that it is the capacity of the BSC.</figcaption></figure>
-<p><b>Non-example.</b> Entropy is not variance. A signal that is 0 V or 1000 V with equal probabilities has a very large variance, and its entropy is 1 bit. Change the two values to 0 mV and 1 mV.</p>
+<div class="box nonex"><h4>Non-example</h4><p>Entropy is not variance. A signal that is 0 V or 1000 V with equal probabilities has a very large variance, and its entropy is 1 bit. Change the two values to 0 mV and 1 mV.</p></div>
 <p>The variance is then almost zero, but the entropy is still 1 bit. Entropy depends only on the probabilities, and never on the values.</p>
 <p>The <a href="../Classical_mechanics/08-statistical-mechanics.html#sm3">classical mechanics primer, 8.3</a>, contains the same quantity. The entropy there counts the microstates of a system. It uses the natural logarithm, and Boltzmann's constant as a factor. Except for this constant and the base of the logarithm, it is the same function of the probabilities.</p>
 <h4 class=ct>Program: Python <span class="r g">● easy</span></h4>
@@ -90,7 +90,7 @@ biased bit:   0.469
 letters:      3.582 bits, 16 symbols, maximum 4.000</pre></div>
 <p><b>What to see.</b> The last line is the entropy of the letter <em>frequencies</em>. It ignores the order of the letters, so it is not the entropy of the text.</p>
 <p><b>The usual slip:</b> You calculate <code>0*log2(0)</code>. The program would stop with an error. By definition, this term is 0.</p>
-<div class="box warn"><h4>Common misconception</h4><p>"A file with more information is more useful." Entropy measures the number of possible answers. It does not ask if somebody needs the answer. A page of random letters has more entropy than a page of Shakespeare.</p></div>
+<div class="box mis"><h4>Common misconception</h4><p>"A file with more information is more useful." Entropy measures the number of possible answers. It does not ask if somebody needs the answer. A page of random letters has more entropy than a page of Shakespeare.</p></div>
 <div class=drill><h4>Drill 2.2: by hand <span class="r g">● easy</span></h4><ol><li>The entropy of a fair six-sided die</li><li>$H_2(1/4)$</li><li>The entropy of two independent fair coins</li><li>The entropy of a variable that is always 7</li></ol><details><summary>Answers</summary><ol><li>$\log_26=2.585$ bits</li><li>$\tfrac14(2)+\tfrac34(0.415)=0.811$ bits</li><li>2 bits</li><li>0</li></ol></details></div>
 <h4 class=st>Self-test 2.2</h4>
 <div class="q" id=ex-2-2-1><p class=ql><a class=qn href="#ex-2-2-1">Exercise 2.2.1</a> <span class="r g">● easy</span></p><div>Give the entropy of each source: a fair coin, a line that is always 1, and the value of a 3-bit counter at a random time.</div><details><summary>Hint</summary><div>A uniform choice among $M$ values has the entropy <span class=nw>$\log_2M$.</span></div></details><details class=sol><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=veil-body>The coin has 1 bit, the line has 0 bits, and the counter has 3 bits.</div><span class=veil-cue>Click to reveal</span></div></details></div>
@@ -108,11 +108,11 @@ letters:      3.582 bits, 16 symbols, maximum 4.000</pre></div>
 <div class="box thm" id=T-2-3><p><b>Definition 2.3</b> (conditional entropy). Let $X$ and $Y$ be random variables with finitely many values, and let $p(x|y)$ be the conditional probabilities (<a class=xr href="a-mathematical-background.html#T-A-3">Definition B.1</a>). The <b>conditional entropy</b> of $X$ given $Y$ is</p>
 <div class=eq>$$H(X|Y)=\sum_yp(y)\sum_xp(x|y)\log_2\frac1{p(x|y)}$$</div>
 <p>The outer sum is over the values $y$ with <span class=nw>$p(y)>0$.</span></p></div>
-<p><b>Example.</b> If $Y$ determines <span class=nw>$X$,</span> then <span class=nw>$H(X|Y)=0$.</span> If $X$ and $Y$ are independent, then $p(x|y)=p(x)$ and <span class=nw>$H(X|Y)=H(X)$.</span></p>
+<div class="box ex"><h4>Example</h4><p>If $Y$ determines <span class=nw>$X$,</span> then <span class=nw>$H(X|Y)=0$.</span> If $X$ and $Y$ are independent, then $p(x|y)=p(x)$ and <span class=nw>$H(X|Y)=H(X)$.</span></p></div>
 <p class=pw><b>Intuition.</b> The mutual information is the decrease of the uncertainty of $X$ when you learn <span class=nw>$Y$.</span></p>
 <div class="box thm" id=T-2-4><p><b>Definition 2.4</b> (mutual information). Let $X$ and $Y$ be random variables with finitely many values. The <b>mutual information</b> between $X$ and <span class=nw>$Y$,</span> in bits, is</p>
 <div class=eq>$$I(X;Y)=H(X)-H(X|Y)$$</div></div>
-<p><b>Example.</b> Take the fair input and <span class=nw>$f=0.1$.</span> For each value of <span class=nw>$Y$,</span> $X$ is equal to $Y$ with the probability 0.9. So the remaining uncertainty is $H_2(0.1)=0.469$ bits. The channel delivers $1-0.469=0.531$ bits per use.</p>
+<div class="box ex"><h4>Example</h4><p>Take the fair input and <span class=nw>$f=0.1$.</span> For each value of <span class=nw>$Y$,</span> $X$ is equal to $Y$ with the probability 0.9. So the remaining uncertainty is $H_2(0.1)=0.469$ bits. The channel delivers $1-0.469=0.531$ bits per use.</p></div>
 <p>The proofs in Section 4 use two properties of these quantities. The first is a rule for pairs, the <b>chain rule</b>. <a class=xr href="#T-2-10">Theorem 2.10(1)</a> proves it. Here is the idea. Since <span class=nw>$p(x,y)=p(x)\,p(y|x)$,</span> we can take $\log_2(1/\cdot)$ of both sides and average. This gives:</p>
 <div class=eq>$$H(X,Y)=H(X)+H(Y|X)$$</div>
 <p>In words, the uncertainty of a pair is the uncertainty of the first plus the remaining uncertainty of the second. We can also start with <span class=nw>$Y$,</span> which gives <span class=nw>$H(Y)+H(X|Y)$.</span> The two expressions are equal, so</p>
@@ -123,7 +123,7 @@ letters:      3.582 bits, 16 symbols, maximum 4.000</pre></div>
 <div class="box thm" id=T-2-5><p><b>Definition 2.5</b> (relative entropy). Let $p$ and $q$ be two probability distributions on the same finite set of values. The <b>relative entropy</b> of $q$ from <span class=nw>$p$,</span> in bits, is</p>
 <div class=eq>$$D(p\|q)=\sum_xp(x)\log_2\frac{p(x)}{q(x)}$$</div>
 <p>Terms with $p(x)=0$ count as 0. If some $x$ has $p(x)>0$ and <span class=nw>$q(x)=0$,</span> then <span class=nw>$D(p\|q)=\infty$.</span> For two densities, the sum becomes an integral.</p></div>
-<p><b>Example.</b> For $p=(\tfrac12,\tfrac12)$ and <span class=nw>$q=(0.9,0.1)$,</span> $D(p\|q)=\tfrac12\log_2\frac{0.5}{0.9}+\tfrac12\log_2\frac{0.5}{0.1}=0.737$ bits. In the opposite order, $D(q\|p)=0.531$ bits.</p>
+<div class="box ex"><h4>Example</h4><p>For $p=(\tfrac12,\tfrac12)$ and <span class=nw>$q=(0.9,0.1)$,</span> $D(p\|q)=\tfrac12\log_2\frac{0.5}{0.9}+\tfrac12\log_2\frac{0.5}{0.1}=0.737$ bits. In the opposite order, $D(q\|p)=0.531$ bits.</p></div>
 <p><b>Remark.</b> Another name is Kullback–Leibler divergence.</p>
 <p class=pw><b>Intuition.</b> The probabilities of each distribution add to 1. So if $q$ is larger than $p$ for some values, it must be smaller for others. The average of the logarithm is then positive.</p>
 <div class="box thm" id=T-2-6><p><b>Theorem 2.6</b> (information inequality). Let $p$ and $q$ be two probability distributions on the same finite set of values. Then <span class=nw>$D(p\|q)\ge0$.</span> It is 0 if and only if $p(x)=q(x)$ for all <span class=nw>$x$.</span></p>
@@ -137,14 +137,14 @@ letters:      3.582 bits, 16 symbols, maximum 4.000</pre></div>
 <details class="box proof"><summary>Second proof of Theorem 2.6 (Jensen) <span class="r b">■ medium</span></summary><div><p>Jensen's inequality says that, for a concave function $f$ and a random variable $U$, the average of $f(U)$ is at most $f$ of the average of $U$. The logarithm is concave. Let $U=q(X)/p(X)$ with $X$ drawn from $p$ on the set $A$ of the first proof. Then</p>
 <div class=eq>$$\begin{aligned}-D(p\|q)\,\ln2&=\sum_{x\in A}p(x)\ln\frac{q(x)}{p(x)}\\&\le\ln\sum_{x\in A}p(x)\frac{q(x)}{p(x)}\\&=\ln\sum_{x\in A}q(x)\\&\le\ln1=0\end{aligned}$$</div>
 <p>This proves (1). (Source: Cover and Thomas, Theorem 2.6.3.)</p></div></details>
-<p><b>Example.</b> In the last example, both values, 0.737 and 0.531, are positive.</p>
+<div class="box ex"><h4>Example</h4><p>In the last example, both values, 0.737 and 0.531, are positive.</p></div>
 <p><b>Remark.</b> This theorem is very useful. It gives <a class=xr href="#T-2-7">Corollary 2.7</a>, <a class=xr href="#T-2-8">Corollary 2.8</a>, <a class=xr href="05-capacity-in-the-frequency-domain.html#T-5-2">Theorem 5.2</a> and <a class=xr href="07-information-beyond-the-channel.html#T-7-2">Theorem 7.2</a>.</p>
 <p class=pw><b>Intuition.</b> The uncertainty is largest if all values are equally likely.</p>
 <div class="box thm" id=T-2-7><p><b>Corollary 2.7</b> (the uniform distribution has the largest entropy). Let $X$ be a random variable with values in a set of $M\ge1$ elements. Then <span class=nw>$H(X)\le\log_2M$.</span> The two sides are equal if and only if every element has the probability <span class=nw>$\frac1M$.</span></p></div>
 <details class="box proof"><summary>Proof: Corollary 2.7 <span class="r g">● easy</span></summary><div><p>We must show the inequality and the condition for equality. Let $p$ be the distribution of <span class=nw>$X$,</span> and let $q(x)=\frac1M$ for every <span class=nw>$x$.</span> Since $\log_2\frac1{q(x)}=\log_2M$ for all <span class=nw>$x$,</span></p>
 <div class=eq>$$D(p\|q)=\sum_xp(x)\log_2\frac{p(x)}{1/M}=\log_2M-H(X)$$</div>
 <p>By <a class=xr href="#T-2-6">Theorem 2.6</a>, this is at least 0, and it is 0 if and only if <span class=nw>$p=q$.</span> ∎</p></div></details>
-<p><b>Example.</b> A symbol with 27 possible values, such as the letters and the space, has at most $\log_227=4.75$ bits of entropy.</p>
+<div class="box ex"><h4>Example</h4><p>A symbol with 27 possible values, such as the letters and the space, has at most $\log_227=4.75$ bits of entropy.</p></div>
 <p class=pw><b>Intuition.</b> On average, an observation never increases the uncertainty.</p>
 <div class="box thm" id=T-2-8><p><b>Corollary 2.8</b> (conditioning reduces entropy). Let $X$ and $Y$ be random variables with finitely many values. Then</p>
 <p>(1) <span class=nw>$I(X;Y)\ge0$,</span> and<br>(2) <span class=nw>$H(X|Y)\le H(X)$.</span><br>In each of the two, both sides are equal if and only if $X$ and $Y$ are independent.</p></div>
@@ -153,7 +153,7 @@ letters:      3.582 bits, 16 symbols, maximum 4.000</pre></div>
 <div class=eq>$$I(X;Y)=\sum_{x,y}p(x,y)\log_2\frac{p(x,y)}{p(x)\,p(y)}$$</div>
 <p>This is the relative entropy of the distribution $p(x)\,p(y)$ from the distribution <span class=nw>$p(x,y)$.</span> By <a class=xr href="#T-2-6">Theorem 2.6</a>, it is at least 0, and it is 0 if and only if $p(x,y)=p(x)\,p(y)$ for all $x$ and <span class=nw>$y$.</span> This is the definition of independence. This proves (1).</p>
 <p class=lm><b>(2)</b> By definition, <span class=nw>$H(X)-H(X|Y)=I(X;Y)$.</span> So (2) is the same statement as (1). This proves (2). ∎</p></div></details>
-<p><b>Example.</b> Let $X$ be a fair bit, and let $Y$ be its copy from a BSC with <span class=nw>$f=0.1$.</span> Then <span class=nw>$H(X|Y)=0.469$,</span> and <span class=nw>$H(X)=1$.</span></p>
+<div class="box ex"><h4>Example</h4><p>Let $X$ be a fair bit, and let $Y$ be its copy from a BSC with <span class=nw>$f=0.1$.</span> Then <span class=nw>$H(X|Y)=0.469$,</span> and <span class=nw>$H(X)=1$.</span></p></div>
 <p><b>Remark.</b> The statement is about the average over <span class=nw>$Y$.</span> One particular value $y$ can increase the uncertainty.</p>
 <p>The words "on average" are important. One particular observation can increase your uncertainty. For example, a surprising test result can change a belief of 99% into a belief of 50%. Only the average over all observations never increases.</p>
 <h4 class=ct>Program: MATLAB <span class="r g">● easy</span></h4>
@@ -173,7 +173,7 @@ I(X;Y) = 0.531</pre></div>
 <ol class=do><li>Add each row to get <span class=nw>$p(x)$.</span> Add each column to get <span class=nw>$p(y)$.</span></li><li>Calculate the entropies $H(X)$ and <span class=nw>$H(Y)$.</span></li><li>Calculate <span class=nw>$H(X,Y)$.</span> Use each cell of the table as one outcome.</li><li>Calculate <span class=nw>$I(X;Y)=H(X)+H(Y)-H(X,Y)$.</span></li><li>Check that the result is at least 0, and at most $H(X)$ and <span class=nw>$H(Y)$.</span></li></ol>
 <p><b>Example.</b> The cells are 0.45, 0.05, 0.05 and 0.45. Both variables are fair, so <span class=nw>$H(X)=H(Y)=1$.</span> The cells give <span class=nw>$H(X,Y)=1.469$.</span> So $I=1+1-1.469=0.531$ bits. This is again the channel with <span class=nw>$f=0.1$.</span></p>
 <p><b>The usual slip:</b> You average the entropies of the rows, but you do not multiply each row by its probability.</p></div></details>
-<div class="box warn"><h4>Common misconception</h4><p>"If two variables are uncorrelated, neither tells you anything about the other." Correlation detects only a <em>linear</em> relation, but mutual information is zero only for independent variables. Let $X$ be <span class=nw>$-1$,</span> 0 or 1 with equal probabilities, and let <span class=nw>$Y=X^2$.</span> The correlation is zero. But $Y$ is a function of <span class=nw>$X$,</span> so $I(X;Y)=H(Y)=H_2(\tfrac13)=0.918$ bits.</p></div>
+<div class="box mis"><h4>Common misconception</h4><p>"If two variables are uncorrelated, neither tells you anything about the other." Correlation detects only a <em>linear</em> relation, but mutual information is zero only for independent variables. Let $X$ be <span class=nw>$-1$,</span> 0 or 1 with equal probabilities, and let <span class=nw>$Y=X^2$.</span> The correlation is zero. But $Y$ is a function of <span class=nw>$X$,</span> so $I(X;Y)=H(Y)=H_2(\tfrac13)=0.918$ bits.</p></div>
 <p class=src>Sources: CT 2.1–2.6, pp. 12–29. MK ch. 2 and 8.</p>
 <h4 class=st>Self-test 2.3</h4>
 <div class="q" id=ex-2-3-1><p class=ql><a class=qn href="#ex-2-3-1">Exercise 2.3.1</a> <span class="r b">■ medium</span></p><div>Calculate $I(X;Y)$ for a fair input bit on a BSC with <span class=nw>$f=0.5$,</span> and then with <span class=nw>$f=0$.</span></div><details><summary>Hint</summary><div>Use <span class=nw>$I=1-H_2(f)$.</span></div></details><details class=sol><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=veil-body>For $f=0.5$ it is <span class=nw>$1-1=0$.</span> For $f=0$ it is $1-0=1$ bit.</div><span class=veil-cue>Click to reveal</span></div></details></div>
@@ -202,20 +202,20 @@ I(X;Y) = 0.531</pre></div>
 <p>This proves (3).</p>
 <p class=lm><b>(4)</b> For each value $v$ of $V$ with $p(v)>0$, rule (1) holds for the conditional distribution given <span class=nw>$V=v$.</span> Average the two sides over <span class=nw>$v$.</span> This proves (4). ∎</p></div></details>
 <p><b>Remark.</b> Rule (3) has the block on the left. Mutual information is symmetric (<a class=xr href="#s23">2.3</a>, and the remark after <a class=xr href="#T-2-9">Definition 2.9</a>), so the same rule holds with the block on the right: $I(X;Y^n)=\sum_{i=1}^nI(X;Y_i|Y^{i-1})$. <a class=xr href="#T-2-13">Theorem 2.13</a> and <a class=xr href="#T-2-15">Theorem 2.15</a> use this form.</p>
-<p><b>Example.</b> Let $X_1$ be a fair bit, and let <span class=nw>$X_2=X_1$.</span> Then $H(X_1,X_2)=H(X_1)+H(X_2|X_1)=1+0=1$ bit.</p>
+<div class="box ex"><h4>Example</h4><p>Let $X_1$ be a fair bit, and let <span class=nw>$X_2=X_1$.</span> Then $H(X_1,X_2)=H(X_1)+H(X_2|X_1)=1+0=1$ bit.</p></div>
 <p class=pw><b>Intuition.</b> Dependence between symbols can only decrease the uncertainty of a block.</p>
 <div class="box thm" id=T-2-11><p><b>Theorem 2.11</b> (independence bound). Let $X_1,\dots,X_n$ be random variables with finitely many values. Then</p>
 <div class=eq>$$H(X_1,\dots,X_n)\le\sum_{i=1}^nH(X_i)$$</div>
 <p>The two sides are equal if and only if $X_1,\dots,X_n$ are independent. This means that $p(x_1,\dots,x_n)=p(x_1)\cdots p(x_n)$ for all values.</p></div>
 <details class="box proof"><summary>Proof: Theorem 2.11 <span class="r g">● easy</span></summary><div><p>We must show the inequality and the condition for equality. Write $X^{i-1}$ for <span class=nw>$(X_1,\dots,X_{i-1})$.</span></p>
 <ol class=mv><li><p>By the chain rule (<a class=xr href="#T-2-10">Theorem 2.10(2)</a>), <span class=nw>$H(X_1,\dots,X_n)=\sum_{i=1}^nH(X_i|X^{i-1})$.</span></p></li><li><p>Conditioning reduces entropy (<a class=xr href="#T-2-8">Corollary 2.8(2)</a>), so $H(X_i|X^{i-1})\le H(X_i)$ for every <span class=nw>$i$.</span> Add these inequalities for all <span class=nw>$i$.</span> This gives the claim.</p></li><li><p>The two sums are equal if and only if the two terms are equal for every <span class=nw>$i$.</span> By <a class=xr href="#T-2-8">Corollary 2.8</a>, this means that $X_i$ is independent of $X^{i-1}$ for every <span class=nw>$i$.</span> So <span class=nw>$p(x_1,\dots,x_i)=p(x_1,\dots,x_{i-1})\,p(x_i)$.</span> Use this for <span class=nw>$i=n,n-1,\dots,2$.</span> The result is the product formula.</p></li><li><p>In the opposite direction, let the product formula be true. Add it over the variables after number <span class=nw>$i$.</span> The result is the equation of line 3 for every <span class=nw>$i$.</span> ∎</p></li></ol></div></details>
-<p><b>Example.</b> Let $X_1$ and $X_2$ be independent fair bits, and let $X_3=X_1+X_2$ modulo 2. Any two of them are independent, but the three together are not. Also, <span class=nw>$H(X_1,X_2,X_3)=2\lt3$.</span></p>
+<div class="box ex"><h4>Example</h4><p>Let $X_1$ and $X_2$ be independent fair bits, and let $X_3=X_1+X_2$ modulo 2. Any two of them are independent, but the three together are not. Also, <span class=nw>$H(X_1,X_2,X_3)=2\lt3$.</span></p></div>
 <p><b>Remark.</b> <a class=xr href="04-capacity.html#T-4-4">Lemma 4.4</a> uses this bound. A pattern across many channel uses cannot carry more information than separate symbols.</p>
 <p>The next tool is about calculations on received data. It needs a name for three variables in a row.</p>
 <p class=pw><b>Intuition.</b> $Z$ sees $X$ only through <span class=nw>$Y$.</span></p>
 <div class="box thm" id=T-2-12><p><b>Definition 2.12</b> (Markov chain). Let <span class=nw>$X$,</span> $Y$ and $Z$ be random variables. They form a <b>Markov chain</b>, written <span class=nw>$X\to Y\to Z$,</span> if $X$ and $Z$ are independent given <span class=nw>$Y$.</span> This means that, for all values with <span class=nw>$p(y)>0$,</span></p>
 <div class=eq>$$p(x,z|y)=p(x|y)\,p(z|y)$$</div></div>
-<p><b>Example.</b> Let $X$ be a sent signal, let $Y$ be the received signal, and let $Z$ be the result of a calculation on <span class=nw>$Y$.</span> These three form a Markov chain.</p>
+<div class="box ex"><h4>Example</h4><p>Let $X$ be a sent signal, let $Y$ be the received signal, and let $Z$ be the result of a calculation on <span class=nw>$Y$.</span> These three form a Markov chain.</p></div>
 <p><b>Remark.</b> The condition does not change if we exchange $X$ and <span class=nw>$Z$.</span> So if $X\to Y\to Z$ is a Markov chain, then so is <span class=nw>$Z\to Y\to X$.</span></p>
 <p class=pw><b>Intuition.</b> No calculation on the received data can create information about the sent data.</p>
 <div class="box thm" id=T-2-13><p><b>Theorem 2.13</b> (data processing inequality). Let <span class=nw>$X$,</span> $Y$ and $Z$ be random variables with finitely many values that form a Markov chain <span class=nw>$X\to Y\to Z$.</span> Then</p>
@@ -225,7 +225,7 @@ I(X;Y) = 0.531</pre></div>
 <div class=eq>$$I(X;Y)+I(X;Z|Y)=I(X;Y,Z)=I(X;Z)+I(X;Y|Z)$$</div>
 <ol class=mv><li><p>By the Markov property, $X$ and $Z$ are independent given <span class=nw>$Y$.</span> So <span class=nw>$I(X;Z|Y)=0$,</span> by the remark after <a class=xr href="#T-2-9">Definition 2.9</a>.</p></li><li><p>By the same remark, <span class=nw>$I(X;Y|Z)\ge0$.</span></p></li><li><p>So <span class=nw>$I(X;Y)=I(X;Z)+I(X;Y|Z)\ge I(X;Z)$.</span> This proves (1).</p></li></ol>
 <p class=lm><b>(2)</b> $Z\to Y\to X$ is also a Markov chain, by the remark after <a class=xr href="#T-2-12">Definition 2.12</a>. Claim (1) for this chain says <span class=nw>$I(Z;X)\le I(Z;Y)$.</span> Mutual information is symmetric, so this is <span class=nw>$I(X;Z)\le I(Y;Z)$.</span> This proves (2). ∎</p></div></details>
-<p><b>Example.</b> Two channels with $f=0.1$ in a row flip a fair bit with the probability <span class=nw>$2(0.1)(0.9)=0.18$.</span> The information decreases from 0.531 to $1-H_2(0.18)=0.320$ bits.</p>
+<div class="box ex"><h4>Example</h4><p>Two channels with $f=0.1$ in a row flip a fair bit with the probability <span class=nw>$2(0.1)(0.9)=0.18$.</span> The information decreases from 0.531 to $1-H_2(0.18)=0.320$ bits.</p></div>
 <p>So no filter can recover information that the channel destroyed.</p>
 <p>The next tool changes a small probability of an error into a small uncertainty. Every impossibility proof uses it.</p>
 <p class=pw><b>Intuition.</b> Your friend has a guess, and you describe the truth in two parts. First say if the guess is correct. Only if it is wrong, say what the truth is.</p>
@@ -233,9 +233,9 @@ I(X;Y) = 0.531</pre></div>
 <div class=eq>$$H(W|\hat W)\le H_2(P_e)+P_e\log_2(M-1)\le1+P_e\log_2M$$</div></div>
 <details class="box proof"><summary>Proof: Theorem 2.14 <span class="r b">■ medium</span></summary><div><p>We must show the two inequalities. Let $B$ be the random variable that is 1 if <span class=nw>$\hat W\ne W$,</span> and 0 if <span class=nw>$\hat W=W$.</span> So <span class=nw>$\Pr(B=1)=P_e$.</span></p>
 <ol class=mv><li><p>Expand $H(W,B|\hat W)$ by the conditional chain rule (<a class=xr href="#T-2-10">Theorem 2.10(4)</a>) in both orders:</p><div class=eq>$$\begin{aligned}H(W|\hat W)+H(B|W,\hat W)&=H(W,B|\hat W)\\&=H(B|\hat W)+H(W|B,\hat W)\end{aligned}$$</div></li><li><p>$W$ and $\hat W$ together determine <span class=nw>$B$,</span> so <span class=nw>$H(B|W,\hat W)=0$.</span> The left side is <span class=nw>$H(W|\hat W)$.</span></p></li><li><p>Conditioning reduces entropy (<a class=xr href="#T-2-8">Corollary 2.8</a>), so <span class=nw>$H(B|\hat W)\le H(B)=H_2(P_e)$.</span></p></li><li><p>If <span class=nw>$B=0$,</span> then <span class=nw>$W=\hat W$,</span> and no uncertainty remains. If <span class=nw>$B=1$,</span> then $W$ is one of the $M-1$ values other than <span class=nw>$\hat W$,</span> so its entropy is at most $\log_2(M-1)$ by <a class=xr href="#T-2-7">Corollary 2.7</a>. On average, <span class=nw>$H(W|B,\hat W)\le P_e\log_2(M-1)$.</span></p></li><li><p>Lines 1 to 4 together give the first inequality. The second inequality is true because $H_2(P_e)\le1$ and <span class=nw>$M-1\lt M$.</span> ∎</p></li></ol></div></details>
-<p><b>Example.</b> Let $M=1024$ and <span class=nw>$P_e=0.01$.</span> Then $H(W|\hat W)\le0.081+0.01\cdot10=0.181$ bits. Without the guess, the uncertainty can be 10 bits.</p>
+<div class="box ex"><h4>Example</h4><p>Let $M=1024$ and <span class=nw>$P_e=0.01$.</span> Then $H(W|\hat W)\le0.081+0.01\cdot10=0.181$ bits. Without the guess, the uncertainty can be 10 bits.</p></div>
 <p><b>Remark.</b> Entropy measures uncertainty, but an engineer needs error probabilities. This inequality connects the two. The converse of the coding theorem starts with it.</p>
-<p><b>Example.</b> A decoder of a message of 1000 bits fails once in a hundred times. The remaining uncertainty is at most $1+0.01\cdot1000=11$ bits out of 1000.</p>
+<div class="box ex"><h4>Example</h4><p>A decoder of a message of 1000 bits fails once in a hundred times. The remaining uncertainty is at most $1+0.01\cdot1000=11$ bits out of 1000.</p></div>
 <p>The last tool describes how information changes when you mix two distributions or two channels.</p>
 <p class=pw><b>Intuition.</b> To mix two situations, let a hidden coin select one of them. If you do not see the coin, the entropy can only increase.</p>
 <div class="box thm" id=T-2-15><p><b>Theorem 2.15</b> (curvature of entropy and information). Let $X$ and $Y$ be random variables with finitely many values. Let $p(x)$ be the distribution of <span class=nw>$X$,</span> and $p(y|x)$ the probability of the output $y$ given the input <span class=nw>$x$.</span></p>
@@ -248,7 +248,7 @@ I(X;Y) = 0.531</pre></div>
 <p class=lm><b>(3)</b> Let $T$ now select one of two channels, independently of <span class=nw>$X$.</span> So <span class=nw>$I(X;T)=0$.</span> Use the chain rule (<a class=xr href="#T-2-10">Theorem 2.10(3)</a>, block on the right) and <span class=nw>$I(X;T|Y)\ge0$:</span></p>
 <div class=eq>$$\begin{aligned}I(X;Y)&\le I(X;Y)+I(X;T|Y)\\&=I(X;Y,T)\\&=I(X;T)+I(X;Y|T)\\&=I(X;Y|T)\end{aligned}$$</div>
 <p>The left side belongs to the mixture of the two channels, and the right side is the average. This proves (3). ∎</p></div></details>
-<p><b>Example.</b> For one bit, claim (1) says that the curve $H_2(p)$ bends downward. For example, $H_2(0.3)=0.881$ is more than the average of $H_2(0.1)=0.469$ and <span class=nw>$H_2(0.5)=1$,</span> which is 0.735.</p>
+<div class="box ex"><h4>Example</h4><p>For one bit, claim (1) says that the curve $H_2(p)$ bends downward. For example, $H_2(0.3)=0.881$ is more than the average of $H_2(0.1)=0.469$ and <span class=nw>$H_2(0.5)=1$,</span> which is 0.735.</p></div>
 <p><b>Remark.</b> Capacity is a maximum over <span class=nw>$p(x)$,</span> and the distributions $p(x)$ form a convex set. By (2), $I(X;Y)$ is concave on this set. Every local maximum of a concave function on a convex set is a global maximum (Source: Boyd and Vandenberghe, Convex Optimization, 4.2.2). So a search that reaches a local maximum has found a distribution that achieves the capacity. The maximizing distribution need not be unique.</p>
 <p>Claim (2) has a practical meaning. The capacity of a channel is the top of a hill without separate lower peaks. So a method that climbs until it cannot climb further will find it. Claim (3) is important for compression with loss, in <a class=xr href="05-capacity-in-the-frequency-domain.html#rd">5.4</a>.</p>
 <h4 class=ct>Program: Python <span class="r g">● easy</span></h4>

@@ -93,3 +93,5 @@
 :root[data-theme=dark] svg [fill="#b89b4a"]{fill:#c9ae62}
 :root[data-theme=dark] svg [stroke="#b89b4a"]{stroke:#c9ae62}
 :root[data-theme=dark] svg [style*="fill:#4a5a51"]{fill:#a8b5ad!important}
+
+div.ex{background:#1b2430;border-color:#6f9bd1}div.ex span.pat-t{color:#9cc2ee}

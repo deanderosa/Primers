@@ -111,3 +111,5 @@ h2,h3,h4{break-after:avoid}
 
 .top .all{font-weight:400}.up{margin:0 0 8px;font-size:15px}.up a{text-decoration:none}
 .parthd{font-size:22px;margin:30px 0 6px}.parthd span{font-size:14px;font-weight:500;color:var(--dim);margin-left:12px}
+
+.box.ex{background:none;border:1px solid var(--line);border-left:4px solid var(--sup)}.box.ex h4{color:var(--sup)}.box.nonex{background:none;border:1px dashed var(--dim)}.box.nonex h4{color:var(--dim)}

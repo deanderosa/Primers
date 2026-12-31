@@ -93,3 +93,5 @@ h2,h3,h4{break-after:avoid}
 }
 
 .top .all{font-weight:400}.up{margin:0 0 8px;font-size:15px}.up a{text-decoration:none}
+
+.box.ex{background:none;border:1px solid var(--line);border-left:4px solid var(--sup)}.box.ex h4{color:var(--sup)}.box.nonex{background:none;border:1px dashed var(--dim)}.box.nonex h4{color:var(--dim)}

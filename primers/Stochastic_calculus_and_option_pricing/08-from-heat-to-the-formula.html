@@ -102,7 +102,7 @@ Multiply by <span class=nw>$e^{rt}$.</span> ∎</div>
 <p>$S_T&gt;K$ means <span class=nw>$Z&gt;-d_2$,</span> with $d_2=\frac{\ln(S/K)+(r-\frac12\sigma^2)T}{\sigma\sqrt T}$ (Exercise 5.2.2). So</p>
 <div class=eq>$$\begin{aligned}C&=e^{-rT}\,E\big[(S_T-K)\mathbf 1\{Z&gt;-d_2\}\big]\\&=e^{-rT}\,S\,e^{(r-\frac12\sigma^2)T}\,E\big[e^{\sigma\sqrt T\,Z}\mathbf 1\{Z&gt;-d_2\}\big]-e^{-rT}K\,P(Z&gt;-d_2)\end{aligned}$$</div>
 <p>By Exercise 1.1.2 with $a=\sigma\sqrt T$ and <span class=nw>$c=-d_2$,</span> the first average is $e^{\frac12\sigma^2T}N(\sigma\sqrt T+d_2)$. All the exponentials in front of $S$ cancel. What remains is the same two terms as in <a class=xr href="#s82">8.2</a>, with <span class=nw>$d_1=d_2+\sigma\sqrt T$.</span></p>
-<div class="box warn"><h4>Common misconception</h4>
+<div class="box mis"><h4>Common misconception</h4>
 <p>"Black–Scholes assumes that stocks grow at the risk-free rate." It assumes no such thing. The real drift $\mu$ can be anything. It cancels in the hedge, and the drift $r$ appears only as a way to write the answer.</p>
 </div>
 <h4 class=st>Self-test 8.3</h4>
@@ -125,8 +125,8 @@ Multiply by <span class=nw>$e^{rt}$.</span> ∎</div>
 <p><b>Each piece has a meaning,</b> so the formula can be read and not only used:</p>
 <div class="scroll"><table class=stack><thead><tr><th>Piece</th><th>Meaning</th></tr></thead><tbody><tr><td>$N(d_2)$</td><td>The pretend probability that the option is used, $S_T&gt;K$</td></tr><tr><td>$Ke^{-rT}N(d_2)$</td><td>Today's value of what you expect to pay</td></tr><tr><td>$S\,N(d_1)$</td><td>Today's value of the share that you receive, counted only if you use the option</td></tr><tr><td>$N(d_1)$</td><td><span class=nw>$\Delta$,</span> the number of shares in the hedge (<a class=xr href="09-using-it-and-breaking-it.html#s91">9.1</a>). It is also a probability, as <a class=xr href="#s85">8.5</a> shows</td></tr><tr><td>$S\,N(d_1)-Ke^{-rT}N(d_2)$</td><td>The copy itself: $N(d_1)$ shares, paid partly with borrowed money</td></tr></tbody></table></div>
 <p><b>The answer to the question.</b> Nobody asks where the price is going, because the seller of the option does not bet on it. The seller holds $N(d_1)$ shares, and adjusts this number as the price moves. What the hedge costs depends on how much the price <em>shakes</em>, because every shake forces a trade: buy after a rise, sell after a fall. <b>So the price of an option is the cost of making it.</b></p>
-<p><b>Example, by hand.</b> <span class=nw>$S=100$,</span> <span class=nw>$K=100$,</span> <span class=nw>$r=5\%$,</span> <span class=nw>$\sigma=20\%$,</span> <span class=nw>$T=1$:</span></p>
-<div class=eq>$$\begin{aligned}d_1&=\frac{0+(0.05+0.02)}{0.2}=0.35,\qquad d_2=0.15\\N(d_1)&=0.6368,\qquad N(d_2)=0.5596\\C&=100(0.6368)-95.12(0.5596)=63.68-53.23=10.45\end{aligned}$$</div>
+<div class="box ex"><h4>Example, by hand</h4><p><span class=nw>$S=100$,</span> <span class=nw>$K=100$,</span> <span class=nw>$r=5\%$,</span> <span class=nw>$\sigma=20\%$,</span> <span class=nw>$T=1$:</span></p>
+<div class=eq>$$\begin{aligned}d_1&=\frac{0+(0.05+0.02)}{0.2}=0.35,\qquad d_2=0.15\\N(d_1)&=0.6368,\qquad N(d_2)=0.5596\\C&=100(0.6368)-95.12(0.5596)=63.68-53.23=10.45\end{aligned}$$</div></div>
 <p>By parity, <span class=nw>$P=10.45-100+95.12=5.57$.</span> The tree of <a class=xr href="06-money-options-and-free-lunches.html#s64">6.4</a> with 500 steps gave 10.45 as well.</p>
 <details class="box steps" id=m-bs><summary>Steps: pricing a European option</summary><div>
 <p><b>Use it when</b> you have <span class=nw>$S$,</span> <span class=nw>$K$,</span> <span class=nw>$r$,</span> $\sigma$ and <span class=nw>$T$.</span></p>
