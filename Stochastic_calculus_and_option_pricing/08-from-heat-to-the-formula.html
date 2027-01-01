@@ -47,7 +47,7 @@
 <div class=eq>$$G(x-y,\tau)=\frac1{\sqrt{4\pi\tau}}\,e^{-(x-y)^2/4\tau}$$</div>
 <div class="box thm" id=L-8-0>
 <div class=p><b>Lemma</b> (the heat kernel). For fixed $y$ and <span class=nw>$\tau&gt;0$,</span> $G$ solves <span class=nw>$G_\tau=G_{xx}$.</span> Let $f$ be continuous with <span class=nw>$|f(y)|\le Ce^{c|y|}$</span> for some constants $C$ and <span class=nw>$c$.</span> Then <span class=nw>$\int f(y)\,G(x-y,\tau)\,dy\to f(x)$</span> as <span class=nw>$\tau\to0$.</span></div>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 2.10. <a href="https://en.wikipedia.org/wiki/Heat_kernel">Wikipedia, Heat kernel</a>.</p></div>
 <details class="box proof"><summary>Proof of the heat-kernel lemma <span class="r b">■ medium</span></summary><div>
 <p>Write $s=x-y$. Then</p>
 <div class=eq>$$G_\tau=\Big(-\frac1{2\tau}+\frac{s^2}{4\tau^2}\Big)G,\qquad G_x=-\frac s{2\tau}\,G$$</div>
@@ -88,7 +88,7 @@
 <p>The heat equation was one road to the answer. There is a second one, which starts from the tree. In <a class=xr href="06-money-options-and-free-lunches.html#s64">6.4</a> the price was an average with a pretend probability. This is still true in continuous time, and it gives the formula in half a page.</p>
 <div class="box thm" id=L-8-1>
 <div class=p><b>Theorem 8.1</b> (risk-neutral pricing). Let $V(S,t)$ solve the Black–Scholes equation for <span class=nw>$S&gt;0$</span> and <span class=nw>$0\le t&lt;T$,</span> with continuous derivatives $V_t$, $V_S$ and <span class=nw>$V_{SS}$,</span> and with the end value $V(S,T)=g(S)$. Let $\tilde S$ be the stock with the drift $r$ in the place of <span class=nw>$\mu$,</span> with the same <span class=nw>$\sigma$,</span> and assume that $\tilde E\int_0^T(\tilde S_tV_S)^2\,dt&lt;\infty$. Then $$V(S,t)=e^{-r(T-t)}\,\tilde E\big[g(S_T)\big]$$ where $\tilde E$ is the average over $\tilde S$ started at $S$ at time $t$. By <a class=xr href="07-hedging-without-rest.html#s71">7.1</a>, this $V$ is the value of an option with the payoff $g(S_T)$.</div>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 4.3 (Theorem 4.3.1, Feynman–Kac formula) and Section 5.5. <a href="https://en.wikipedia.org/wiki/Black–Scholes_equation">Wikipedia, Black–Scholes equation</a>.</p></div>
 <details class="box proof"><summary>Proof, from the Black–Scholes equation <span class="r b">■ medium</span></summary><div>
 <div class=p>Let $\tilde S$ be a stock with drift <span class=nw>$r$:</span> $d\tilde S=r\tilde S\,dt+\sigma\tilde S\,dW$. Let $V$ solve the equation with the end value <span class=nw>$g$.</span> Look at the discounted value <span class=nw>$M_t=e^{-rt}V(\tilde S_t,t)$.</span> By Itô's lemma and the product rule:
 $$\begin{aligned}dM&=e^{-rt}\Big(-rV+V_t+r\tilde SV_S+\tfrac12\sigma^2\tilde S^2V_{SS}\Big)dt+e^{-rt}\sigma\tilde SV_S\,dW\\&=0\cdot dt+e^{-rt}\sigma\tilde SV_S\,dW\end{aligned}$$
@@ -120,7 +120,7 @@ Multiply by <span class=nw>$e^{rt}$.</span> ∎</div>
 <p><b>Theorem 8.2</b> (Black–Scholes formula). A European call and put with strike <span class=nw>$K$,</span> on a stock without dividends, with $T$ years to expiry, are worth</p>
 <div class=eq>$$\boxed{\begin{aligned}C&=S\,N(d_1)-Ke^{-rT}N(d_2)\\P&=Ke^{-rT}N(-d_2)-S\,N(-d_1)\end{aligned}}$$</div>
 <div class=eq>$$d_1=\frac{\ln(S/K)+(r+\frac12\sigma^2)T}{\sigma\sqrt T},\qquad d_2=d_1-\sigma\sqrt T$$</div>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 5.4. <a href="https://en.wikipedia.org/wiki/Black–Scholes_model">Wikipedia, Black–Scholes model</a>.</p></div>
 <p>The call was derived twice, in <a class=xr href="#s82">8.2</a> and in <a class=xr href="#s83">8.3</a>. The put follows from parity, with <span class=nw>$1-N(d)=N(-d)$.</span> The complete statement, with every assumption and a proof without gaps, is in <a class=xr href="11-the-proofs-in-full.html#s117">11.7</a>.</p>
 <p><b>Each piece has a meaning,</b> so the formula can be read and not only used:</p>
 <div class="scroll"><table class=stack><thead><tr><th>Piece</th><th>Meaning</th></tr></thead><tbody><tr><td>$N(d_2)$</td><td>The pretend probability that the option is used, $S_T&gt;K$</td></tr><tr><td>$Ke^{-rT}N(d_2)$</td><td>Today's value of what you expect to pay</td></tr><tr><td>$S\,N(d_1)$</td><td>Today's value of the share that you receive, counted only if you use the option</td></tr><tr><td>$N(d_1)$</td><td><span class=nw>$\Delta$,</span> the number of shares in the hedge (<a class=xr href="09-using-it-and-breaking-it.html#s91">9.1</a>). It is also a probability, as <a class=xr href="#s85">8.5</a> shows</td></tr><tr><td>$S\,N(d_1)-Ke^{-rT}N(d_2)$</td><td>The copy itself: $N(d_1)$ shares, paid partly with borrowed money</td></tr></tbody></table></div>
@@ -153,7 +153,7 @@ Multiply by <span class=nw>$e^{rt}$.</span> ∎</div>
 <p>and $J$ has the binomial distribution with parameters $m$ and <span class=nw>$q$.</span> So the logarithm of the price is a random walk, and we know what happens to random walks.</p>
 <div class="box thm" id=L-8-3>
 <p><b>Theorem 8.3</b> (from the tree to the formula). As <span class=nw>$m\to\infty$,</span> the prices of the call and the put in the tree tend to the Black–Scholes prices.</p>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 4.4 (binomial approximations). <a href="https://en.wikipedia.org/wiki/Black–Scholes_model">Wikipedia, Black–Scholes model</a>.</p></div>
 <details class="box proof"><summary>Proof, with nothing but the central limit theorem <span class="r k">◆ hard</span></summary><div>
 <div class=p><b>Lemma 1 (mean and variance).</b> The binomial has the mean $mq$ and the variance <span class=nw>$mq(1-q)$.</span> With $q=\frac12+\frac{r-\frac12\sigma^2}{2\sigma}\sqrt{\Delta t}+\dots$ from Exercise 6.4.3,
 $$\begin{aligned}\tilde E\Big[\ln\frac{S_T}S\Big]&=\sigma\sqrt{\Delta t}\;m\,(2q-1)\ \to\ \big(r-\tfrac12\sigma^2\big)T\\\operatorname{Var}\Big[\ln\frac{S_T}S\Big]&=4\sigma^2\,\Delta t\;m\,q(1-q)\ \to\ \sigma^2T\end{aligned}$$

@@ -19,7 +19,7 @@
 <p><b>That $V_S=N(d_1)$ looks obvious, but it needs a proof,</b> because $S$ also hides inside $d_1$ and <span class=nw>$d_2$.</span> The extra terms that this produces cancel, thanks to one identity.</p>
 <div class="box thm" id=L-9-1>
 <p><b>Theorem 9.1.</b> $S\,\varphi(d_1)=Ke^{-rT}\varphi(d_2)$.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Black–Scholes_model">Wikipedia, Black–Scholes model</a>.</p></div>
 <details class="box proof"><summary>Proof, and the delta <span class="r g">● easy</span></summary><div>
 <div class=p>Use $d_2=d_1-\sigma\sqrt T$ in the exponent:
 $$\begin{aligned}\frac{\varphi(d_2)}{\varphi(d_1)}&=e^{-\frac12(d_2^2-d_1^2)}\\&=e^{\,d_1\sigma\sqrt T-\frac12\sigma^2T}\\&=e^{\ln(S/K)+rT}\\&=\frac SKe^{rT}\end{aligned}$$
@@ -38,7 +38,7 @@ $$V_S=N(d_1)+\underbrace{\big[S\varphi(d_1)-Ke^{-rT}\varphi(d_2)\big]}_{=0}\,d'=
 <p>Four of the five inputs are known: <span class=nw>$S$,</span> <span class=nw>$K$,</span> $T$ and <span class=nw>$r$.</span> Only $\sigma$ is a guess. But the option has a market price. So turn the question around: <b>which $\sigma$ makes the formula give the market price?</b></p>
 <div class="box thm" id=L-9-2>
 <p><b>Definition 9.2</b> (implied volatility). The <b>implied volatility</b> of an option with the market price $C^*$ is the solution $\sigma$ of <span class=nw>$C(\sigma)=C^*$.</span></p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Implied_volatility">Wikipedia, Implied volatility</a>.</p></div>
 <p><b>It exists and is unique,</b> because the vega is positive. The price is continuous in <span class=nw>$\sigma$,</span> and it rises strictly with <span class=nw>$\sigma$,</span> from $\max(S-Ke^{-rT},0)$ at $\sigma\to0$ to $S$ as <span class=nw>$\sigma\to\infty$.</span> So by the intermediate value theorem, every market price strictly between these two limits belongs to exactly one <span class=nw>$\sigma$.</span> There is no formula for it, so use Newton's method:</p>
 <div class=eq>$$\sigma_{n+1}=\sigma_n-\frac{C(\sigma_n)-C^*}{\text{vega}(\sigma_n)}$$</div>
 <div class="box ex"><h4>Example</h4><p>The standard call trades at <span class=usd>​$</span>12.00 and not at <span class=usd>​$</span>10.45. Start with <span class=nw>$\sigma_0=0.30$:</span> $C=14.231$ and vega <span class=nw>$=37.94$.</span> So $\sigma_1=0.30-\frac{2.231}{37.94}=0.2412$. The next step gives 0.24112, and the following ones do not change it. The implied volatility is 24.1%.</p></div>

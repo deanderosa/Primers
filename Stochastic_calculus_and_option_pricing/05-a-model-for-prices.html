@@ -20,7 +20,7 @@
 <div class=eq>$$\frac{dS}S=\mu\,dt+\sigma\,dW$$</div>
 <div class="box thm" id=L-5-1>
 <div class=p><b>Definition 5.1</b> (geometric Brownian motion). A price $S_t$ with $S_0&gt;0$ is a <b>geometric Brownian motion</b> if $$dS=\mu S\,dt+\sigma S\,dW$$ with constants $\mu$ (the <b>drift</b>, per year) and $\sigma$ (the <b>volatility</b>, per square root of a year). Theorem 5.2 below shows that $S_t&gt;0$ for all $t$, so the model answers the first objection.</div>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 3.4 (geometric Brownian motion). <a href="https://en.wikipedia.org/wiki/Geometric_Brownian_motion">Wikipedia, Geometric Brownian motion</a>.</p></div>
 <p><b>The units matter.</b> $\mu\,dt$ must be a pure number, so $\mu$ has the unit 1/year. $\sigma\,dW$ must be one too, and $dW$ has the unit <span class=nw>$\sqrt{\text{year}}$.</span> So $\sigma$ has the unit <span class=nw>$1/\sqrt{\text{year}}$.</span> "A volatility of 20%" means that the return over one year has a standard deviation of about 20%.</p>
 <p><b>What the model assumes.</b> The equation is short, but it contains strong claims about the world. It is worth listing them now, because Section 9 comes back to each one.</p>
 <div class="scroll"><table class=stack><thead><tr><th>Assumption</th><th>What it rules out</th></tr></thead><tbody><tr><td>Returns over separate times are independent</td><td>Trends and memory</td></tr><tr><td>$\sigma$ is constant</td><td>Calm and nervous periods</td></tr><tr><td>The path is continuous</td><td>Jumps, for example at night or in a crash</td></tr><tr><td>Increments are normal</td><td>Fat tails</td></tr></tbody></table></div>
@@ -40,7 +40,7 @@
 <p><b>Theorem 5.2.</b> Let $S_0&gt;0$. The process</p>
 <div class=eq>$$\boxed{S_t=S_0\,e^{(\mu-\frac12\sigma^2)t+\sigma W_t}}$$</div>
 <p>is positive, and it is a geometric Brownian motion. Every positive solution of <span class=nw>$dS=\mu S\,dt+\sigma S\,dW$</span> with the start $S_0$ is equal to it.</p>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 3.3 and Section 3.4 (geometric Brownian motion). <a href="https://en.wikipedia.org/wiki/Geometric_Brownian_motion">Wikipedia, Geometric Brownian motion</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 5.2 <span class="r b">■ medium</span></summary><div>
 <p><b>Positive.</b> An exponential is positive, and $S_0&gt;0$.</p>
 <p><b>It solves the equation.</b> Let <span class=nw>$f(x,t)=S_0e^{(\mu-\frac12\sigma^2)t+\sigma x}$.</span> Then</p>

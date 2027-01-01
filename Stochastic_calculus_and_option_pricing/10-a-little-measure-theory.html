@@ -32,7 +32,7 @@
 <p>What do we expect of a "size"? It should never be negative, the empty set should have the size 0, and the sizes of separate pieces should add up. The last requirement needs one decision: for <em>how many</em> pieces?</p>
 <div class="box thm" id=L-10-1>
 <div class=p><b>Definition 10.1</b> (measure space). Let $\Omega$ be a set. A <b>σ-algebra</b> $\mathcal F$ is a collection of subsets of $\Omega$ that contains <span class=nw>$\Omega$,</span> and that contains with each set also its complement, and with each sequence of sets also their union. A <b>measure</b> is a function $\mu$ on $\mathcal F$ with values in <span class=nw>$[0,\infty]$,</span> with <span class=nw>$\mu(\emptyset)=0$,</span> and with $$\mu\Big(\bigcup_{i=1}^\infty A_i\Big)=\sum_{i=1}^\infty\mu(A_i)$$ for every sequence of sets that do not overlap. If <span class=nw>$\mu(\Omega)=1$,</span> it is a <b>probability measure</b>, and is written <span class=nw>$P$.</span></div>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 1.1 and Section 5.1. Rudin, Principles of Mathematical Analysis, 3rd ed., 11.12. <a href="https://en.wikipedia.org/wiki/Sigma-algebra">Wikipedia, Sigma-algebra</a>.</p></div>
 <div class="box note"><h4>Reading the definition</h4>
 <p>"σ" stands for "a sequence of". So the decision was: pieces may be added up as long as you can number them 1, 2, 3, and so on. The σ-algebra is the list of sets whose size we are allowed to ask for. In probability they are called <b>events</b>, and $\Omega$ is the set of all outcomes.</p>
 </div>
@@ -41,7 +41,7 @@
 <div class="box nonex"><h4>Non-example</h4><p>Let $\mu(A)=0$ if $A$ is finite, and $\mu(A)=1$ if not, for sets of whole numbers. The set $\{1,2,3,\dots\}$ is a union of single points of size 0, but would have the size 1. So this is not a measure. For the same reason there is no fair way to "pick a whole number at random".</p></div>
 <div class="box thm" id=L-10-2>
 <p><b>Theorem 10.2.</b> Every set of numbers that can be written as a sequence, <span class=nw>$x_1,x_2,x_3,\dots$,</span> has the Lebesgue measure 0. So the rational numbers have the measure 0.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Lebesgue_measure">Wikipedia, Lebesgue measure</a>.</p></div>
 <details class="box proof"><summary>Proof, in two ways <span class="r b">■ medium</span></summary><div>
 <p><b>From the definition:</b> the set is the union of the single points <span class=nw>$\{x_i\}$.</span> A point lies inside intervals of any length <span class=nw>$\epsilon$,</span> so its measure is 0. Then the measure of the union is <span class=nw>$0+0+\dots=0$.</span></p>
 <p><b>With pictures:</b> choose any <span class=nw>$\epsilon&gt;0$.</span> Cover $x_1$ by an interval of length <span class=nw>$\frac\epsilon2$,</span> $x_2$ by one of length <span class=nw>$\frac\epsilon4$,</span> $x_3$ by one of length <span class=nw>$\frac\epsilon8$,</span> and so on. All together the intervals have at most the length <span class=nw>$\epsilon$,</span> and they cover every <span class=nw>$x_i$.</span> Since $\epsilon$ was arbitrary, the size is 0.</p>
@@ -65,7 +65,7 @@
 <p><b>The functions that we can integrate.</b> For each number <span class=nw>$y$,</span> we must be able to ask for the size of the set on which <span class=nw>$f&gt;y$.</span> A function for which all these sets belong to $\mathcal F$ is called <b>measurable</b>. In probability, a measurable function on $\Omega$ is called a <b>random variable</b>. So that is what a random variable is: a function of the outcome, about which it makes sense to ask "how likely is <span class=nw>$X&gt;y$?"</span></p>
 <div class="box thm" id=L-10-3>
 <p><b>Definition 10.3</b> (Lebesgue integral).</p>
-</div>
+<p class=src>Source: Rudin, Principles of Mathematical Analysis, 3rd ed., 11.21 and 11.22. <a href="https://en.wikipedia.org/wiki/Lebesgue_integration">Wikipedia, Lebesgue integration</a>.</p></div>
 <ol class=do><li><b>Few values.</b> If $f$ takes only the values <span class=nw>$a_1,\dots,a_n\ge0$,</span> on the sets <span class=nw>$A_1,\dots,A_n$,</span> then $\int f\,d\mu=\sum_ia_i\,\mu(A_i)$.</li><li><b>Not negative.</b> For <span class=nw>$f\ge0$,</span> take all functions $s\le f$ with few values, and let $\int f\,d\mu$ be the least upper bound of their integrals. It may be infinite.</li><li><b>Any sign.</b> Write $f=f^+-f^-$ with $f^+=\max(f,0)$ and <span class=nw>$f^-=\max(-f,0)$,</span> and let $\int f\,d\mu=\int f^+d\mu-\int f^-d\mu$, if at least one of them is finite.</li></ol>
 <p><b>Two facts</b> that the proofs below use. For <em>integrable</em> functions, which are the measurable $f$ with <span class=nw>$\int|f|\,d\mu&lt;\infty$,</span> the integral is <b>linear</b>, $\int(af+bh)=a\int f+b\int h$, and <b>monotone</b>, so $f\le h$ gives <span class=nw>$\int f\le\int h$.</span> Monotonicity also holds for $0\le f\le h$ when the integrals are infinite. I use both facts without proof (Axler, 3A).</p>
 <p><b>The average is an integral.</b> With a probability measure,</p>
@@ -75,7 +75,7 @@
 <p><b>The horizontal slices have a formula of their own.</b></p>
 <div class="box thm" id=L-10-4>
 <div class=p><b>Theorem 10.4</b> (layer cake). For <span class=nw>$X\ge0$,</span> $$E[X]=\int_0^\infty P(X&gt;y)\,dy$$</div>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Expected_value">Wikipedia, Expected value</a>.</p></div>
 <details class="box proof"><summary>Proof <span class="r g">● easy</span></summary><div>
 <div class=p>Write the number $X$ as the length of the interval from 0 to <span class=nw>$X$:</span> $X=\int_0^\infty\mathbf 1\{y&lt;X\}\,dy$. Take the average on both sides, and exchange the two integrals:
 $$\begin{aligned}E[X]&=E\int_0^\infty\mathbf 1\{X&gt;y\}\,dy\\&=\int_0^\infty E\big[\mathbf 1\{X&gt;y\}\big]\,dy\\&=\int_0^\infty P(X&gt;y)\,dy\end{aligned}$$
@@ -101,7 +101,7 @@ The exchange is allowed because nothing here is negative, and the function $(\om
 <p>The missing dollar sits in a loss that becomes ever rarer and ever larger. In the limit it has the probability 0, and so the average no longer sees it. <b>An average can leak away through events that become rare and huge at the same time.</b> The two great theorems of Lebesgue's theory say when this cannot happen.</p>
 <div class="box thm" id=L-10-5>
 <p><b>Theorem 10.5</b> (monotone convergence). If the $f_n$ are measurable, $0\le f_1\le f_2\le\dots$ and <span class=nw>$f_n\to f$,</span> then <span class=nw>$\int f_n\,d\mu\to\int f\,d\mu$.</span></p>
-</div>
+<p class=src>Source: Rudin, Principles of Mathematical Analysis, 3rd ed., 11.28. <a href="https://en.wikipedia.org/wiki/Monotone_convergence_theorem">Wikipedia, Monotone convergence theorem</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 10.5 <span class="r k">◆ hard</span></summary><div>
 <div class=p>The integral is monotone (10.3), so the integrals $\int f_n$ grow, and never exceed <span class=nw>$\int f$.</span> So they have a limit <span class=nw>$L\le\int f$,</span> which may be infinite. We show that <span class=nw>$L\ge\int f$.</span>
 Take any function $s\le f$ with few values, and a number <span class=nw>$c&lt;1$.</span> Let $A_n$ be the set on which <span class=nw>$f_n\ge c\,s$.</span> Since $f_n$ rises to $f\ge s&gt;cs$ wherever <span class=nw>$s&gt;0$,</span> these sets grow, and their union is everything. On $A_n$ we have <span class=nw>$f_n\ge cs$,</span> so
@@ -110,7 +110,7 @@ Let <span class=nw>$n\to\infty$.</span> By continuity from below (Exercise 10.2.
 </div></details>
 <div class="box thm" id=L-10-6>
 <p><b>Theorem 10.6</b> (dominated convergence). If the $f_n$ are measurable, <span class=nw>$f_n\to f$,</span> and if there is <em>one</em> function $g$ with $|f_n|\le g$ for all $n$ and <span class=nw>$\int g\,d\mu&lt;\infty$,</span> then <span class=nw>$\int f_n\,d\mu\to\int f\,d\mu$.</span></p>
-</div>
+<p class=src>Source: Rudin, Principles of Mathematical Analysis, 3rd ed., 11.32. <a href="https://en.wikipedia.org/wiki/Dominated_convergence_theorem">Wikipedia, Dominated convergence theorem</a>.</p></div>
 <details class="box proof"><summary>Proof: By way of Fatou's lemma <span class="r b">■ medium</span></summary><div>
 <p><b>Fatou's lemma:</b> for <span class=nw>$h_n\ge0$,</span> $\int\liminf h_n\,d\mu\le\liminf\int h_n\,d\mu$. (The $\liminf$ is the limit of $\inf_{k\ge n}h_k$ as <span class=nw>$n\to\infty$,</span> the lowest level to which the sequence keeps returning.) Indeed, $i_n=\inf_{k\ge n}h_k$ grows with <span class=nw>$n$,</span> so by monotone convergence <span class=nw>$\int\liminf h_n=\lim\int i_n$.</span> And <span class=nw>$i_n\le h_n$,</span> so <span class=nw>$\lim\int i_n\le\liminf\int h_n$.</span></p>
 <div class=p><b>The theorem:</b> $|f|\le g$ too, so $f$ and all $f_n$ are integrable, and the integral is linear for them (see the facts after Definition 10.3). We have $g+f_n\ge0$ and <span class=nw>$g-f_n\ge0$.</span> Apply Fatou's lemma to both:
@@ -134,16 +134,16 @@ Here $\int g$ is finite, so it may be subtracted. The result is $\limsup\int f_n
 <p><b>Information is a list of questions that you can answer.</b> Flip a coin twice. There are four outcomes: HH, HT, TH, TT. After the first flip you can answer the question "was the first flip heads?", but not "were both heads?". The events that you can decide are <span class=nw>$\emptyset$,</span> <span class=nw>$\{HH,HT\}$,</span> $\{TH,TT\}$ and <span class=nw>$\Omega$.</span> This list is a σ-algebra, called <span class=nw>$\mathcal F_1$.</span> After the second flip you can decide all 16 subsets, which form <span class=nw>$\mathcal F_2$.</span></p>
 <div class="box thm" id=L-10-7>
 <p><b>Definition 10.7</b> (filtration). A growing family of σ-algebras $\mathcal F_0\subset\mathcal F_1\subset\mathcal F_2\subset\dots$, or $\mathcal F_t$ in continuous time, is called a <b>filtration</b>. $\mathcal F_t$ contains the events that are decided by time <span class=nw>$t$.</span> A process is <b>adapted</b> if its value at time $t$ can be read off from <span class=nw>$\mathcal F_t$.</span></p>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 1.1. <a href="https://en.wikipedia.org/wiki/Filtration_(probability_theory)">Wikipedia, Filtration (probability theory)</a>.</p></div>
 <p>"Adapted" is the precise form of the rule from <a class=xr href="02-the-random-walk.html#s22">2.2</a> and <a class=xr href="04-itos-calculus.html#s41">4.1</a> that a bet may depend on the past only.</p>
 <div class="box thm" id=L-10-8>
 <div class=p><b>Definition 10.8</b> (conditional expectation). $E[Y\mid\mathcal G]$ is the random variable that can be read off from <span class=nw>$\mathcal G$,</span> and that has the same average as $Y$ on every event of <span class=nw>$\mathcal G$:</span> $$E\big[E[Y\mid\mathcal G]\,\mathbf 1_A\big]=E[Y\,\mathbf 1_A]\qquad\text{for all }A\in\mathcal G$$ (It exists if <span class=nw>$E|Y|&lt;\infty$,</span> and is unique up to events of probability 0.)</div>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 1.1. <a href="https://en.wikipedia.org/wiki/Conditional_expectation">Wikipedia, Conditional expectation</a>.</p></div>
 <div class="box ex"><h4>Example</h4><p>Two flips pay 8 for HH, 2 for HT, 3 for TH and 1 for TT. After the first flip, you know in which half you are, but not where in it. The best guess is constant on each half, and equal to the average there: 5 on <span class=nw>$\{HH,HT\}$,</span> and 2 on <span class=nw>$\{TH,TT\}$.</span> <b>A best guess is an average over what you cannot yet distinguish.</b></p></div>
 <p><b>It is also a projection.</b> Think of random variables with $E[Y^2]&lt;\infty$ as vectors, with the inner product <span class=nw>$\langle X,Y\rangle=E[XY]$.</span> The variables that can be read off from $\mathcal G$ form a flat subspace.</p>
 <div class="box thm" id=L-10-9>
 <p><b>Theorem 10.9.</b> $E[Y\mid\mathcal G]$ is the point of that subspace that lies closest to <span class=nw>$Y$.</span> It minimizes the average squared error $E[(Y-X)^2]$ among all $X$ that use only the information <span class=nw>$\mathcal G$.</span></p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Conditional_expectation">Wikipedia, Conditional expectation</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 10.9 <span class="r k">◆ hard</span></summary><div>
 <div class=p>Let <span class=nw>$\hat Y=E[Y\mid\mathcal G]$,</span> and let $X$ be any other guess that uses only <span class=nw>$\mathcal G$.</span> Split the error:
 $$E[(Y-X)^2]=E[(Y-\hat Y)^2]+2E\big[(Y-\hat Y)(\hat Y-X)\big]+E[(\hat Y-X)^2]$$
@@ -173,7 +173,7 @@ This is the theorem of Pythagoras, with $Y-\hat Y$ at a right angle to the subsp
 <p><b>In general,</b> the ratio of two measures is again a function.</p>
 <div class="box thm" id=L-10-10>
 <div class=p><b>Theorem 10.10</b> (Radon–Nikodym). Let $P$ and $Q$ be probability measures on the same <span class=nw>$\mathcal F$.</span> Suppose that every event that has the probability 0 under $P$ also has the probability 0 under <span class=nw>$Q$.</span> Then there is a random variable $L\ge0$ with $$E_Q[X]=E_P[L\,X]\qquad\text{for all }X\ge0$$ It is called the <b>density</b> of $Q$ with respect to <span class=nw>$P$,</span> and is written <span class=nw>$L=\dfrac{dQ}{dP}$.</span> (I use this theorem without proof.)</div>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Theorem 5.1.1 (Radon–Nikodym). <a href="https://en.wikipedia.org/wiki/Radon–Nikodym_theorem">Wikipedia, Radon–Nikodym theorem</a>.</p></div>
 <p>You know one example well. A probability density in the ordinary sense is <span class=nw>$\frac{dP}{d\lambda}$,</span> the ratio of a probability measure to the length measure.</p>
 <p><b>For the stock,</b> let $\theta=\frac{\mu-r}\sigma$ be the market price of risk from Hard set 3. By the change of drift in Hard set 2,</p>
 <div class=eq>$$\boxed{L=\frac{dQ}{dP}=e^{-\theta W_T-\frac12\theta^2T}}$$</div>
@@ -182,7 +182,7 @@ This is the theorem of Pythagoras, with $Y-\hat Y$ at a right angle to the subsp
 <p><b>What the two measures must agree on.</b> They may disagree about every number except one: they must have the same <em>impossible</em> events.</p>
 <div class="box thm" id=L-10-11>
 <p><b>Theorem 10.11</b> (the easy half of the fundamental theorem of asset pricing). Suppose that a measure $Q$ has the same events of probability 0 as <span class=nw>$P$,</span> and that under $Q$ every discounted price is a martingale. Then there is no arbitrage among strategies whose discounted gains are true martingales under <span class=nw>$Q$.</span></p>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 5.4 and Section 5.6. <a href="https://en.wikipedia.org/wiki/Fundamental_theorem_of_asset_pricing">Wikipedia, Fundamental theorem of asset pricing</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 10.11 <span class="r b">■ medium</span></summary><div>
 <p>Let a strategy start with <span class=nw>$X_0=0$,</span> and end with $X_T\ge0$ almost surely. Its discounted value is a martingale under <span class=nw>$Q$,</span> so <span class=nw>$E_Q[e^{-rT}X_T]=X_0=0$.</span> A variable that is never negative and has the average 0 is 0 almost surely (Exercise 10.3.2). So <span class=nw>$Q(X_T&gt;0)=0$.</span> Since $P$ and $Q$ have the same impossible events, $P(X_T&gt;0)=0$ as well. The strategy never wins anything, so it is not an arbitrage. ∎</p>
 </div></details>

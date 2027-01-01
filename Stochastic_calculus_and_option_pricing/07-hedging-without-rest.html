@@ -29,7 +29,7 @@
 <div class="box thm" id=L-7-1>
 <p><b>Theorem 7.1</b> (Black–Scholes equation; Black and Scholes 1973, Merton 1973). In a frictionless market without arbitrage, where $S$ is a geometric Brownian motion with volatility <span class=nw>$\sigma$,</span> the value of an option that depends on $S$ and $t$ satisfies</p>
 <div class=eq>$$\boxed{\frac{\partial V}{\partial t}+\frac12\sigma^2S^2\frac{\partial^2V}{\partial S^2}+rS\frac{\partial V}{\partial S}-rV=0}$$</div>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 5.5 (Theorem 5.5.1). <a href="https://en.wikipedia.org/wiki/Black–Scholes_equation">Wikipedia, Black–Scholes equation</a>.</p></div>
 <p><b>What is not in the equation</b> is the drift <span class=nw>$\mu$.</span> So two people who disagree completely about the future of the stock must still agree on the price of the option, provided that they agree on <span class=nw>$\sigma$.</span> This is fortunate, because $\sigma$ can be measured well and $\mu$ cannot (<a class=xr href="05-a-model-for-prices.html#s53">5.3</a>).</p>
 <p><b>What distinguishes a call from a put,</b> if both satisfy the same equation? Only the value at expiry, which is $V(S,T)=(S-K)^+$ for the call and $(K-S)^+$ for the put. As always, a differential equation needs such a condition before it has one definite solution.</p>
 <details class="box proof"><summary>Why "keep Δ fixed" is allowed: the careful version <span class="r k">◆ hard</span></summary><div>
@@ -51,7 +51,7 @@ Subtract the two: <span class=nw>$d(X-V)=r(X-V)\,dt$,</span> and <span class=nw>
 <p>Before we solve the equation, it is worth reading it, because it says in one line what an option trader does all day. Its derivatives have names in the market.</p>
 <div class="box thm" id=L-7-2>
 <p><b>Definition 7.2</b> (three Greeks). <b>Delta</b> is <span class=nw>$\Delta=V_S$,</span> the shares that you hold as a hedge. <b>Gamma</b> is <span class=nw>$\Gamma=V_{SS}$,</span> how fast delta changes. <b>Theta</b> is <span class=nw>$\Theta=V_t$,</span> the change of value as time passes and nothing else happens.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Greeks_(finance)">Wikipedia, Greeks (finance)</a>.</p></div>
 <p>For a hedged option with <span class=nw>$r=0$,</span> the equation says</p>
 <div class=eq>$$\Theta=-\tfrac12\sigma^2S^2\,\Gamma$$</div>
 <p><b>The left side is what you lose.</b> A call has <span class=nw>$\Theta&lt;0$,</span> so each quiet day makes it less valuable.</p>

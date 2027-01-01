@@ -19,7 +19,7 @@
 <div class="box thm" id=L-4-1>
 <p><b>Definition 4.1</b> (Itô integral). Let $H_t$ depend only on the past up to <span class=nw>$t$,</span> with <span class=nw>$E\int_0^TH_t^2\,dt&lt;\infty$.</span> The <b>Itô integral</b> is the limit of the gains from betting at the <em>start</em> of each step:</p>
 <div class=eq>$$\int_0^TH_t\,dW_t=\lim_{n\to\infty}\sum_{i=1}^nH_{t_{i-1}}\big(W_{t_i}-W_{t_{i-1}}\big)$$</div>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 3.2. <a href="https://en.wikipedia.org/wiki/Itô_integral">Wikipedia, Itô integral</a>.</p></div>
 <p>The limit is taken in the sense of <a class=xr href="03-brownian-motion.html#s32">3.2</a>: the average squared error goes to 0. That it exists is a theorem, which is proved in <a class=xr href="11-the-proofs-in-full.html#s114">11.4</a>.</p>
 <p><b>The start of the step is not a detail.</b> For an ordinary integral, it does not matter in the limit at which point of each step you evaluate the function. Here it does, as the next example shows.</p>
 <p><b>Example, in full: <span class=nw>$\int_0^TW\,dW$.</span></b> Ordinary calculus would say <span class=nw>$\frac12W_T^2$.</span> Let us compute. For each step, use the identity $a(b-a)=\frac12(b^2-a^2)-\frac12(b-a)^2$ with $a=W_{t_{i-1}}$ and <span class=nw>$b=W_{t_i}$:</span></p>
@@ -30,7 +30,7 @@
 <div class="box thm" id=L-4-2>
 <p><b>Theorem 4.2</b> (properties of the Itô integral). Let <span class=nw>$G_t=\int_0^tH\,dW$.</span> Then $G_t$ is a martingale, so <span class=nw>$E[G_t]=0$.</span> Its variance is</p>
 <div class=eq>$$E\Big[\Big(\int_0^tH_s\,dW_s\Big)^2\Big]=E\int_0^tH_s^2\,ds$$</div>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 3.2 (Proposition 3.2.1 and Theorem 3.2.6). <a href="https://en.wikipedia.org/wiki/Itô_integral">Wikipedia, Itô integral</a>.</p></div>
 <details class="box proof"><summary>Proof for the sums <span class="r b">■ medium</span></summary><div>
 <p>Write $\Delta W_i$ for the step $i$, $H_i$ for the bet at its start, and $G_k=\sum_{i\le k}H_i\Delta W_i$.</p>
 <div class=p><b>Variance:</b> square the sum. In a mixed term with <span class=nw>$i&lt;j$,</span> the factor $\Delta W_j$ is independent of all the others and has mean 0:
@@ -69,11 +69,11 @@ The first line is Jensen's inequality for the average, and the second is the tri
 <p>Prices need a more general version, because they also have a drift, and because $f$ may contain the time.</p>
 <div class="box thm" id=L-4-3>
 <div class=p><b>Definition 4.3</b> (Itô process). $X_t$ is an <b>Itô process</b> if it moves as $$dX_t=a_t\,dt+b_t\,dW_t$$ where $a_t$ (the <b>drift</b>) and $b_t$ (the <b>diffusion</b>) depend only on the past up to <span class=nw>$t$.</span> This is shorthand for $X_t=X_0+\int_0^ta_s\,ds+\int_0^tb_s\,dW_s$.</div>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 3.4. <a href="https://en.wikipedia.org/wiki/Itô_calculus">Wikipedia, Itô calculus</a>.</p></div>
 <div class="box thm" id=L-4-4>
 <p><b>Theorem 4.4</b> (Itô's lemma). Let <span class=nw>$dX=a\,dt+b\,dW$,</span> and let $f(x,t)$ have continuous derivatives <span class=nw>$f_t$,</span> <span class=nw>$f_x$,</span> <span class=nw>$f_{xx}$.</span> Then</p>
 <div class=eq>$$\boxed{df=\Big(f_t+a\,f_x+\tfrac12b^2f_{xx}\Big)dt+b\,f_x\,dW}$$</div>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Theorem 3.4.1 and Theorem 3.4.2 (Itô's formula). <a href="https://en.wikipedia.org/wiki/Itô's_lemma">Wikipedia, Itô's lemma</a>.</p></div>
 <details class="box proof"><summary>Derivation of Theorem 4.4 (sketch) <span class="r k">◆ hard</span></summary><div>
 <div class=p>Expand to second order in $dX$ and first order in <span class=nw>$dt$:</span>
 $$df=f_t\,dt+f_x\,dX+\tfrac12f_{xx}\,(dX)^2+\dots$$
@@ -86,7 +86,7 @@ $$\begin{aligned}df&=f_t\,dt+f_x(a\,dt+b\,dW)+\tfrac12f_{xx}b^2\,dt\\&=\Big(f_t+
 <p><b>Read the extra term.</b> The term $\frac12b^2f_{xx}$ is the gain from curvature. If $f$ is curved upward, a move up gains more than an equal move down loses. Since the noise moves in both directions all the time, this gain arrives steadily, like interest. It is the same correction that we had to find by hand in <a class=xr href="03-brownian-motion.html#s33">3.3</a>, and now the lemma supplies it.</p>
 <div class="box thm" id=L-4-5>
 <div class=p><b>Theorem 4.5</b> (product rule). For two Itô processes that are driven by the same <span class=nw>$W$,</span> with diffusions $b_X$ and <span class=nw>$b_Y$:</span> $$d(XY)=X\,dY+Y\,dX+b_Xb_Y\,dt$$</div>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Theorem 3.6.1 (stochastic product rule). <a href="https://en.wikipedia.org/wiki/Itô's_lemma">Wikipedia, Itô's lemma</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 4.5 <span class="r g">● easy</span></summary><div>
 <div class=p>Apply Theorem 4.4 with $f(x)=x^2$ to $X$, to $Y$ and to $X+Y$. The process $X+Y$ has the diffusion $b_X+b_Y$:
 $$\begin{aligned}d(X^2)&=2X\,dX+b_X^2\,dt\\d(Y^2)&=2Y\,dY+b_Y^2\,dt\\d\big((X+Y)^2\big)&=2(X+Y)(dX+dY)+(b_X+b_Y)^2\,dt\end{aligned}$$

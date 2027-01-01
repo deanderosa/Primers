@@ -16,7 +16,7 @@
 <p>With the tools of Section 1 we can study the simplest random path. Flip a fair coin again and again, and go up by 1 for heads and down by 1 for tails.</p>
 <div class="box thm" id=L-2-1>
 <p><b>Definition 2.1</b> (simple random walk). Let $X_1,X_2,\dots$ be independent, each $+1$ or $-1$ with probability <span class=nw>$\frac12$.</span> The <b>simple random walk</b> is $S_0=0$ and <span class=nw>$S_n=X_1+\dots+X_n$.</span></p>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 2.3. <a href="https://en.wikipedia.org/wiki/Random_walk">Wikipedia, Random walk</a>.</p></div>
 <p>Three properties follow at once from the independence of the coins:</p>
 <div class="scroll"><table class=stack><thead><tr><th>Property</th><th>Formula</th><th>Reason</th></tr></thead><tbody><tr><td>No drift</td><td>$E[S_n]=0$</td><td>Every step has mean 0</td></tr><tr><td>Spread</td><td>$\operatorname{Var}(S_n)=n$</td><td>Variances of independent steps add</td></tr><tr><td>Memoryless increments</td><td>$S_n-S_m$ is independent of the path up to $m$</td><td>It uses different coins</td></tr></tbody></table></div>
 <p><b>A fourth property is less obvious, and it is the most important one.</b> Add up the <em>squares</em> of the steps along one path:</p>
@@ -24,7 +24,7 @@
 <p>Although the path is random, this sum is not. Every path gives exactly <span class=nw>$n$,</span> whether it went up, down or nowhere, because the square removes the sign of the step. We will use this sum so often that it needs a name.</p>
 <div class="box thm" id=L-2-2>
 <p><b>Definition 2.2</b> (quadratic variation). The <b>quadratic variation</b> of a path up to time $n$ is the sum of the squares of its steps.</p>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 2.8. <a href="https://en.wikipedia.org/wiki/Quadratic_variation">Wikipedia, Quadratic variation</a>.</p></div>
 <div class="box ex"><h4>Example</h4><p>The paths $0,1,2,3$ and $0,1,0,1$ end at different places, but both consist of three steps of size 1. So both have the quadratic variation 3.</p></div>
 <div class="box mis"><h4>Common misconception</h4>
 <p>"$\operatorname{Var}(S_n)=n$ and the quadratic variation is <span class=nw>$n$,</span> so they are the same thing." They are not. The variance is an average over all paths. The quadratic variation belongs to <em>one</em> path, and you can compute it from data. For a biased coin, with heads having probability <span class=nw>$p$,</span> the variance is <span class=nw>$4p(1-p)n$,</span> but the quadratic variation is still <span class=nw>$n$.</span></p>
@@ -42,14 +42,14 @@
 <p>The random walk is the record of a fair game: you win or lose 1 with equal chance. To use this idea for more complicated games, we need to say exactly what "fair" means. It means that your best guess of your future wealth is your present wealth.</p>
 <div class="box thm" id=L-2-3>
 <p><b>Definition 2.3</b> (martingale). A process $M_0,M_1,\dots$ is a <b>martingale</b> if each $M_n$ is known at time $n$ and has <span class=nw>$E|M_n|&lt;\infty$,</span> and <span class=nw>$E_m[M_n]=M_m$</span> for all <span class=nw>$m\le n$.</span> (The two extra conditions make $E_m[M_n]$ well defined. Source: Shreve II, Chapter 2.)</p>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 1.2 (Definition). <a href="https://en.wikipedia.org/wiki/Martingale_(probability_theory)">Wikipedia, Martingale (probability theory)</a>.</p></div>
 <div class="box ex"><h4>Examples</h4><p>The random walk $S_n$ is a martingale, by Exercise 1.3.2. So is <span class=nw>$S_n^2-n$,</span> because $E_m[S_n^2-n]=S_m^2+(n-m)-n=S_m^2-m$.</p></div>
 <div class="box nonex"><h4>Non-examples</h4><p>$S_n^2$ is not: it grows by 1 per step on average. A walk with a biased coin is not either.</p></div>
 <p><b>Can a clever strategy beat a fair game?</b> To answer this, let the size of the bet vary. Before each step you choose a bet <span class=nw>$H_i$.</span> It may depend on everything up to time <span class=nw>$i-1$,</span> but not on the coin that comes next. If you win or lose $H_i$ for each unit that the walk moves, your total gain is</p>
 <div class=eq>$$G_n=\sum_{i=1}^nH_i\,(S_i-S_{i-1})$$</div>
 <div class="box thm" id=L-2-4>
 <p><b>Theorem 2.4</b> (you cannot beat a fair game). If every $H_i$ is bounded and known at time <span class=nw>$i-1$,</span> then $G_n$ is a martingale. So $E[G_n]=0$ for every strategy.</p>
-</div>
+<p class=src>Source: <a href="https://www.math.uchicago.edu/~lawler/finbook.pdf">Lawler, Stochastic Calculus: An Introduction with Applications</a>, Section 1.2 and Section 1.6 (integrals with respect to random walk). <a href="https://en.wikipedia.org/wiki/Martingale_(probability_theory)">Wikipedia, Martingale (probability theory)</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 2.4 <span class="r g">● easy</span></summary><div>
 <div class=p>Take one step. At time <span class=nw>$i-1$,</span> the bet is known and the coin is news:
 $$\begin{aligned}E_{i-1}[G_i-G_{i-1}]&=E_{i-1}\big[H_i(S_i-S_{i-1})\big]\\&=H_i\,E_{i-1}[S_i-S_{i-1}]\\&=H_i\cdot0=0\end{aligned}$$

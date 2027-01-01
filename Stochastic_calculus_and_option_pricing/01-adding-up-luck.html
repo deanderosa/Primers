@@ -41,7 +41,7 @@ The last integral is the total area under a bell curve that has been shifted by 
 <div class="box thm" id=L-1-1>
 <p><b>Theorem 1.1</b> (central limit theorem). Let $X_1,X_2,\dots$ be independent, with the same distribution, mean 0 and variance 1. Then for every <span class=nw>$x$,</span></p>
 <div class=eq>$$P\Big(\frac{X_1+\dots+X_n}{\sqrt n}\le x\Big)\to N(x)\qquad(n\to\infty)$$</div>
-</div>
+<p class=src>Source: <a href="https://math.dartmouth.edu/~prob/prob/prob.pdf">Grinstead and Snell, Introduction to Probability</a>, Theorem 9.4. <a href="https://en.wikipedia.org/wiki/Central_limit_theorem">Wikipedia, Central limit theorem</a>.</p></div>
 <details class="box proof"><summary>Proof, when the moment generating function exists <span class="r b">■ medium</span></summary><div>
 <div class=p>Let $M(a)=E[e^{aX}]$ be the <em>moment generating function</em> (mgf) of $X$, and let it be finite near 0. Expand it, with $E[X]=0$ and <span class=nw>$E[X^2]=1$:</span>
 $$M(a)=1+a\cdot0+\frac{a^2}2+O(a^3)$$
