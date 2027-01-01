@@ -23,9 +23,22 @@ li a:focus-visible{outline:2px solid var(--c);outline-offset:3px}
 li a:hover .name{text-decoration:underline;text-underline-offset:3px}
 footer{margin-top:4rem;color:var(--dim);font:.85rem/1.5 "Instrument Sans",system-ui,sans-serif}
 @media (max-width:30rem){main{padding-top:3rem}.q{font-size:1.15rem}}
-</style></head>
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.bar{display:flex;gap:.75rem;margin:2.25rem 0 0}
+.bar input{flex:1;min-width:0;font:500 1rem/1.2 "Instrument Sans",system-ui,sans-serif;padding:.7rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.bar input:focus-visible,.theme:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.theme{font:600 .9rem/1 "Instrument Sans",system-ui,sans-serif;padding:0 1rem;min-height:2.6rem;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink);cursor:pointer}
+#hits{margin:.5rem 0 0;list-style:none;padding:0}#hits:empty{display:none}
+#hits li a{padding:.6rem 0 .6rem 1rem;margin:.35rem 0}
+#hits .t{font:600 .95rem/1.3 "Instrument Sans",system-ui,sans-serif;margin:0}
+#hits .s{font-size:.95rem;color:var(--dim);margin:.15rem 0 0}
+#hits .n{font:500 .8rem/1.3 "Instrument Sans",system-ui,sans-serif;color:var(--c)}
+#hits .none{color:var(--dim);font:500 .95rem/1.4 "Instrument Sans",system-ui,sans-serif;padding:.5rem 0}
+</style>
+<script>try{const t=localStorage.getItem('primers-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script></head>
 <body><main>
 <header><h1>Primers</h1><p>Ten courses that prove what they use. Each one starts with a question. The first one holds the mathematics that the other nine share.</p></header>
+<div class=bar role=search><input id=q type=search placeholder="Search all ten primers" aria-label="Search all ten primers" autocomplete=off><button type=button class=theme>Dark mode</button></div><ol id=hits aria-live=polite></ol>
 <section><h2>Foundations</h2><ul>
 <li style="--c:light-dark(#6b4a12,#e3c07a)"><a href="Mathematical_background/index.html"><p class="q">A logarithm, a derivative, an eigenvalue and an average turn up in all nine primers. Can you use each of them without looking it up?</p><p class="m"><span class="name">Mathematical background</span><span class="h">32–46 hours</span><span class="d">■ medium</span><span class="note">Used by all the other primers</span></p></a></li>
 </ul></section>
@@ -45,4 +58,24 @@ footer{margin-top:4rem;color:var(--dim);font:.85rem/1.5 "Instrument Sans",system
 <li style="--c:light-dark(#9a1745,#ff9db8)"><a href="Large_language_models/index.html"><p class="q">A program guesses the next word, again and again. How can that produce an answer to your question?</p><p class="m"><span class="name">Large language models</span><span class="h">39–62 hours</span><span class="d">■ medium</span></p></a></li>
 </ul></section>
 <footer>Times are the estimates that each primer gives on its first page.</footer>
-</main></body></html>
+</main><script>
+(()=>{const R=document.documentElement,b=document.querySelector('.theme');
+const dark=()=>R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const lab=()=>b.textContent=dark()?'Light mode':'Dark mode';lab();
+b.onclick=()=>{R.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('primers-theme',R.dataset.theme)}catch{}lab()};
+const P=[...document.querySelectorAll('main section li a')].map(a=>{const d=a.getAttribute('href').split('/')[0];return{d,name:a.querySelector('.name').textContent,c:a.parentNode.style.getPropertyValue('--c'),f:d==='Statistics'?'search-index.js':'search.js'}});
+let idx=null,busy=null;
+const load=()=>busy||(busy=(async()=>{const all=[];for(const p of P){await new Promise(r=>{const s=document.createElement('script');s.src=p.d+'/'+p.f;s.onload=s.onerror=r;document.head.appendChild(s)});
+const a=window.IDX||window.QMS||window.SEARCH||[];delete window.IDX;delete window.QMS;delete window.SEARCH;
+for(const e of a)if(Array.isArray(e)&&typeof e[1]==='string')all.push({p,u:p.d+'/'+e[0],t:e[1].replace(/^(\S+) \1 /,'$1 '),x:e[2]||'',tl:e[1].toLowerCase(),xl:(e[2]||'').toLowerCase()})}idx=all})());
+const q=document.getElementById('q'),H=document.getElementById('hits'),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tm;q.addEventListener('focus',load,{once:true});
+q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(go,150)});
+async function go(){const v=q.value.trim().toLowerCase(),w=v.split(/\s+/).filter(Boolean);if(!w.length){H.innerHTML='';return}
+H.innerHTML=idx?H.innerHTML:'<li class=none>Loading the ten search indexes…</li>';await load();if(q.value.trim().toLowerCase()!==v)return;
+const r=[];for(const e of idx){let sc=0,ok=true;for(const t of w){const a=e.tl.includes(t),c=e.xl.includes(t);if(!a&&!c){ok=false;break}sc+=a?10:1}if(ok)r.push([sc,e])}
+r.sort((a,b)=>b[0]-a[0]);
+if(!r.length){H.innerHTML='<li class=none>No section matches all of these words. Try fewer words.</li>';return}
+H.innerHTML=r.slice(0,40).map(([,e])=>{const i=e.xl.indexOf(w[0]),s=i<0?e.x.slice(0,140):(i>60?'…':'')+e.x.slice(Math.max(0,i-60),i+100)+'…';
+return '<li style="--c:'+e.p.c+'"><a href="'+esc(e.u)+'"><span class=n>'+esc(e.p.name)+'</span><p class=t>'+esc(e.t)+'</p><p class=s>'+esc(s)+'</p></a></li>'}).join('')}})();
+</script></body></html>
