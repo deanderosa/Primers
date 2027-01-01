@@ -110,7 +110,7 @@ fprintf('%.1f arcseconds per century\n', per_orbit*(36525/87.969)*206265)</pre><
 <div class=eq>$$\frac{dS^r}{dt}=r\Omega\Big(1-\frac{3GM}{c^2r}\Big)S^\varphi,\qquad\frac{dS^\varphi}{dt}=-\frac\Omega r\,S^r$$</div>
 <p><b>Intuition.</b> Write the rule of parallel transport for a circular orbit. In its own frame a spin axis has no time part. This lets us remove one of the three components.</p>
 <div class="box thm" id=L-gyro><p><b>Theorem 5.2</b> (a gyroscope on a circular orbit). Let a satellite move in the Schwarzschild metric of mass <span class=nw>$M$,</span> in the plane <span class=nw>$\theta=\frac\pi2$,</span> on a circle of constant <span class=nw>$r&gt;\frac{2GM}{c^2}$.</span> Let $\Omega=d\varphi/dt$ be its constant angular rate. Let $S$ be a vector that is parallel along this path and perpendicular to the velocity of the satellite. Then</p>
-<div class=eq>$$\frac{dS^r}{dt}=r\Omega\Big(1-\frac{3GM}{c^2r}\Big)S^\varphi,\qquad\frac{dS^\varphi}{dt}=-\frac\Omega r\,S^r$$</div></div>
+<div class=eq>$$\frac{dS^r}{dt}=r\Omega\Big(1-\frac{3GM}{c^2r}\Big)S^\varphi,\qquad\frac{dS^\varphi}{dt}=-\frac\Omega r\,S^r$$</div><p class=src>Source: <a href="https://en.wikipedia.org/wiki/Geodetic_effect">Wikipedia, Geodetic effect</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 5.2 <span class="r b">■ medium</span></summary><div><p>We must write the equation of parallel transport for the components $S^r$ and <span class=nw>$S^\varphi$.</span></p>
 <p><b>Set up.</b> Let <span class=nw>$f=1-\frac{2GM}{c^2r}$.</span> For the plane <span class=nw>$\theta=\frac\pi2$,</span> the symbols that occur are</p>
 <div class=eq>$$\Gamma^r_{tt}=\frac{GM}{r^2}\,f,\qquad\Gamma^r_{\varphi\varphi}=-rf,\qquad\Gamma^\varphi_{r\varphi}=\Gamma^\varphi_{\varphi r}=\frac1r$$</div>
@@ -138,7 +138,7 @@ measured by Gravity Probe B            6602 +/- 18 milliarcseconds</pre>
 <div class="box thm" id=L-birk><p><b>Theorem 5.3</b> (Birkhoff). Let a region of spacetime have coordinates $(t,r,\theta,\varphi)$ in which</p>
 <div class=eq>$$ds^2=-e^{2a(t,r)}c^2dt^2+e^{2b(t,r)}dr^2+r^2(d\theta^2+\sin^2\theta\,d\varphi^2)$$</div>
 <p>with smooth functions $a$ and <span class=nw>$b$,</span> and with $t$ and $r$ in intervals. If $R_{\mu\nu}=0$ in the region, then there exist a constant $r_s$ and a new time coordinate $\tilde t(t)$ such that</p>
-<div class=eq>$$ds^2=-\Big(1-\frac{r_s}r\Big)c^2d\tilde t^2+\frac{dr^2}{1-r_s/r}+r^2(d\theta^2+\sin^2\theta\,d\varphi^2)$$</div></div>
+<div class=eq>$$ds^2=-\Big(1-\frac{r_s}r\Big)c^2d\tilde t^2+\frac{dr^2}{1-r_s/r}+r^2(d\theta^2+\sin^2\theta\,d\varphi^2)$$</div><p class=src>Source: Carroll, <em>Spacetime and Geometry</em>, §5.2 (Birkhoff's theorem).</p></div>
 <details class="box proof"><summary>Proof: Theorem 5.3 <span class="r k">◆ hard</span></summary><div><p>We must find $a$ and $b$ from the equations <span class=nw>$R_{\mu\nu}=0$.</span> A prime is <span class=nw>$\partial_r$.</span></p>
 <p><b>Lemma 1 (three components of Ricci).</b> For this metric</p>
 <div class=eq>$$\begin{aligned}R_{tr}&amp;=\frac2r\,\partial_tb&amp;&amp;\text{(1)}\\R_{\theta\theta}&amp;=e^{-2b}\big[r(b'-a')-1\big]+1&amp;&amp;\text{(2)}\end{aligned}$$</div>
@@ -165,7 +165,7 @@ measured by Gravity Probe B            6602 +/- 18 milliarcseconds</pre>
 <p><b>Read it.</b> The first factor is Newton's balance of pressure and weight. The other three factors are all larger than 1. Pressure has inertia, pressure has weight, and space is curved. <em>Each correction makes gravity stronger, and each grows as the star is squeezed.</em> That is a runaway.</p>
 <p><b>Intuition.</b> A piece of the star does not fall. Something must push it up, and only a difference of pressure can do that.</p>
 <div class="box thm" id=L-tovp><p><b>Theorem 5.4</b> (the balance of pressure). Let the metric be the one above, with smooth functions $a(r)$ and <span class=nw>$m(r)$,</span> and with <span class=nw>$H=1-\frac{2Gm}{c^2r}&gt;0$.</span> Let $\rho(r)$ and $P(r)$ be the density and the pressure of a fluid at rest, with velocity <span class=nw>$u$.</span> Let $T^{\mu\nu}=\big(\rho+\frac P{c^2}\big)u^\mu u^\nu+P\,g^{\mu\nu}$. If <span class=nw>$\nabla_\mu T^{\mu\nu}=0$,</span> then</p>
-<div class=eq>$$P'=-(\rho c^2+P)\,a'$$</div></div>
+<div class=eq>$$P'=-(\rho c^2+P)\,a'$$</div><p class=src>Source: Carroll, <em>Spacetime and Geometry</em>, §5.8 (stars and black holes).</p></div>
 <details class="box proof"><summary>Proof: Theorem 5.4 <span class="r b">■ medium</span></summary><div><p>We must use the component $\nu=r$ of <span class=nw>$\nabla_\mu T^{\mu\nu}=0$.</span></p>
 <p>Let <span class=nw>$\sigma=\rho+\frac P{c^2}$.</span> By the product rule and <span class=nw>$\nabla g=0$,</span></p>
 <div class=eq>$$0=\nabla_\mu(\sigma u^\mu)\,u^\nu+\sigma\,u^\mu\nabla_\mu u^\nu+g^{\nu\mu}\,\partial_\mu P$$</div>
@@ -204,7 +204,7 @@ limit 8/9 = 0.8889</pre>
 <div class=eq>$$\boxed{ds^2=-\frac{4r_s^3}r\,e^{-r/r_s}\,dU\,dV+r^2d\Omega^2},\qquad UV=\Big(1-\frac r{r_s}\Big)e^{r/r_s}$$</div>
 <p><b>Intuition.</b> The old metric has a factor that is zero at the horizon. The exponentials give the same factor below, and the two cancel.</p>
 <div class="box thm" id=L-krus><p><b>Theorem 5.5</b> (the metric in Kruskal coordinates). Let $r_s&gt;0$ and <span class=nw>$r&gt;r_s$.</span> Let <span class=nw>$r^*=r+r_s\ln\big(\frac r{r_s}-1\big)$,</span> $u=ct-r^*$ and <span class=nw>$v=ct+r^*$.</span> Let $U=-e^{-u/2r_s}$ and <span class=nw>$V=e^{v/2r_s}$.</span> Then</p>
-<ol class=do><li><span class=nw>$UV=\big(1-\frac r{r_s}\big)\,e^{r/r_s}$.</span></li><li>$-\big(1-\frac{r_s}r\big)c^2dt^2+\frac{dr^2}{1-r_s/r}=-\frac{4r_s^3}r\,e^{-r/r_s}\,dU\,dV$.</li></ol></div>
+<ol class=do><li><span class=nw>$UV=\big(1-\frac r{r_s}\big)\,e^{r/r_s}$.</span></li><li>$-\big(1-\frac{r_s}r\big)c^2dt^2+\frac{dr^2}{1-r_s/r}=-\frac{4r_s^3}r\,e^{-r/r_s}\,dU\,dV$.</li></ol><p class=src>Source: Carroll, <em>Spacetime and Geometry</em>, §5.7 (the maximally extended Schwarzschild solution).</p></div>
 <details class="box proof"><summary>Proof: Theorem 5.5 <span class="r b">■ medium</span></summary><div><p>We must calculate <span class=nw>$UV$,</span> and then write the metric with $dU$ and <span class=nw>$dV$.</span></p>
 <p><b>Claim 1.</b> By definition <span class=nw>$v-u=2r^*$.</span> So <span class=nw>$UV=-e^{(v-u)/2r_s}=-e^{r^*/r_s}$.</span> The definition of $r^*$ gives $e^{r^*/r_s}=e^{r/r_s}\big(\frac r{r_s}-1\big)$. This proves claim 1.</p>
 <p><b>Claim 2.</b> Differentiate <span class=nw>$r^*$:</span> <span class=nw>$dr^*=\frac{dr}{1-r_s/r}$.</span> Also <span class=nw>$du\,dv=c^2dt^2-(dr^*)^2$.</span> So the left side of claim 2 is <span class=nw>$-\big(1-\frac{r_s}r\big)\,du\,dv$.</span> Now differentiate $U$ and <span class=nw>$V$,</span> and multiply:</p>
