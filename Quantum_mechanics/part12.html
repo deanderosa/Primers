@@ -21,7 +21,7 @@
 <ol><li>When the nuclei move, the electrons stay in the state of the lowest energy that belongs to the present positions <span class=nw>$\mathbf R$.</span></li><li>The nuclei move like particles with the potential energy <span class=nw>$V(\mathbf R)$.</span></li></ol>
 <p>For nuclei of the masses $M_k$, the second assumption means that the nuclei obey the Schrödinger equation</p>
 <div class=eq>$$\Big[-\sum_k\frac{\hbar^2}{2M_k}\nabla_k^2+V(\mathbf R)\Big]\chi(\mathbf R)=E\,\chi(\mathbf R)$$</div>
-<p>Here $\chi(\mathbf R)$ is the wave function of the nuclei, and $E$ is the total energy of the molecule. The full state is $\chi(\mathbf R)$ times the state of the electrons at that <span class=nw>$\mathbf R$.</span></p></div>
+<p>Here $\chi(\mathbf R)$ is the wave function of the nuclei, and $E$ is the total energy of the molecule. The full state is $\chi(\mathbf R)$ times the state of the electrons at that <span class=nw>$\mathbf R$.</span></p><p class=src>Source: <a href="https://en.wikipedia.org/wiki/Born%E2%80%93Oppenheimer_approximation">Wikipedia, Born–Oppenheimer approximation</a>.</p></div>
 <p><b>Remark.</b> For a molecule of two atoms, $V$ depends only on the distance <span class=nw>$R$.</span> The approximation is good because a nucleus is thousands of times heavier than an electron, and so it is much slower.</p>
 <p class=bp>Source: (Griffiths, 8.3) uses it for the hydrogen molecule ion.</p>
 <p>This is why there is such a thing as the <em>shape</em> of a molecule. It is also where the parabola of Section 5 came from: it is the bottom of <span class=nw>$V(R)$.</span></p>
@@ -50,7 +50,7 @@
 <div class=eq>$$\begin{aligned}S&amp;=\int\varphi_A\varphi_B\,dV,&amp;C&amp;=\int\frac{e'^2}{r_B}\varphi_A^2\,dV,&amp;X&amp;=\int\frac{e'^2}{r_B}\varphi_A\varphi_B\,dV\end{aligned}$$</div>
 <ol><li>The normalized states $\psi_\pm=\dfrac{\varphi_A\pm\varphi_B}{\sqrt{2(1\pm S)}}$ have the mean energy, with the repulsion $\frac{e'^2}R$ of the protons,</li></ol>
 <div class=eq>$$V_\pm(R)=-E_R+\frac{e'^2}R-\frac{C\pm X}{1\pm S}$$</div>
-<ol><li><span class=nw>$C=\frac{e'^2}{a_0}\big[\tfrac1s-e^{-2s}(1+\tfrac1s)\big]$.</span></li><li><span class=nw>$S=e^{-s}\big(1+s+\tfrac{s^2}3\big)$.</span></li><li><span class=nw>$X=\frac{e'^2}{a_0}\,e^{-s}(1+s)$.</span></li></ol></div>
+<ol><li><span class=nw>$C=\frac{e'^2}{a_0}\big[\tfrac1s-e^{-2s}(1+\tfrac1s)\big]$.</span></li><li><span class=nw>$S=e^{-s}\big(1+s+\tfrac{s^2}3\big)$.</span></li><li><span class=nw>$X=\frac{e'^2}{a_0}\,e^{-s}(1+s)$.</span></li></ol><p class=src>Source: Griffiths and Schroeter, Introduction to Quantum Mechanics, 3rd ed., 8.3 (the hydrogen molecule ion).</p></div>
 <details class="box proof"><summary>Proof: Theorem 12.2 <span class=dd>◆ hard</span></summary><div><p>We must find the mean energy of <span class=nw>$\psi_\pm$,</span> and compute the three integrals.</p>
 <p><b>Claim 1.</b> $\varphi_A$ is the ground state for proton $A$ alone, so <span class=nw>$\hat H\varphi_A=\big(-E_R-\frac{e'^2}{r_B}\big)\varphi_A$.</span> Multiply by $\varphi_A$ or $\varphi_B$ and integrate:</p>
 <div class=eq>$$\int\varphi_A\hat H\varphi_A\,dV=-E_R-C,\qquad\int\varphi_B\hat H\varphi_A\,dV=-E_RS-X$$</div>
@@ -122,7 +122,7 @@
 <p><b>Intuition.</b> Three p orbitals behave like the three components of an arrow. So the overlap of two of them is a scalar product.</p>
 <div class="box thm" id="T12-3"><p><b><a href="#T12-3">Theorem 12.3</a></b> (the angle between hybrids). Let $s$ be a normalized s orbital, and let $p_x,p_y,p_z$ be three normalized p orbitals of the same atom. The four functions are real and orthogonal. For a unit vector <span class=nw>$\mathbf n$,</span> put <span class=nw>$p_{\mathbf n}=n_xp_x+n_yp_y+n_zp_z$.</span></p>
 <p>Let $\mathbf n_1$ and $\mathbf n_2$ be unit vectors with the angle $\theta$ between them. Let $w$ be a number with <span class=nw>$0\le w&lt;1$,</span> the share of s. The two hybrids <span class=nw>$h_i=\sqrt w\,s+\sqrt{1-w}\,p_{\mathbf n_i}$,</span> with <span class=nw>$i=1,2$,</span> are orthogonal if and only if</p>
-<div class=eq>$$\cos\theta=-\frac w{1-w}$$</div></div>
+<div class=eq>$$\cos\theta=-\frac w{1-w}$$</div><p class=src>Source: <a href="https://en.wikipedia.org/wiki/Orbital_hybridisation">Wikipedia, Orbital hybridisation</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 12.3 <span class=dd>● easy</span></summary><div><p>We must show that the integral of $h_1h_2$ vanishes exactly for this angle.</p>
 <p>The three p orbitals are orthonormal. So <span class=nw>$\int p_{\mathbf n_1}p_{\mathbf n_2}\,dV=\mathbf n_1\cdot\mathbf n_2=\cos\theta$.</span> The s orbital is normalized, and it is orthogonal to all p orbitals. So</p>
 <div class=eq>$$\int h_1h_2\,dV=w+(1-w)\cos\theta$$</div>
