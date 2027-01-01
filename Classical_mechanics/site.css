@@ -114,5 +114,5 @@ h2,h3,h4{break-after:avoid}
 
 .box.ex{background:none;border:1px solid var(--line);border-left:4px solid var(--sup)}.box.ex h4{color:var(--sup)}.box.nonex{background:none;border:1px dashed var(--dim)}.box.nonex h4{color:var(--dim)}
 .needs{font-size:15px;color:var(--dim);margin:0 0 14px}.needs a{color:inherit}
-/* depmap */.dep{max-width:none!important;overflow-x:auto;margin:24px 0}.dep svg{max-width:none;height:auto}.dep a:hover path,.dep a:hover polygon{stroke-width:2.5}.dep text{font-weight:600}.dep figcaption{max-width:44rem;margin-top:8px;color:var(--dim);font-size:15px}.depx{font-size:15px}
 .src{font-size:16px;color:var(--dim)}
+/* depmap */.dep{max-width:none!important;overflow-x:auto;margin:24px 0}.dep svg{max-width:none;height:auto}.dep a:hover path,.dep a:hover polygon{stroke-width:2.5}.dep text{font-weight:600}.dep figcaption{max-width:44rem;margin-top:8px;color:var(--dim);font-size:15px}.depx{font-size:15px}
