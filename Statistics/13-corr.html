@@ -739,7 +739,7 @@ ans =
 <p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Effect_size">Wikipedia, Effect size</a>)</p>
 </div>
 <details><summary>Proof: Lemma 13.22b <span class="r g" title="Proof: easy">●</span></summary>
-<p>We must compute the mean of a ratio. The key idea is that the numerator and \(s_p\) are independent for normal data, by Theorem <a class="xr" href="03-normal.html#L3-3b">3.3b</a> applied to each sample. So the mean of the product splits. Write \(s_p=\sigma\sqrt W\) with \(W=V/\nu\) and \(V\sim\chi^2_\nu\).</p>
+<p>We must compute the mean of a ratio. The key idea is that the numerator and \(s_p\) are independent for normal data, by part (1) of Theorem <a class="xr" href="03-normal.html#L3-2">3.2</a> applied to each sample. So the mean of the product splits. Write \(s_p=\sigma\sqrt W\) with \(W=V/\nu\) and \(V\sim\chi^2_\nu\).</p>
 \[ \begin{aligned} E[\hat d]&=E\big[(\bar X_1-\bar X_2)\big]\,E\big[1/s_p\big] &&\text{independence of the mean difference and }s_p\\ &=(\mu_1-\mu_2)\,\frac1\sigma\,E\big[W^{-1/2}\big] &&s_p=\sigma\sqrt W\\ &=d\,E\big[W^{-1/2}\big] &&d=(\mu_1-\mu_2)/\sigma\\ &=d/J &&\text{Lemma 13.22a}\\ E[g]&=J\,E[\hat d] &&\text{Definition 13.22, linearity}\\ &=d \end{aligned} \]
 <p>Since \(J\lt1\), \(E[\hat d]\gt d\) when \(d\gt0\). ∎</p>
 <p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Effect_size">Wikipedia, Effect size</a>.)</p>
