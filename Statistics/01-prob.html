@@ -94,10 +94,28 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p>An axiom is a rule that the theory assumes without proof. Three axioms fix how a probability function behaves.</p>
 <div class="key"><p><span class="lab" id="L1-1">Axiom 1.1.</span> (Kolmogorov <span class="ipa" title="pronunciation">(Russian [kəlmɐˈɡorəf])</span> axioms.) Let \(\Omega\) be a sample space. A <b>probability function</b> \(P\) gives each event \(A\subseteq\Omega\) a number \(P(A)\), such that:</p>
 <ol><li>\(P(A)\ge0\) for every event \(A\).</li><li>\(P(\Omega)=1\).</li><li>If \(A_1,A_2,\dots\) is a sequence of events, and no two of them have an outcome in common, then \(P(A_1\cup A_2\cup\dots)=P(A_1)+P(A_2)+\cdots\).</li></ol>
-<p class="src">(Source: Grinstead and Snell, <a href="https://math.dartmouth.edu/~prob/prob/prob.pdf">Introduction to Probability</a>, Theorem 1.1 (pp. 22–23), for finitely many events. For the infinite sequence in rule 3, no source found.)</p>
+<p class="src">(Source: Grinstead and Snell, <a href="https://math.dartmouth.edu/~prob/prob/prob.pdf">Introduction to Probability</a>, Theorem 1.1 (pp. 22–23), for finitely many events. For the infinite sequence in rule 3: <a href="https://en.wikipedia.org/wiki/Probability_axioms#Third_axiom">Wikipedia, Probability axioms, Third axiom</a>.)</p>
 </div>
 <ul class="vars"><li>\(A\cup B\) reads "\(A\) or \(B\)", and \(A\cap B\) reads "\(A\) and \(B\)". Two events are <b>disjoint</b> if they have no outcome in common, that is, \(A\cap B=\varnothing\), the empty set.</li></ul>
-<p><b>Remark.</b> Rule 3 also holds for finitely many events. Take all sets \(A_j\) empty: then \(P(\varnothing)=P(\varnothing)+P(\varnothing)+\cdots\). Let \(c=P(\varnothing)\). This is a real number with \(c\ge0\), and \(c=c+c+\cdots\). An infinite sum of copies of \(c\) is infinite if \(c>0\), but it equals the real number \(c\). So \(c=0\), that is, \(P(\varnothing)=0\). Now fill a finite list with empty sets. For two disjoint events, this gives \(P(A\cup B)=P(A)+P(B)\). If \(\Omega\) is not countable, \(P\) is defined only for a suitable collection of subsets, and "event" means a member of this collection.</p>
+<p>Rule 3 speaks of an infinite sequence of events. The two lemmas below give the rule for a finite list, which is the form that most problems use.</p>
+<div class="key"><p><span class="lab" id="L1-1a">Lemma 1.1a</span> (the empty event). \(P(\varnothing)=0\).</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Probability_axioms#Third_axiom">Wikipedia, Probability axioms, Third axiom</a>.)</p>
+</div>
+<details><summary>Proof: Lemma 1.1a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show that the number \(c=P(\varnothing)\) is 0. Take every event in rule 3 to be empty: \(A_1=A_2=\dots=\varnothing\). No two of them have an outcome in common, so rule 3 applies. Their union is \(\varnothing\).</p>
+\[ \begin{aligned} c&=P(\varnothing\cup\varnothing\cup\cdots) &&\text{the union of empty sets is empty}\\ &=P(\varnothing)+P(\varnothing)+\cdots &&\text{rule 3}\\ &=c+c+\cdots \end{aligned} \]
+<p>Rule 1 gives \(c\ge0\). If \(c>0\), the sum \(c+c+\cdots\) grows past every number, so it cannot equal the real number \(c\). So \(c=0\). ∎</p>
+</details>
+<div class="key"><p><span class="lab" id="L1-1b">Lemma 1.1b</span> (finite additivity). If \(A\) and \(B\) are disjoint events, then \(P(A\cup B)=P(A)+P(B)\). The same holds for any finite list of disjoint events.</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Probability_axioms#Third_axiom">Wikipedia, Probability axioms, Third axiom</a>.)</p>
+</div>
+<details><summary>Proof: Lemma 1.1b <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must turn two events into an infinite sequence, so that rule 3 applies. Let \(A_1=A\), \(A_2=B\) and \(A_3=A_4=\dots=\varnothing\). No two of these sets have an outcome in common, and their union is \(A\cup B\).</p>
+\[ \begin{aligned} P(A\cup B)&=P(A_1\cup A_2\cup A_3\cup\cdots) &&\text{the empty sets add no outcomes}\\ &=P(A)+P(B)+P(\varnothing)+P(\varnothing)+\cdots &&\text{rule 3}\\ &=P(A)+P(B)+0+0+\cdots &&\text{Lemma 1.1a}\\ &=P(A)+P(B) \end{aligned} \]
+<p>For a list of \(n\) events, put the \(n\) events first and the empty sets after them. The same steps apply. ∎</p>
+</details>
+<p>Example: for one fair die, \(\{2\}\) and \(\{4,6\}\) are disjoint, so \(P(\{2,4,6\})=1/6+2/6=1/2\). Non-example: \(\{2,4\}\) and \(\{4,6\}\) share the face 4, so the lemma does not apply, and \(1/3+1/3=2/3\) is not \(P(\{2,4,6\})\).</p>
+<p><b>Note.</b> If \(\Omega\) is not countable, for example \(\Omega=[0,1]\), no \(P\) can obey the three rules for every subset. Then \(P\) is defined only on a <a href="https://en.wikipedia.org/wiki/%CE%A3-algebra">σ-algebra</a>, a collection of subsets closed under complement and countable union, and "event" means a member of this collection.</p>
 <p>A random variable creates events. For example, \(\{X=3\}\) is the set of outcomes \(\omega\) with \(X(\omega)=3\). So \(P(X=x)\) in the formula below is the probability of an event.</p>
 <p>The expectation of a random variable is its long-run average. Its variance is its mean squared distance from that average.</p>
 <div class="key"><p><span class="lab" id="L1-2">Definition 1.2</span> (expectation and variance). Let \(X\) be a discrete random variable, that is, its possible values form a finite or infinite list.</p>
