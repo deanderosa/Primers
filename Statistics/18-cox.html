@@ -260,7 +260,16 @@ ans =
 <p>The third line is the rule \(\operatorname{Var}(X)=E[X^2]-E[X]^2\) of <a class="xr" href="01-prob.html#s1-1">1.1</a>, for the distribution \(\pi_{jl}\). So \(\ell''=-\sum_jV_j\).</p>
 <p>This proves part 2. ∎</p>
 </details>
-<p><b>Remark.</b> With \(d_j\) tied failures and the Breslow likelihood of Definition <a class="xr" href="#L18-3b">18.3b</a>, the term of \(\ell\) at \(t_j\) is \(s_j\beta-d_j\ln\sum_{l\in R_j}w_l\), with \(s_j\) the sum of the covariates of the failing subjects. The first part is linear in \(\beta\), and the second part is \(d_j\) times the log term of the proof. So the same proof gives the score term \(s_j-d_j\bar x_j\) and the information term \(d_jV_j\).</p>
+<div class="key"><p><span class="lab" id="L18-4a">Corollary 18.4a</span> (ties with the Breslow likelihood). With \(d_j\) tied failures at \(t_j\) and the Breslow likelihood of Definition <a class="xr" href="#L18-3b">18.3b</a>, let \(s_j\) be the sum of the covariates of the failing subjects. Then the score term at \(t_j\) is \(s_j-d_j\bar x_j\), and the information term is \(d_jV_j\).</p>
+<p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/survival/NonParametricSurvival.pdf#page=9">Non-Parametric Estimation in Survival Models</a>, 3.2 (pp. 9–10))</p>
+</div>
+<details><summary>Proof: Corollary 18.4a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must differentiate the new term twice. The key idea is that it is the old term with \(x_{i_j}\) replaced by \(s_j\) and the log term multiplied by \(d_j\). With \(w_l=e^{x_l\beta}\), the term of \(\ell\) at \(t_j\) is \(s_j\beta-d_j\ln\sum_{l\in R_j}w_l\).</p>
+\[ \begin{aligned} \frac{d}{d\beta}\Big[s_j\beta-d_j\ln\sum_lw_l\Big]&=s_j-d_j\,\frac{d}{d\beta}\ln\sum_lw_l &&\text{linearity}\\ &=s_j-d_j\bar x_j &&\text{part 1 of the proof of Theorem 18.4}\\ -\frac{d}{d\beta}\big(s_j-d_j\bar x_j\big)&=d_j\,\frac{d\bar x_j}{d\beta} &&s_j\text{ does not depend on }\beta\\ &=d_jV_j &&\text{part 2 of the proof of Theorem 18.4} \end{aligned} \]
+<p>This is the claim. ∎</p>
+<p class="src">(Source: Rodríguez, <a href="https://grodri.github.io/survival/NonParametricSurvival.pdf#page=9">Non-Parametric Estimation in Survival Models</a>, 3.2 (pp. 9–10).)</p>
+</details>
+
 <p><b>Remark.</b> With \(p\) covariates, \(U\) is the vector of the same sums, and \(I\) is the sum of the weighted covariance matrices \(\sum_l\pi_{jl}(x_l-\bar x_j)(x_l-\bar x_j)'\).</p>
 
 <p>The score has a clear meaning. Each term is the covariate of the subject that fails, minus its expected value under the model. This is the "observed minus expected" form of the log-rank test of <a class="xr" href="17-surv.html#s17-3">17.3</a>.</p>

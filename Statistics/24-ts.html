@@ -116,7 +116,17 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, equation 2.1 (p. 11).)</p>
 </div>
 <ul class="vars"><li>The frequency \(\omega\) is in radians per sample. The value \(S(\omega)\) is real and at least 0.</li></ul>
-<p><b>Remark.</b> The inverse transform is \(\gamma(h)=\frac1{2\pi}\int_{-\pi}^{\pi}S(\omega)\,e^{i\omega h}\,d\omega\). At \(h=0\), it says that the variance is the area under \(S\), divided by \(2\pi\). So \(S\) shows how the variance splits over frequency. To check the inverse, multiply \(S\) by \(e^{i\omega k}\) and integrate over \([-\pi,\pi]\). The sum and the integral swap, because \(\sum_h|\gamma(h)|\) is finite. The integral of \(e^{i\omega(k-h)}\) is \(2\pi\) if \(h=k\) and 0 otherwise. So only the term \(h=k\) is left, and it gives \(2\pi\gamma(k)\).</p>
+<p>The spectral density can be turned back into the autocovariance. The lemma below shows how, and it gives a meaning to \(S\).</p>
+<div class="key"><p><span class="lab" id="L24-4a">Lemma 24.4a</span> (inverse transform). Under the conditions of Definition <a class="xr" href="#L24-4">24.4</a>, for every whole number \(k\), \(\gamma(k)=\dfrac1{2\pi}\displaystyle\int_{-\pi}^{\pi}S(\omega)\,e^{i\omega k}\,d\omega\). In particular, \(\operatorname{Var}(X_t)=\gamma(0)\) is the area under \(S\), divided by \(2\pi\).</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Spectral_density">Wikipedia, Spectral density</a>)</p>
+</div>
+<details><summary>Proof: Lemma 24.4a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must compute the integral on the right and find \(2\pi\gamma(k)\). The key idea is that the waves \(e^{i\omega m}\) with \(m\ne0\) have the area 0 over one period.</p>
+\[ \begin{aligned} \int_{-\pi}^{\pi}S(\omega)\,e^{i\omega k}\,d\omega&=\int_{-\pi}^{\pi}\sum_{h}\gamma(h)\,e^{-i\omega h}\,e^{i\omega k}\,d\omega &&\text{Definition 24.4}\\ &=\sum_{h}\gamma(h)\int_{-\pi}^{\pi}e^{i\omega(k-h)}\,d\omega &&\text{swap sum and integral, because }\textstyle\sum_h|\gamma(h)|\lt\infty\\ &=\gamma(k)\cdot2\pi+\sum_{h\ne k}\gamma(h)\cdot0 &&\text{the integral is }2\pi\text{ if }h=k\text{, else }0\\ &=2\pi\,\gamma(k) \end{aligned} \]
+<p>The integral in the third line is \(2\pi\) for \(h=k\), because the function is 1. For \(m=k-h\ne0\), it is \(\big[e^{i\omega m}/(im)\big]_{-\pi}^{\pi}=0\), because \(e^{i\pi m}=e^{-i\pi m}\). Divide by \(2\pi\). For \(k=0\), \(\gamma(0)\) is the variance. ∎</p>
+<p class="src">(Source: Grandell, <a href="https://www.math.kth.se/matstat/gru/5b1545/ts.pdf">Time Series Analysis</a>, p. 11.)</p>
+</details>
+<p>So \(S\) shows how the variance splits over the frequencies.</p>
 <p>White noise has \(S(\omega)=\sigma^2\) at every frequency. The spectrum is flat, like white light, and this gives the name. A series with \(\rho(1)\gt0\) has more power at low frequencies.</p>
 <p>The spectral density also has a direct meaning in terms of the data. It is the expected power in the DTFT of a long record. This is the discrete form of the Wiener–Khinchin theorem.</p>
 <div class="key"><p><span class="lab" id="L24-5">Theorem 24.5</span> (Wiener–Khinchin). Let \(x_t\) be weakly stationary with the mean \(\mu\), the autocovariance \(\gamma\) with a finite sum \(\sum_h|\gamma(h)|\), and the spectral density \(S\). For \(n\ge1\), let \(X_n(\omega)=\sum_{t=1}^n(x_t-\mu)e^{-i\omega t}\). Then for every \(\omega\in[-\pi,\pi]\):</p>

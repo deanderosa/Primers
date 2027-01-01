@@ -349,7 +349,16 @@ exponential: corr(xbar, S^2) = 0.6885</code></pre>
 <div class="key"><p><span class="lab" id="L3-6">Definition 3.6</span> (isotropy). A random vector \(e\) in \(\mathbb R^n\) with a density \(f_e\) is <b>isotropic</b> if there exists a function \(g\), such that \(f_e(x)=g(\|x\|)\) for every \(x\in\mathbb R^n\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<p><b>Remark.</b> A rotation keeps lengths. So if \(e\) is isotropic and \(Q\) is orthogonal, then \(Qe\) has the same distribution as \(e\).</p>
+<div class="key"><p><span class="lab" id="L3-6c">Lemma 3.6c</span> (rotations keep isotropic laws). Let \(e\) be isotropic, and let \(Q\) be an orthogonal \(n\times n\) matrix. Then \(Qe\) has the same distribution as \(e\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 3.6c <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show that \(Qe\) has the density \(f_e\). The key idea is that a rotation keeps lengths and volumes. Let \(y=Qx\), so \(x=Q^{\mathsf T}y\). The change of variables for densities gives \(f_{Qe}(y)=f_e(Q^{\mathsf T}y)\,|\det Q^{\mathsf T}|\).</p>
+\[ \begin{aligned} f_{Qe}(y)&=f_e(Q^{\mathsf T}y)\,|\det Q^{\mathsf T}| &&\text{change of variables}\\ &=f_e(Q^{\mathsf T}y) &&|\det Q^{\mathsf T}|=1\text{ for an orthogonal matrix}\\ &=g(\|Q^{\mathsf T}y\|) &&\text{Definition 3.6}\\ &=g(\|y\|) &&Q^{\mathsf T}\text{ keeps lengths}\\ &=f_e(y) &&\text{Definition 3.6} \end{aligned} \]
+<p>So the two densities agree. ∎</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</details>
+
 <p>Normal white noise is isotropic, by the last line above. As a result, for an orthogonal matrix \(Q\), the vector \(Qe\) has the same law as \(e\). The vector \(e\) has independent \(N(0,\sigma^2)\) entries. So in any orthonormal basis, the coordinates \(q_j\cdot e\) are again independent \(N(0,\sigma^2)\). Lemma <a class="xr" href="#L3-6a">3.6a</a> below proves this. The MATLAB snippet after the part on the count and the parameter shows this by simulation. In signal terms, take Gaussian white noise. The real and imaginary parts of its DFT (the cosine and sine coordinates) are independent with equal variance. For other white noise, they are only uncorrelated. So the noise energy in a band grows in proportion to its bandwidth.</p>
 <div class="key"><p><span class="lab" id="L3-6a">Lemma 3.6a</span> (normal noise in new coordinates). Let \(e_1,\dots,e_n\) be iid \(N(0,\sigma^2)\) with \(\sigma\gt0\), and let \(e\) be the vector of the \(e_i\). Let \(q_1,\dots,q_n\) be an orthonormal basis of \(\mathbb R^n\). Then the coordinates \(c_j=q_j^{\mathsf T}e\), \(j=1,\dots,n\), are iid \(N(0,\sigma^2)\).</p>
 <p class="src">(Source: García-Portugués and Molina, <a href="https://egarpor.github.io/SI-UC3M/intro.html">Statistical Inference</a>, Theorem 2.6.)</p>
@@ -427,7 +436,16 @@ ans =
 <div class="key"><p><span class="lab" id="L3-7">Definition 3.7</span> (effective df of a variance estimate). Let \(\hat\sigma^2\) be an estimator of a variance, with \(E[\hat\sigma^2]\gt0\) and \(0\lt\operatorname{Var}(\hat\sigma^2)\lt\infty\). Its <b>effective df</b> is the number \(d=\dfrac{2\,E[\hat\sigma^2]^2}{\operatorname{Var}(\hat\sigma^2)}\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
-<p><b>Remark.</b> If \(\hat\sigma^2=\sigma^2Q/k\) with \(Q\sim\chi^2_k\), then Lemma <a class="xr" href="#L3-1a">3.1a</a> gives \(d=2\sigma^4/(2\sigma^4/k)=k\). So the effective df extends the usual count.</p>
+<div class="key"><p><span class="lab" id="L3-7a">Lemma 3.7a</span> (the effective df of a chi-square estimate). Let \(k\ge1\), \(\sigma\gt0\), and \(\hat\sigma^2=\sigma^2Q/k\) with \(Q\sim\chi^2_k\). Then the effective df of \(\hat\sigma^2\) is \(d=k\). So the effective df extends the usual count.</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 3.7a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must compute \(d\) of Definition <a class="xr" href="#L3-7">3.7</a>. Lemma <a class="xr" href="#L3-1a">3.1a</a> gives \(E[Q]=k\) and \(\operatorname{Var}(Q)=2k\).</p>
+\[ \begin{aligned} E[\hat\sigma^2]&=\frac{\sigma^2}k\,E[Q]=\sigma^2 &&\text{linearity, }E[Q]=k\\ \operatorname{Var}(\hat\sigma^2)&=\frac{\sigma^4}{k^2}\operatorname{Var}(Q)=\frac{2\sigma^4}k &&\operatorname{Var}(cQ)=c^2\operatorname{Var}(Q)\\ d&=\frac{2\,(\sigma^2)^2}{2\sigma^4/k} &&\text{Definition 3.7}\\ &=k \end{aligned} \]
+<p>This is the claim. ∎</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</details>
+
 <p>Apply it to Welch's \(D\), with the shares \(w_i\) and the group df \(\nu_i\) (Greek nu) of <a class="xr" href="05-ttests.html#s5-4">5.4</a>. Use \(E[D]=w_1+w_2\) and \(\operatorname{Var}(D)=2(w_1^2/\nu_1+w_2^2/\nu_2)\) from 5.4. The result is the <span id="fm-welch-satterthwaite-df"></span>Welch–Satterthwaite <span class="ipa" title="pronunciation inferred from the spelling">(Satterthwaite, inferred: /ˈsætərθweɪt/)</span> formula:</p>
 \[ \begin{aligned} d&=\frac{2(w_1+w_2)^2}{2\big(w_1^2/\nu_1+w_2^2/\nu_2\big)}\\ &=\frac{(w_1+w_2)^2}{w_1^2/\nu_1+w_2^2/\nu_2}\\ &=\nu \end{aligned} \]
 <p>So the Welch df of 10.92 in <a class="xr" href="05-ttests.html#s5-7">5.7</a> is not a count of free values. The value 10.92 means that the noise estimate is as precise as an average of 10.92 squared normals. The Satterthwaite df of the <span id="fm-mixed-model"></span>mixed model in <a class="xr" href="07-mice.html#s7-5">7.5</a> has the same meaning.</p>

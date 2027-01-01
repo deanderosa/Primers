@@ -415,7 +415,14 @@ residual: -0.20 -0.10  1.00 -0.90  0.20</code></pre><p>The slope weights are \((
 
 <p>This proves part 3. ∎</p>
 </details>
-<p><b>Remark.</b> The classical formula assumes the variance \(2\sigma^2/(nm)\). So the classical SE is too small by about the factor \(\sqrt{1+(m-1)\rho}\). The word "about" is there because the classical \(s^2\) is itself biased under clustering.</p>
+<p>The classical OLS formula does not know about the clusters. The derivation below shows how far off it is.</p>
+<details><summary>Derivation: how small the classical SE is <span class="r g" title="Derivation: easy">●</span></summary>
+<p>We want the ratio of the true SE to the classical SE. The classical formula treats the \(2nm\) values as independent, so it uses the variance \(2\sigma^2/(nm)\). Part 3 of Theorem 14.12 gives the true variance, and Theorem <a class="xr" href="07-mice.html#L7-4">7.4</a> gives \(\mathrm{deff}=1+(m-1)\rho\).</p>
+\[ \begin{aligned} \frac{\text{true SE}}{\text{classical SE}}&=\sqrt{\frac{2\sigma^2\,\mathrm{deff}/(nm)}{2\sigma^2/(nm)}} &&\text{part 3, and the classical variance}\\ &=\sqrt{\mathrm{deff}} &&\text{cancel }2\sigma^2/(nm)\\ &=\sqrt{1+(m-1)\rho} &&\text{Theorem 7.4} \end{aligned} \]
+<p>So the classical SE is too small by about this factor. The word "about" is there because the classical \(s^2\) is itself biased under clustering, so it does not estimate \(\sigma^2\) exactly.</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Design_effect">Wikipedia, Design effect</a>.)</p>
+</details>
+
 
 <p>Example: the mouse data of <a class="xr" href="07-mice.html#s7-3">7.3</a>, with \(n=3\) mice per group, \(m=20\) neurons, and \(\sigma_b=\sigma_w=1\). The fit gives \(\hat\beta_1=-0.9178\). The four SEs are:</p>
 <table><tr><th>Method</th><th>SE</th><th>t</th><th>df</th><th>p</th></tr>

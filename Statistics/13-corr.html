@@ -142,7 +142,16 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 \[ t=\sqrt{n-2}\,\frac{r}{\sqrt{1-r^2}}=\frac{c_2/\sigma}{\sqrt{\sum_{j=3}^n(c_j/\sigma)^2\big/(n-2)}} \]
 <p>The numerator is \(N(0,1)\). The sum in the denominator is \(\chi^2_{n-2}\). The coordinates \(c_2,\dots,c_n\) are independent, and \(c_2\) is not in the sum over \(j\ge3\). So the sum is independent of the numerator. The division by \(\sigma\) is allowed, because \(\sigma\gt0\). By Definition <a class="xr" href="03-normal.html#L3-3">3.3</a>, \(t\sim t_{n-2}\). ∎</p>
 </details>
-<p><b>Remark.</b> The result does not depend on the numbers \(x_i\). So it also holds for random \(x_i\) that are independent of the \(y_i\), for example for pairs from a bivariate normal distribution with \(\rho=0\). The reason is the conditioning. Given the \(x_i\), the statistic \(t\) has the \(t_{n-2}\) distribution for every value of the \(x_i\), so the unconditional distribution is the same. The \(x_i\) must not be all equal with the probability 1.</p>
+<div class="key"><p><span class="lab" id="L13-3a">Corollary 13.3a</span> (random x values). Let the pairs \((x_i,y_i)\) be such that the \(x_i\) are random, independent of the \(y_i\), and not all equal with the probability 1. Let the \(y_i\) be as in Theorem <a class="xr" href="#L13-3">13.3</a>. Then \(t\sim t_{n-2}\) also without conditioning. An example is pairs from a bivariate normal distribution with \(\rho=0\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Corollary 13.3a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must remove the condition on the \(x_i\). The key idea is that the conditional law is the same for every value, so it is also the average law. Let \(x\) be any value of the vector \((x_1,\dots,x_n)\) that is not constant, and let \(T\) be the CDF of \(t_{n-2}\).</p>
+\[ \begin{aligned} P(t\le c)&=E\big[P(t\le c\mid x_1,\dots,x_n)\big] &&\text{the law of total probability}\\ &=E\big[T(c)\big] &&\text{Theorem 13.3, given the }x_i\text{, by independence}\\ &=T(c) &&T(c)\text{ is a constant} \end{aligned} \]
+<p>This holds for every \(c\). ∎</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</details>
+
 
 <p>The five pairs give \(t=0.40\sqrt3/\sqrt{0.84}=0.756\) with 3 df, and the two-sided \(p=0.505\). So five points are too few to detect \(r=0.40\). With \(n=30\) pairs and \(r=0.5\), the same formula gives \(t=3.06\) and \(p=0.0049\).</p>
 <h4>The Fisher z transform <span class="r b">■ medium</span></h4>
@@ -394,7 +403,16 @@ ans =
 <div class="key"><p><span class="lab" id="L13-12">Definition 13.12</span> (normal random vector, second form). Let \(\Sigma\) be a positive semidefinite \(k\times k\) matrix. A random vector \(V\) in \(\mathbb R^k\) is normal, \(V\sim N(0,\Sigma)\), if for every constant vector \(t\in\mathbb R^k\), \(t^{\mathsf T}V\sim N(0,t^{\mathsf T}\Sigma t)\). Here \(N(0,0)\) is the constant 0.</p>
 <p class="src">(Source: Pishro-Nik, <a href="https://www.probabilitycourse.com/chapter6/6_1_5_random_vectors.php">Introduction to Probability, Statistics, and Random Processes</a>, Section 6.1.5.)</p>
 </div>
-<p><b>Remark.</b> This is the same family as in Definition <a class="xr" href="01-prob.html#L1-20">1.20</a>. If \(V=BZ\) with \(BB^{\mathsf T}=\Sigma\), then \(t^{\mathsf T}V=(B^{\mathsf T}t)^{\mathsf T}Z\) is \(N(0,t^{\mathsf T}\Sigma t)\) by Theorem <a class="xr" href="01-prob.html#L1-22">1.22</a>. Conversely, the distributions of all \(t^{\mathsf T}V\) fix the distribution of \(V\) (Lemma <a class="xr" href="02-est.html#L2-22a">2.22a</a>).</p>
+<div class="key"><p><span class="lab" id="L13-12a">Lemma 13.12a</span> (the two definitions agree). A random vector \(V=BZ\) with \(Z\) standard normal and \(BB^{\mathsf T}=\Sigma\) (Definition <a class="xr" href="01-prob.html#L1-20">1.20</a>) is normal in the sense of Definition <a class="xr" href="#L13-12">13.12</a>. Conversely, a vector that is normal in the sense of Definition 13.12 has the same distribution as such a \(BZ\).</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</div>
+<details><summary>Proof: Lemma 13.12a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show both directions. The key idea is that every linear combination of \(BZ\) is a linear combination of \(Z\). Fix \(t\in\mathbb R^k\).</p>
+\[ \begin{aligned} t^{\mathsf T}V&=t^{\mathsf T}BZ &&V=BZ\\ &=(B^{\mathsf T}t)^{\mathsf T}Z &&(B^{\mathsf T}t)^{\mathsf T}=t^{\mathsf T}B\\ &\sim N\big(0,\ (B^{\mathsf T}t)^{\mathsf T}(B^{\mathsf T}t)\big) &&\text{Theorem 1.22}\\ &=N(0,\ t^{\mathsf T}\Sigma t) &&BB^{\mathsf T}=\Sigma \end{aligned} \]
+<p>So \(BZ\) satisfies Definition 13.12. Conversely, let \(V\) satisfy Definition 13.12, and let \(B\) be any matrix with \(BB^{\mathsf T}=\Sigma\). Then \(V\) and \(BZ\) have the same laws for all \(t^{\mathsf T}V\), by the first part. By Lemma <a class="xr" href="02-est.html#L2-22a">2.22a</a>, these laws fix the distribution of the vector. ∎</p>
+<p class="src">(No source found in the opened textbooks.)</p>
+</details>
+
 <p>Here \(\Sigma\) (capital sigma) is a covariance matrix, not a sum. The definition allows a singular \(\Sigma\), such as \(P\). The multivariate CLT, Theorem <a class="xr" href="02-est.html#L2-23">2.23</a>, gives \(Z\) such a limit. Read "converges in distribution" as "for large \(n\), the probabilities of the scaled sum come close to those of the normal limit". The arrow \(\longrightarrow\) below has this meaning.</p>
 <p>The first lemma carries the limit over to \(X^2=Z^\top Z\).</p>
 <div class="key"><p><span class="lab" id="L13-13">Lemma 13.13</span> (continuous mapping theorem for vectors). Let \(V_n\) be random vectors in \(\mathbb R^k\) that converge in distribution to \(V\), and let \(g:\mathbb R^k\to\mathbb R\) be continuous. Then \(g(V_n)\) converges in distribution to \(g(V)\).</p>
@@ -717,7 +735,16 @@ ans =
 \[ E[W^{-1/2}]=\sqrt\nu\,\frac{\Gamma((\nu-1)/2)}{\sqrt2\,\Gamma(\nu/2)}=\frac{\sqrt{\nu/2}\;\Gamma((\nu-1)/2)}{\Gamma(\nu/2)}=\frac1J \]
 <p>This proves the lemma. ∎</p>
 </details>
-<p><b>Remark.</b> For independent normal samples with equal variances, \(\hat d\) is too large on average. By Lemma <a class="xr" href="#L13-22a">13.22a</a>, \(E[\hat d]=(\mu_1-\mu_2)\,E[1/s_p]=d\,E[W^{-1/2}]=d/J\), so \(E[g]=J\,E[\hat d]=d\). So \(g\) is an unbiased estimator of Cohen's \(d\).</p>
+<div class="key"><p><span class="lab" id="L13-22b">Lemma 13.22b</span> (Hedges' g is unbiased). Let two independent normal samples have equal variances \(\sigma^2\) and the means \(\mu_1,\mu_2\), and let \(d=(\mu_1-\mu_2)/\sigma\) be Cohen's \(d\). Then \(E[\hat d]=d/J\), so \(\hat d\) is too large on average, and \(E[g]=d\).</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Effect_size">Wikipedia, Effect size</a>)</p>
+</div>
+<details><summary>Proof: Lemma 13.22b <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must compute the mean of a ratio. The key idea is that the numerator and \(s_p\) are independent for normal data, by Theorem <a class="xr" href="03-normal.html#L3-3b">3.3b</a> applied to each sample. So the mean of the product splits. Write \(s_p=\sigma\sqrt W\) with \(W=V/\nu\) and \(V\sim\chi^2_\nu\).</p>
+\[ \begin{aligned} E[\hat d]&=E\big[(\bar X_1-\bar X_2)\big]\,E\big[1/s_p\big] &&\text{independence of the mean difference and }s_p\\ &=(\mu_1-\mu_2)\,\frac1\sigma\,E\big[W^{-1/2}\big] &&s_p=\sigma\sqrt W\\ &=d\,E\big[W^{-1/2}\big] &&d=(\mu_1-\mu_2)/\sigma\\ &=d/J &&\text{Lemma 13.22a}\\ E[g]&=J\,E[\hat d] &&\text{Definition 13.22, linearity}\\ &=d \end{aligned} \]
+<p>Since \(J\lt1\), \(E[\hat d]\gt d\) when \(d\gt0\). ∎</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Effect_size">Wikipedia, Effect size</a>.)</p>
+</details>
+
 <p>Take two groups of 10, so \(\nu=18\). The exact \(J=0.9576\), and Hedges' form gives \(1-3/71=0.9577\). The Taylor step gives \(E[\hat d]\approx d(1+3/(4\nu))\), that is \(J\approx4\nu/(4\nu+3)=1-3/75=0.960\), the cruder form. The exact bias of \(\hat d\) is \(1/J-1=4.4\%\), and the Taylor value is \(3/(4\nu)=4.2\%\).</p>
 <p>For two groups of 5, \(J=0.903\), and the exact bias is \(1/J-1=10.8\%\), against the Taylor value of 9.4%. Does the correction work? In a simulation with \(d=0.5\) and two groups of 10, the mean of \(\hat d\) is 0.519. The exact value is \(0.5/0.9576=0.522\), and the Taylor value is 0.521. The mean of \(g\) is 0.497.</p>
 <h4>Eta squared and omega squared <span class="r g">● easy</span></h4>

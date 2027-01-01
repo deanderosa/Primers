@@ -115,7 +115,16 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p>So \(c_k=q_k^{\mathsf T}x\). The squared length follows in the same way, with no induction:</p>
 \[ \begin{aligned} \|x\|^2=x^{\mathsf T}x&=\Big(\sum_jc_jq_j\Big)^{\mathsf T}\Big(\sum_kc_kq_k\Big)\\ &=\sum_j\sum_kc_jc_k\,q_j^{\mathsf T}q_k &&\text{expand the product}\\ &=\sum_jc_j^2 &&\text{only the terms with }j=k\text{ stay} \end{aligned} \]
 <p>Example in \(\mathbb R^2\): \(q_1=(1,1)/\sqrt2\) and \(q_2=(1,-1)/\sqrt2\). For \(x=(3,1)\), the coordinates are \(c_1=4/\sqrt2\) and \(c_2=2/\sqrt2\). The squares sum to \(8+2=10\), which is \(\|x\|^2\). Section <a class="xr" href="03-normal.html#s3-4">3.4</a> uses the same idea in \(\mathbb R^n\) to split a sum of squares.</p>
-<p><b>Remark.</b> Such vectors really are a basis. If \(\sum_jc_jq_j=0\) for numbers \(c_1,\dots,c_n\), then the inner product with \(q_k\) gives \(c_k=0\) for every \(k\). So the vectors are linearly independent, and \(n\) independent vectors in \(\mathbb R^n\) are a basis.</p>
+<div class="key"><p><span class="lab" id="L0-3a">Lemma A.3a.</span> (orthonormal vectors are a basis). Let \(q_1,\dots,q_n\in\mathbb R^n\) satisfy the conditions of Definition <a class="xr" href="#L0-3">A.3</a>. Then they are linearly independent, so they are a basis of \(\mathbb R^n\).</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Orthonormal_basis">Wikipedia, Orthonormal basis</a>)</p>
+</div>
+<details><summary>Proof: Lemma A.3a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show that \(\sum_jc_jq_j=0\) forces every \(c_k=0\). The key idea is that the inner product with \(q_k\) picks out the coefficient \(c_k\). Fix \(k\).</p>
+\[ \begin{aligned} 0&=q_k^{\mathsf T}\,0 &&\text{the product with the zero vector}\\ &=q_k^{\mathsf T}\sum_{j=1}^nc_jq_j &&\text{the assumption }\textstyle\sum_jc_jq_j=0\\ &=\sum_{j=1}^nc_j\,q_k^{\mathsf T}q_j &&\text{the product is linear}\\ &=c_k &&q_k^{\mathsf T}q_j=1\text{ for }j=k\text{, else }0 \end{aligned} \]
+<p>So the vectors are linearly independent. \(n\) linearly independent vectors in \(\mathbb R^n\) are a basis (Axler, 2.38). ∎</p>
+<p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 6.28 (p. 199).)</p>
+</details>
+
 <div class="pat nonex"><p><span class="pat-t">Non-example.</span> \((1,1)\) and \((1,0)\) form a basis, but they are not perpendicular. For \(x=(3,1)\), the coordinates are 1 and 2, because \(x=1\cdot(1,1)+2\cdot(1,0)\). The squares sum to 5, not 10.</p></div>
 <div class="pat pair"><p><span class="pat-t">Confusion pair.</span> Orthogonal vectors and independent <span id="fm-random-variable"></span>random variables. <span class="pat-s">Separating attribute:</span> the object. Orthogonality is a property of two fixed vectors. Independence of Section 1 is a property of random variables. Two centered random variables are uncorrelated exactly when \(E[XY]=0\), a kind of orthogonality, but uncorrelated variables need not be independent.</p></div>
 
@@ -152,7 +161,16 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 
 <p>Example: \(M=\begin{pmatrix}1&amp;2\\2&amp;4\end{pmatrix}\). The second column is twice the first, so the column space is the line through \((1,2)\), and the rank is 1. The null space is the line through \((2,-1)\), because \(2a_1-a_2=0\). The map squashes the plane onto a line, and it sends a whole line to 0.</p>
 <p><b>Remark.</b> All bases of a space have the same number of vectors, so the dimension is well defined. Every list of independent vectors in a space can be extended to a basis of the space. These two facts are quoted here, not proved (Axler, Chapter 2).</p>
-<p><b>Remark (Gram–Schmidt).</b> The <span id="fm-gram-schmidt"></span>Gram–Schmidt process turns a basis \(b_1,\dots,b_n\) of \(\mathbb R^n\) into an orthonormal basis \(q_1,\dots,q_n\). It goes in order. It subtracts from \(b_k\) its components along \(q_1,\dots,q_{k-1}\), and then divides by the length. So the first \(k\) vectors \(q_j\) have the same span as the first \(k\) vectors \(b_j\), and if \(b_1,\dots,b_k\) are already orthonormal, they stay unchanged. So every orthonormal list extends to an orthonormal basis: first extend it to any basis by the Remark above, and then apply Gram–Schmidt. Later sections use this fact. It is quoted here, not proved (Source: <a href="https://en.wikipedia.org/wiki/Gram%E2%80%93Schmidt_process">Wikipedia</a>, and Axler, Section 6B).</p>
+<p>The <span id="fm-gram-schmidt"></span><b>Gram–Schmidt process</b> turns a basis \(b_1,\dots,b_n\) of \(\mathbb R^n\) into an orthonormal basis \(q_1,\dots,q_n\). It goes in order. It subtracts from \(b_k\) its components along \(q_1,\dots,q_{k-1}\), and then divides by the length. The first \(k\) vectors \(q_j\) have the same span as the first \(k\) vectors \(b_j\). If \(b_1,\dots,b_k\) are already orthonormal, they stay unchanged. These facts are quoted here, not proved (Source: <a href="https://en.wikipedia.org/wiki/Gram%E2%80%93Schmidt_process">Wikipedia</a>, and Axler, Section 6B).</p>
+<div class="key"><p><span class="lab" id="L0-4a">Lemma A.4a.</span> (extension to an orthonormal basis). Let \(q_1,\dots,q_k\in\mathbb R^n\) be orthonormal, with \(k\le n\). Then there are vectors \(q_{k+1},\dots,q_n\), such that \(q_1,\dots,q_n\) is an orthonormal basis of \(\mathbb R^n\).</p>
+<p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 6.36)</p>
+</div>
+<details><summary>Proof: Lemma A.4a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find the missing vectors. The key idea is to extend to any basis first, and then let Gram–Schmidt repair the new part.</p>
+<p>By Lemma <a class="xr" href="#L0-3a">A.3a</a>, applied to the first \(k\) vectors, \(q_1,\dots,q_k\) are linearly independent. By the Remark above, they extend to a basis \(q_1,\dots,q_k,b_{k+1},\dots,b_n\) of \(\mathbb R^n\). Apply Gram–Schmidt to this basis. The first \(k\) vectors are already orthonormal, so they stay unchanged. The result is an orthonormal basis that starts with \(q_1,\dots,q_k\). ∎</p>
+<p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 6.36.)</p>
+</details>
+<p>Later sections use this lemma.</p>
 <p><b>Intuition.</b> Each direction of the input either survives the map or is sent to zero. The two counts sum to the number of inputs.</p>
 <div class="key"><p><span class="lab" id="L0-5">Theorem A.5</span> (rank–nullity theorem). Let \(A\) be a real \(m\times n\) matrix. Let \(r\) be its rank, and let \(k\) be the dimension of its null space. Then \(r+k=n\).</p>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 3.21 (pp. 62–63).)</p>
@@ -197,7 +215,16 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <div class="key"><p><span class="lab" id="L0-6">Definition A.6</span> (inverse). Let \(n\ge1\), and let \(I\) be the \(n\times n\) identity matrix, with ones on the diagonal and zeros elsewhere. A real \(n\times n\) matrix \(A\) is <b>invertible</b> if there exists an \(n\times n\) matrix \(B\) with \(BA=I\) and \(AB=I\). This \(B\) is then the only such matrix. It is called the <b>inverse</b> of \(A\) and written \(A^{-1}\).</p>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 3.59, 3.60 and 3.61 (p. 82).)</p>
 </div>
-<p><b>Remark.</b> There is only one inverse, because if \(B\) and \(C\) both have the property, then \(B=BI=B(AC)=(BA)C=IC=C\).</p>
+<div class="key"><p><span class="lab" id="L0-6a">Lemma A.6a.</span> (the inverse is unique). Let \(A\) be a real \(n\times n\) matrix, and let \(B\) and \(C\) be matrices with \(BA=AB=I\) and \(CA=AC=I\). Then \(B=C\).</p>
+<p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 3.60 (p. 82))</p>
+</div>
+<details><summary>Proof: Lemma A.6a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show \(B=C\). The key idea is to put \(I=AC\) next to \(B\) and regroup.</p>
+\[ \begin{aligned} B&=BI &&I\text{ is the identity}\\ &=B(AC) &&AC=I\\ &=(BA)C &&\text{matrix products are associative}\\ &=IC &&BA=I\\ &=C &&I\text{ is the identity} \end{aligned} \]
+<p>This is the claim. ∎</p>
+<p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 3.60 (p. 82).)</p>
+</details>
+
 
 <p>For a \(2\times2\) matrix, the inverse has a closed form. Multiply it out to check it:</p>
 \[ \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix} \]
@@ -268,7 +295,16 @@ form.search{position:relative;margin:.6rem 0}form.search input{width:100%;max-wi
 <p>Example: \(A=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}\). The characteristic equation and its roots are:</p>
 \[ \begin{aligned} \det(A-\lambda I)&=(2-\lambda)^2-1\\ &=(\lambda-3)(\lambda-1)\\ &=0 \end{aligned} \]
 <p>So \(\lambda_1=3\) and \(\lambda_2=1\). The eigenvectors are \(v_1=(1,1)\), since \(Av_1=(3,3)\), and \(v_2=(1,-1)\), since \(Av_2=(1,-1)\). The map stretches the diagonal by 3 and keeps the other diagonal.</p>
-<p><b>Remark.</b> The eigenvalue 0 is allowed, but the eigenvector 0 is not. With \(v=0\), the equation would hold for every \(\lambda\) and say nothing. If \(A\) and \(\lambda\) are real, a real eigenvector exists, because \(A-\lambda I\) is then a real matrix that is not invertible.</p>
+<p><b>Remark.</b> The eigenvalue 0 is allowed, but the eigenvector 0 is not. With \(v=0\), the equation would hold for every \(\lambda\) and say nothing.</p>
+<div class="key"><p><span class="lab" id="L0-9a">Lemma A.9a.</span> (real eigenvectors). Let \(A\) be a real \(n\times n\) matrix with a real eigenvalue \(\lambda\). Then \(A\) has a real eigenvector for \(\lambda\).</p>
+<p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 5.7 (p. 135))</p>
+</div>
+<details><summary>Proof: Lemma A.9a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find a real \(v\ne0\) with \(Av=\lambda v\). The key idea is that the test "not invertible" does not depend on complex numbers.</p>
+<p>The matrix \(M=A-\lambda I\) is real, because \(A\) and \(\lambda\) are real. Since \(\lambda\) is an eigenvalue, \(Mw=0\) for some complex \(w\ne0\). Suppose that \(Mv=0\) has only the real solution \(v=0\). Then \(M\) is injective on \(\mathbb R^n\), so it is invertible with a real inverse \(M^{-1}\) (Axler, 3.65). The same matrix \(M^{-1}\) also inverts \(M\) on \(\mathbb C^n\), so \(w=M^{-1}Mw=M^{-1}0=0\). This contradicts \(w\ne0\). So some real \(v\ne0\) has \(Mv=0\), that is, \(Av=\lambda v\). ∎</p>
+<p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 3.65 and 5.7 (p. 135).)</p>
+</details>
+
 <p>Two non-examples show what can fail. The rotation \(R\) of <a class="xr" href="#s0-2">A.2</a> turns every direction, so it has no real eigenvector. Its equation \(\lambda^2+1=0\) has the complex roots \(\pm i\). The shear \(S\) has the double root \(\lambda=1\), but only one eigenvector direction, \((1,0)\).</p>
 <div class="key"><p><span class="lab" id="L0-10">Definition A.10.</span> <span id="fm-diagonalizable-matrix"></span>(Diagonalizable matrix.) Let \(A\) be an \(n\times n\) matrix. \(A\) is <b>diagonalizable</b> if there exist an invertible \(n\times n\) matrix \(P\) and a diagonal \(n\times n\) matrix \(D\) with \(A=PDP^{-1}\). If \(P\) and \(D\) can be chosen real, \(A\) is diagonalizable over the real numbers.</p>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 5.50 (p. 163).)</p>
@@ -444,7 +480,20 @@ err =
 
 <ul class="vars"><li>Idempotent: a second application changes nothing (Source: <a href="https://en.wikipedia.org/wiki/Idempotent_matrix">Wikipedia</a>).</li></ul>
 <p>The simplest case projects onto the line through a vector \(a\). Its matrix is \(H=aa^{\mathsf T}/(a^{\mathsf T}a)\). For \(a=(1,1)\), \(H=\tfrac12\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\). For \(y=(3,1)\), the fit is \(Hy=(2,2)\), and the residual \(y-Hy=(1,-1)\) is perpendicular to \(a\). The fit is the mean of the two values times \((1,1)\), as in <a class="xr" href="03-normal.html#s3-4">3.4</a>.</p>
-<p><b>Remark.</b> Axler starts from the geometry. He splits each vector into a part in a subspace \(U\) and a part perpendicular to \(U\), and the projection keeps the first part. Both descriptions agree. This remark shows one direction. Let \(H\) have the two properties, and let \(U\) be its column space. For \(z=Hx\) in \(U\), \(Hz=H^2x=Hx=z\), so \(H\) keeps every vector of \(U\). For all \(x,y\), the rest \(y-Hy\) is perpendicular to \(Hx\), because \((Hx)^{\mathsf T}(y-Hy)=x^{\mathsf T}(H-H^2)y=0\). So \(H\) splits \(y\) into a part in \(U\) and a perpendicular part. The other direction, that the geometric projection is symmetric and idempotent, is in Axler, 6.55 to 6.57.</p>
+<p>Axler starts from the geometry. He splits each vector into a part in a subspace \(U\) and a part perpendicular to \(U\), and the projection keeps the first part. Both descriptions agree. The lemma below shows one direction. The other direction, that the geometric projection is symmetric and idempotent, is in Axler, 6.55 to 6.57.</p>
+<div class="key"><p><span class="lab" id="L0-17a">Lemma A.17a.</span> (an orthogonal projection splits each vector). Let \(H\) be an orthogonal projection, and let \(U\) be its column space. Then \(Hz=z\) for every \(z\in U\), and \(y-Hy\) is perpendicular to every vector of \(U\), for every \(y\in\mathbb R^n\).</p>
+<p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 6.55 (p. 214))</p>
+</div>
+<details><summary>Proof: Lemma A.17a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show two facts. The key idea is that \(H^2=H\) and \(H^{\mathsf T}=H\) do all the work.</p>
+<p>First, let \(z\in U\), so \(z=Hx\) for some \(x\).</p>
+\[ \begin{aligned} Hz&=H(Hx) &&z=Hx\\ &=H^2x &&\text{associativity}\\ &=Hx &&H^2=H\\ &=z \end{aligned} \]
+<p>Second, let \(y\in\mathbb R^n\), and let \(Hx\) be any vector of \(U\).</p>
+\[ \begin{aligned} (Hx)^{\mathsf T}(y-Hy)&=x^{\mathsf T}H^{\mathsf T}(y-Hy) &&(Hx)^{\mathsf T}=x^{\mathsf T}H^{\mathsf T}\\ &=x^{\mathsf T}H(y-Hy) &&H^{\mathsf T}=H\\ &=x^{\mathsf T}(H-H^2)y &&\text{distribute}\\ &=0 &&H^2=H \end{aligned} \]
+<p>So \(y=Hy+(y-Hy)\) is a part in \(U\) plus a perpendicular part. ∎</p>
+<p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 6.55 (p. 214).)</p>
+</details>
+
 <p>A projection onto the column space of a tall matrix \(X\) needs \(X^{\mathsf T}X\) to be invertible. Lemma <a class="xr" href="#L0-18">A.18</a> gives the condition.</p>
 <div class="key"><p><span class="lab" id="L0-18">Lemma A.18</span> (when the Gram matrix is invertible). Let \(n,p\ge1\), and let \(X\) be a real \(n\times p\) matrix. Then \(X^{\mathsf T}X\) is invertible if and only if \(X\) has the rank \(p\).</p>
 <p class="src">(Source: Axler, <a href="https://linear.axler.net/LADR4e.pdf">Linear Algebra Done Right, 4th ed.</a>, 7.64(b) and (d) (p. 270).)</p>

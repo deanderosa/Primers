@@ -402,7 +402,16 @@ u = sort(rand(R, n), 2);                    % uniform data, true median 0.5
 <p class="src">(No source found in the opened textbooks.)</p>
 </div>
 <ul class="vars"><li>Read \(\sup_x\) as "the largest value over all \(x\)", or the least upper bound if no largest value exists.</li></ul>
-<p><b>Remark.</b> With the sorted data, \(D_n=\max_{1\le i\le n}\max\Big(\dfrac in-F(X_{(i)}),\ F(X_{(i)})-\dfrac{i-1}n\Big)\). The reason is that \(F_n\) is constant between two neighboring values, and \(F\) does not decrease there. So the largest gap occurs at a value or just before it. Just before \(X_{(i)}\), \(F_n\) equals \((i-1)/n\), and \(F\) is continuous, so the gap there tends to \(F(X_{(i)})-(i-1)/n\) from below. The supremum reaches this limit, which is why the second term uses \(i-1\).</p>
+<div class="key"><p><span class="lab" id="L8-8a">Lemma 8.8a</span> (the KS statistic from sorted data). Let \(X_{(1)}\lt\dots\lt X_{(n)}\) be the sorted data, all different, and let \(F\) be continuous. Then \(D_n=\max_{1\le i\le n}\max\Big(\dfrac in-F(X_{(i)}),\ F(X_{(i)})-\dfrac{i-1}n\Big)\).</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Smirnov_test">Wikipedia, Kolmogorov–Smirnov test</a>)</p>
+</div>
+<details><summary>Proof: Lemma 8.8a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must find the largest gap between \(F_n\) and \(F\). The key idea is that \(F_n\) is flat between two data values, while \(F\) only rises. Set \(X_{(0)}=-\infty\) and \(X_{(n+1)}=+\infty\). On the interval \([X_{(i)},X_{(i+1)})\), \(F_n=i/n\), for \(i=0,\dots,n\).</p>
+<p>On this interval, \(F_n-F=i/n-F(x)\) is largest at the left end, where it is \(i/n-F(X_{(i)})\). And \(F-F_n=F(x)-i/n\) rises toward the right end. Its supremum is \(F(X_{(i+1)})-i/n\), by the continuity of \(F\). With \(j=i+1\), this is \(F(X_{(j)})-(j-1)/n\).</p>
+<p>For \(i=0\), the first term is \(0-F(-\infty)=0\). For \(i=n\), the second is \(1-1=0\). Both are at most the other terms, because \(D_n\ge0\). The supremum over all intervals is the maximum of the two lists. ∎</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Smirnov_test">Wikipedia, Kolmogorov–Smirnov test</a>.)</p>
+</details>
+
 <p>For the four measurements against Uniform(0,1), \(F(x)=x\). The gaps above the model are \(0.25-0.2\), \(0.5-0.5\), \(0.75-0.6\), and \(1-0.9\), with the maximum 0.15. The gaps below are \(0.2-0\), \(0.5-0.25\), \(0.6-0.5\), and \(0.9-0.75\), with the maximum 0.25. So \(D_4=0.25\). MATLAB <code>kstest</code> gives the same value below.</p>
 <div class="key"><p><span class="lab" id="L8-9">Theorem 8.9</span> (the KS statistic is distribution-free). Let \(X_1,\dots,X_n\) be iid with a continuous CDF \(F\), and let \(D_n\) be the KS statistic against this \(F\). Then the distribution of \(D_n\) is the same for every continuous \(F\). It is the distribution of \(D_n\) for data that are uniform on \([0,1]\).</p>
 <p class="src">(No source found in the opened textbooks.)</p>
@@ -643,7 +652,17 @@ tLevel =
 <p>The ranks are a function of the \(|D_i|\) alone. So given the ranks, the \(n\) signs are still independent fair coins. Given the ranks, the sign at rank \(k\) is the sign of one known unit. So the sign pattern listed by rank is a fixed reordering of the \(n\) signs. Each of the \(2^n\) patterns then has the probability \(2^{-n}\).</p>
 <p>This proves Theorem 8.17. ∎</p>
 </details>
-<p><b>Remark.</b> So the exact distribution of \(W^+\) follows by counting. It is symmetric about \(n(n+1)/4\). Flipping every sign maps \(W^+\) to \(n(n+1)/2-W^+\), and by Theorem <a class="xr" href="#L8-17">8.17</a> the flipped pattern has the same probability. So the two-sided p-value is twice the smaller one-sided p-value.</p>
+<p>So the exact distribution of \(W^+\) follows by counting.</p>
+<div class="key"><p><span class="lab" id="L8-17a">Lemma 8.17a</span> (symmetry of the signed-rank statistic). Under the conditions of Theorem <a class="xr" href="#L8-17">8.17</a>, \(W^+\) and \(n(n+1)/2-W^+\) have the same distribution. So the distribution of \(W^+\) is symmetric about \(n(n+1)/4\), and the two-sided p-value is twice the smaller one-sided p-value.</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Wilcoxon_signed-rank_test">Wikipedia, Wilcoxon signed-rank test</a>)</p>
+</div>
+<details><summary>Proof: Lemma 8.17a <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must compare \(W^+\) with the sum of the other ranks. The key idea is that flipping every sign is a one-to-one map of the sign patterns. \(W^+\) is the sum of the ranks \(k\) with \(s_k=+\). Flip every sign. The new \(W^+\) is the sum of the ranks with \(s_k=-\).</p>
+\[ \begin{aligned} W^+_{\text{flipped}}&=\sum_{k:\,s_k=-}k &&\text{definition of }W^+\\ &=\sum_{k=1}^nk-\sum_{k:\,s_k=+}k &&\text{every rank has one of the two signs}\\ &=\frac{n(n+1)}2-W^+ &&\text{sum of }1,\dots,n \end{aligned} \]
+<p>By Theorem 8.17, the flipped pattern has the same probability \(2^{-n}\) as the original pattern. So \(W^+\) and \(n(n+1)/2-W^+\) have the same distribution. A law that does not change under \(w\mapsto c-w\) is symmetric about \(c/2\). So the two tails have the same probability. ∎</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Wilcoxon_signed-rank_test">Wikipedia, Wilcoxon signed-rank test</a>.)</p>
+</details>
+
 
 <p>For the resistors, \(W^+\ge20\) needs all six signs positive (\(W^+=21\)) or only rank 1 negative (\(W^+=20\)). That is 2 of 64 patterns. So the one-sided \(p=2/64=0.03125\), and the two-sided \(p=0.0625\). With \(n=6\), no two-sided p-value is below 0.03125.</p>
 <div class="key"><p><span class="lab" id="L8-18">Theorem 8.18</span> (null mean and variance of the signed-rank statistic). Let \(D_1,\dots,D_n\) be iid with a continuous distribution that is symmetric about 0. Then:</p>

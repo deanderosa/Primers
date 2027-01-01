@@ -592,8 +592,15 @@ Cauchy: IQR of one value = 2.00, IQR of the mean of 100 = 1.99</pre>
 <p class="src"></p>
 <p>This proves Theorem 2.21. ∎</p>
 </details>
-<p><b>Remark.</b> The same proof works for any fixed number \(m\) of sequences. Let \(X_n^{(1)},\dots,X_n^{(m)}\) converge in probability to the numbers \(x^{(1)},\dots,x^{(m)}\), and let \(g\) be continuous at the point \(x=(x^{(1)},\dots,x^{(m)})\). Then \(g(X_n)\xrightarrow{p}g(x)\). Continuity gives a \(\delta\gt0\), and the union bound gives</p>
-\[ P\big(|g(X_n)-g(x)|\ge\varepsilon\big)\le\sum_{j=1}^mP\big(|X_n^{(j)}-x^{(j)}|\ge\delta\big)\to0 \]
+<div class="key"><p><span class="lab" id="L2-21b">Lemma 2.21b</span> (many sequences at once). Let \(m\ge1\) be fixed. Let \(X_n^{(1)},\dots,X_n^{(m)}\) converge in probability to the numbers \(x^{(1)},\dots,x^{(m)}\). Write \(X_n=(X_n^{(1)},\dots,X_n^{(m)})\) and \(x=(x^{(1)},\dots,x^{(m)})\). Let \(g\) be continuous at \(x\). Then \(g(X_n)\xrightarrow{p}g(x)\).</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Continuous_mapping_theorem">Wikipedia, Continuous mapping theorem</a>)</p>
+</div>
+<details><summary>Proof: Lemma 2.21b <span class="r g" title="Proof: easy">●</span></summary>
+<p>We must show \(P(|g(X_n)-g(x)|\ge\varepsilon)\to0\) for every \(\varepsilon\gt0\). The key idea is that a large change of \(g\) needs a large change of at least one coordinate. Fix \(\varepsilon\gt0\). Continuity at \(x\) gives a \(\delta\gt0\), such that \(|g(y)-g(x)|\lt\varepsilon\) whenever every coordinate satisfies \(|y^{(j)}-x^{(j)}|\lt\delta\).</p>
+\[ \begin{aligned} P\big(|g(X_n)-g(x)|\ge\varepsilon\big)&\le P\Big(\bigcup_{j=1}^m\big\{|X_n^{(j)}-x^{(j)}|\ge\delta\big\}\Big) &&\text{the choice of }\delta\\ &\le\sum_{j=1}^mP\big(|X_n^{(j)}-x^{(j)}|\ge\delta\big) &&\text{the union bound}\\ &\to0 &&\text{each term tends to 0, and }m\text{ is fixed} \end{aligned} \]
+<p>This is the claim. ∎</p>
+<p class="src">(Source: <a href="https://en.wikipedia.org/wiki/Continuous_mapping_theorem">Wikipedia, Continuous mapping theorem</a>.)</p>
+</details>
 <p>A vector or matrix function is handled one entry at a time. Later proofs use this form for \(2^k+1\) values and for \(k^2\) matrix entries.</p>
 
 <p>Now apply it to \(S^2\). Expand the sum of squares of <a class="xr" href="#s2-3">2.3</a>:</p>
