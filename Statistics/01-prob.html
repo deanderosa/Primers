@@ -1011,6 +1011,7 @@ s = 2/sqrt(pi)*sum((-1).^k.*x.^(2*k+1)./(factorial(k).*(2*k+1)));
 <p>This is the claim. ∎</p>
 </details>
 <div class="key"><p><span class="lab" id="L1-30a">Corollary 1.30a</span> (PGF of a sum of many independent variables). Let \(X_1,\dots,X_n\) be mutually independent random variables with values in \(\{0,1,2,\dots\}\). Then \(G_{X_1+\dots+X_n}(z)=G_{X_1}(z)\cdots G_{X_n}(z)\) for \(-1\le z\le1\).</p>
+<p class="src">(Source: <a href="https://math.dartmouth.edu/~prob/prob/prob.pdf">Grinstead and Snell</a>, Section 10.1, the product rule for the generating function of a sum of independent variables, page 371.)</p>
 </div>
 <details><summary>Proof: Corollary 1.30a <span class="r g" title="Proof: easy">●</span></summary>
 <p>We must show the product formula for \(n\) variables. Use induction on \(n\). For \(n=1\) there is nothing to show. Let \(n\ge2\), and let \(T=X_1+\dots+X_{n-1}\). The sum \(T\) is a function of \((X_1,\dots,X_{n-1})\). The variables \(X_1,\dots,X_n\) are mutually independent, so \(T\) and \(X_n\) are independent. Then</p>
