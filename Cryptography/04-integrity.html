@@ -25,7 +25,7 @@
 <p>Collisions exist, by the pigeonhole principle. But nobody must be able to find one. Finding <em>some</em> pair is easier than finding a partner for a <em>given</em> file, and the difference is large. In a room with 23 people, two probably share a birthday. For somebody with <em>your</em> birthday, you need about 253 people.</p>
 <p><b>Intuition.</b> For the upper bound, add the chances of all pairs. For the lower bound, put the balls into the bins one at a time. Each time, compute the probability that the ball goes to an empty bin.</p>
 <div class="box thm" id=T-4-1><p><b>Theorem 4.1</b> (the birthday bound). Let $q$ and $N$ be integers with <span class=nw>$1\le q\le N$.</span> Throw $q$ balls independently and uniformly into $N$ bins. Let $c$ be the probability that some bin gets at least two balls. Then</p>
-<div class=eq>$$1-e^{-q(q-1)/(2N)}\ \le\ c\ \le\ \frac{q(q-1)}{2N}$$</div></div>
+<div class=eq>$$1-e^{-q(q-1)/(2N)}\ \le\ c\ \le\ \frac{q(q-1)}{2N}$$</div><p class=src>Source: <a href="https://toc.cryptobook.us/">Boneh and Shoup</a>, Theorem B.1. Also Hoffstein, Pipher and Silverman, Theorem 4.38.</p></div>
 <details class="box proof"><summary>Proof: Theorem 4.1 <span class="r b">■ medium</span></summary><div><p><b>Goal.</b> We must show the upper bound and the lower bound.</p>
 <p><b>Results used.</b></p>
 <ul><li><a class=xr href="a-proofs-and-discrete-mathematics.html#A6">A.6</a>: <b>The union bound.</b> The probability that at least one of several events happens is at most the sum of their probabilities.</li></ul>
@@ -70,7 +70,7 @@ tries: 95304  square root of 2^32: 65536</pre></figure>
 <p><b>Intuition.</b> Write the two hash computations next to each other, and look at the last step where the inputs of $h$ differ. Its outputs are equal, so it is a collision.</p>
 <div class="box thm" id=T-4-2><p><b>Theorem 4.2</b> (Merkle and Damgård). Let $h$ be a compression function, and let $H$ be its Merkle–Damgård hash (<a class=xr href="#D-4-2">Definition 4.2</a>).</p>
 <p>(1) From every collision of <span class=nw>$H$,</span> one can compute a collision of <span class=nw>$h$,</span> with the work of computing the two hash values.</p>
-<p>(2) So if $h$ is collision resistant, then $H$ is collision resistant.</p></div>
+<p>(2) So if $h$ is collision resistant, then $H$ is collision resistant.</p><p class=src>Source: <a href="https://toc.cryptobook.us/">Boneh and Shoup</a>, Theorem 8.3.</p></div>
 <details class="box proof"><summary>Proof: Theorem 4.2 <span class="r b">■ medium</span></summary><div><p><b>Goal.</b> We must find two different inputs of $h$ with the same output, inside the computation of $H(m)=H(m')$ with <span class=nw>$m\ne m'$.</span></p>
 <p><b>(1) Two computations.</b> Suppose that $H(m)=H(m')$ with <span class=nw>$m\ne m'$.</span> Pad both messages. Let the blocks be $m_1,\dots,m_\ell$ and <span class=nw>$m_1',\dots,m_{\ell'}'$.</span> Let the states be $t_i=h(t_{i-1},m_i)$ and <span class=nw>$t_i'=h(t_{i-1}',m_i')$,</span> both starting from the same constant <span class=nw>$t_0=t_0'$.</span> Then <span class=nw>$t_\ell=H(m)=H(m')=t'_{\ell'}$.</span></p>
 <p><b>Case 1: the messages have different lengths.</b> The last block contains the length of the message. So <span class=nw>$m_\ell\ne m'_{\ell'}$.</span> But</p>
@@ -109,7 +109,7 @@ tries: 95304  square root of 2^32: 65536</pre></figure>
 <p>Alice sends <span class=nw>$(m,t)$,</span> and Bob runs <span class=nw>$V$.</span></p>
 <p><b>Intuition.</b> For a truly random function, the tag of a new message is a value that nobody drew before. So the attacker can only guess it. A pseudorandom function looks the same to her.</p>
 <div class="box thm" id=T-4-3><p><b>Theorem 4.3</b> (a pseudorandom function is a MAC). Let $F$ be a PRF with outputs of $n$ bits (<a class=xr href="02-security-against-feasible-attacks.html#D-2-5">Definition 2.5</a>). Consider the MAC with <span class=nw>$S(k,m)=F(k,m)$,</span> where $V(k,m,t)$ accepts if and only if <span class=nw>$t=F(k,m)$.</span> Let $A$ be an attacker in the forgery game (<a class=xr href="#D-4-3">Definition 4.3</a>) who submits at most $v\ge1$ pairs. Then there is an attacker $B$ in the PRF game against <span class=nw>$F$,</span> about as fast as <span class=nw>$A$,</span> with</p>
-<div class=eq>$$\Pr(A\text{ wins})\le\mathrm{Adv}(B)+\frac v{2^n}$$</div></div>
+<div class=eq>$$\Pr(A\text{ wins})\le\mathrm{Adv}(B)+\frac v{2^n}$$</div><p class=src>Source: <a href="https://toc.cryptobook.us/">Boneh and Shoup</a>, Theorem 6.2.</p></div>
 <details class="box proof"><summary>Proof: Theorem 4.3 <span class="r b">■ medium</span></summary><div><p><b>Goal.</b> We must show that forging almost never succeeds against a random function. We must also show that a pseudorandom function changes this probability only a little.</p>
 <p><b>Results used.</b></p>
 <ul><li><a class=xr href="a-proofs-and-discrete-mathematics.html#A6">A.6</a>: <b>The union bound.</b> The probability that at least one of several events happens is at most the sum of their probabilities.</li></ul>
@@ -145,7 +145,7 @@ Is the old tag valid for the new message? False</pre></figure>
 <p>Here $P_m$ is a polynomial whose coefficients are the message, and the tag is its value at a secret point, hidden by a secret mask. The leading term $r^{L+1}$ makes messages of different lengths give different polynomials. By Horner's rule, the value takes only $L$ additions and $L$ multiplications. For <span class=nw>$L=2$,</span> it is <span class=nw>$((r+m_1)r+m_2)r$.</span></p>
 <p><b>Intuition.</b> The mask $s$ hides $r$ completely. A forgery then amounts to an equation that the unknown $r$ must satisfy. It is a polynomial equation, so only a few values of $r$ satisfy it.</p>
 <div class="box thm" id=T-4-4><p><b>Theorem 4.4</b> (the one-time polynomial MAC). Let $p$ be a prime, and consider the polynomial MAC over $\mathbb F_p$ (<a class=xr href="#D-4-4">Definition 4.4</a>) with a uniform key <span class=nw>$(r,s)$.</span> An attacker of any computing power chooses a message <span class=nw>$m$,</span> receives its tag <span class=nw>$t$,</span> and then outputs one pair $(m',t')$ with <span class=nw>$m'\ne m$.</span> Let both messages have at most $L$ blocks. Then the receiver accepts $(m',t')$ with a probability of at most</p>
-<div class=eq>$$\frac{L+1}p$$</div></div>
+<div class=eq>$$\frac{L+1}p$$</div><p class=src>Source: <a href="https://toc.cryptobook.us/">Boneh and Shoup</a>, Lemma 7.2 and Theorem 7.12.</p></div>
 <details class="box proof"><summary>Proof: Theorem 4.4 <span class="r b">■ medium</span></summary><div><p><b>Goal.</b> We must show that the attacker succeeds only if the secret $r$ is a root of a polynomial that she fixed without knowing <span class=nw>$r$.</span></p>
 <p><b>Results used.</b></p>
 <ul><li><a class=xr href="c-groups-rings-and-fields.html#T-C-12">Theorem C.12</a>: $f(c)=0$ exactly when $x-c$ divides <span class=nw>$f$.</span> A nonzero polynomial over a field has at most as many roots as its degree.</li></ul>
@@ -181,7 +181,7 @@ Is the old tag valid for the new message? False</pre></figure>
 <p><b>Intuition.</b> The MAC makes the decryption service useless. It rejects everything that the attacker invents herself. Without that service, only the weaker CPA game remains.</p>
 <div class="box thm" id=T-4-5><p><b>Theorem 4.5</b> (encrypt-then-MAC). Consider encrypt-then-MAC with a cipher $(E,D)$ and a MAC $(S,V)$ (<a class=xr href="#D-4-5">Definition 4.5</a>). Let $A$ be any attacker in the CCA game against it (<a class=xr href="#D-4-6">Definition 4.6</a>). Then there is an attacker $B_1$ in the CPA game against <span class=nw>$(E,D)$,</span> and an attacker $B_2$ in the strong forgery game against <span class=nw>$(S,V)$.</span> Both are about as fast as <span class=nw>$A$,</span> and</p>
 <div class=eq>$$\mathrm{Adv}(A)\le\mathrm{Adv}(B_1)+2\Pr(B_2\text{ wins})$$</div>
-<p>So if the cipher is CPA secure and the MAC is strongly secure, then encrypt-then-MAC is CCA secure.</p></div>
+<p>So if the cipher is CPA secure and the MAC is strongly secure, then encrypt-then-MAC is CCA secure.</p><p class=src>Source: <a href="https://toc.cryptobook.us/">Boneh and Shoup</a>, Theorem 9.2.</p></div>
 <details class="box proof"><summary>Proof: Theorem 4.5 <span class="r k">◆ hard</span></summary><div><p><b>Goal.</b> We must show that decryption queries do not help <span class=nw>$A$,</span> and that what remains is the CPA game.</p>
 <p>Let $W_b$ be the probability that $A$ outputs 1 in world $b$ of the CCA game.</p>
 <p><b>Change the game.</b> Let the challenger answer <em>every</em> decryption query with "reject". Let $R_b$ be the new probability that $A$ outputs 1.</p>

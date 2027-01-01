@@ -21,14 +21,14 @@
 <p>The claim "$P$ if and only if $Q$" is two claims, $P\Rightarrow Q$ and <span class=nw>$Q\Rightarrow P$.</span> Each needs its own proof.</p>
 <p>The next lemma is an example of the second way.</p>
 <p><b>Intuition.</b> Squaring an odd number leaves it odd, so if a square is even, the number is even.</p>
-<div class="box thm" id=T-A-0><p><b>Lemma A.0</b> (even squares). Let $n$ be an integer. If $n^2$ is even, then $n$ is even.</p></div>
+<div class="box thm" id=T-A-0><p><b>Lemma A.0</b> (even squares). Let $n$ be an integer. If $n^2$ is even, then $n$ is even.</p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Lemma 9.4.2.</p></div>
 <details class="box proof"><summary>Proof: Lemma A.0 <span class="r g">● easy</span></summary><div><p>We prove the contrapositive: if $n$ is odd, then $n^2$ is odd.</p>
 <p>Let $n$ be odd. By the definition of odd, $n=2k+1$ for some integer <span class=nw>$k$.</span> Then</p>
 <div class=eq>$$n^2=4k^2+4k+1=2(2k^2+2k)+1.$$</div>
 <p>The number $2k^2+2k$ is an integer, because $k$ is one. So $n^2$ is one more than an even number, and it is odd. This proves the contrapositive, and therefore the lemma. ∎</p></div><p class=src>Source: Judson, <i>Abstract Algebra</i>, ch. 1, uses the same argument inside an example. No separate statement: no source found.</p></details>
 <p>Two symbols say how many things a claim covers. The sign $\forall$ reads "for every", and $\exists$ reads "there is". Their order matters. "For every lock there is a key that opens it" is true of a normal building. "There is a key that opens every lock" describes a master key, and is a much stronger claim. Definitions of security have this shape: for <em>every</em> efficient attacker, the advantage is small. Here <em>efficient</em> is defined in <a class=xr href="#A7">A.7</a>, and the <em>advantage</em> of an attacker is its chance of success, above what a blind guess would give.</p>
 <p><b>Intuition.</b> If $m/n$ were a square root of 2, then $m$ and $n$ would both have to be even, however often you cancel.</p>
-<div class="box thm" id=T-A-1><p><b>Theorem A.1</b> (the square root of 2 is irrational). There are no integers $m$ and $n$ with $n\ne0$ and <span class=nw>$(m/n)^2=2$.</span></p></div>
+<div class="box thm" id=T-A-1><p><b>Theorem A.1</b> (the square root of 2 is irrational). There are no integers $m$ and $n$ with $n\ne0$ and <span class=nw>$(m/n)^2=2$.</span></p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Theorem 1.8.1.</p></div>
 <details class="box proof"><summary>Proof: Theorem A.1 <span class="r g">● easy</span></summary><div><p>We assume that such integers exist, and derive a contradiction.</p>
 <p>Suppose that some fraction of integers has the square 2. Write it in lowest terms, <span class=nw>$m/n$.</span> Such a form exists. Among all fractions with square 2 and <span class=nw>$n\gt0$,</span> choose one with the smallest <span class=nw>$n$</span> (the well-ordering principle of <a class=xr href="#A3">A.3</a>). If $m$ and $n$ had a common factor above 1, cancelling it would give a smaller <span class=nw>$n$.</span> So $m$ and $n$ are integers, <span class=nw>$n\ne0$,</span> and no integer above 1 divides both. Multiply $(m/n)^2=2$ by <span class=nw>$n^2$:</span></p>
 <div class=eq>$$m^2=2n^2.\qquad(*)$$</div>
@@ -61,7 +61,7 @@
 <p><b>Intuition.</b> A function that never collides needs a different output for each input. So count the outputs that occur.</p>
 <div class="box thm" id=T-A-2><p><b>Theorem A.2</b> (the pigeonhole principle, and equal sizes). Let $A$ and $B$ be finite sets, and let $f:A\to B$ be a function.</p>
 <p>(1) If <span class=nw>$|A|\gt|B|$,</span> then $f$ is not injective.</p>
-<p>(2) If <span class=nw>$|A|=|B|$,</span> then $f$ is injective if and only if $f$ is surjective.</p></div>
+<p>(2) If <span class=nw>$|A|=|B|$,</span> then $f$ is injective if and only if $f$ is surjective.</p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Rules 15.8.1 and 15.8.2.</p></div>
 <details class="box proof"><summary>Proof: Theorem A.2 <span class="r b">■ medium</span></summary><div><p>We show that $f$ collides when $A$ is larger, and that "injective" and "surjective" agree when the sizes are equal.</p>
 <p><em>One count for both parts.</em> Let $f(A)\subseteq B$ be the set of all outputs $f(a)$ with <span class=nw>$a\in A$.</span> If $f$ is injective, different elements of $A$ have different outputs, so <span class=nw>$|f(A)|=|A|$.</span> If $f$ is not injective, two elements of $A$ share an output, so <span class=nw>$|f(A)|\lt|A|$.</span> Hence</p>
 <div class=eq>$$f\text{ is injective}\iff|f(A)|=|A|.\qquad(*)$$</div>
@@ -86,7 +86,7 @@
 <div class="box thm" id=T-A-3><p><b>Theorem A.3</b> (induction). For each integer <span class=nw>$n\ge0$,</span> let $P(n)$ be a statement. Suppose that</p>
 <p>(1) $P(0)$ is true, and</p>
 <p>(2) for every integer <span class=nw>$n\ge0$,</span> if $P(n)$ is true, then $P(n+1)$ is true.</p>
-<p>Then $P(n)$ is true for every integer <span class=nw>$n\ge0$.</span></p></div>
+<p>Then $P(n)$ is true for every integer <span class=nw>$n\ge0$.</span></p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Section 5.1.</p></div>
 <details class="box proof"><summary>Proof: Theorem A.3 <span class="r g">● easy</span></summary><div><p>We show that the set of failures is empty.</p>
 <p>Let $F$ be the set of all integers $n\ge0$ for which $P(n)$ is false. Suppose that $F$ is not empty. By the well-ordering principle, $F$ has a smallest element <span class=nw>$m$.</span></p>
 <p>By hypothesis (1), <span class=nw>$0\notin F$,</span> so <span class=nw>$m\ge1$.</span> Then <span class=nw>$m-1\ge0$,</span> and <span class=nw>$m-1\notin F$,</span> because $m$ is the smallest element. So $P(m-1)$ is true. By hypothesis (2) with <span class=nw>$n=m-1$,</span> $P(m)$ is true. This contradicts <span class=nw>$m\in F$.</span></p>
@@ -95,7 +95,7 @@
 <div class=eq>$$\begin{aligned}1+2+\dots+2^n+2^{n+1}&amp;=(2^{n+1}-1)+2^{n+1}\\&amp;=2^{n+2}-1\end{aligned}$$</div>
 <p>which is the claim for <span class=nw>$n+1$.</span></p></div>
 <p>In <b>strong induction</b>, the step may use all of $P(0),\dots,P(n)$ to prove <span class=nw>$P(n+1)$.</span> The next theorem states this rule.</p>
-<div class="box thm" id=T-A-3b><p><b>Theorem A.3′</b> (strong induction). For each integer <span class=nw>$n\ge0$,</span> let $P(n)$ be a statement. Suppose that for every integer <span class=nw>$n\ge0$:</span> if $P(k)$ is true for all integers $k$ with <span class=nw>$0\le k\lt n$,</span> then $P(n)$ is true. Then $P(n)$ is true for every integer <span class=nw>$n\ge0$.</span></p></div>
+<div class="box thm" id=T-A-3b><p><b>Theorem A.3′</b> (strong induction). For each integer <span class=nw>$n\ge0$,</span> let $P(n)$ be a statement. Suppose that for every integer <span class=nw>$n\ge0$:</span> if $P(k)$ is true for all integers $k$ with <span class=nw>$0\le k\lt n$,</span> then $P(n)$ is true. Then $P(n)$ is true for every integer <span class=nw>$n\ge0$.</span></p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Section 5.2.</p></div>
 <details class="box proof"><summary>Proof: Theorem A.3′ <span class="r g">● easy</span></summary><div><p>We show that the set of failures is empty.</p>
 <p>Let $F$ be the set of all integers $n\ge0$ for which $P(n)$ is false. Suppose that $F$ is not empty. By the well-ordering principle, $F$ has a smallest element <span class=nw>$m$.</span></p>
 <p>Every $k$ with $0\le k\lt m$ is not in $F$, because $m$ is the smallest element. So $P(k)$ is true for all such <span class=nw>$k$.</span> By the hypothesis with <span class=nw>$n=m$,</span> $P(m)$ is true. This contradicts <span class=nw>$m\in F$.</span></p>
@@ -122,7 +122,7 @@
 <p><b>Intuition.</b> If two classes share one element, that element links everything in one class to everything in the other.</p>
 <div class="box thm" id=T-A-4><p><b>Theorem A.4</b> (classes cut a set into pieces). Let $\sim$ be an equivalence relation on a set <span class=nw>$S$.</span> For <span class=nw>$a\in S$,</span> let $[a]=\{x\in S:x\sim a\}$ be the class of <span class=nw>$a$.</span></p>
 <p>(1) Every $a\in S$ is in the class <span class=nw>$[a]$.</span></p>
-<p>(2) For all <span class=nw>$a,b\in S$,</span> either <span class=nw>$[a]=[b]$,</span> or $[a]$ and $[b]$ have no element in common.</p></div>
+<p>(2) For all <span class=nw>$a,b\in S$,</span> either <span class=nw>$[a]=[b]$,</span> or $[a]$ and $[b]$ have no element in common.</p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Theorem 10.10.4. Also <a href="https://shoup.net/ntb/ntb-v2.pdf">Shoup, A Computational Introduction to Number Theory and Algebra</a>, Theorem 2.1.</p></div>
 <details class="box proof"><summary>Proof: Theorem A.4 <span class="r g">● easy</span></summary><div><p>We show that the classes cover <span class=nw>$S$,</span> and that two classes with a common element are equal.</p>
 <p><b>(1)</b> By reflexivity, <span class=nw>$a\sim a$.</span> So <span class=nw>$a\in[a]$,</span> by the definition of the class. This proves part (1).</p>
 <p><b>(2)</b> Suppose that $[a]$ and $[b]$ have a common element <span class=nw>$c$.</span> We show <span class=nw>$[a]=[b]$.</span> By the definition of the classes, $c\sim a$ and <span class=nw>$c\sim b$.</span> Symmetry gives <span class=nw>$a\sim c$.</span> Transitivity, with <span class=nw>$c\sim b$,</span> gives</p>
@@ -146,7 +146,7 @@
 <div class="box ex"><h4>Example</h4><p>A cipher that replaces each letter by another, by a fixed table, has $26!\approx4\cdot10^{26}$ keys. That is about <span class=nw>$2^{88}$,</span> far too many to try. But you can solve such a cipher by hand from a page of text. The reason is that E usually stays the most common letter under a new name. <b>Many keys are necessary for security, but they are not sufficient.</b></p></div>
 <p>If two cases overlap, the sum counts the overlap two times. So subtract it one time.</p>
 <p><b>Intuition.</b> Adding the two sizes counts the overlap twice. Take it away once.</p>
-<div class="box thm" id=T-A-5><p><b>Theorem A.5</b> (inclusion and exclusion for two sets). Let $A$ and $B$ be finite sets. Then <span class=nw>$|A\cup B|=|A|+|B|-|A\cap B|$.</span></p></div>
+<div class="box thm" id=T-A-5><p><b>Theorem A.5</b> (inclusion and exclusion for two sets). Let $A$ and $B$ be finite sets. Then <span class=nw>$|A\cup B|=|A|+|B|-|A\cap B|$.</span></p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Rule 15.9.1.</p></div>
 <details class="box proof"><summary>Proof: Theorem A.5 <span class="r g">● easy</span></summary><div><p>We show that the right side counts each element of $A\cup B$ exactly once.</p>
 <p>An element outside $A\cup B$ is in none of the three sets on the right. The right side counts it 0 times. An element that is in exactly one of $A$ and $B$ occurs one time in <span class=nw>$|A|+|B|$,</span> and not in <span class=nw>$|A\cap B|$.</span> That is $1-0=1$ time. An element that is in both occurs two times in <span class=nw>$|A|+|B|$,</span> and one time in <span class=nw>$|A\cap B|$.</span> That is $2-1=1$ time.</p>
 <p>These are all cases. So the right side is the number of elements of <span class=nw>$A\cup B$.</span> ∎</p></div><p class=src>Source: Zeitz, section 6.3, p. 207, the principle of inclusion–exclusion (for two sets).</p></details>
@@ -170,7 +170,7 @@
 <p><b>Intuition.</b> Fix a message and look at a ciphertext. Exactly one key links them, and every key is equally likely. So every ciphertext is equally likely, for every message.</p>
 <div class="box thm" id=T-A-6><p><b>Theorem A.6</b> (a uniform mask hides everything). Let $n\ge1$ be an integer. Let $K$ and $M$ be independent random variables with values in <span class=nw>$\{0,1\}^n$,</span> and let $K$ be uniform. The distribution of $M$ is arbitrary. Let <span class=nw>$C=M\oplus K$.</span></p>
 <p>(1) $C$ is uniform on <span class=nw>$\{0,1\}^n$.</span></p>
-<p>(2) $C$ and $M$ are independent.</p></div>
+<p>(2) $C$ and $M$ are independent.</p><p class=src>Source: <a href="https://shoup.net/ntb/ntb-v2.pdf">Shoup, A Computational Introduction to Number Theory and Algebra</a>, Theorem 8.13.</p></div>
 <details class="box proof"><summary>Proof: Theorem A.6 <span class="r b">■ medium</span></summary><div><p>We compute the probability of each value of <span class=nw>$C$,</span> first for a known message, and then without that knowledge.</p>
 <p>Let $c$ be any string in <span class=nw>$\{0,1\}^n$,</span> and let $m$ be any string in $\{0,1\}^n$ with <span class=nw>$\Pr(M=m)\gt0$.</span> If <span class=nw>$M=m$,</span> then $C=c$ holds exactly when <span class=nw>$K=m\oplus c$,</span> because XOR with $m$ undoes itself. So</p>
 <div class=eq>$$\begin{aligned}\Pr(C=c\,|\,M=m)&amp;=\Pr(K=m\oplus c\,|\,M=m)\\&amp;=\Pr(K=m\oplus c)&amp;&amp;K\text{ and }M\text{ are independent}\\&amp;=2^{-n}&amp;&amp;K\text{ is uniform}.\end{aligned}\qquad(*)$$</div>
@@ -211,7 +211,7 @@ key bias 0.9: P(c=1) = 0.338, P(c=1 | m=1) = 0.099</pre></figure></div>
 <p><b>Intuition.</b> A negligible function beats every power of <span class=nw>$1/n$.</span> So it can afford to lose one power, or several, and still win.</p>
 <div class="box thm" id=T-A-7><p><b>Theorem A.7</b> (negligible stays negligible). Let $\varepsilon$ and $\delta$ be negligible functions, and let $p$ be a polynomial with real coefficients.</p>
 <p>(1) The function $\varepsilon+\delta$ is negligible.</p>
-<p>(2) The function $n\mapsto|p(n)|\,\varepsilon(n)$ is negligible.</p></div>
+<p>(2) The function $n\mapsto|p(n)|\,\varepsilon(n)$ is negligible.</p><p class=src>Source: <a href="https://toc.cryptobook.us/">Boneh and Shoup</a>, Section 2.3. Also <a href="https://en.wikipedia.org/wiki/Negligible_function">Wikipedia, Negligible function</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem A.7 <span class="r b">■ medium</span></summary><div><p>Let $c\ge1$ be any integer. We must show that each of the two functions is below $1/n^c$ for all large <span class=nw>$n$.</span></p>
 <p><b>(1)</b> Both $\varepsilon$ and $\delta$ are negligible. So the definition, with the exponent <span class=nw>$c+1$,</span> gives an integer $n_1\ge2$ such that $\varepsilon(n)$ and $\delta(n)$ are below $1/n^{c+1}$ for all <span class=nw>$n\ge n_1$.</span> For these <span class=nw>$n$,</span></p>
 <div class=eq>$$\varepsilon(n)+\delta(n)\lt\frac2{n^{c+1}}\le\frac n{n^{c+1}}=\frac1{n^c}.$$</div>
