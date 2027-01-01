@@ -1,6 +1,6 @@
 
-/* Yellow leads, navy supports, raspberry marks the one thing to look at. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#12161f);--ink:light-dark(#14213d,#e9edf5);--dim:light-dark(#4c5870,#a9b3c6);--lead:light-dark(#ffd95a,#5a4300);--soft:light-dark(#f1f4fa,#1c2230);--sup:light-dark(#1f4e9c,#8fb8ff);--hot:light-dark(#c2185b,#ff7fab);--onhot:light-dark(#fff,#14213d);--line:light-dark(#d3d9e6,#38425a)}
+/* Yellow leads, dark gold supports, raspberry marks the one thing to look at. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16140c);--ink:light-dark(#2a2410,#f2eddc);--dim:light-dark(#665c3d,#c2b88f);--lead:light-dark(#ffd95a,#5a4300);--soft:light-dark(#fbf7e6,#221e10);--sup:light-dark(#6b5a00,#e8cf5a);--hot:light-dark(#c2185b,#ff7fab);--onhot:light-dark(#fff,#2a2410);--line:light-dark(#e6dcb3,#4a4226)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Literata",Georgia,serif;overflow-x:clip}

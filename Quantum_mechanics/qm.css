@@ -1,5 +1,5 @@
 /* Sodium yellow leads, deep teal supports, hydrogen red marks the one thing to look at. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1716);--ink:light-dark(#14211f,#e6eeec);--dim:light-dark(#51625f,#a3b5b1);--lead:light-dark(#ffe28a,#40360f);--soft:light-dark(#eef5f3,#182422);--sup:light-dark(#0b6158,#6fd0c1);--hot:light-dark(#c8261c,#ff8272);--line:light-dark(#cbdad6,#30413e)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17101a);--ink:light-dark(#2a1230,#f1e6f3);--dim:light-dark(#67506d,#c2a9c8);--lead:light-dark(#f1c8f3,#4f1a55);--soft:light-dark(#fcf0fd,#22152a);--sup:light-dark(#7d2386,#e7a3f0);--hot:light-dark(#0a7a5a,#5fd3ad);--line:light-dark(#ead2ee,#4a3350)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.62 Literata,Georgia,serif;overflow-x:clip}
 h1,h2,h3,h4,summary,button,label,input,.bar,.side,.meta,.r,.rd,.qh,th,.pager,.tag,.read,.lg,.dd,.parts,svg text{font-family:Archivo,system-ui,sans-serif}

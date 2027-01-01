@@ -1,6 +1,6 @@
 
-/* Cyan leads, deep petrol supports, vermilion marks the noise and the one thing to look at. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e171b);--ink:light-dark(#0f242c,#e3eff2);--dim:light-dark(#47616b,#9db5bd);--lead:light-dark(#b4e8f0,#0f4552);--soft:light-dark(#eef7f9,#17252b);--sup:light-dark(#0b6076,#7dd5e8);--hot:light-dark(#c93c12,#ff8f68);--line:light-dark(#cbdde2,#30454d)}
+/* Graphite leads, slate supports, vermilion marks the noise and the one thing to look at. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#1a1f26,#e8ebef);--dim:light-dark(#56606c,#aab3bd);--lead:light-dark(#d9dee5,#2d343e);--soft:light-dark(#f3f5f7,#1b2027);--sup:light-dark(#3b4b5e,#b0c2d6);--hot:light-dark(#c93c12,#ff8f68);--line:light-dark(#d5dae1,#3a424d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "STIX Two Text",Georgia,serif;overflow-x:clip}
