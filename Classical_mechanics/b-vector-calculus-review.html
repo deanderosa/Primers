@@ -117,14 +117,14 @@
 <p><b>The question.</b> In AP, gravity and springs had a potential energy, and friction did not. What makes the difference? When is a force the slope of a potential energy? The whole Lagrangian method depends on the answer.</p>
 <div class="box thm" id=L-B-1>
 <p><b>Definition B.1.</b> A continuous field $\vec F$ on a region $D$ is <b>conservative</b> if $\vec F=-\nabla U$ for some $C^1$ function $U$ on <span class=nw>$D$.</span> (Math books drop the minus sign. The meaning is the same.)</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Conservative_force">Wikipedia, Conservative force</a>.</p></div>
 <p>It is hard to check this definition directly, because you would have to find <span class=nw>$U$.</span> The next theorem gives two other ways to say the same thing, in terms of work.</p>
 <div class="box thm" id=L-B-2>
 <p><b>Theorem B.2.</b> Let $D$ be open and connected, and let $\vec F$ be continuous on <span class=nw>$D$.</span> These are equivalent:</p>
 <p>1. $\vec F=-\nabla U$ for some $C^1$ function <span class=nw>$U$.</span></p>
 <p>2. $\int_C\vec F\cdot d\vec r$ depends only on the endpoints of <span class=nw>$C$.</span></p>
 <p>3. $\oint_C\vec F\cdot d\vec r=0$ for every closed loop $C$ in <span class=nw>$D$.</span></p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Gradient_theorem">Wikipedia, Gradient theorem</a>. <a href="https://en.wikipedia.org/wiki/Conservative_force">Wikipedia, Conservative force</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem B.2 <span class="r b">■ medium</span></summary><div>
 <p>We show that each statement leads to the next. <b>(1) ⇒ (2).</b> Use the chain rule along the path (<a class=xr href="a-math-review.html#a3">A.3</a>), and then the fundamental theorem:</p>
 <div class=eq>$$\int_{t_1}^{t_2}-\nabla U\cdot\dot{\vec r}\,dt=-\int_{t_1}^{t_2}\frac{d}{dt}U(\vec r(t))\,dt=U(\text{start})-U(\text{end})$$</div>
@@ -161,7 +161,7 @@
 <p>Section 3 will use <span class=nw>$T-U$,</span> so it matters which forces have a <span class=nw>$U$.</span> You now have the tools to answer for whole families of forces at once.</p>
 <div class="box thm" id=L-B-3>
 <p><b>Theorem B.3.</b> <b>Every central force is conservative.</b> Let $\vec F=f(r)\,\hat r$ with $f$ continuous for <span class=nw>$r&gt;0$.</span> Then $\vec F=-\nabla U$ with <span class=nw>$U(r)=-\int_{r_0}^rf(s)\,ds$.</span></p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Central_force">Wikipedia, Central force</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem B.3 <span class="r g">● easy</span></summary><div>
 <p>$U$ depends on position only through <span class=nw>$r$.</span> By the chain rule and Drill <a class=xr href="a-math-review.html#a3">A.3</a> <span class=nw>($\partial r/\partial x=x/r$),</span></p>
 <div class=eq>$$-\frac{\partial U}{\partial x}=-U'(r)\,\frac xr=f(r)\,\frac xr=F_x$$</div>
@@ -171,7 +171,7 @@
 <p>Having a potential energy is worth something, because energy is then conserved.</p>
 <div class="box thm" id=L-B-4>
 <p><b>Theorem B.4.</b> <b>For a conservative force, $E=\tfrac12mv^2+U$ is constant.</b></p>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §6. <a href="https://en.wikipedia.org/wiki/Conservative_force">Wikipedia, Conservative force</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem B.4 <span class="r g">● easy</span></summary><div>
 <p>Differentiate $E$ with the chain rule, and use $\nabla U=-\vec F$ and Newton's law:</p>
 <div class=eq>$$\begin{aligned}\frac{dE}{dt}&=m\vec v\cdot\dot{\vec v}+\nabla U\cdot\vec v\\&=(m\dot{\vec v}-\vec F)\cdot\vec v=0\qquad∎\end{aligned}$$</div>

@@ -19,7 +19,7 @@
 <p>If <span class=nw>$f'(b)=0$,</span> the first-order term is gone, and the change is only of size <span class=nw>$\varepsilon^2$.</span> A step of $0.01$ changes $f$ by about <span class=nw>$0.0001$.</span></p>
 <div class="box thm" id=L-3-1>
 <p><b>Definition 3.1.</b> A point is <b>stationary</b> if the first-order change (the part proportional to <span class=nw>$\varepsilon$)</span> is zero.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Stationary_point">Wikipedia, Stationary point</a>.</p></div>
 <div class="box ex"><h4>Example</h4><p>$f(x)=x^2$ at $x=0$ is a minimum. $f(x)=x^3$ at $x=0$ is stationary but is neither a minimum nor a maximum. </p></div>
 <div class="box nonex"><h4>Non-example</h4><p>$f(x)=|x|$ at $x=0$ is a minimum, but it has a corner, so the first-order test does not apply.</p></div>
 <div class="scroll"><table class=stack><thead><tr><th></th><th>A minimum</th><th>A stationary point</th></tr></thead><tbody><tr><td>Compares</td><td>the <em>values</em> at nearby points</td><td>the <em>first-order change</em></td></tr><tr><td>$x^2$ at 0</td><td>yes</td><td>yes</td></tr><tr><td>$x^3$ at 0</td><td>no</td><td>yes</td></tr><tr><td>$\lvert x\rvert$ at 0</td><td>yes</td><td>no: there is a corner</td></tr></tbody></table></div>
@@ -38,13 +38,13 @@
 <p>We want to give each of these flights a score, so we need a rule that turns a whole curve into one number.</p>
 <div class="box thm" id=L-3-2>
 <p><b>Definition 3.2.</b> A <b>functional</b> takes a whole function and returns one number. An ordinary function takes a number and returns a number.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Functional_%28mathematics%29">Wikipedia, Functional (mathematics)</a>.</p></div>
 <p><em>Example:</em> the length of a curve. <em>Non-example:</em> $t\mapsto y(t)$ takes a time, which is a number, so it is a function.</p>
 <p>The score that nature uses is built from the two energies.</p>
 <div class="box thm" id=L-3-3>
 <p><b>Definition 3.3.</b> The <b>Lagrangian</b> of a system with kinetic energy $T$ and potential energy $U$ is</p>
 <div class=eq>$$\mathcal L(q,\dot q,t)=T-U$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §5, Eq. (5.1). <a href="https://en.wikipedia.org/wiki/Lagrangian_mechanics">Wikipedia, Lagrangian mechanics</a>.</p></div>
 <p>The <b>action</b> of a path is the functional</p>
 <div class=eq>$$S[q]=\int_{t_1}^{t_2}\mathcal L\big(q(t),\dot q(t),t\big)\,dt$$</div>
 <div class="box note"><h4>New notation</h4>
@@ -88,7 +88,7 @@
 <div class="box thm" id=L-3-4>
 <p><b>Definition 3.4</b> (first variation). For a path $q$ and a variation <span class=nw>$\eta$,</span> look at the ordinary function $\varepsilon\mapsto S[q+\varepsilon\eta]$. Its slope at $\varepsilon=0$ is the <b>first variation</b>:</p>
 <div class=eq>$$\delta S[q;\eta]=\frac{d}{d\varepsilon}\Big|_{\varepsilon=0}S[q+\varepsilon\eta]$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §2. <a href="https://en.wikipedia.org/wiki/Functional_derivative">Wikipedia, Functional derivative</a>.</p></div>
 <p>$q$ is a <b>stationary path</b> (or extremal) if $\delta S[q;\eta]=0$ for every allowed <span class=nw>$\eta$.</span></p>
 <div class="box note"><h4>New notation</h4>
 <p>$\delta S$ is "the first-order change in $S$ when the path changes slightly". $\delta q=\varepsilon\eta$ is the change of the path at a fixed time. $C^2$ means "two continuous derivatives".</p>
@@ -96,7 +96,7 @@
 <div class="box thm" id=L-3-5>
 <p><b>Theorem 3.5</b> (Euler–Lagrange). A path $q$ is stationary for $S$ if and only if, for every $i=1,\dots,n$ and every $t$ in <span class=nw>$[t_1,t_2]$,</span></p>
 <div class=eq>$$\boxed{\frac{d}{dt}\Big(\frac{\partial\mathcal L}{\partial\dot q_i}\Big)=\frac{\partial\mathcal L}{\partial q_i}}$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §2, Eq. (2.6). <a href="https://en.wikipedia.org/wiki/Euler%E2%80%93Lagrange_equation">Wikipedia, Euler–Lagrange equation</a>.</p></div>
 <p>In the proof we will reach an integral of (something) times $\eta$ that must be zero for every <span class=nw>$\eta$.</span> The next lemma says what that means for the something.</p>
 <details class="box proof"><summary>Proof: Fundamental lemma of the calculus of variations <span class="r b">■ medium</span></summary><div>
 <p><b>Claim.</b> Let $f$ be continuous on <span class=nw>$[t_1,t_2]$.</span> If $\int_{t_1}^{t_2}f\eta\,dt=0$ for every $C^2$ function $\eta$ with <span class=nw>$\eta(t_1)=\eta(t_2)=0$,</span> then $f=0$ everywhere.</p>
@@ -162,7 +162,7 @@
 <p>So everything depends on which is larger, $\dot\xi^2$ or <span class=nw>$\omega^2\xi^2$.</span> A variation that must return to zero in a short time has to be steep, so for short times the first term should win.</p>
 <div class="box thm" id=L-3-6>
 <p><b>Theorem 3.6.</b> If $\tau&lt;\pi/\omega$ (less than half a period), the real path is the unique minimum of <span class=nw>$S$.</span> If <span class=nw>$\tau&gt;\pi/\omega$,</span> it is neither a minimum nor a maximum.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Calculus_of_variations">Wikipedia, Calculus of variations</a>. (Jacobi condition).</p></div>
 <details class="box proof"><summary>Proof: Theorem 3.6 <span class="r k">◆ hard</span></summary><div>
 <p><b>Wirtinger's inequality.</b> For every $C^1$ function $\xi$ with <span class=nw>$\xi(0)=\xi(\tau)=0$,</span></p>
 <div class=eq>$$\int_0^\tau\dot\xi^2\,dt\ \ge\ \frac{\pi^2}{\tau^2}\int_0^\tau\xi^2\,dt$$</div>

@@ -16,7 +16,7 @@
 <p>So far we solved for one motion at a time. Hamilton's equations let us look at all motions together. Because they are first order, a point $(q,p)$ knows where it goes next.</p>
 <div class="box thm" id=L-7-1>
 <p><b>Definition 7.1.</b> <b>Phase space</b> is the space with axes <span class=nw>$(q_1,\dots,q_n,p_1,\dots,p_n)$.</span> One point is one complete state of the system. As time passes, the point moves along a <b>trajectory</b>. The picture of all trajectories is the <b>phase portrait</b>.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Phase_space">Wikipedia, Phase space</a>.</p></div>
 <div class="box ex"><h4>Example: the oscillator</h4><p>You do not have to solve the equations to draw the portrait. $H$ is constant, so each trajectory lies on</p>
 <div class=eq>$$\frac{p^2}{2m}+\tfrac12m\omega^2q^2=E$$</div></div>
 <p>This is an ellipse. The half-widths are $q_{\max}=\sqrt{2E/m\omega^2}$ and <span class=nw>$p_{\max}=\sqrt{2mE}$.</span> An LC circuit draws the same ellipse on axes of charge and flux.</p>
@@ -44,7 +44,7 @@
 <div class="box thm" id=L-7-2>
 <p><b>Theorem 7.2</b> (Liouville). Let $H(q,p)$ be <span class=nw>$C^2$,</span> and suppose that all motions exist for all times. Then for every region $D$ with finite volume and every <span class=nw>$t$,</span></p>
 <div class=eq>$$\operatorname{vol}(g^tD)=\operatorname{vol}(D)$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §46. <a href="https://en.wikipedia.org/wiki/Liouville%27s_theorem_%28Hamiltonian%29">Wikipedia, Liouville's theorem (Hamiltonian)</a>.</p></div>
 <details class="box proof"><summary>Proof (after Arnold §16) <span class="r k">◆ hard</span></summary><div>
 <p>The plan is to show that the rate of change of the volume is zero at every moment. <b>Step 1. Volume as an integral.</b> Change variables with the Jacobian (<a class=xr href="a-math-review.html#a4">A.4</a>). Its determinant starts at 1 for $t=0$ and is never 0, because $g^t$ can be undone by <span class=nw>$g^{-t}$.</span> So it is positive, and</p>
 <div class=eq>$$v(t)=\operatorname{vol}(g^tD)=\int_D\det\Big(\frac{\partial g^tz}{\partial z}\Big)dz$$</div>
@@ -81,7 +81,7 @@
 <p>The theorem has consequences that you can state without any mathematics.</p>
 <div class="box thm" id=L-7-3>
 <p><b>Corollary 7.3.</b> <b>Nothing settles down.</b> A Hamiltonian system has no equilibrium that attracts all nearby states. It would shrink a small ball around it to a point, and the volume could not stay the same.</p>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §46. <a href="https://en.wikipedia.org/wiki/Liouville%27s_theorem_%28Hamiltonian%29">Wikipedia, Liouville's theorem (Hamiltonian)</a>.</p></div>
 <details class="box proof"><summary>Proof of Corollary 7.3 <span class="r b">■ medium</span></summary><div>
 <p>Suppose that $z^*$ is an equilibrium and that $B$ is an open ball around $z^*$ such that $g^tz\to z^*$ for every $z\in B$. We look for a contradiction. Let $V$ be the closed ball of radius $\varepsilon$ around $z^*$, with $\varepsilon$ so small that $\operatorname{vol}(V)&lt;\operatorname{vol}(B)$. For each $T\ge0$ define</p>
 <div class=eq>$$A_T=\{z\in B:\ g^tz\in V\text{ for all }t\ge T\}$$</div>
@@ -91,7 +91,7 @@
 </div></details>
 <div class="box thm" id=L-7-4>
 <p><b>Corollary 7.4</b> (Poincaré's recurrence theorem). Let $D$ be a region of finite volume with <span class=nw>$g^tD=D$,</span> for example $\{H\le E\}$ when it is bounded. Then every open set <span class=nw>$B\subset D$,</span> however small, contains a state that returns to $B$ at a later time.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Poincar%C3%A9_recurrence_theorem">Wikipedia, Poincaré recurrence theorem</a>.</p></div>
 <details class="box proof"><summary>Proof of recurrence <span class="r b">■ medium</span></summary><div>
 <p>Let <span class=nw>$g=g^1$,</span> and look at the images $B,\ gB,\ g^2B,\ g^3B,\dots$ They all lie in <span class=nw>$D$,</span> and by Liouville they all have the same volume <span class=nw>$\operatorname{vol}(B)&gt;0$.</span> If no two of them overlapped, their total volume would be infinite. But $D$ has finite volume. So $g^kB\cap g^lB\ne\varnothing$ for some <span class=nw>$k&gt;l\ge0$.</span> Undo $l$ steps: <span class=nw>$g^{k-l}B\cap B\ne\varnothing$.</span> So some state in $B$ comes back to $B$ after $k-l$ steps. ∎</p>
 </div></details>
@@ -122,7 +122,7 @@
 <div class="box thm" id=L-7-5>
 <p><b>Definition 7.5.</b></p>
 <div class=eq>$$\{f,g\}=\sum_i\Big(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i}-\frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\Big)$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §42, Eq. (42.5). <a href="https://en.wikipedia.org/wiki/Poisson_bracket">Wikipedia, Poisson bracket</a>.</p></div>
 <p>So all of mechanics fits on one line:</p>
 <div class=eq>$$\frac{df}{dt}=\{f,H\}+\frac{\partial f}{\partial t}$$</div>
 <p><b>A conservation test.</b> If $f$ does not contain $t$ by itself, then $f$ is conserved exactly when <span class=nw>$\{f,H\}=0$.</span></p>

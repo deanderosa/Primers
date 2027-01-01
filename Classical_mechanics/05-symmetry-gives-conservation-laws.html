@@ -17,16 +17,16 @@
 <div class="box thm" id=L-5-1>
 <p><b>Definition 5.1.</b> The <b>generalized momentum</b> that belongs to $q_i$ is</p>
 <div class=eq>$$p_i=\frac{\partial\mathcal L}{\partial\dot q_i}$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §7. <a href="https://en.wikipedia.org/wiki/Lagrangian_mechanics">Wikipedia, Lagrangian mechanics</a>.</p></div>
 <p>With this name, the Euler–Lagrange equation reads $\dot p_i=\partial\mathcal L/\partial q_i$: "momentum changes at the rate of the force".</p>
 <div class="scroll"><table class=stack><thead><tr><th>Coordinate</th><th>Lagrangian term</th><th>Momentum</th><th>AP name</th></tr></thead><tbody><tr><td>$x$</td><td>$\tfrac12m\dot x^2$</td><td>$m\dot x$</td><td>momentum</td></tr><tr><td>$\theta$</td><td>$\tfrac12mr^2\dot\theta^2$</td><td>$mr^2\dot\theta$</td><td>angular momentum $\ell$</td></tr><tr><td>charge $q$</td><td>$\tfrac12L\dot q^2$</td><td>$L\dot q$</td><td>flux linkage $\Phi$</td></tr><tr><td><span class=nw>$x$,</span> in a field $\vec A$</td><td>$\tfrac12m\dot x^2+Q\dot xA_x$</td><td>$m\dot x+QA_x$</td><td>none</td></tr></tbody></table></div>
 <p>Look at the equation $\dot p_i=\partial\mathcal L/\partial q_i$ again. If the right side is zero, then something is conserved, and you can see it without any work.</p>
 <div class="box thm" id=L-5-2>
 <p><b>Definition 5.2.</b> A coordinate is <b>cyclic</b> if it does not appear in <span class=nw>$\mathcal L$.</span> Its rate may appear (Arnold §13).</p>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §14 (cyclic coordinate defined after Eq. 14.1). <a href="https://en.wikipedia.org/wiki/Lagrangian_mechanics">Wikipedia, Lagrangian mechanics</a>.</p></div>
 <div class="box thm" id=L-5-3>
 <p><b>Theorem 5.3.</b> The momentum of a cyclic coordinate is constant. <b>Proof.</b> $\dot p_i=\partial\mathcal L/\partial q_i=0$. ∎</p>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §14 (cyclic coordinate defined after Eq. 14.1). <a href="https://en.wikipedia.org/wiki/Lagrangian_mechanics">Wikipedia, Lagrangian mechanics</a>.</p></div>
 <div class="box ex"><h4>Example</h4><p>For a central force, $\mathcal L=\tfrac12m(\dot r^2+r^2\dot\theta^2)-U(r)$ has no $\theta$ in it. So $mr^2\dot\theta$ is constant. This is the result that needed a clever trick in <a class=xr href="02-where-f-ma-starts-to-hurt.html#polar">2.1</a>.</p></div>
 <div class="box nonex"><h4>Non-example</h4><p>In the same Lagrangian, $r$ is not cyclic, even when <span class=nw>$U=0$,</span> because $r$ appears in <span class=nw>$r^2\dot\theta^2$.</span> So $m\dot r$ is not conserved for a free particle.</p></div>
 <div class="box ex"><h4>Example that fails in one coordinate system</h4><p>For a free particle, $x$ is cyclic but $r$ is not. Good coordinates make conservation laws visible. They do not create them.</p></div>
@@ -42,17 +42,17 @@
 <p>First we must say what "rotate" and "does not change" mean, without using particular coordinates.</p>
 <div class="box thm" id=L-5-4>
 <p><b>Definition 5.4</b> (one-parameter group). This is a family of smooth, invertible maps <span class=nw>$h^s:M\to M$,</span> one for each real number <span class=nw>$s$,</span> with $h^0=$ "do nothing" and <span class=nw>$h^{s+s'}=h^s\circ h^{s'}$.</span> <em>Example:</em> rotation by angle <span class=nw>$s$.</span> <em>Non-example:</em> a mirror flip. It is one map, with no small version.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/One-parameter_group">Wikipedia, One-parameter group</a>.</p></div>
 <div class="box thm" id=L-5-5>
 <p><b>Definition 5.5</b> (symmetry). The system <b>admits</b> $h^s$ if $\mathcal L$ has the same value after every path is mapped: $\mathcal L\big(h^s(q),\tfrac{d}{dt}h^s(q)\big)=\mathcal L(q,\dot q)$ for every <span class=nw>$q$,</span> $\dot q$ and <span class=nw>$s$.</span></p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Noether%27s_theorem">Wikipedia, Noether's theorem</a>.</p></div>
 <div class="box note"><h4>New notation</h4>
 <p>$K_i(q)=\frac{d}{ds}\big|_{s=0}h^s(q)_i$ is the direction in which the symmetry starts to push coordinate <span class=nw>$i$.</span> For a rotation of the plane, <span class=nw>$K=(-y,x)$.</span></p>
 </div>
 <div class="box thm" id=L-5-6>
 <p><b>Theorem 5.6</b> (<a href="https://en.wikipedia.org/wiki/Noether%27s_theorem">Noether</a>; Arnold §20, Morin §6.6). If $\mathcal L$ admits the group <span class=nw>$h^s$,</span> then along every motion this quantity is constant:</p>
 <div class=eq>$$\boxed{I(q,\dot q)=\sum_i\frac{\partial\mathcal L}{\partial\dot q_i}K_i(q)=\sum_ip_iK_i}$$</div>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Noether%27s_theorem">Wikipedia, Noether's theorem</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 5.6 <span class="r b">■ medium</span></summary><div>
 <p>The idea is to move a real motion a little with the symmetry, and to use that nothing changes. Let $q(t)$ be a motion, and let $\Phi(s,t)=h^s(q(t))$ be the moved one. By the symmetry, $\mathcal L(\Phi,\dot\Phi)$ does not depend on <span class=nw>$s$.</span> Differentiate at $s=0$ with the chain rule:</p>
 <div class=eq>$$0=\sum_i\Big(\frac{\partial\mathcal L}{\partial q_i}\frac{\partial\Phi_i}{\partial s}+\frac{\partial\mathcal L}{\partial\dot q_i}\frac{\partial\dot\Phi_i}{\partial s}\Big)$$</div>
@@ -89,7 +89,7 @@
 <div class="box thm" id=L-5-7>
 <p><b>Theorem 5.7</b> (Landau §6). Along every motion, with <span class=nw>$p_i=\partial\mathcal L/\partial\dot q_i$</span> and <span class=nw>$h=\sum_ip_i\dot q_i-\mathcal L$,</span></p>
 <div class=eq>$$\frac{dh}{dt}=-\frac{\partial\mathcal L}{\partial t}$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §6, Eq. (6.1), and §40, Eq. (40.5). <a href="https://en.wikipedia.org/wiki/Hamiltonian_mechanics">Wikipedia, Hamiltonian mechanics</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 5.7 <span class="r g">● easy</span></summary><div>
 <p>Differentiate $\mathcal L(q,\dot q,t)$ along a real motion:</p>
 <div class=eq>$$\frac{d\mathcal L}{dt}=\sum_i\Big(\frac{\partial\mathcal L}{\partial q_i}\dot q_i+\frac{\partial\mathcal L}{\partial\dot q_i}\ddot q_i\Big)+\frac{\partial\mathcal L}{\partial t}$$</div>

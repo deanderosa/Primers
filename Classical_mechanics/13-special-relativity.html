@@ -80,13 +80,13 @@
 <div class="box thm" id=L-13-1>
 <p><b>Definition 13.1.</b> A <b>four-vector</b> is a set of four numbers $a=(a_0,\vec a)$ that changes from frame to frame exactly as $(ct,\vec r)$ does. The product of two of them is</p>
 <div class=eq>$$a\cdot b=a_0b_0-\vec a\cdot\vec b$$</div>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Four-vector">Wikipedia, Four-vector</a>.</p></div>
 <div class="box note"><h4>New notation</h4>
 <p>$a_0$ is the "time part", and $\vec a$ the "space part". The minus sign is the whole difference from the ordinary dot product.</p>
 </div>
 <div class="box thm" id=L-13-2>
 <p><b>Theorem 13.2.</b> $a\cdot b$ is the same in every frame. <em>Proof:</em> $(a+b)\cdot(a+b)-(a-b)\cdot(a-b)=4\,a\cdot b$. The change of frame is linear, so $a\pm b$ are four-vectors. The square $c\cdot c$ of any four-vector is invariant: a boost along $x$ keeps $c_0^2-c_x^2$ by the algebra of 13.2, with $ct\to c_0$ and $x\to c_x$, and it leaves $c_y,c_z$ alone. A rotation of the space axes keeps $|\vec c|^2$ and leaves $c_0$ alone. Every change of frame is a chain of these. ∎</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Four-vector">Wikipedia, Four-vector</a>.</p></div>
 <p><b>Building more of them.</b> Take the position of a particle, <span class=nw>$(ct,\vec r)$.</span> Its derivative by $t$ is not a four-vector, because $t$ changes too. But everyone agrees on <span class=nw>$d\tau=dt/\gamma$.</span> So this is one:</p>
 <div class=eq>$$u=\frac{d}{d\tau}(ct,\vec r)=\gamma(c,\vec v),\qquad u\cdot u=\gamma^2(c^2-v^2)=c^2$$</div>
 <p>Multiply it by the mass:</p>
@@ -96,7 +96,7 @@
 <div class=eq>$$\tau=\int\sqrt{1-\frac{v(t)^2}{c^2}}\,dt$$</div>
 <div class="box thm" id=L-13-3>
 <p><b>Theorem 13.3</b> (the twins). Between two events that one clock at rest can attend, <em>the unaccelerated clock shows the most time</em>. <em>Proof:</em> use the frame in which that clock stays at rest. It shows <span class=nw>$\int dt=\Delta t$.</span> Any other path between the same two events is a piecewise smooth $\vec r(t)$ in this frame, with $|v|&lt;c$. The root is at most 1. If the path is not the straight one, then $v\ne0$ on some interval, by continuity. On that interval the root is less than 1, so the integral of $1-\sqrt{1-v^2/c^2}$ is strictly positive, and the path shows less time. ∎ So the twin who flies away and returns is younger. There is no symmetry between them: only one stayed in a single inertial frame.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Twin_paradox">Wikipedia, Twin paradox</a>.</p></div>
 <p><b>A straight line is the <em>longest</em> path here.</b> Hold on to that. An extremal quantity attached to a path is exactly what this course is about.</p>
 <div class=drill><h4>Drill 13.3: by hand</h4><ol><li>$(5,3,0,0)\cdot(2,1,1,0)$</li><li>$u\cdot\frac{du}{d\tau}$</li><li>Is $(c,\vec v)$ a four-vector?</li><li>Twin goes out at $0.8c$ for 5 years of Earth time, and returns at the same speed: ages</li><li>Two particles with four-velocities <span class=nw>$u_1,u_2$:</span> what is <span class=nw>$u_1\cdot u_2/c^2$?</span></li><li>The square of $p=(\gamma mc,\gamma m\vec v)$</li></ol><details><summary>Answers</summary><ol><li><span class=nw>$10-3=7$.</span></li><li>0, by differentiating <span class=nw>$u\cdot u=c^2$.</span></li><li>No. Its square, <span class=nw>$c^2-v^2$,</span> depends on the frame.</li><li>Earth 10 years. Twin $10\cdot0.6=6$ years.</li><li>$\gamma$ of their relative speed. (Look from the frame of one of them.)</li><li><span class=nw>$m^2c^2$.</span></li></ol></details></div>
 <h4 class=st>Self-test 13.3</h4><div class="q" id=ex-13-3-1><p class=ql><a class=qn href="#ex-13-3-1">Exercise 13.3.1</a> <span class="r b">■ medium</span></p><div>Use $u_1\cdot u_2$ to find the $\gamma$ of the relative speed of two particles that move along $x$ at $u$ and at <span class=nw>$-v$.</span> Check it against the addition formula.</div><details><summary>Hint</summary><div>$\gamma_{\text{rel}}=\gamma_u\gamma_v(1+uv/c^2)$. Turn it into a speed with <span class=nw>$1-1/\gamma^2$.</span></div></details><details class=sol><summary>Solution</summary><div class=veil tabindex=0 role=button aria-label="Reveal the solution"><div class=veil-body>$$u_1\cdot u_2=\gamma_u\gamma_v(c^2+uv)\ \Rightarrow\ \gamma_{\text{rel}}=\gamma_u\gamma_v\Big(1+\frac{uv}{c^2}\Big)$$ With <span class=nw>$c=1$:</span> $$\begin{aligned}w^2&=1-\frac{(1-u^2)(1-v^2)}{(1+uv)^2}\\&=\frac{(1+uv)^2-(1-u^2)(1-v^2)}{(1+uv)^2}=\frac{(u+v)^2}{(1+uv)^2}\end{aligned}$$ because $1+2uv+u^2v^2-1+u^2+v^2-u^2v^2=(u+v)^2$. So <span class=nw>$w=\frac{u+v}{1+uv}$.</span></div><span class=veil-cue>Click to reveal</span></div></details></div>

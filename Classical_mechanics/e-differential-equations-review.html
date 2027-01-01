@@ -32,7 +32,7 @@
 <div class="box thm" id=L-E-1>
 <p><b>Theorem E.1.</b> If $p$ and $g$ are continuous, there is exactly one solution, and it exists for all times on which they are:</p>
 <div class=eq>$$y(t)=\frac1{\mu(t)}\Big[y_0+\int_{t_0}^t\mu(s)g(s)\,ds\Big]$$</div>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Linear_differential_equation">Wikipedia, Linear differential equation</a>. <a href="https://en.wikipedia.org/wiki/Integrating_factor">Wikipedia, Integrating factor</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem E.1 <span class="r g">● easy</span></summary><div>
 <p>Let $y$ be any solution. Multiply by <span class=nw>$\mu$,</span> and integrate from $t_0$ to <span class=nw>$t$,</span> with <span class=nw>$\mu(t_0)=1$:</span></p>
 <div class=eq>$$\begin{aligned}\frac{d}{dt}(\mu y)&=\mu g\\\mu(t)y(t)-y_0&=\int_{t_0}^t\mu(s)g(s)\,ds\end{aligned}$$</div>
@@ -62,7 +62,7 @@
 <p><b>When it is not exact, try to repair it.</b> Look for $\mu(x,y)$ so that $\mu M\,dx+\mu N\,dy$ is exact.</p>
 <div class="box thm" id=L-E-2>
 <p><b>Theorem E.2.</b> If $\dfrac1N\Big(\dfrac{\partial M}{\partial y}-\dfrac{\partial N}{\partial x}\Big)$ depends on $x$ alone, call it <span class=nw>$r(x)$.</span> Then $\mu(x)=e^{\int r\,dx}$ is an integrating factor (Griffin, Lesson 13).</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Integrating_factor">Wikipedia, Integrating factor</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem E.2 <span class="r g">● easy</span></summary><div>
 <p>Look for $\mu$ that depends only on <span class=nw>$x$.</span> The test for $\mu M\,dx+\mu N\,dy$ is</p>
 <div class=eq>$$\begin{aligned}\frac{\partial(\mu M)}{\partial y}&=\frac{\partial(\mu N)}{\partial x}\\\mu\frac{\partial M}{\partial y}&=\mu'N+\mu\frac{\partial N}{\partial x}\\\frac{\mu'}\mu&=\frac1N\Big(\frac{\partial M}{\partial y}-\frac{\partial N}{\partial x}\Big)=r(x)\end{aligned}$$</div>
@@ -109,7 +109,7 @@
 <p>How many independent solutions do you need before you have them all?</p>
 <div class="box thm" id=L-E-3>
 <p><b>Theorem E.3.</b> <b>On $I$, that space has dimension exactly 2.</b></p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Wronskian">Wikipedia, Wronskian</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem E.3 <span class="r b">■ medium</span></summary><div>
 <p>By the existence and uniqueness theorem (<a class=xr href="a-math-review.html#a5">A.5</a>), each pair $(x(t_0),\dot x(t_0))$ with $t_0$ in $I$ belongs to exactly one solution near $t_0$. For a linear equation this solution lasts on the whole of $I$, because the system $\dot z=A(t)z$ cannot blow up on a closed subinterval where $A$ is bounded (Boyce and DiPrima, Theorem 3.2.1). So the map from solutions to $\mathbb R^2$ that reads off the starting pair is one-to-one and onto. It is also linear, and such a map can exist only between spaces of the same dimension. ∎</p>
 </div></details>
@@ -118,7 +118,7 @@
 <p>You might expect that you have to check this at every time. You do not.</p>
 <div class="box thm" id=L-E-4>
 <p><b>Theorem E.4</b> (Abel). <span class=nw>$\dot W=-p\,W$,</span> so $W(t)=W(t_0)\,e^{-\int_{t_0}^tp\,ds}$. Hence $W$ is either always zero or never zero.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Abel%27s_identity">Wikipedia, Abel's identity</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem E.4 <span class="r g">● easy</span></summary><div>
 <p>Differentiate <span class=nw>$W$,</span> and replace each second derivative with the equation:</p>
 <div class=eq>$$\begin{aligned}\dot W&=\dot x_1\dot x_2+x_1\ddot x_2-\dot x_2\dot x_1-x_2\ddot x_1\\&=x_1(-p\dot x_2-qx_2)-x_2(-p\dot x_1-qx_1)\\&=-p\,(x_1\dot x_2-x_2\dot x_1)=-p\,W\end{aligned}$$</div>
@@ -127,7 +127,7 @@
 <p>Two functions are <b>independent</b> if $c_1x_1+c_2x_2=0$ for all $t$ forces <span class=nw>$c_1=c_2=0$.</span> The link to $W$ holds for two <em>solutions</em> of the equation:</p>
 <div class="box thm" id=L-E-4b>
 <p><b>Lemma E.4a.</b> Two solutions $x_1,x_2$ are independent exactly when <span class=nw>$W\ne0$.</span></p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Wronskian">Wikipedia, Wronskian</a>.</p></div>
 <details class="box proof"><summary>Proof: Lemma E.4a <span class="r g">● easy</span></summary><div>
 <p>Suppose they are dependent: $c_1x_1+c_2x_2=0$ with $c_1,c_2$ not both zero. Differentiate it. At each $t$, the vector $(c_1,c_2)$ is then a null vector of the matrix in the definition of $W$. So <span class=nw>$W=0$.</span></p>
 <p>Now suppose <span class=nw>$W(t_0)=0$.</span> The matrix at $t_0$ has a null vector $(c_1,c_2)\ne0$. So $y=c_1x_1+c_2x_2$ is a solution with <span class=nw>$y(t_0)=\dot y(t_0)=0$.</span> The zero function has the same start, so <span class=nw>$y=0$</span> by uniqueness (<a class=xr href="a-math-review.html#a5">A.5</a>). The solutions are dependent. By Theorem E.4, $W$ is zero at one time exactly when it is zero at all times. ∎</p>
@@ -197,7 +197,7 @@
 <p>Here $\omega_1=\sqrt{\omega_0^2-\gamma^2/4}$ (<a class=xr href="a-math-review.html#a5">A.5</a>), so this form holds for <span class=nw>$\gamma&lt;2\omega_0$.</span> For <span class=nw>$\gamma&gt;2\omega_0$,</span> replace $\sin$ by $\sinh$ and use <span class=nw>$\omega_1=\sqrt{\gamma^2/4-\omega_0^2}$.</span> For <span class=nw>$\gamma=2\omega_0$,</span> $G=te^{-\gamma t/2}$.</p>
 <div class="box thm" id=L-E-5>
 <p><b>Theorem E.5.</b> Let $f$ be continuous. With <span class=nw>$x(0)=\dot x(0)=0$,</span> $\displaystyle x(t)=\int_0^tG(t-s)\,f(s)\,ds$. <em>Any push is a row of small kicks, and the responses add.</em></p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Duhamel%27s_principle">Wikipedia, Duhamel's principle</a>. <a href="https://en.wikipedia.org/wiki/Green%27s_function">Wikipedia, Green's function</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem E.5 <span class="r g">● easy</span></summary><div>
 <p>Differentiate. The variable $t$ appears in the limit and inside (<a class=xr href="a-math-review.html#a3">A.3</a> and the fundamental theorem):</p>
 <div class=eq>$$\begin{aligned}\dot x&=G(0)f(t)+\int_0^t\dot G(t-s)f(s)\,ds=\int_0^t\dot G(t-s)f(s)\,ds\\\ddot x&=\dot G(0)f(t)+\int_0^t\ddot G(t-s)f(s)\,ds=f(t)+\int_0^t\ddot G(t-s)f(s)\,ds\end{aligned}$$</div>
@@ -237,11 +237,11 @@
 <div class="box thm" id=L-E-6>
 <p><b>Definition E.6.</b> For $f$ on <span class=nw>$t\ge0$,</span></p>
 <div class=eq>$$F(s)=\mathcal T\{f\}(s)=\int_0^\infty f(t)\,e^{-st}\,dt$$</div>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Laplace_transform">Wikipedia, Laplace transform</a>.</p></div>
 <p>(I write <span class=nw>$\mathcal T$,</span> because $\mathcal L$ is the Lagrangian here.)</p>
 <div class="box thm" id=L-E-7>
 <p><b>Theorem E.7</b> (existence). Let $f$ be piecewise continuous with <span class=nw>$|f(t)|\le Ae^{at}$.</span> Then $F(s)$ exists for <span class=nw>$\operatorname{Re}s&gt;a$,</span> and $F(s)\to0$ as <span class=nw>$\operatorname{Re}s\to\infty$.</span></p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Laplace_transform">Wikipedia, Laplace transform</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem E.7 <span class="r g">● easy</span></summary><div>
 <p>The size of the integrand is at most $|f(t)e^{-st}|\le Ae^{-(\sigma-a)t}$ with <span class=nw>$\sigma=\operatorname{Re}s$.</span> This decays when <span class=nw>$\sigma&gt;a$.</span> So the integral converges absolutely, and</p>
 <div class=eq>$$|F(s)|\le\int_0^\infty Ae^{-(\sigma-a)t}dt=\frac A{\sigma-a}\ \to\ 0\qquad∎$$</div>
@@ -297,7 +297,7 @@
 <p>What does this motion do to areas and volumes? One number answers that.</p>
 <div class="box thm" id=L-E-8>
 <p><b>Theorem E.8.</b> $\det e^{tK}=e^{t\operatorname{tr}K}$.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Matrix_exponential">Wikipedia, Matrix exponential</a>. (Jacobi's formula).</p></div>
 <details class="box proof"><summary>Proof: Theorem E.8 <span class="r b">■ medium</span></summary><div>
 <p>Let <span class=nw>$d(t)=\det e^{tK}$.</span> By the group rule, and because the determinant of a product is the product of the determinants, <span class=nw>$d(t+h)=\det(e^{hK})\,d(t)$.</span> Also $e^{hK}=1+hK+O(h^2)$, so by Fact 4 of <a class=xr href="a-math-review.html#a4">A.4</a>:</p>
 <div class=eq>$$\begin{aligned}d(t+h)&=\det\big(1+hK+O(h^2)\big)\,d(t)\\&=\big(1+h\operatorname{tr}K+O(h^2)\big)\,d(t)\end{aligned}$$</div>
@@ -339,7 +339,7 @@
 <div class=eq>$$-X''=\lambda X\ \text{ on }[0,L],\qquad X(0)=X(L)=0$$</div>
 <div class="box thm" id=L-E-9>
 <p><b>Theorem E.9.</b> $\lambda_n=\big(\frac{n\pi}L\big)^2$ and <span class=nw>$X_n=\sin\frac{n\pi x}L$,</span> for <span class=nw>$n=1,2,3,\dots$,</span> and nothing else.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Sturm%E2%80%93Liouville_theory">Wikipedia, Sturm–Liouville theory</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem E.9 <span class="r b">■ medium</span></summary><div>
 <p><b>No <span class=nw>$\lambda\le0$.</span></b> At first $\lambda$ and $X$ can be complex. Multiply the equation by the complex conjugate $\bar X$ and integrate by parts. The boundary term vanishes because $X=0$ at the edges:</p>
 <div class=eq>$$\lambda\int_0^L|X|^2dx=-\int_0^LX''\bar X\,dx=-\big[X'\bar X\big]_0^L+\int_0^L|X'|^2dx=\int_0^L|X'|^2dx\ge0$$</div>

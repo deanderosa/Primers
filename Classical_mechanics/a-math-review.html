@@ -18,7 +18,7 @@
 <div class="box thm" id=L-A-1>
 <p><b>Definition A.1.</b> The derivative is a limit of slopes:</p>
 <div class=eq>$$f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$$</div>
-</div>
+<p class=src>Source: Rudin, <em>Principles of Mathematical Analysis</em>, 5.1 (Definition). <a href="https://en.wikipedia.org/wiki/Derivative">Wikipedia, Derivative</a>.</p></div>
 <p>An equivalent form, without a fraction, is more useful to us. Multiply by <span class=nw>$h$,</span> and it says that $f$ is differentiable at $x$ if there is a number $f'(x)$ such that</p>
 <div class=eq>$$f(x+h)=f(x)+f'(x)\,h+o(h)$$</div>
 <p>where $o(h)$ ("little o") stands for any error with $o(h)/h\to0$ as <span class=nw>$h\to0$.</span> In words, close to $x$ the function is a straight line plus an error that is small even compared with <span class=nw>$h$.</span> <b>The derivative is the best straight-line approximation.</b> When we need to say <em>how</em> small an error is, we write $O(h^n)$ ("big O") for an error whose size is at most $C|h|^n$ for some constant $C$ when $h$ is small.</p>
@@ -92,7 +92,7 @@
 <div class="box thm" id=L-A-2>
 <p><b>Definition A.2.</b> $\partial f/\partial x$ is the ordinary derivative in $x$ with every other listed variable held fixed. As in <a class=xr href="#a1">A.1</a>, $f$ is <b>differentiable</b> at a point if a flat approximation works near it, with an error that is small compared with the step:</p>
 <div class=eq>$$f(x+h,y+k)=f(x,y)+\frac{\partial f}{\partial x}h+\frac{\partial f}{\partial y}k+o\big(\sqrt{h^2+k^2}\big)$$</div>
-</div>
+<p class=src>Source: Rudin, <em>Principles of Mathematical Analysis</em>, 9.11 (Definition of the derivative). <a href="https://en.wikipedia.org/wiki/Partial_derivative">Wikipedia, Partial derivative</a>.</p></div>
 <p>This holds whenever the partial derivatives exist and are continuous near the point, and then we say that $f$ is <span class=nw>$C^1$.</span> If all second partial derivatives are continuous, $f$ is <span class=nw>$C^2$.</span></p>
 <p><b>Shorthand.</b> The straight-line part is written $df=\dfrac{\partial f}{\partial x}dx+\dfrac{\partial f}{\partial y}dy$.</p>
 <details class="box proof"><summary>Proof: Chain rule along a curve <span class="r g">● easy</span></summary><div>
@@ -107,7 +107,7 @@
 <p>You can also differentiate twice, first in one variable and then in another. The next theorem says that the order does not matter.</p>
 <div class="box thm" id=L-A-3>
 <p><b>Theorem A.3</b> (mixed partials). If $f$ is <span class=nw>$C^2$,</span> then $\dfrac{\partial^2f}{\partial x\,\partial y}=\dfrac{\partial^2f}{\partial y\,\partial x}$. Liouville's theorem (<a class=xr href="07-phase-space.html#liou">7.2</a>) rests on this one fact.</p>
-</div>
+<p class=src>Source: Rudin, <em>Principles of Mathematical Analysis</em>, 9.41 (Theorem). <a href="https://en.wikipedia.org/wiki/Symmetry_of_second_derivatives">Wikipedia, Symmetry of second derivatives</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem A.3 <span class="r b">■ medium</span></summary><div>
 <p>The idea is to compute one quantity in two orders. Take the small rectangle with corners at $(x,y)$ and <span class=nw>$(x+h,y+k)$,</span> and form</p>
 <div class=eq>$$\Delta=f(x+h,y+k)-f(x+h,y)-f(x,y+k)+f(x,y)$$</div>
@@ -119,7 +119,7 @@
 <div class="box thm" id=L-A-4>
 <p><b>Theorem A.4</b> (differentiate under the integral). If $F(t,\varepsilon)$ and $\partial F/\partial\varepsilon$ are continuous on $[t_1,t_2]\times[-\varepsilon_0,\varepsilon_0]$, then</p>
 <div class=eq>$$\frac{d}{d\varepsilon}\int_{t_1}^{t_2}F(t,\varepsilon)\,dt=\int_{t_1}^{t_2}\frac{\partial F}{\partial\varepsilon}(t,\varepsilon)\,dt$$</div>
-</div>
+<p class=src>Source: Rudin, <em>Principles of Mathematical Analysis</em>, 9.42 (Theorem). <a href="https://en.wikipedia.org/wiki/Leibniz_integral_rule">Wikipedia, Leibniz integral rule</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem A.4 <span class="r b">■ medium</span></summary><div>
 <p>Let $I(\varepsilon)$ be the integral. By the mean value theorem, for each $t$ there is an $\varepsilon_t$ between $\varepsilon$ and $\varepsilon+h$ with</p>
 <div class=eq>$$\frac{I(\varepsilon+h)-I(\varepsilon)}{h}=\int_{t_1}^{t_2}\frac{\partial F}{\partial\varepsilon}(t,\varepsilon_t)\,dt$$</div>
@@ -195,7 +195,7 @@
 <p>The point $(x,v)$ moves with a velocity that depends only on where it is. So the state now decides the state a moment later, and by repeating this, the whole future. Section 7 is built on this picture. The next theorem makes it precise.</p>
 <div class="box thm" id=L-A-5>
 <p><b>Theorem A.5</b> (existence and uniqueness, <a href="https://en.wikipedia.org/wiki/Picard%E2%80%93Lindel%C3%B6f_theorem">Picard–Lindelöf</a>). Let $f$ be <span class=nw>$C^1$.</span> Then $\dot z=f(z,t)$ with $z(t_0)=z_0$ has exactly one solution on some open time interval around <span class=nw>$t_0$.</span> I state this one without proof.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Picard%E2%80%93Lindel%C3%B6f_theorem">Wikipedia, Picard–Lindelöf theorem</a>.</p></div>
 <p><b>Why the hypothesis matters.</b> $\dot z=3z^{2/3}$ with $z(0)=0$ has two solutions: $z=0$ and <span class=nw>$z=t^3$.</span> The slope of $z^{2/3}$ is infinite at 0, so $f$ is not $C^1$ there. And "some interval" matters too: $\dot z=z^2$ with $z(0)=1$ gives <span class=nw>$z=1/(1-t)$,</span> which blows up at <span class=nw>$t=1$.</span></p>
 <details class="box steps" id=m-sep><summary>Steps: a separable equation</summary><div>
 <p><b>Use it when</b> you can write it as <span class=nw>$\dot y=f(t)\,h(y)$:</span> a function of $t$ times a function of <span class=nw>$y$.</span></p>

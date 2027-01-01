@@ -18,12 +18,12 @@
 <div class="box thm" id=L-10-1>
 <p><b>Definition 10.1.</b> A smooth, invertible map $z=(q,p)\mapsto Z=(Q,P)$ is <b>canonical</b> if its Jacobian matrix $M=\partial Z/\partial z$ satisfies</p>
 <div class=eq>$$M^TJM=J,\qquad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §45, Eq. (45.9). <a href="https://en.wikipedia.org/wiki/Canonical_transformation">Wikipedia, Canonical transformation</a>.</p></div>
 <p>at every point. (The blocks are <span class=nw>$n\times n$.)</span> Such a matrix is called <b>symplectic</b>.</p>
 <p>The definition looks technical, but it is exactly what is needed:</p>
 <div class="box thm" id=L-10-2>
 <p><b>Theorem 10.2.</b> Let the map be canonical, and let $K(Z)=H(z(Z))$ be the old Hamiltonian in the new letters. Then Hamilton's equations hold in the new variables: $\dot Q=\partial K/\partial P$ and <span class=nw>$\dot P=-\partial K/\partial Q$.</span></p>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §45. <a href="https://en.wikipedia.org/wiki/Canonical_transformation">Wikipedia, Canonical transformation</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 10.2 <span class="r k">◆ hard</span></summary><div>
 <p>We will need the condition with $M$ and $M^T$ in the other order, so we show that first. <b>Lemma 1. $MJM^T=J$ too.</b> First, $M$ is invertible, because $\det(M^TJM)=(\det M)^2\det J=\det J$ forces $\det M\ne0$. Invert both sides of $M^TJM=J$, and reverse the order of the factors:</p>
 <div class=eq>$$M^{-1}J^{-1}(M^T)^{-1}=J^{-1}$$</div>
@@ -98,14 +98,14 @@
 <div class="box thm" id=L-10-3>
 <p><b>Definition 10.3.</b> For a closed orbit of energy <span class=nw>$E$,</span> the <b>action variable</b> is its area divided by <span class=nw>$2\pi$:</span></p>
 <div class=eq>$$I(E)=\frac1{2\pi}\oint p\,dq$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §49, Eq. (49.7). <a href="https://en.wikipedia.org/wiki/Action-angle_coordinates">Wikipedia, Action-angle coordinates</a>.</p></div>
 <div class="box note"><h4>New notation</h4>
 <p>$I$ is a momentum with units J·s. Its partner $\theta$ is the <b>angle variable</b>: it grows by $2\pi$ in each trip around the orbit. (It is usually not the geometric angle of anything.)</p>
 </div>
 <div class="box thm" id=L-10-4>
 <p><b>Theorem 10.4.</b> Let $H=\frac{p^2}{2m}+U(q)$ have closed orbits. Write $H$ as a function of <span class=nw>$I$.</span> Then the frequency of the motion, $\omega=2\pi/\text{period}$, is</p>
 <div class=eq>$$\boxed{\omega=\frac{dH}{dI}}$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §49, Eq. (49.9). <a href="https://en.wikipedia.org/wiki/Action-angle_coordinates">Wikipedia, Action-angle coordinates</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 10.4 <span class="r k">◆ hard</span></summary><div>
 <p>We compute how fast the area grows with energy. Let the orbit run between turning points $a(E)$ and <span class=nw>$b(E)$.</span> The area is $A(E)=2\int_a^b\sqrt{2m(E-U(q))}\,dq$. Differentiate in <span class=nw>$E$.</span> The limits move too, but the integrand is zero there, so they add nothing:</p>
 <div class=eq>$$\frac{dA}{dE}=2\int_a^b\frac{m\,dq}{\sqrt{2m(E-U)}}=2\int_a^b\frac{m}{p}\,dq=2\int_a^b\frac{dq}{\dot q}=\text{period}$$</div>

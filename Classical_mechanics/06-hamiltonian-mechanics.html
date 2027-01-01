@@ -20,7 +20,7 @@
 <div class="box thm" id=L-6-1>
 <p><b>Definition 6.1</b> (Arnold §14). The <b>Legendre transform</b> of a convex function $f(v)$ is</p>
 <div class=eq>$$g(p)=\max_v\,\big[pv-f(v)\big]$$</div>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Legendre_transformation">Wikipedia, Legendre transformation</a>.</p></div>
 <p>The maximum is where the derivative is zero, <span class=nw>$p-f'(v)=0$.</span> So <span class=nw>$p=f'(v)$:</span> the slope. "Convex" means bowl-shaped, <span class=nw>$f''&gt;0$.</span></p>
 <figure><svg viewBox="0 0 520 270" role="img" aria-label="Curve f of v equals half v squared, line p v through the origin, and the greatest vertical gap g of p at the point where the tangent is parallel to the line"><g stroke="currentColor" stroke-width="1.5" fill="none"><path d="M50 230H490" marker-end="url(#ar)" opacity=".6"/><path d="M50 250V14" marker-end="url(#ar)" opacity=".6"/><path d="M50 230Q250 230 450 30" stroke-width="3"/><path d="M50 230L450 30" stroke="var(--sup)" stroke-width="2.5"/><path d="M160 225L400 105" stroke-dasharray="5 5"/></g><path d="M250 180V130" stroke="var(--hot)" stroke-width="5"/><path d="M250 180V230" stroke="currentColor" stroke-dasharray="2 4"/><g fill="currentColor" font-size="16"><text x="455" y="44">f(v)</text><text x="258" y="72">line pv</text><text x="240" y="172" text-anchor="end" fill="var(--hot)">g(p)</text><text x="246" y="250">v(p)</text><text x="494" y="246" text-anchor="end">v</text><text x="372" y="138">tangent, slope p</text></g></svg><figcaption>$g(p)$ is the largest vertical gap between the line $pv$ and the curve. It occurs where the tangent is parallel to the line.</figcaption></figure>
 <div class="box ex"><h4>Example</h4><p><span class=nw>$f(v)=\tfrac12mv^2$.</span> Then <span class=nw>$p=mv$,</span> so <span class=nw>$v=p/m$,</span> and</p>
@@ -47,12 +47,12 @@
 <div class="box thm" id=L-6-2>
 <p><b>Definition 6.2.</b> The <b>Hamiltonian</b> is the Legendre transform of $\mathcal L$ in the velocities, with $q$ and $t$ carried along:</p>
 <div class=eq>$$H(q,p,t)=\sum_ip_i\dot q_i-\mathcal L(q,\dot q,t),\qquad\text{with }\dot q=\dot q(q,p,t)\text{ from }p_i=\frac{\partial\mathcal L}{\partial\dot q_i}$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §40, Eq. (40.2). <a href="https://en.wikipedia.org/wiki/Hamiltonian_mechanics">Wikipedia, Hamiltonian mechanics</a>.</p></div>
 <p>It is the energy function $h$ of <a class=xr href="05-symmetry-gives-conservation-laws.html#ener">5.3</a>, written in new variables. What do the equations of motion look like in terms of <span class=nw>$H$?</span></p>
 <div class="box thm" id=L-6-3>
 <p><b>Theorem 6.3</b> (Landau §40, Arnold §15). The Euler–Lagrange equations for $\mathcal L$ are equivalent to <b>Hamilton's equations</b>:</p>
 <div class=eq>$$\boxed{\dot q_i=\frac{\partial H}{\partial p_i},\qquad\dot p_i=-\frac{\partial H}{\partial q_i}}$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §40, Eq. (40.4). <a href="https://en.wikipedia.org/wiki/Hamiltonian_mechanics">Wikipedia, Hamiltonian mechanics</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 6.3 <span class="r b">■ medium</span></summary><div>
 <p><b>Lemma 1 (the partial derivatives of <span class=nw>$H$).</span></b> This is only calculus, and uses no physics. Differentiate the definition in <span class=nw>$p_j$.</span> Remember that $\dot q$ depends on <span class=nw>$p$:</span></p>
 <div class=eq>$$\begin{aligned}\frac{\partial H}{\partial p_j}&=\dot q_j+\sum_ip_i\frac{\partial\dot q_i}{\partial p_j}-\sum_i\frac{\partial\mathcal L}{\partial\dot q_i}\frac{\partial\dot q_i}{\partial p_j}\\&=\dot q_j+\sum_i\Big(p_i-\frac{\partial\mathcal L}{\partial\dot q_i}\Big)\frac{\partial\dot q_i}{\partial p_j}\\&=\dot q_j\end{aligned}$$</div>
@@ -79,7 +79,7 @@
 <p>In most examples $H$ comes out as <span class=nw>$T+U$.</span> The bead on the rod in <a class=xr href="05-symmetry-gives-conservation-laws.html#ener">5.3</a> warned us that this is not automatic. Here is the exact condition, in both directions.</p>
 <div class="box thm" id=L-6-4>
 <p><b>Theorem 6.4</b> (Arnold §15B). Let $U$ not depend on velocities. Then <span class=nw>$H=T+U$</span> if and only if $T$ is purely quadratic in the velocities. In general, write <span class=nw>$T=T_0+T_1+T_2$,</span> where $T_k$ has exactly $k$ velocity factors in every term. Then <span class=nw>$H=T_2-T_0+U$.</span></p>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §6, Eq. (6.2), and §40. <a href="https://en.wikipedia.org/wiki/Hamiltonian_mechanics">Wikipedia, Hamiltonian mechanics</a>.</p></div>
 <p>"Purely quadratic" means that every term of $T$ has exactly two velocity factors, for example $\dot X^2$ or <span class=nw>$\dot X\dot s$.</span> Then doubling all velocities multiplies $T$ by 4.</p>
 <details class="box proof"><summary>Proof: Theorem 6.4 <span class="r g">● easy</span></summary><div>
 <p>Because $U$ has no velocities, <span class=nw>$p_i=\partial T/\partial\dot q_i$.</span> Scale all velocities by <span class=nw>$\lambda$.</span> Then <span class=nw>$T_k(\lambda\dot q)=\lambda^kT_k(\dot q)$.</span> Differentiate with respect to <span class=nw>$\lambda$,</span> and set <span class=nw>$\lambda=1$:</span></p>

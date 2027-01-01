@@ -40,7 +40,7 @@
 <p>If every allowed state is equally likely, then probabilities are found by counting. So we need to count states.</p>
 <div class="box thm" id=L-8-1>
 <p><b>Definition 8.1.</b> A <b>microstate</b> is one complete state. A <b>macrostate</b> is what you can measure: energy, volume, number of particles. The <b>multiplicity</b> $\Omega$ is the number of microstates that belong to one macrostate.</p>
-</div>
+<p class=src>Source: Schroeder, <em>An Introduction to Thermal Physics</em>, Section 2.1. <a href="https://en.wikipedia.org/wiki/Microstate_%28statistical_mechanics%29">Wikipedia, Microstate (statistical mechanics)</a>.</p></div>
 <p><b>The simplest system: $N$ coins.</b> The macrostate is the number of heads <span class=nw>$n$.</span> Then</p>
 <div class=eq>$$\Omega(N,n)=\binom Nn=\frac{N!}{n!\,(N-n)!}$$</div>
 <p>For large $N$ these factorials are hopeless to compute, but their logarithm is easy.</p>
@@ -86,12 +86,12 @@
 <p>The first one names the quantity that is being maximized:</p>
 <div class="box thm" id=L-8-2>
 <p><b>Definition 8.2</b> (Boltzmann's entropy).</p>
-</div>
+<p class=src>Source: Schroeder, <em>An Introduction to Thermal Physics</em>, Section 2.6. <a href="https://en.wikipedia.org/wiki/Boltzmann%27s_entropy_formula">Wikipedia, Boltzmann's entropy formula</a>.</p></div>
 <div class=eq>$$\boxed{S=k_B\ln\Omega}$$</div>
 <p>The second one names the slope that becomes equal:</p>
 <div class="box thm" id=L-8-3>
 <p><b>Definition 8.3</b> (temperature).</p>
-</div>
+<p class=src>Source: Schroeder, <em>An Introduction to Thermal Physics</em>, Section 3.1. <a href="https://en.wikipedia.org/wiki/Temperature">Wikipedia, Temperature</a>.</p></div>
 <div class=eq>$$\boxed{\frac1T=\frac{\partial S}{\partial E}\Big|_{V,N}}$$</div>
 <div class="box note"><h4>New notation</h4>
 <p>$k_B=1.381\times10^{-23}$ J/K is Boltzmann's constant. It only converts units. The bar with $V,N$ means "hold these fixed while you differentiate". $\beta=1/k_BT$ is a common shorthand.</p>
@@ -161,11 +161,11 @@
 <div class="box thm" id=L-8-4>
 <p><b>Definition 8.4</b> (Gibbs–Shannon entropy). For any probabilities $p_i$ over microstates,</p>
 <div class=eq>$$S=-k_B\sum_ip_i\ln p_i$$</div>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Entropy_%28statistical_thermodynamics%29">Wikipedia, Entropy (statistical thermodynamics)</a>.</p></div>
 <p><b>It contains Boltzmann's.</b> If all $\Omega$ states are equally likely, <span class=nw>$p_i=1/\Omega$,</span> and $S=-k_B\,\Omega\cdot\frac1\Omega\ln\frac1\Omega=k_B\ln\Omega$.</p>
 <div class="box thm" id=L-8-5>
 <p><b>Theorem 8.5.</b> Among all distributions with a given average energy, the Boltzmann distribution has the largest entropy.</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Maximum_entropy_thermodynamics">Wikipedia, Maximum entropy thermodynamics</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 8.5 <span class="r b">■ medium</span></summary><div>
 <p><b>Gibbs' inequality.</b> For probabilities $r_i$ and <span class=nw>$p_i&gt;0$,</span> $-\sum r_i\ln r_i\le-\sum r_i\ln p_i$, with equality only if <span class=nw>$r=p$.</span> A term with $r_i=0$ counts as zero, because $0\ln0=0$. <em>Reason:</em> <span class=nw>$\ln x\le x-1$,</span> with equality only at <span class=nw>$x=1$.</span> Sum over the $i$ with <span class=nw>$r_i&gt;0$:</span></p>
 <div class=eq>$$\sum_{r_i&gt;0}r_i\ln\frac{p_i}{r_i}\ \le\ \sum_{r_i&gt;0}r_i\Big(\frac{p_i}{r_i}-1\Big)=\sum_{r_i&gt;0}p_i-1\ \le\ 0$$</div>
@@ -177,7 +177,7 @@
 <div class="box thm" id=L-8-6>
 <p><b>Theorem 8.6.</b> In a slow change that keeps the system in equilibrium at temperature <span class=nw>$T$,</span></p>
 <div class=eq>$$\boxed{dS=\frac{\delta Q}T}$$</div>
-</div>
+<p class=src>Source: Schroeder, <em>An Introduction to Thermal Physics</em>, Section 3.2. <a href="https://en.wikipedia.org/wiki/Entropy">Wikipedia, Entropy</a>.</p></div>
 <div class="box note"><h4>New notation</h4>
 <p>$\delta Q$ is a small amount of heat. The $\delta$ in place of $d$ is a warning: there is no function $Q$ of the state whose change it is. The heat that you need depends on the path. (This $\delta$ is not the variation of Section 3.)</p>
 </div>

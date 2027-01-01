@@ -17,10 +17,10 @@
 <p>Chaos is easiest to see where time comes in steps. A <b>map</b> is a rule <span class=nw>$x_{n+1}=f(x_n)$.</span> You use one whenever you iterate a function in code.</p>
 <div class="box thm" id=L-12-1>
 <p><b>Definition 12.1.</b> A <b>fixed point</b> satisfies <span class=nw>$f(x^*)=x^*$.</span> A <b>cycle of period $m$</b> visits $m$ different points and returns. Each of its points is a fixed point of <span class=nw>$f^m$,</span> which means $f$ applied $m$ times (and not a power).</p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Fixed_point_%28mathematics%29">Wikipedia, Fixed point (mathematics)</a>.</p></div>
 <div class="box thm" id=L-12-2>
 <p><b>Theorem 12.2.</b> Let $f$ be <span class=nw>$C^1$.</span> If <span class=nw>$|f'(x^*)|&lt;1$,</span> nearby starts move toward <span class=nw>$x^*$.</span> If <span class=nw>$|f'(x^*)|&gt;1$,</span> they move away.</p>
-</div>
+<p class=src>Source: Strogatz, <em>Nonlinear Dynamics and Chaos</em>, Chapter 10, Section 10.1 (fixed points and cobwebs). <a href="https://en.wikipedia.org/wiki/Fixed_point_%28mathematics%29">Wikipedia, Fixed point (mathematics)</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 12.2 <span class="r b">■ medium</span></summary><div>
 <p>Suppose that <span class=nw>$|f'(x^*)|&lt;1$.</span> Because $f'$ is continuous, there is a number $k&lt;1$ with $|f'|\le k$ on some interval around <span class=nw>$x^*$.</span> By the mean value theorem,</p>
 <div class=eq>$$|x_{n+1}-x^*|=|f(x_n)-f(x^*)|=|f'(c)|\,|x_n-x^*|\le k\,|x_n-x^*|$$</div>
@@ -74,7 +74,7 @@
 </div>
 <div class="box thm" id=L-12-3>
 <p><b>Definition 12.3.</b> Motion is <b>chaotic</b> if it stays in a bounded region, never settles onto a cycle or a fixed point, and has <span class=nw>$\lambda&gt;0$.</span></p>
-</div>
+<p class=src>Source: Strogatz, <em>Nonlinear Dynamics and Chaos</em>, Chapter 9 (definition of chaos). <a href="https://en.wikipedia.org/wiki/Chaos_theory">Wikipedia, Chaos theory</a>.</p></div>
 <p><b>Why "bounded" matters.</b> $x\to2x$ has <span class=nw>$\lambda=\ln2$,</span> but errors grow there only because everything runs away. Chaos needs stretching <em>and folding</em>, like dough.</p>
 <p><b>The forecast horizon.</b> If you know the start to within <span class=nw>$\delta_0$,</span> and can accept an error <span class=nw>$\Delta$:</span></p>
 <div class=eq>$$t_{\text{horizon}}=\frac1\lambda\ln\frac\Delta{\delta_0}$$</div>

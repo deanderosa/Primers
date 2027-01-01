@@ -157,14 +157,14 @@
 <div class="box thm" id=L-4-1>
 <p><b>Definition 4.1.</b> A <b>virtual displacement</b> at $x$ is any vector $\xi$ in the tangent space <span class=nw>$T_xM$:</span> a direction in which the constraints would let the system move. Constraints are <b>ideal</b> if their forces do no work on any virtual displacement (Arnold §21B):</p>
 <div class=eq>$$\sum_iR_i\xi_i=0\quad\text{for every }\xi\in T_xM$$</div>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/D%27Alembert%27s_principle">Wikipedia, D'Alembert's principle</a>.</p></div>
 <p><em>Example:</em> a smooth surface pushes only along its normal. <em>Example:</em> a taut string between two bodies pulls equally on both. <em>Non-example:</em> sliding friction.</p>
 <p><b>D'Alembert's principle.</b> This definition says exactly what we need. Solve Newton's law for $R$ and substitute it, and the unknown forces are gone:</p>
 <div class=eq>$$\sum_i\Big(m_i\ddot x_i+\frac{\partial U}{\partial x_i}\Big)\xi_i=0\quad\text{for every }\xi\in T_xM$$</div>
 <div class="box thm" id=L-4-2>
 <p><b>Theorem 4.2.</b> Let $x=x(q,t)$ parametrize $M$ with generalized coordinates <span class=nw>$q_1,\dots,q_n$.</span> Then d'Alembert's principle holds along a motion if and only if, for $\mathcal L=T-U$ written in terms of <span class=nw>$q,\dot q,t$,</span></p>
 <div class=eq>$$\frac{d}{dt}\frac{\partial\mathcal L}{\partial\dot q_j}=\frac{\partial\mathcal L}{\partial q_j},\qquad j=1,\dots,n$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §5, Eq. (5.2). <a href="https://en.wikipedia.org/wiki/D%27Alembert%27s_principle">Wikipedia, D'Alembert's principle</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 4.2 <span class="r k">◆ hard</span></summary><div>
 <p><b>Step 1. Choose basic displacements.</b> The vectors $\xi^{(j)}$ with components <span class=nw>$\partial x_i/\partial q_j$,</span> for <span class=nw>$j=1,\dots,n$,</span> span $T_xM$ (<a class=xr href="02-where-f-ma-starts-to-hurt.html#dof">2.2</a>). So the principle holds for every $\xi$ exactly when it holds for each of these:</p>
 <div class=eq>$$\sum_im_i\ddot x_i\frac{\partial x_i}{\partial q_j}+\sum_i\frac{\partial U}{\partial x_i}\frac{\partial x_i}{\partial q_j}=0$$</div>
@@ -195,7 +195,7 @@
 <div class="box thm" id=L-4-3>
 <p><b>Theorem 4.3.</b> There are $n$ linearly independent vectors $a_1,\dots,a_n$ and numbers $\omega_1,\dots,\omega_n&gt;0$ with</p>
 <div class=eq>$$Ka_s=\omega_s^2Ma_s,\qquad a_s^TMa_r=\delta_{sr}$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §23, Eqs. (23.7)–(23.13). <a href="https://en.wikipedia.org/wiki/Normal_mode">Wikipedia, Normal mode</a>.</p></div>
 <p>and every solution is $\xi(t)=\sum_sc_s\,a_s\cos(\omega_st+\delta_s)$.</p>
 <div class="box note"><h4>New notation</h4>
 <p>$\delta_{sr}$ (the Kronecker delta) is 1 if $s=r$ and 0 if not. Each pattern $a_s$ is a <b>normal mode</b>: all parts move at one frequency, in a fixed proportion.</p>

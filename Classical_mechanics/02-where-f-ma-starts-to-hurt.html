@@ -53,27 +53,27 @@
 <p>We build the definition in small steps: first a list of all positions, then the rules that limit it, then the set of positions that are left, and finally the size of that set.</p>
 <div class="box thm" id=L-2-1>
 <p><b>Definition 2.1</b> (configuration). For $N$ particles in space, write all positions as one long list <span class=nw>$x=(x_1,\dots,x_{3N})$.</span> One such list is one <b>configuration</b> of the system.</p>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §1. <a href="https://en.wikipedia.org/wiki/Configuration_space_%28physics%29">Wikipedia, Configuration space (physics)</a>.</p></div>
 <div class="box thm" id=L-2-2>
 <p><b>Definition 2.2</b> (holonomic constraint). A constraint is <b>holonomic</b> if it can be written as an equation on configurations (and perhaps time) only:</p>
 <div class=eq>$$f_1(x)=0,\ \dots,\ f_k(x)=0$$</div>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Holonomic_system">Wikipedia, Holonomic constraints</a>.</p></div>
 <p><em>Example:</em> $x^2+y^2-l^2=0$ for a pendulum. <em>Non-example:</em> an ice skate cannot slide sideways. That is a rule about velocities, and it cannot be rewritten as a rule about positions, because the skate can still reach every position and direction.</p>
 <p>Each constraint should remove one freedom. That fails if two of them say the same thing, so we need a test for repetition.</p>
 <div class="box thm" id=L-2-3>
 <p><b>Definition 2.3</b> (independent constraints). The constraints are <b>independent</b> at $x$ if the $k\times3N$ matrix of partial derivatives $J_{ai}=\partial f_a/\partial x_i$ has rank <span class=nw>$k$.</span> In words: the gradients $\nabla f_1,\dots,\nabla f_k$ are linearly independent, so no constraint repeats another.</p>
-</div>
+<p class=src>Source: Rudin, <em>Principles of Mathematical Analysis</em>, 9.28 (Implicit function theorem, rank condition). <a href="https://en.wikipedia.org/wiki/Holonomic_system">Wikipedia, Holonomic constraints</a>.</p></div>
 <p>What is left when the rules are obeyed?</p>
 <div class="box thm" id=L-2-4>
 <p><b>Definition 2.4</b> (configuration manifold). Let $M$ be the set of all configurations that obey the constraints. If they are independent at every point of <span class=nw>$M$,</span> then $M$ is a smooth surface, called a <b>manifold</b>: near each point, it looks like a flat space <span class=nw>$\mathbb R^n$.</span></p>
-</div>
+<p class=src>Source: <a href="https://en.wikipedia.org/wiki/Differentiable_manifold">Wikipedia, Differentiable manifold</a>.</p></div>
 <div class="box note"><h4>New notation</h4>
 <p>$\mathbb R^n$ is the set of all lists of $n$ real numbers. <span class=nw>$T_xM$,</span> the <b>tangent space</b>, is the set of all velocities that a motion on $M$ can have when it passes through <span class=nw>$x$.</span></p>
 </div>
 <div class="box thm" id=L-2-5>
 <p><b>Definition 2.5</b> (degrees of freedom). The number of degrees of freedom is the dimension of the configuration manifold (Arnold §18B):</p>
 <div class=eq>$$\boxed{n=\dim M=3N-k}$$</div>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §1. <a href="https://en.wikipedia.org/wiki/Degrees_of_freedom_%28mechanics%29">Wikipedia, Degrees of freedom (mechanics)</a>.</p></div>
 <p>More generally, suppose that $\operatorname{rank}J$ has the same value at all points near $M$ in <span class=nw>$\mathbb R^{3N}$,</span> not only on <span class=nw>$M$.</span> Then <span class=nw>$n=3N-\operatorname{rank}J$,</span> by the constant rank theorem (Lee, <em>Introduction to Smooth Manifolds</em>, constant rank level set theorem). A constraint that you listed twice does not change the rank. The condition on nearby points matters. For <span class=nw>$f(x)=x^2$</span> in <span class=nw>$\mathbb R$,</span> the set <span class=nw>$M$</span> is the single point <span class=nw>$x=0$,</span> so <span class=nw>$\dim M=0$.</span> There <span class=nw>$J=0$,</span> and <span class=nw>$3N-\operatorname{rank}J=1$.</span> The formula fails, because the rank is not constant near $M$.</p>
 <details class="box proof"><summary>Why the dimension is 3N − k, and why good coordinates exist <span class="r k">◆ hard</span></summary><div>
 <p>Take a point $x$ on <span class=nw>$M$.</span> The matrix $J$ has rank <span class=nw>$k$,</span> so some $k$ of its columns form an invertible $k\times k$ block. Put those $k$ coordinates in a list <span class=nw>$z$,</span> and the other $3N-k$ in a list <span class=nw>$q$.</span> The constraints read <span class=nw>$f(q,z)=0$,</span> with $\partial f/\partial z$ invertible.</p>
@@ -83,7 +83,7 @@
 <p>The proof also shows that $n$ free numbers are enough to say where everything is. Those numbers have a name.</p>
 <div class="box thm" id=L-2-6>
 <p><b>Definition 2.6</b> (generalized coordinates). Any $n$ numbers $q_1,\dots,q_n$ that label the points of $M$ smoothly and one-to-one near a configuration are <b>generalized coordinates</b> there. Formally, $x=x(q)$ with the $3N\times n$ matrix $\partial x_i/\partial q_j$ of rank <span class=nw>$n$.</span> Their rates $\dot q_j$ are the <b>generalized velocities</b>. A generalized coordinate need not be a length. It can be an angle, or a charge.</p>
-</div>
+<p class=src>Source: Landau and Lifshitz, <em>Mechanics</em>, §1. <a href="https://en.wikipedia.org/wiki/Generalized_coordinates">Wikipedia, Generalized coordinates</a>.</p></div>
 <div class="scroll"><table class=stack><thead><tr><th>System</th><th>Numbers at first</th><th>Independent constraints</th><th>Degrees of freedom</th><th>Configuration manifold</th></tr></thead><tbody><tr><td>Plane pendulum</td><td>3</td><td><span class=nw>$z=0$,</span> $x^2+y^2=l^2$</td><td>1</td><td>a circle</td></tr><tr><td>Plane double pendulum</td><td>6</td><td>4</td><td>2</td><td>a torus (circle × circle)</td></tr><tr><td>Spherical pendulum</td><td>3</td><td>1</td><td>2</td><td>a sphere</td></tr><tr><td>Block on a sliding wedge (in a plane)</td><td>3: $X,x,y$</td><td>1: block stays on slope</td><td>2</td><td>part of a plane</td></tr><tr><td>One LC loop</td><td>1: $q$</td><td>0</td><td>1</td><td>a line</td></tr></tbody></table></div>
 <p><b>One set of coordinates may not cover all of <span class=nw>$M$.</span></b> No single angle labels a circle smoothly <em>and</em> one-to-one: at $2\pi$ the label must jump back to 0. You use overlapping patches, called charts. In practice, use the angle and remember that $\theta$ and $\theta+2\pi$ are the same place.</p>
 <p><b>A constraint force</b> is a force that only enforces a rule: a string's tension, a slope's normal force. You do not know its size in advance. Newton's method makes you name it, solve for it, and usually throw it away.</p>
