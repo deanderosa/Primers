@@ -41,14 +41,14 @@
 <ul><li><b>Directly.</b> Assume <span class=nw>$P$.</span> Give a reason for each step until you reach <span class=nw>$Q$.</span></li><li><b>By the contrapositive.</b> Assume that $Q$ is false, and derive that $P$ is false.</li><li><b>By contradiction.</b> Assume that $P$ is true and $Q$ is false. Derive something impossible. Then the assumption was wrong.</li></ul>
 <p>A fourth way, induction, proves infinitely many statements at once. It has its own subsection, <a class=xr href="#s1-3">1.3</a>. The next lemma is an example of the second way.</p>
 <p><b>Intuition.</b> Squaring an odd number leaves it odd. So if a square is even, the number was even.</p>
-<div class="box thm" id=T-1-1><p><b>Lemma 1.1</b> (even squares). Let $n$ be an integer. If $n^2$ is even, then $n$ is even.</p></div>
+<div class="box thm" id=T-1-1><p><b>Lemma 1.1</b> (even squares). Let $n$ be an integer. If $n^2$ is even, then $n$ is even.</p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Problems 1.14 and 1.15, used in the proof of Theorem 1.8.1.</p></div>
 <details class="box proof"><summary>Proof: Lemma 1.1 <span class="r g">● easy</span></summary><div><p>We prove the contrapositive: if $n$ is odd, then $n^2$ is odd.</p>
 <p>Let $n$ be odd. By the definition of odd, $n=2k+1$ for some integer <span class=nw>$k$.</span> Then</p>
 <div class=eq>$$\begin{aligned}n^2&amp;=(2k+1)^2\\&amp;=4k^2+4k+1\\&amp;=2(2k^2+2k)+1.\end{aligned}$$</div>
 <p>The number $2k^2+2k$ is an integer, because $k$ is one. So $n^2$ is one more than an even number, and it is odd. This proves the contrapositive, and therefore the lemma. ∎</p></div></details>
 <p>The next theorem is an example of the third way.</p>
 <p><b>Intuition.</b> If $m/n$ were a square root of 2, then $m$ and $n$ are both even, however often you cancel. That is impossible.</p>
-<div class="box thm" id=T-1-2><p><b>Theorem 1.2</b> (the square root of 2 is irrational). There are no integers $m$ and $n$ with $n\ne0$ and <span class=nw>$(m/n)^2=2$.</span></p></div>
+<div class="box thm" id=T-1-2><p><b>Theorem 1.2</b> (the square root of 2 is irrational). There are no integers $m$ and $n$ with $n\ne0$ and <span class=nw>$(m/n)^2=2$.</span></p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Theorem 1.8.1.</p></div>
 <details class="box proof"><summary>Proof: Theorem 1.2 <span class="r g">● easy</span></summary><div><p>We assume that such integers exist, and derive a contradiction.</p>
 <p>Suppose that some fraction of integers has the square 2. Cancel common factors until no integer above 1 divides both the top and the bottom. This stops, because the bottom gets smaller each time. (The well-ordering principle of <a class=xr href="#s1-3">1.3</a> makes "this stops" exact.) Call the result <span class=nw>$m/n$.</span> Multiply $(m/n)^2=2$ by <span class=nw>$n^2$:</span></p>
 <div class=eq>$$m^2=2n^2.\qquad(*)$$</div>
@@ -101,13 +101,13 @@ for kind in (int, F, lambda k: k / 10):     # integers, exact fractions, doubles
 <p>(2) The <b>intersection</b> $A\cap B=\{x\in U:x\in A\text{ and }x\in B\}$ reads "in both".</p>
 <p>(3) The <b>difference</b> $A\setminus B=\{x\in A:x\notin B\}$ reads "in $A$ but not in $B$".</p>
 <p>(4) The <b>complement</b> $A^c=U\setminus A$ reads "not in $A$".</p>
-<p>(5) The <b>product</b> $A\times B$ is the set of all ordered pairs $(a,b)$ with $a\in A$ and <span class=nw>$b\in B$.</span></p></div>
+<p>(5) The <b>product</b> $A\times B$ is the set of all ordered pairs $(a,b)$ with $a\in A$ and <span class=nw>$b\in B$.</span></p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, 4.1.2.</p></div>
 <div class="box ex"><h4>Example: the five operations</h4><p>Let $U=\{1,2,3,4\}$, $A=\{1,2,3\}$ and <span class=nw>$B=\{2,4\}$.</span> Then <span class=nw>$A\cup B=\{1,2,3,4\}$,</span> <span class=nw>$A\cap B=\{2\}$,</span> <span class=nw>$A\setminus B=\{1,3\}$,</span> and <span class=nw>$A^c=\{4\}$.</span> The product $A\times B$ has the $3\cdot2=6$ pairs $(1,2),(1,4),(2,2),(2,4),(3,2),(3,4)$.</p></div>
 <p>Two sets with no common element, so that <span class=nw>$A\cap B=\varnothing$,</span> are <b>disjoint</b>. The next theorem says how a complement treats a union and an intersection.</p>
 <p><b>Intuition.</b> "Not in either" says the same as "not in the first, and not in the second".</p>
 <div class="box thm" id=T-1-4><p><b>Theorem 1.4</b> (De Morgan's laws). Let $A$ and $B$ be subsets of a set <span class=nw>$U$.</span> Then</p>
 <p>(1) <span class=nw>$(A\cup B)^c=A^c\cap B^c$,</span> and</p>
-<p>(2) <span class=nw>$(A\cap B)^c=A^c\cup B^c$.</span></p></div>
+<p>(2) <span class=nw>$(A\cap B)^c=A^c\cup B^c$.</span></p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, 4.1.5. <a href="https://en.wikipedia.org/wiki/De_Morgan%27s_laws">Wikipedia, De Morgan's laws</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 1.4 <span class="r g">● easy</span></summary><div><p>We show that an element $x\in U$ is in the left side exactly when it is in the right side. This gives both inclusions at once.</p>
 <p><b>(1)</b> For each <span class=nw>$x\in U$:</span></p>
 <div class=eq>$$\begin{aligned}x\in(A\cup B)^c&amp;\iff\lnot(x\in A\text{ or }x\in B)\\&amp;\iff x\notin A\text{ and }x\notin B\\&amp;\iff x\in A^c\text{ and }x\in B^c\\&amp;\iff x\in A^c\cap B^c.\end{aligned}$$</div>
@@ -130,7 +130,7 @@ for kind in (int, F, lambda k: k / 10):     # integers, exact fractions, doubles
 <div class="box ex"><h4>Example: image and preimage</h4><p>Let $f:\mathbb R\to\mathbb R$ be <span class=nw>$f(x)=x^2$.</span> The image of $[-1,2]$ is <span class=nw>$[0,4]$.</span> The preimage of $[1,4]$ is <span class=nw>$[-2,-1]\cup[1,2]$.</span> The preimage of $[-5,-1]$ is <span class=nw>$\varnothing$.</span></p></div>
 <p>The <b>identity</b> $\mathrm{id}_A:A\to A$ is the function <span class=nw>$a\mapsto a$.</span> A function $g:B\to A$ is an <b>inverse</b> of $f$ if $g\circ f=\mathrm{id}_A$ and <span class=nw>$f\circ g=\mathrm{id}_B$.</span> Then we write <span class=nw>$g=f^{-1}$.</span></p>
 <p><b>Intuition.</b> To undo $f$, you must know which input produced each output. That needs exactly one input for each output.</p>
-<div class="box thm" id=T-1-6><p><b>Theorem 1.6</b> (inverses). A function $f:A\to B$ has an inverse if and only if it is bijective.</p></div>
+<div class="box thm" id=T-1-6><p><b>Theorem 1.6</b> (inverses). A function $f:A\to B$ has an inverse if and only if it is bijective.</p><p class=src>Source: <a href="https://en.wikipedia.org/wiki/Inverse_function">Wikipedia, Inverse function</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 1.6 <span class="r g">● easy</span></summary><div><p>This is an "if and only if", so we prove two directions.</p>
 <p><b>If $f$ has an inverse, then $f$ is bijective.</b> Let $g$ be an inverse. To show that $f$ is injective, let <span class=nw>$f(a)=f(a')$.</span> Apply $g$ to both sides:</p>
 <div class=eq>$$\begin{aligned}g(f(a))&amp;=g(f(a'))\\a&amp;=a'.\end{aligned}$$</div>
@@ -142,7 +142,7 @@ for kind in (int, F, lambda k: k / 10):     # integers, exact fractions, doubles
 <p><b>Intuition.</b> A function that never collides needs a different output for each input. So count the outputs that occur.</p>
 <div class="box thm" id=T-1-7><p><b>Theorem 1.7</b> (the pigeonhole principle, and equal sizes). Let $A$ and $B$ be finite sets, and let $f:A\to B$ be a function.</p>
 <p>(1) If <span class=nw>$|A|\gt|B|$,</span> then $f$ is not injective.</p>
-<p>(2) If <span class=nw>$|A|=|B|$,</span> then $f$ is injective if and only if $f$ is surjective.</p></div>
+<p>(2) If <span class=nw>$|A|=|B|$,</span> then $f$ is injective if and only if $f$ is surjective.</p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Rule 15.8.1 and 4.5. <a href="https://en.wikipedia.org/wiki/Pigeonhole_principle">Wikipedia, Pigeonhole principle</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 1.7 <span class="r b">■ medium</span></summary><div><p>We show that $f$ collides when $A$ is larger, and that "injective" and "surjective" agree when the sizes are equal.</p>
 <p><em>One count for both parts.</em> Look at the image <span class=nw>$f(A)\subseteq B$.</span> If $f$ is injective, different elements of $A$ have different outputs, so <span class=nw>$|f(A)|=|A|$.</span> If $f$ is not injective, two elements of $A$ share an output, so <span class=nw>$|f(A)|\lt|A|$.</span> Hence</p>
 <div class=eq>$$f\text{ is injective}\iff|f(A)|=|A|.\qquad(*)$$</div>
@@ -171,7 +171,7 @@ for kind in (int, F, lambda k: k / 10):     # integers, exact fractions, doubles
 <div class="box thm" id=T-1-8><p><b>Theorem 1.8</b> (induction). For each integer <span class=nw>$n\ge0$,</span> let $P(n)$ be a statement. Suppose that</p>
 <p>(1) $P(0)$ is true (the <b>base case</b>), and</p>
 <p>(2) for every integer <span class=nw>$n\ge0$,</span> if $P(n)$ is true, then $P(n+1)$ is true (the <b>step</b>).</p>
-<p>Then $P(n)$ is true for every integer <span class=nw>$n\ge0$.</span></p></div>
+<p>Then $P(n)$ is true for every integer <span class=nw>$n\ge0$.</span></p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, 5.1.</p></div>
 <details class="box proof"><summary>Proof: Theorem 1.8 <span class="r g">● easy</span></summary><div><p>We show that the set of failures is empty.</p>
 <p>Let $F$ be the set of all integers $n\ge0$ for which $P(n)$ is false. Suppose that $F$ is not empty. By the well-ordering principle, $F$ has a smallest element <span class=nw>$m$.</span></p>
 <p>By hypothesis (1), <span class=nw>$0\notin F$,</span> so <span class=nw>$m\ge1$.</span> Then <span class=nw>$m-1\ge0$,</span> and <span class=nw>$m-1\notin F$,</span> because $m$ is the smallest element. So $P(m-1)$ is true. By hypothesis (2) with <span class=nw>$n=m-1$,</span> $P(m)$ is true. This contradicts <span class=nw>$m\in F$.</span></p>
@@ -186,7 +186,7 @@ for kind in (int, F, lambda k: k / 10):     # integers, exact fractions, doubles
 <h4>Strong induction</h4>
 <p>In <b>strong induction</b>, the step can use all of $P(0),\dots,P(n-1)$ to prove <span class=nw>$P(n)$,</span> not only the one just before. The next theorem states this rule.</p>
 <p><b>Intuition.</b> The first domino that stays up has only fallen dominoes before it, and together they push it.</p>
-<div class="box thm" id=T-1-9><p><b>Theorem 1.9</b> (strong induction). For each integer <span class=nw>$n\ge0$,</span> let $P(n)$ be a statement. Suppose that for every integer <span class=nw>$n\ge0$:</span> if $P(k)$ is true for all integers $k$ with <span class=nw>$0\le k\lt n$,</span> then $P(n)$ is true. Then $P(n)$ is true for every integer <span class=nw>$n\ge0$.</span></p></div>
+<div class="box thm" id=T-1-9><p><b>Theorem 1.9</b> (strong induction). For each integer <span class=nw>$n\ge0$,</span> let $P(n)$ be a statement. Suppose that for every integer <span class=nw>$n\ge0$:</span> if $P(k)$ is true for all integers $k$ with <span class=nw>$0\le k\lt n$,</span> then $P(n)$ is true. Then $P(n)$ is true for every integer <span class=nw>$n\ge0$.</span></p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, 5.2.</p></div>
 <details class="box proof"><summary>Proof: Theorem 1.9 <span class="r g">● easy</span></summary><div><p>We show that the set of failures is empty.</p>
 <p>Let $F$ be the set of all integers $n\ge0$ for which $P(n)$ is false. Suppose that $F$ is not empty. By the well-ordering principle, $F$ has a smallest element <span class=nw>$m$.</span></p>
 <p>Every $k$ with $0\le k\lt m$ is not in <span class=nw>$F$,</span> because $m$ is the smallest element. So $P(k)$ is true for all such <span class=nw>$k$.</span> By the hypothesis with <span class=nw>$n=m$,</span> $P(m)$ is true. This contradicts <span class=nw>$m\in F$.</span></p>
@@ -194,7 +194,7 @@ for kind in (int, F, lambda k: k / 10):     # integers, exact fractions, doubles
 <p>For $n=0$ there is no $k$ with <span class=nw>$0\le k\lt0$.</span> So the hypothesis says that $P(0)$ is true on its own. Hence strong induction needs no separate base case. In practice, the small cases still need their own argument inside the step.</p>
 <p>An integer $p\ge2$ is <b>prime</b> if its only positive divisors are 1 and <span class=nw>$p$.</span> The next theorem needs strong induction, because the factors of $n$ are far below <span class=nw>$n$,</span> not just one below.</p>
 <p><b>Intuition.</b> Split a number into two smaller factors, and split those again. The pieces get smaller, so the splitting stops at primes.</p>
-<div class="box thm" id=T-1-10><p><b>Theorem 1.10</b> (factors into primes exist). Every integer $n\ge2$ is a product of one or more primes.</p></div>
+<div class="box thm" id=T-1-10><p><b>Theorem 1.10</b> (factors into primes exist). Every integer $n\ge2$ is a product of one or more primes.</p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Theorem 2.3.1.</p></div>
 <details class="box proof"><summary>Proof: Theorem 1.10 <span class="r g">● easy</span></summary><div><p>We use strong induction, started at 2. Let $P(n)$ be "$n$ is a product of primes". Let $n\ge2$, and assume $P(k)$ for every $k$ with <span class=nw>$2\le k\lt n$.</span> We show <span class=nw>$P(n)$.</span></p>
 <p>If $n$ is prime, then $n$ is a product of one prime.</p>
 <p>If $n$ is not prime, it has a divisor $a$ with <span class=nw>$1\lt a\lt n$.</span> Write <span class=nw>$n=ab$.</span> Then $1\lt b\lt n$ too. By the hypothesis, $a$ and $b$ are products of primes. Writing the two products side by side gives $n$ as a product of primes. ∎</p></div><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">MCS</a> 5.2, the example on products of primes. That the product is unique is a deeper theorem, proved in number theory.</p></details>
@@ -230,7 +230,7 @@ print(s)</pre></figure>
 <p>For <span class=nw>$a\in S$,</span> the <b>class</b> of $a$ is the set $[a]=\{x\in S:x\sim a\}$ of everything that counts as the same as <span class=nw>$a$.</span> Any element of a class is a <b>representative</b> of it.</p><p class=src>Source: Judson, ch. 1, definition of an equivalence relation.</p></div>
 <p>The main example is the clock. Let $n\ge1$ be an integer. Two integers $a$ and $b$ are <b>congruent modulo $n$</b>, written <span class=nw>$a\equiv b\pmod n$,</span> if $a-b$ is a multiple of <span class=nw>$n$.</span></p>
 <p><b>Intuition.</b> Differences that are multiples of $n$ stay multiples of $n$ when you flip their sign or add them.</p>
-<div class="box thm" id=T-1-12><p><b>Lemma 1.12</b> (congruence is an equivalence relation). For every integer <span class=nw>$n\ge1$,</span> congruence modulo $n$ is an equivalence relation on <span class=nw>$\mathbb Z$.</span></p></div>
+<div class="box thm" id=T-1-12><p><b>Lemma 1.12</b> (congruence is an equivalence relation). For every integer <span class=nw>$n\ge1$,</span> congruence modulo $n$ is an equivalence relation on <span class=nw>$\mathbb Z$.</span></p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, 10.10 and Lemma 9.6.4.</p></div>
 <details class="box proof"><summary>Proof: Lemma 1.12 <span class="r g">● easy</span></summary><div><p>We check the three conditions of Definition 1.11.</p>
 <p><b>Reflexive.</b> $a-a=0=0\cdot n$ is a multiple of <span class=nw>$n$.</span></p>
 <p><b>Symmetric.</b> If <span class=nw>$a-b=kn$,</span> then <span class=nw>$b-a=(-k)n$.</span></p>
@@ -244,7 +244,7 @@ print(s)</pre></figure>
 <p><b>Intuition.</b> If two classes share one element, that element links everything in one class to everything in the other.</p>
 <div class="box thm" id=T-1-13><p><b>Theorem 1.13</b> (classes cut a set into pieces). Let $\sim$ be an equivalence relation on a set <span class=nw>$S$.</span></p>
 <p>(1) Every $a\in S$ is in its class <span class=nw>$[a]$.</span></p>
-<p>(2) For all <span class=nw>$a,b\in S$,</span> either <span class=nw>$[a]=[b]$,</span> or $[a]$ and $[b]$ are disjoint.</p></div>
+<p>(2) For all <span class=nw>$a,b\in S$,</span> either <span class=nw>$[a]=[b]$,</span> or $[a]$ and $[b]$ are disjoint.</p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Theorem 10.10.4.</p></div>
 <details class="box proof"><summary>Proof: Theorem 1.13 <span class="r g">● easy</span></summary><div><p>We show that the classes cover <span class=nw>$S$,</span> and that two classes with a common element are equal.</p>
 <p><b>(1)</b> By reflexivity, <span class=nw>$a\sim a$.</span> So <span class=nw>$a\in[a]$,</span> by the definition of the class. This proves part (1).</p>
 <p><b>(2)</b> Suppose that $[a]$ and $[b]$ have a common element <span class=nw>$c$.</span> We show <span class=nw>$[a]=[b]$.</span> By the definition of the classes, $c\sim a$ and <span class=nw>$c\sim b$.</span> Symmetry gives <span class=nw>$a\sim c$.</span> Transitivity, with <span class=nw>$c\sim b$,</span> gives</p>
@@ -254,7 +254,7 @@ print(s)</pre></figure>
 <h4>Computing with classes</h4>
 <p>We want to add classes: <span class=nw>$[a]+[b]=[a+b]$.</span> This rule uses representatives, and a class has many. So the rule makes sense only if other representatives give the same class. A rule with this property is <b>well defined</b>.</p>
 <p><b>Intuition.</b> Changing $a$ by a multiple of $n$ changes $a+b$ and $ab$ by multiples of $n$ too.</p>
-<div class="box thm" id=T-1-14><p><b>Lemma 1.14</b> (sums and products of classes are well defined). Let <span class=nw>$n\ge1$.</span> If <span class=nw>$a\equiv a'\pmod n$</span> and <span class=nw>$b\equiv b'\pmod n$,</span> then <span class=nw>$a+b\equiv a'+b'\pmod n$</span> and <span class=nw>$ab\equiv a'b'\pmod n$.</span></p></div>
+<div class="box thm" id=T-1-14><p><b>Lemma 1.14</b> (sums and products of classes are well defined). Let <span class=nw>$n\ge1$.</span> If <span class=nw>$a\equiv a'\pmod n$</span> and <span class=nw>$b\equiv b'\pmod n$,</span> then <span class=nw>$a+b\equiv a'+b'\pmod n$</span> and <span class=nw>$ab\equiv a'b'\pmod n$.</span></p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Lemma 9.6.4.</p></div>
 <details class="box proof"><summary>Proof: Lemma 1.14 <span class="r g">● easy</span></summary><div><p>We write each difference as a multiple of <span class=nw>$n$.</span> Let <span class=nw>$a'=a+kn$</span> and <span class=nw>$b'=b+ln$</span> with integers $k$ and <span class=nw>$l$.</span> For the sum:</p>
 <div class=eq>$$\begin{aligned}(a'+b')-(a+b)&amp;=kn+ln\\&amp;=(k+l)n.\end{aligned}$$</div>
 <p>For the product:</p>
@@ -285,7 +285,7 @@ print(s)</pre></figure>
 <p>(2) There are $|B|^{|A|}$ functions from a finite set $A$ to a finite set <span class=nw>$B$.</span></p>
 <p>(3) For <span class=nw>$0\le k\le n$,</span> there are $n(n-1)\cdots(n-k+1)$ sequences of $k$ different elements of an $n$-element set. For $k=0$ this product has no factors and equals 1.</p>
 <p>(4) There are $n!$ ways to arrange $n$ different things in a row.</p>
-<p>(5) An $n$-element set has $2^n$ subsets.</p></div>
+<p>(5) An $n$-element set has $2^n$ subsets.</p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, 15.2 and 15.5.</p></div>
 <details class="box proof"><summary>Proof: Theorem 1.15 <span class="r g">● easy</span></summary><div><p>We build each object one position at a time, and use the product rule at each step.</p>
 <p><b>(1)</b> Each of the $n$ positions has $k$ options, whatever the earlier positions hold. So the count is $k\cdot k\cdots k=k^n$. Formally, this is induction on <span class=nw>$n$:</span> strings of length $n+1$ are pairs of a string of length $n$ and one more letter.</p>
 <p><b>(2)</b> List the elements of $A$ as <span class=nw>$a_1,\dots,a_m$.</span> A function is the same as the string $f(a_1)f(a_2)\cdots f(a_m)$ over the alphabet <span class=nw>$B$.</span> This is a bijection, so by (1) the count is <span class=nw>$|B|^m=|B|^{|A|}$.</span></p>
@@ -296,13 +296,13 @@ print(s)</pre></figure>
 <h4>Dividing out the order</h4>
 <p>Often you count a thing several times on purpose, and then divide. The next corollary says when this is correct.</p>
 <p><b>Intuition.</b> If every pile has $m$ items, the number of piles is the total divided by <span class=nw>$m$.</span></p>
-<div class="box thm" id=T-1-16><p><b>Corollary 1.16</b> (the division rule). Let $S$ be a finite set with an equivalence relation. If every class has exactly $m$ elements, then the number of classes is <span class=nw>$|S|/m$.</span></p></div>
+<div class="box thm" id=T-1-16><p><b>Corollary 1.16</b> (the division rule). Let $S$ be a finite set with an equivalence relation. If every class has exactly $m$ elements, then the number of classes is <span class=nw>$|S|/m$.</span></p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Rule 15.4.1.</p></div>
 <details class="box proof"><summary>Proof: Corollary 1.16 <span class="r g">● easy</span></summary><div><p>Let $c$ be the number of classes. By <a class=xr href="#T-1-13">Theorem 1.13</a>, the classes are disjoint and cover <span class=nw>$S$.</span> So the sum rule gives <span class=nw>$|S|=m+m+\dots+m=c\,m$.</span> Divide by <span class=nw>$m$.</span> ∎</p></div></details>
 <p>We now count the subsets of a given size. A $k$-element subset of $\{1,\dots,n\}$ is a choice of $k$ positions out of <span class=nw>$n$.</span></p>
 <p><b>Intuition.</b> Choose the $k$ elements one after the other. This counts each set once for each of its $k!$ orders. Divide by <span class=nw>$k!$.</span></p>
 <div class="box thm" id=T-1-17><p><b>Theorem 1.17</b> (binomial coefficients). Let <span class=nw>$0\le k\le n$.</span> An $n$-element set has exactly</p>
 <div class=eq>$$\binom nk=\frac{n(n-1)\cdots(n-k+1)}{k!}=\frac{n!}{k!\,(n-k)!}$$</div>
-<p>subsets with $k$ elements. The number $\binom nk$ is a <b>binomial coefficient</b>, read "$n$ choose $k$".</p></div>
+<p>subsets with $k$ elements. The number $\binom nk$ is a <b>binomial coefficient</b>, read "$n$ choose $k$".</p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, 15.5.</p></div>
 <details class="box proof"><summary>Proof: Theorem 1.17 <span class="r g">● easy</span></summary><div><p>We count sequences, group them by their set, and use the division rule.</p>
 <p>Let $S$ be the set of the sequences of $k$ different elements. By Theorem 1.15 (3), <span class=nw>$|S|=n(n-1)\cdots(n-k+1)$.</span> Let two sequences be equivalent if they contain the same elements. This is an equivalence relation, because "has the same set as" inherits the three properties from equality of sets.</p>
 <p>The class of a sequence consists of all orders of its $k$ elements. By Theorem 1.15 (4), each class has $k!$ elements. Each class belongs to exactly one $k$-element subset, and each subset to one class. So by <a class=xr href="#T-1-16">Corollary 1.16</a>, the number of subsets is</p>
@@ -315,7 +315,7 @@ print(s)</pre></figure>
 <p><b>Intuition.</b> Choosing what to take is the same as choosing what to leave. And a subset either contains the last element or it does not.</p>
 <div class="box thm" id=T-1-18><p><b>Lemma 1.18</b> (symmetry and Pascal's rule). Let <span class=nw>$n\ge1$.</span></p>
 <p>(1) <span class=nw>$\binom nk=\binom n{n-k}$</span> for <span class=nw>$0\le k\le n$.</span></p>
-<p>(2) <span class=nw>$\binom nk=\binom{n-1}{k-1}+\binom{n-1}k$</span> for <span class=nw>$1\le k\le n-1$.</span></p></div>
+<p>(2) <span class=nw>$\binom nk=\binom{n-1}{k-1}+\binom{n-1}k$</span> for <span class=nw>$1\le k\le n-1$.</span></p><p class=src>Source: <a href="https://en.wikipedia.org/wiki/Pascal%27s_rule">Wikipedia, Pascal's rule</a>.</p></div>
 <details class="box proof"><summary>Proof: Lemma 1.18 <span class="r g">● easy</span></summary><div><p>We count one set in two ways in each part. Let <span class=nw>$S=\{1,\dots,n\}$.</span></p>
 <p><b>(1)</b> Send a $k$-element subset $T$ to its complement <span class=nw>$S\setminus T$,</span> which has $n-k$ elements. Doing this twice gives $T$ back. So the map is its own inverse, and by <a class=xr href="#T-1-6">Theorem 1.6</a> it is a bijection. Hence both kinds of subsets are equally many.</p>
 <p><b>(2)</b> Split the $k$-element subsets of $S$ into two disjoint kinds. Those that contain $n$ match the $(k-1)$-element subsets of <span class=nw>$\{1,\dots,n-1\}$:</span> remove <span class=nw>$n$.</span> There are $\binom{n-1}{k-1}$ of them. Those that do not contain $n$ are exactly the $k$-element subsets of <span class=nw>$\{1,\dots,n-1\}$.</span> There are $\binom{n-1}k$ of them. The sum rule gives the identity. ∎</p></div><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">MCS</a> 15.10, combinatorial proofs, which proves Pascal's rule in this way.</p></details>
@@ -330,7 +330,7 @@ print(s)</pre></figure>
 <p>The term $a^2b$ appears 3 times, once for each choice of the 2 brackets that give <span class=nw>$a$.</span> That is <span class=nw>$\binom32=3$.</span></p>
 <p><b>Intuition.</b> Each term of the expansion picks $a$ from some brackets and $b$ from the rest. Count the picks with exactly $k$ letters <span class=nw>$a$.</span></p>
 <div class="box thm" id=T-1-19><p><b>Theorem 1.19</b> (the binomial theorem). For all real numbers $a$, $b$ and every integer <span class=nw>$n\ge0$,</span></p>
-<div class=eq>$$(a+b)^n=\sum_{k=0}^n\binom nk\,a^kb^{n-k}.$$</div></div>
+<div class=eq>$$(a+b)^n=\sum_{k=0}^n\binom nk\,a^kb^{n-k}.$$</div><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Theorem 15.6.4.</p></div>
 <details class="box proof"><summary>Proof: Theorem 1.19 <span class="r b">■ medium</span></summary><div><p>We expand the product and group its terms by the number of letters <span class=nw>$a$.</span></p>
 <p>Write $(a+b)^n$ as a product of $n$ brackets, numbered 1 to <span class=nw>$n$.</span> By the distributive law, applied $n$ times, the product is the sum of $2^n$ terms. Each term comes from one way of picking $a$ or $b$ from each bracket. It is the product of the $n$ picks.</p>
 <p>Let $T\subseteq\{1,\dots,n\}$ be the set of the brackets from which a term picks <span class=nw>$a$.</span> If $|T|=k$, the term equals <span class=nw>$a^kb^{n-k}$.</span> Different sets $T$ give different terms of the expansion, and each term has one set <span class=nw>$T$.</span> So the number of terms equal to $a^kb^{n-k}$ is the number of $k$-element sets <span class=nw>$T$.</span> By <a class=xr href="#T-1-17">Theorem 1.17</a>, that number is <span class=nw>$\binom nk$.</span></p>
@@ -340,7 +340,7 @@ print(s)</pre></figure>
 <h4>Overlapping cases</h4>
 <p>If two cases overlap, the sum counts the overlap two times. So subtract it one time.</p>
 <p><b>Intuition.</b> Adding the two sizes counts the overlap twice. Take it away once.</p>
-<div class="box thm" id=T-1-20><p><b>Theorem 1.20</b> (inclusion and exclusion for two sets). Let $A$ and $B$ be finite sets. Then <span class=nw>$|A\cup B|=|A|+|B|-|A\cap B|$.</span> In particular, <span class=nw>$|A\cup B|\le|A|+|B|$.</span></p></div>
+<div class="box thm" id=T-1-20><p><b>Theorem 1.20</b> (inclusion and exclusion for two sets). Let $A$ and $B$ be finite sets. Then <span class=nw>$|A\cup B|=|A|+|B|-|A\cap B|$.</span> In particular, <span class=nw>$|A\cup B|\le|A|+|B|$.</span></p><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, 15.9.</p></div>
 <details class="box proof"><summary>Proof: Theorem 1.20 <span class="r g">● easy</span></summary><div><p>We show that the right side counts each element of $A\cup B$ exactly once.</p>
 <p>An element that is in exactly one of $A$ and $B$ occurs one time in <span class=nw>$|A|+|B|$,</span> and not in <span class=nw>$|A\cap B|$.</span> That is $1-0=1$ time. An element that is in both occurs two times in <span class=nw>$|A|+|B|$,</span> and one time in <span class=nw>$|A\cap B|$.</span> That is $2-1=1$ time. Elements outside $A\cup B$ are in none of the three sets.</p>
 <p>These are all cases. So the right side is the number of elements of <span class=nw>$A\cup B$.</span> The inequality follows, because <span class=nw>$|A\cap B|\ge0$.</span> ∎</p></div><p class=src>Source: Zeitz, section 6.3, p. 207, the principle of inclusion–exclusion (for two sets).</p></details>
@@ -375,7 +375,7 @@ print(s)</pre></figure>
 <div class="box ex"><h4>Example: handshakes</h4><p>At a party, each person counts the hands that they shook. Add the counts of all people. Each handshake adds 2 to this total, one for each of its two people. So the total is twice the number of handshakes, and it is even. Hence the number of people with an odd count is even.</p></div>
 <h4>Averaging</h4>
 <p><b>Intuition.</b> If every member is above the average, then the average is above itself.</p>
-<div class="box thm" id=T-1-21><p><b>Lemma 1.21</b> (some member is not worse than the average). Let $x_1,\dots,x_m$ be real numbers, with <span class=nw>$m\ge1$,</span> and let <span class=nw>$\bar x=\frac1m\sum_{i=1}^mx_i$</span> be their average. Then some $i$ has <span class=nw>$x_i\le\bar x$,</span> and some $j$ has <span class=nw>$x_j\ge\bar x$.</span></p></div>
+<div class="box thm" id=T-1-21><p><b>Lemma 1.21</b> (some member is not worse than the average). Let $x_1,\dots,x_m$ be real numbers, with <span class=nw>$m\ge1$,</span> and let <span class=nw>$\bar x=\frac1m\sum_{i=1}^mx_i$</span> be their average. Then some $i$ has <span class=nw>$x_i\le\bar x$,</span> and some $j$ has <span class=nw>$x_j\ge\bar x$.</span></p><p class=src>Source: <a href="https://en.wikipedia.org/wiki/Probabilistic_method">Wikipedia, Probabilistic method</a>.</p></div>
 <details class="box proof"><summary>Proof: Lemma 1.21 <span class="r g">● easy</span></summary><div><p>We prove the first claim by contradiction. The second is the same with every inequality turned around.</p>
 <p>Suppose that $x_i\gt\bar x$ for every <span class=nw>$i$.</span> Add these $m$ inequalities:</p>
 <div class=eq>$$\begin{aligned}\sum_{i=1}^mx_i&amp;\gt\sum_{i=1}^m\bar x\\&amp;=m\,\bar x\\&amp;=\sum_{i=1}^mx_i.\end{aligned}$$</div>
@@ -384,7 +384,7 @@ print(s)</pre></figure>
 <div class="box mis"><h4>Common misconception</h4><p>"At least half of the members are below the average." This is false. Nine members can be just above the average and one far below it. Lemma 1.21 promises one member, not half.</p></div>
 <h4>Existence by a count</h4>
 <p><b>Intuition.</b> If the bad cases together are fewer than all cases, they cannot fill the whole set.</p>
-<div class="box thm" id=T-1-22><p><b>Lemma 1.22</b> (existence by a count). Let $S$ be a finite set, and let $B_1,\dots,B_m$ be subsets of <span class=nw>$S$.</span> If <span class=nw>$|B_1|+\dots+|B_m|\lt|S|$,</span> then some element of $S$ is in none of the sets <span class=nw>$B_i$.</span></p></div>
+<div class="box thm" id=T-1-22><p><b>Lemma 1.22</b> (existence by a count). Let $S$ be a finite set, and let $B_1,\dots,B_m$ be subsets of <span class=nw>$S$.</span> If <span class=nw>$|B_1|+\dots+|B_m|\lt|S|$,</span> then some element of $S$ is in none of the sets <span class=nw>$B_i$.</span></p><p class=src>Source: <a href="https://en.wikipedia.org/wiki/Probabilistic_method">Wikipedia, Probabilistic method</a>.</p></div>
 <details class="box proof"><summary>Proof: Lemma 1.22 <span class="r g">● easy</span></summary><div><p>We first bound the size of the union of the bad sets, and then compare it with <span class=nw>$|S|$.</span></p>
 <p>Let <span class=nw>$U_m=B_1\cup\dots\cup B_m$.</span> We show <span class=nw>$|U_m|\le|B_1|+\dots+|B_m|$</span> by induction on <span class=nw>$m$.</span> For <span class=nw>$m=1$,</span> both sides are <span class=nw>$|B_1|$.</span> For the step, <span class=nw>$U_{m+1}=U_m\cup B_{m+1}$,</span> and <a class=xr href="#T-1-20">Theorem 1.20</a> gives</p>
 <div class=eq>$$\begin{aligned}|U_{m+1}|&amp;\le|U_m|+|B_{m+1}|\\&amp;\le|B_1|+\dots+|B_m|+|B_{m+1}|.\end{aligned}$$</div>
@@ -395,14 +395,14 @@ print(s)</pre></figure>
 <h4>Bounds with a tolerance</h4>
 <p>"We can make the error as small as you want" has an exact meaning. You name a target. Then I must find a size that meets the target. The order is important, because my size can depend on your target. This is the order of quantifiers from <a class=xr href="#s1-1">1.1</a>.</p>
 <p>The Greek letter $\varepsilon$ (epsilon) names the target. Read it as "a small tolerance that someone else picks". Think of a game. The other player names <span class=nw>$\varepsilon$.</span> You must answer with a point $N$ after which the error stays below <span class=nw>$\varepsilon$.</span> You win if you have an answer for every <span class=nw>$\varepsilon$.</span></p>
-<div class="box thm" id=T-1-23><p><b>Definition 1.23</b> (goes to zero). A sequence $a_1,a_2,\dots$ of real numbers <b>goes to zero</b>, written <span class=nw>$a_n\to0$,</span> if for every $\varepsilon\gt0$ there is an integer $N$ such that $|a_n|\lt\varepsilon$ for every <span class=nw>$n\ge N$.</span></p></div>
+<div class="box thm" id=T-1-23><p><b>Definition 1.23</b> (goes to zero). A sequence $a_1,a_2,\dots$ of real numbers <b>goes to zero</b>, written <span class=nw>$a_n\to0$,</span> if for every $\varepsilon\gt0$ there is an integer $N$ such that $|a_n|\lt\varepsilon$ for every <span class=nw>$n\ge N$.</span></p><p class=src>Source: <a href="https://doi.org/10.1007/978-1-4939-2712-8">Abbott</a>, Definition 2.2.3.</p></div>
 <div class="box ex"><h4>Example: 1/n goes to zero</h4><p>Let <span class=nw>$a_n=1/n$,</span> and let $\varepsilon\gt0$ be given. Choose an integer <span class=nw>$N\gt1/\varepsilon$.</span> For every <span class=nw>$n\ge N$,</span></p>
 <div class=eq>$$\begin{aligned}|a_n|&amp;=\frac1n\\&amp;\le\frac1N\\&amp;\lt\varepsilon.\end{aligned}$$</div>
 <p>Here $N$ depends on <span class=nw>$\varepsilon$:</span> for <span class=nw>$\varepsilon=0.01$,</span> take <span class=nw>$N=101$.</span></p></div>
 <div class="box nonex"><h4>Non-example: a sequence that keeps jumping</h4><p>Let <span class=nw>$a_n=(-1)^n$,</span> so the terms are <span class=nw>$-1,1,-1,1,\dots$.</span> Negate the definition with the rule of <a class=xr href="#s1-1">1.1</a>: there is an $\varepsilon\gt0$ such that for every $N$ some $n\ge N$ has <span class=nw>$|a_n|\ge\varepsilon$.</span> Take <span class=nw>$\varepsilon=1/2$.</span> Every $n$ has <span class=nw>$|a_n|=1\ge1/2$.</span> So $a_n$ does not go to zero.</p></div>
 <p>We rarely compute an error exactly. We show that it is below a simple expression, and that the expression goes to zero. The next lemma makes this step exact.</p>
 <p><b>Intuition.</b> Anything trapped between 0 and a sequence that goes to zero goes to zero too.</p>
-<div class="box thm" id=T-1-24><p><b>Lemma 1.24</b> (bound, then limit). Let $a_n\to0$, and let $b_n$ be a sequence with $|b_n|\le a_n$ for every <span class=nw>$n\ge n_0$.</span> Then <span class=nw>$b_n\to0$.</span></p></div>
+<div class="box thm" id=T-1-24><p><b>Lemma 1.24</b> (bound, then limit). Let $a_n\to0$, and let $b_n$ be a sequence with $|b_n|\le a_n$ for every <span class=nw>$n\ge n_0$.</span> Then <span class=nw>$b_n\to0$.</span></p><p class=src>Source: <a href="https://doi.org/10.1007/978-1-4939-2712-8">Abbott</a>, Exercise 2.3.3 (the squeeze theorem).</p></div>
 <details class="box proof"><summary>Proof: Lemma 1.24 <span class="r g">● easy</span></summary><div><p>We are given <span class=nw>$\varepsilon\gt0$,</span> and we must find an $N$ for <span class=nw>$b_n$.</span></p>
 <p>By Definition 1.23 for <span class=nw>$a_n$,</span> there is an $N_1$ with $|a_n|\lt\varepsilon$ for every <span class=nw>$n\ge N_1$.</span> Let $N$ be the larger of $N_1$ and <span class=nw>$n_0$.</span> For every <span class=nw>$n\ge N$,</span></p>
 <div class=eq>$$\begin{aligned}|b_n|&amp;\le a_n\\&amp;\le|a_n|\\&amp;\lt\varepsilon.\end{aligned}$$</div>
@@ -417,7 +417,7 @@ print(s)</pre></figure>
 <p>Here $H_2$ is the <b>binary entropy</b>, a number between 0 and 1. Information theory gives it a meaning. Here it is only a formula.</p>
 <p><b>Intuition.</b> In the binomial theorem with <span class=nw>$p=k/n$,</span> the term for $k$ is the largest of $n+1$ terms that add to 1. So it is at most 1, and at least <span class=nw>$1/(n+1)$.</span></p>
 <div class="box thm" id=T-1-25><p><b>Theorem 1.25</b> (the size of a binomial coefficient). Let $n$ and $k$ be integers with <span class=nw>$0\lt k\lt n$,</span> and let <span class=nw>$p=k/n$.</span> Then</p>
-<div class=eq>$$\frac{2^{nH_2(p)}}{n+1}\le\binom nk\le2^{nH_2(p)}.$$</div></div>
+<div class=eq>$$\frac{2^{nH_2(p)}}{n+1}\le\binom nk\le2^{nH_2(p)}.$$</div><p class=src>Source: <a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">Lehman, Leighton and Meyer</a>, Theorem 14.5.1 (Stirling's formula). <a href="https://en.wikipedia.org/wiki/Binomial_coefficient#Bounds_and_asymptotic_formulas">Wikipedia, Binomial coefficient, Bounds</a>.</p></div>
 <details class="box proof"><summary>Proof: Theorem 1.25 <span class="r b">■ medium</span></summary><div><p>We write $\binom nk$ as one term of a sum that equals 1. Then we bound that term from above and from below.</p>
 <p><em>The terms.</em> For <span class=nw>$j=0,\dots,n$,</span> let <span class=nw>$T_j=\binom njp^j(1-p)^{n-j}$.</span> Each $T_j$ is positive, because <span class=nw>$0\lt p\lt1$.</span> By <a class=xr href="#T-1-19">Theorem 1.19</a> with $a=p$ and <span class=nw>$b=1-p$,</span></p>
 <div class=eq>$$\sum_{j=0}^nT_j=(p+1-p)^n=1.\qquad(*)$$</div>
