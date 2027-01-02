@@ -93,6 +93,10 @@
 <p>Faraday's law says that a changing $\vec B$ makes an <span class=nw>$\vec E$.</span> The last law says that the reverse is also true:</p>
 <div class=eq>$$\oint_C\vec B\cdot d\vec r=\mu_0I_{\text{through}}+\mu_0\varepsilon_0\frac{d}{dt}\iint_S\vec E\cdot d\vec S\quad\Longleftrightarrow\quad\nabla\times\vec B=\mu_0\vec J+\mu_0\varepsilon_0\frac{\partial\vec E}{\partial t}$$</div>
 <p>where $\mu_0\approx1.257\times10^{-6}$ T·m/A and $\vec J$ is current density (A/m²). <b>In words:</b> currents, <em>and changing electric fields</em>, make magnetic fields that go around in loops.</p>
+<p><b>The field of a steady current.</b> For steady currents, Ampère's law has an explicit solution, the <b>Biot–Savart law</b>. A closed wire with current $I$ makes the field</p>
+<div class=eq>$$\vec B(\vec r)=\frac{\mu_0}{4\pi}\oint\frac{I\,d\vec l'\times\hat R}{R^2},\qquad\vec R=\vec r-\vec r'$$</div>
+<p>where $d\vec l'$ is a piece of the wire at the place $\vec r'$, $R=|\vec R|$ is its distance to the field point, and $\hat R=\vec R/R$. For a long straight wire it gives <span class=nw>$B=\mu_0I/2\pi r$</span> (Drill D.5, item 1). <a class=xr href="18-magnetostatics.html#ms1">18.1</a> uses the law on wires, loops and coils, and <a class=xr href="18-magnetostatics.html#ms3">18.3</a> proves that it satisfies both magnetic Maxwell equations.</p>
+<p class=src>Source: Griffiths, <i>Introduction to Electrodynamics</i>, 4th ed., 5.2.2, eq. (5.34), p. 224, and Example 5.5, p. 225. <a href="https://en.wikipedia.org/wiki/Biot%E2%80%93Savart_law">Wikipedia, Biot–Savart law</a>.</p>
 <p>The first term is Ampère's law from AP. Maxwell added the second one, not because of a measurement, but because the old law contradicts itself.</p>
 <details class="box proof"><summary>Derivation of the displacement current: why Ampère's old law, <span class=nw>$\nabla\times\vec B=\mu_0\vec J$,</span> cannot be right <span class="r b">■ medium</span></summary><div>
 <p>Charge is conserved. The charge in a volume drops only if current flows out:</p>
