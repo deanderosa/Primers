@@ -35,7 +35,7 @@ if(lv&&document.querySelectorAll('details').length>3){var b=document.createEleme
   if(!h2)return;
   var B=el('header','ph'),n=h2.nextElementSibling,x;h2.before(B);B.append(h2);
   while(n&&n.matches('.subtitle,.meta,button.x')){x=n.nextElementSibling;B.append(n);n=x}
-  var S=el('nav','side'),h='<a class="top" href="../index.html">All primers</a><a class="top" href="index.html">Statistics primer</a>',subs=document.querySelectorAll('nav.subs a'),pg=document.querySelector('nav.pager');S.setAttribute('aria-label','Contents');
+  var S=el('nav','side'),h='<a class="top" href="index.html">Statistics primer</a>',subs=document.querySelectorAll('nav.subs a'),pg=document.querySelector('nav.pager');S.setAttribute('aria-label','Contents');
   h+='<ol>';if(subs.length)subs.forEach(function(a){h+='<li><a href="'+a.getAttribute('href')+'">'+a.innerHTML+'</a></li>'});else document.querySelectorAll('h3[id]').forEach(function(q){h+='<li><a href="#'+q.id+'">'+q.textContent.replace(/\s*#$/,'')+'</a></li>'});h+='</ol>';
   if(pg)pg.querySelectorAll('a:not(.up)').forEach(function(a){h+='<a class="top" href="'+a.getAttribute('href')+'">'+a.innerHTML+'</a>'});
   S.innerHTML=h;document.body.prepend(S);document.body.classList.add('has-side');
