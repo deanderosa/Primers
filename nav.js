@@ -31,4 +31,19 @@ const d=nav.querySelector('details');
 document.addEventListener('click',ev=>{if(d.open&&!d.contains(ev.target))d.open=false});
 d.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
 if(old.matches('.bar')){old.querySelectorAll(':scope > .home').forEach(x=>x.remove());old.prepend(nav)}else old.replaceWith(nav);
+
+// Cross-primer search: after the primer's own hits, list hits from the other primers
+{const sq=document.querySelector('#fq,#q'),sl=document.querySelector('#fh,#hits'),es=e;
+if(sq&&sl){let A=null,busy=null,tm;
+const css2=`.px .pdot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--c);margin-right:.35em}.pxh{font-weight:600;margin-top:.7em;list-style:none}`;
+const s2=document.createElement('style');s2.textContent=css2;document.head.appendChild(s2);
+const load=()=>busy||(busy=new Promise(r=>{const s=document.createElement('script');s.src='../search-all.js';s.onload=()=>{A=window.PALL;r()};s.onerror=r;document.head.appendChild(s)}));
+const info=f=>{for(const g of G)for(const p of g.p)if(p.f===f)return p;return{n:f.replace(/_/g,' '),c:'currentColor'}};
+const run=async()=>{await load();sl.querySelectorAll(':scope > .px').forEach(x=>x.remove());if(!A)return;
+const w=sq.value.trim().toLowerCase().split(/\s+/).filter(x=>x.length>1);if(!w.length)return;
+const R=[];for(const x of A.e){const d=A.f[x[0]];if(d===me)continue;const h=x[2].toLowerCase(),b=x[3].toLowerCase();let sc=0;for(const v of w){const i=h.includes(v),j=b.includes(v);if(!i&&!j){sc=0;break}sc+=(i?10:0)+(j?1:0)}if(sc)R.push([sc,x])}
+R.sort((a,b)=>b[0]-a[0]);const H=document.createElement('li');H.className='px pxh';H.textContent=R.length?'In the other primers':'No match in the other primers.';sl.append(H);
+for(const[,x] of R.slice(0,15)){const d=A.f[x[0]],p=info(d),li=document.createElement('li');li.className='px';li.innerHTML=`<a href="../${d}/${x[1]}">${es(x[2])}</a><small><span class=pdot style="--c:${p.c}"></span>${es(p.n)}</small>`;sl.append(li)}};
+new MutationObserver(rs=>{if(rs.every(r=>[...r.addedNodes,...r.removedNodes].every(n=>n.classList&&n.classList.contains('px'))))return;clearTimeout(tm);tm=setTimeout(run,60)}).observe(sl,{childList:true});
+sq.addEventListener('focus',load,{once:true});sq.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,250)});}}
 })();
